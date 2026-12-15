@@ -214,6 +214,18 @@ namespace GenshinScanner.Properties {
                 this["MinimumArtifactLevel"] = value;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("71")]
+        public decimal MinimumCharacterLevel {
+            get {
+                return ((decimal)(this["MinimumCharacterLevel"]));
+            }
+            set {
+                this["MinimumCharacterLevel"] = value;
+            }
+        }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

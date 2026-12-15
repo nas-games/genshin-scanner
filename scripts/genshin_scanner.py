@@ -646,6 +646,8 @@ def cmd_scan(args: argparse.Namespace) -> int:
         cli_args.extend(["--min-artifact-rarity", str(args.min_artifact_rarity)])
     if args.min_artifact_level is not None:
         cli_args.extend(["--min-artifact-level", str(args.min_artifact_level)])
+    if args.min_character_level is not None:
+        cli_args.extend(["--min-character-level", str(args.min_character_level)])
     if args.delay is not None:
         cli_args.extend(["--delay", str(args.delay)])
     if args.traveler_name is not None:
@@ -747,6 +749,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_scan.add_argument("--min-weapon-level", type=int)
     p_scan.add_argument("--min-artifact-rarity", type=int)
     p_scan.add_argument("--min-artifact-level", type=int)
+    p_scan.add_argument("--min-character-level", type=int)
     p_scan.add_argument("--delay", type=int, choices=[0, 1, 2])
     p_scan.add_argument("--traveler-name")
     p_scan.add_argument("--wanderer-name")

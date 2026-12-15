@@ -45,6 +45,7 @@ namespace GenshinScanner
             int minWeaponLevel = (int)settings.MinimumWeaponLevel;
             int minArtifactRarity = (int)settings.MinimumArtifactRarity;
             int minArtifactLevel = (int)settings.MinimumArtifactLevel;
+            int minCharacterLevel = (int)settings.MinimumCharacterLevel;
             bool equipWeapons = settings.EquipWeapons;
             bool equipArtifacts = settings.EquipArtifacts;
             int delayIndex = settings.ScannerDelay;
@@ -155,6 +156,9 @@ namespace GenshinScanner
                         case "--min-artifact-level":
                             minArtifactLevel = int.Parse(NextArg());
                             break;
+                        case "--min-character-level":
+                            minCharacterLevel = int.Parse(NextArg());
+                            break;
                         case "--delay":
                             delayIndex = int.Parse(NextArg());
                             break;
@@ -237,6 +241,7 @@ namespace GenshinScanner
                         settings.MinimumWeaponLevel = (decimal)minWeaponLevel;
                         settings.MinimumArtifactRarity = (decimal)minArtifactRarity;
                         settings.MinimumArtifactLevel = (decimal)minArtifactLevel;
+                        settings.MinimumCharacterLevel = (decimal)minCharacterLevel;
                         settings.EquipWeapons = equipWeapons;
                         settings.EquipArtifacts = equipArtifacts;
                         settings.ScannerDelay = delayIndex;
@@ -355,6 +360,7 @@ namespace GenshinScanner
                 { "minWeaponLevel", s.MinimumWeaponLevel },
                 { "minArtifactRarity", s.MinimumArtifactRarity },
                 { "minArtifactLevel", s.MinimumArtifactLevel },
+                { "minCharacterLevel", s.MinimumCharacterLevel },
                 { "scannerDelay", s.ScannerDelay },
                 { "logScreenshots", s.LogScreenshots },
                 { "travelerName", s.TravelerName },
@@ -598,6 +604,7 @@ Scan Options:
   --min-weapon-level <1-90>              Minimum weapon level
   --min-artifact-rarity <1-5>            Minimum artifact rarity
   --min-artifact-level <0-20>            Minimum artifact level
+  --min-character-level <1-100>          Minimum character level
   --delay <0|1|2>                        Scanner speed (0=fast, 1=normal, 2=slow)
   --traveler-name <name>                 Custom Traveler in-game name
   --wanderer-name <name>                 Custom Wanderer in-game name

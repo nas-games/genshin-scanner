@@ -51,6 +51,7 @@ python scripts/genshin_scanner.py scan `
   --equip-weapons --equip-artifacts `
   --min-weapon-rarity 4 --min-weapon-level 1 `
   --min-artifact-rarity 5 --min-artifact-level 0 `
+  --min-character-level 71 `
   --traveler-name mororon --delay 0 `
   --out-file data/raw/good-export.json
 
@@ -63,7 +64,7 @@ python scripts/genshin_scanner.py gui
 
 All `scan` flags:
 - Toggles: `--weapons/--no-weapons`, `--artifacts/--no-artifacts`, `--characters/--no-characters`, `--materials/--no-materials`, `--dev-items/--no-dev-items`, `--equip-weapons/--no-equip-weapons`, `--equip-artifacts/--no-equip-artifacts`
-- Thresholds & speed: `--min-weapon-rarity`, `--min-weapon-level`, `--min-artifact-rarity`, `--min-artifact-level`, `--delay <0|1|2>`
+- Thresholds & speed: `--min-weapon-rarity`, `--min-weapon-level`, `--min-artifact-rarity`, `--min-artifact-level`, `--min-character-level`, `--delay <0|1|2>`
 - Identity & bindings: `--traveler-name`, `--wanderer-name`, `--inventory-key`, `--character-key`, `--slot1-key`, `--executables`, `--save-settings`
 - Output & debug: `--out-dir`, `--out-file`, `--sync-db`, `--log-screenshots`
 

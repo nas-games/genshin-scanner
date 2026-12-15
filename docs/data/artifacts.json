@@ -1009,7 +1009,7 @@
     "locked": true,
     "astral_mark": false,
     "elixir_crafted": false,
-    "equipped_char_key": "Keqing",
+    "equipped_char_key": null,
     "substats": [
       {
         "key": "enerRech_",
@@ -2970,7 +2970,7 @@
     "locked": true,
     "astral_mark": false,
     "elixir_crafted": false,
-    "equipped_char_key": "Valeriy",
+    "equipped_char_key": null,
     "substats": [
       {
         "key": "enerRech_",
@@ -4820,7 +4820,7 @@
     "locked": true,
     "astral_mark": false,
     "elixir_crafted": false,
-    "equipped_char_key": "Keqing",
+    "equipped_char_key": null,
     "substats": [
       {
         "key": "atk_",
@@ -4857,7 +4857,7 @@
     "locked": true,
     "astral_mark": false,
     "elixir_crafted": false,
-    "equipped_char_key": "Keqing",
+    "equipped_char_key": null,
     "substats": [
       {
         "key": "critDMG_",
@@ -6633,7 +6633,7 @@
     "locked": true,
     "astral_mark": false,
     "elixir_crafted": false,
-    "equipped_char_key": "Keqing",
+    "equipped_char_key": null,
     "substats": [
       {
         "key": "atk_",
@@ -6670,7 +6670,7 @@
     "locked": true,
     "astral_mark": false,
     "elixir_crafted": false,
-    "equipped_char_key": "Keqing",
+    "equipped_char_key": null,
     "substats": [
       {
         "key": "hp",
@@ -8631,7 +8631,7 @@
     "locked": false,
     "astral_mark": false,
     "elixir_crafted": false,
-    "equipped_char_key": "Valeriy",
+    "equipped_char_key": null,
     "substats": [
       {
         "key": "atk",
@@ -8742,7 +8742,7 @@
     "locked": true,
     "astral_mark": false,
     "elixir_crafted": false,
-    "equipped_char_key": "Valeriy",
+    "equipped_char_key": null,
     "substats": [
       {
         "key": "hp",
@@ -8816,7 +8816,7 @@
     "locked": false,
     "astral_mark": false,
     "elixir_crafted": false,
-    "equipped_char_key": "Valeriy",
+    "equipped_char_key": null,
     "substats": [
       {
         "key": "hp_",
@@ -8853,7 +8853,7 @@
     "locked": true,
     "astral_mark": false,
     "elixir_crafted": false,
-    "equipped_char_key": "Valeriy",
+    "equipped_char_key": null,
     "substats": [
       {
         "key": "def_",

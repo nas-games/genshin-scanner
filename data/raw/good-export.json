@@ -72,7 +72,7 @@
       "level": 90,
       "ascension": 6,
       "refinement": 1,
-      "location": "Valeriy",
+      "location": "",
       "lock": false,
       "id": 7
     },
@@ -81,7 +81,7 @@
       "level": 70,
       "ascension": 4,
       "refinement": 1,
-      "location": "Yaoyao",
+      "location": "",
       "lock": false,
       "id": 8
     },
@@ -108,7 +108,7 @@
       "level": 90,
       "ascension": 6,
       "refinement": 5,
-      "location": "Faruzan",
+      "location": "",
       "lock": false,
       "id": 11
     },
@@ -225,7 +225,7 @@
       "level": 90,
       "ascension": 6,
       "refinement": 2,
-      "location": "Sucrose",
+      "location": "",
       "lock": false,
       "id": 24
     },
@@ -315,7 +315,7 @@
       "level": 90,
       "ascension": 6,
       "refinement": 5,
-      "location": "Beidou",
+      "location": "",
       "lock": false,
       "id": 34
     },
@@ -324,7 +324,7 @@
       "level": 90,
       "ascension": 6,
       "refinement": 5,
-      "location": "Dori",
+      "location": "",
       "lock": false,
       "id": 35
     },
@@ -378,7 +378,7 @@
       "level": 90,
       "ascension": 6,
       "refinement": 5,
-      "location": "Lynette",
+      "location": "",
       "lock": false,
       "id": 41
     },
@@ -387,7 +387,7 @@
       "level": 90,
       "ascension": 6,
       "refinement": 4,
-      "location": "Keqing",
+      "location": "",
       "lock": false,
       "id": 42
     },
@@ -396,7 +396,7 @@
       "level": 90,
       "ascension": 6,
       "refinement": 5,
-      "location": "Dahlia",
+      "location": "",
       "lock": false,
       "id": 43
     },
@@ -432,7 +432,7 @@
       "level": 80,
       "ascension": 5,
       "refinement": 2,
-      "location": "LanYan",
+      "location": "",
       "lock": false,
       "id": 47
     },
@@ -441,7 +441,7 @@
       "level": 50,
       "ascension": 2,
       "refinement": 5,
-      "location": "KujouSara",
+      "location": "",
       "lock": false,
       "id": 48
     },
@@ -450,7 +450,7 @@
       "level": 50,
       "ascension": 2,
       "refinement": 1,
-      "location": "KukiShinobu",
+      "location": "",
       "lock": false,
       "id": 49
     },
@@ -459,7 +459,7 @@
       "level": 50,
       "ascension": 2,
       "refinement": 5,
-      "location": "Xingqiu",
+      "location": "",
       "lock": false,
       "id": 50
     },
@@ -468,7 +468,7 @@
       "level": 40,
       "ascension": 1,
       "refinement": 5,
-      "location": "Yanfei",
+      "location": "",
       "lock": false,
       "id": 51
     },
@@ -477,7 +477,7 @@
       "level": 40,
       "ascension": 1,
       "refinement": 3,
-      "location": "Kaveh",
+      "location": "",
       "lock": false,
       "id": 52
     },
@@ -486,7 +486,7 @@
       "level": 40,
       "ascension": 1,
       "refinement": 2,
-      "location": "Kirara",
+      "location": "",
       "lock": false,
       "id": 53
     },
@@ -495,7 +495,7 @@
       "level": 21,
       "ascension": 1,
       "refinement": 5,
-      "location": "Chongyun",
+      "location": "",
       "lock": false,
       "id": 54
     },
@@ -504,7 +504,7 @@
       "level": 21,
       "ascension": 1,
       "refinement": 3,
-      "location": "Razor",
+      "location": "",
       "lock": false,
       "id": 55
     },
@@ -513,7 +513,7 @@
       "level": 20,
       "ascension": 0,
       "refinement": 3,
-      "location": "Sethos",
+      "location": "",
       "lock": false,
       "id": 56
     },
@@ -522,7 +522,7 @@
       "level": 20,
       "ascension": 0,
       "refinement": 5,
-      "location": "Amber",
+      "location": "",
       "lock": false,
       "id": 57
     },
@@ -549,7 +549,7 @@
       "level": 20,
       "ascension": 0,
       "refinement": 5,
-      "location": "Gorou",
+      "location": "",
       "lock": false,
       "id": 60
     },
@@ -567,7 +567,7 @@
       "level": 20,
       "ascension": 0,
       "refinement": 4,
-      "location": "Illuga",
+      "location": "",
       "lock": false,
       "id": 62
     },
@@ -576,7 +576,7 @@
       "level": 20,
       "ascension": 0,
       "refinement": 5,
-      "location": "Chevreuse",
+      "location": "",
       "lock": false,
       "id": 63
     },
@@ -585,7 +585,7 @@
       "level": 20,
       "ascension": 0,
       "refinement": 4,
-      "location": "YunJin",
+      "location": "",
       "lock": false,
       "id": 64
     },
@@ -594,7 +594,7 @@
       "level": 20,
       "ascension": 0,
       "refinement": 5,
-      "location": "Freminet",
+      "location": "",
       "lock": false,
       "id": 65
     },
@@ -603,7 +603,7 @@
       "level": 20,
       "ascension": 0,
       "refinement": 5,
-      "location": "Sayu",
+      "location": "",
       "lock": false,
       "id": 66
     },
@@ -666,7 +666,7 @@
       "level": 1,
       "ascension": 0,
       "refinement": 2,
-      "location": "Gaming",
+      "location": "",
       "lock": false,
       "id": 73
     },
@@ -2300,7 +2300,7 @@
           "unactivated": false
         }
       ],
-      "location": "Valeriy",
+      "location": "",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -4136,7 +4136,7 @@
           "unactivated": false
         }
       ],
-      "location": "Keqing",
+      "location": "",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -4170,7 +4170,7 @@
           "unactivated": false
         }
       ],
-      "location": "Keqing",
+      "location": "",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -5802,7 +5802,7 @@
           "unactivated": false
         }
       ],
-      "location": "Keqing",
+      "location": "",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -6822,7 +6822,7 @@
           "unactivated": false
         }
       ],
-      "location": "Keqing",
+      "location": "",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -6856,7 +6856,7 @@
           "unactivated": false
         }
       ],
-      "location": "Keqing",
+      "location": "",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -6992,7 +6992,7 @@
           "unactivated": true
         }
       ],
-      "location": "Valeriy",
+      "location": "",
       "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
@@ -7026,7 +7026,7 @@
           "unactivated": true
         }
       ],
-      "location": "Valeriy",
+      "location": "",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -7060,7 +7060,7 @@
           "unactivated": true
         }
       ],
-      "location": "Valeriy",
+      "location": "",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -7162,7 +7162,7 @@
           "unactivated": true
         }
       ],
-      "location": "Valeriy",
+      "location": "",
       "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
@@ -10885,402 +10885,6 @@
         "auto": 7,
         "skill": 7,
         "burst": 7
-      }
-    },
-    {
-      "key": "LanYan",
-      "level": 60,
-      "constellation": 4,
-      "ascension": 3,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Amber",
-      "level": 60,
-      "constellation": 2,
-      "ascension": 3,
-      "talent": {
-        "auto": 1,
-        "skill": 2,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Valeriy",
-      "level": 50,
-      "constellation": 0,
-      "ascension": 3,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Beidou",
-      "level": 50,
-      "constellation": 6,
-      "ascension": 2,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Kirara",
-      "level": 50,
-      "constellation": 2,
-      "ascension": 3,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Chevreuse",
-      "level": 50,
-      "constellation": 6,
-      "ascension": 2,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Freminet",
-      "level": 40,
-      "constellation": 2,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Lisa",
-      "level": 40,
-      "constellation": 0,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Kaveh",
-      "level": 40,
-      "constellation": 6,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Sucrose",
-      "level": 33,
-      "constellation": 2,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Keqing",
-      "level": 20,
-      "constellation": 0,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Illuga",
-      "level": 20,
-      "constellation": 2,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "YunJin",
-      "level": 20,
-      "constellation": 2,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Gorou",
-      "level": 20,
-      "constellation": 2,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Lynette",
-      "level": 20,
-      "constellation": 3,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Faruzan",
-      "level": 20,
-      "constellation": 5,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "ShikanoinHeizou",
-      "level": 20,
-      "constellation": 1,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Sayu",
-      "level": 20,
-      "constellation": 3,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Charlotte",
-      "level": 20,
-      "constellation": 3,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Mika",
-      "level": 20,
-      "constellation": 0,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Layla",
-      "level": 20,
-      "constellation": 1,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Rosaria",
-      "level": 20,
-      "constellation": 3,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Chongyun",
-      "level": 20,
-      "constellation": 2,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Kaeya",
-      "level": 20,
-      "constellation": 2,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Sethos",
-      "level": 20,
-      "constellation": 3,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Dori",
-      "level": 20,
-      "constellation": 3,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "KukiShinobu",
-      "level": 20,
-      "constellation": 5,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "KujouSara",
-      "level": 20,
-      "constellation": 3,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Razor",
-      "level": 20,
-      "constellation": 2,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Yaoyao",
-      "level": 20,
-      "constellation": 3,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Collei",
-      "level": 20,
-      "constellation": 2,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Dahlia",
-      "level": 20,
-      "constellation": 0,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Candace",
-      "level": 20,
-      "constellation": 0,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Xingqiu",
-      "level": 20,
-      "constellation": 1,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Gaming",
-      "level": 20,
-      "constellation": 4,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
-      "key": "Yanfei",
-      "level": 20,
-      "constellation": 0,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
       }
     }
   ]

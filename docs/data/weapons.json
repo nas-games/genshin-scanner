@@ -100,7 +100,7 @@
     "ascension": 6,
     "refinement": 1,
     "locked": false,
-    "equipped_char_key": "Valeriy",
+    "equipped_char_key": null,
     "substat_key": "enerRech_",
     "passive_tags": [
       "burst_dmg",
@@ -154,7 +154,7 @@
     "ascension": 4,
     "refinement": 1,
     "locked": false,
-    "equipped_char_key": "Yaoyao",
+    "equipped_char_key": null,
     "substat_key": "critRate_",
     "passive_tags": [
       "energy_support"
@@ -190,7 +190,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Faruzan",
+    "equipped_char_key": null,
     "substat_key": "atk_",
     "passive_tags": [
       "em_buff"
@@ -370,7 +370,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Lynette",
+    "equipped_char_key": null,
     "substat_key": "physical_dmg_",
     "passive_tags": [
       "na_ca_dmg"
@@ -402,7 +402,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Beidou",
+    "equipped_char_key": null,
     "substat_key": "eleMas",
     "passive_tags": []
   },
@@ -453,7 +453,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Dahlia",
+    "equipped_char_key": null,
     "substat_key": "enerRech_",
     "passive_tags": [
       "skill_dmg",
@@ -506,7 +506,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Dori",
+    "equipped_char_key": null,
     "substat_key": "hp_",
     "passive_tags": [
       "hp_synergy",
@@ -573,7 +573,7 @@
     "ascension": 2,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "KujouSara",
+    "equipped_char_key": null,
     "substat_key": "atk_",
     "passive_tags": [
       "na_ca_dmg"
@@ -590,7 +590,7 @@
     "ascension": 2,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Xingqiu",
+    "equipped_char_key": null,
     "substat_key": "atk_",
     "passive_tags": [
       "na_ca_dmg"
@@ -607,7 +607,7 @@
     "ascension": 1,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Yanfei",
+    "equipped_char_key": null,
     "substat_key": "atk_",
     "passive_tags": [
       "na_ca_dmg"
@@ -624,7 +624,7 @@
     "ascension": 1,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Chongyun",
+    "equipped_char_key": null,
     "substat_key": "enerRech_",
     "passive_tags": [
       "skill_dmg",
@@ -642,7 +642,7 @@
     "ascension": 0,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Chevreuse",
+    "equipped_char_key": null,
     "substat_key": "eleMas",
     "passive_tags": []
   },
@@ -657,7 +657,7 @@
     "ascension": 0,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Gorou",
+    "equipped_char_key": null,
     "substat_key": "enerRech_",
     "passive_tags": [
       "energy_support",
@@ -675,7 +675,7 @@
     "ascension": 0,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Sayu",
+    "equipped_char_key": null,
     "substat_key": "eleMas",
     "passive_tags": []
   },
@@ -690,7 +690,7 @@
     "ascension": 0,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Amber",
+    "equipped_char_key": null,
     "substat_key": "hp_",
     "passive_tags": [
       "hp_synergy"
@@ -707,7 +707,7 @@
     "ascension": 0,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Freminet",
+    "equipped_char_key": null,
     "substat_key": "physical_dmg_",
     "passive_tags": [
       "na_ca_dmg"
@@ -775,7 +775,7 @@
     "ascension": 6,
     "refinement": 4,
     "locked": false,
-    "equipped_char_key": "Keqing",
+    "equipped_char_key": null,
     "substat_key": "atk_",
     "passive_tags": []
   },
@@ -827,7 +827,7 @@
     "ascension": 0,
     "refinement": 4,
     "locked": false,
-    "equipped_char_key": "YunJin",
+    "equipped_char_key": null,
     "substat_key": "eleMas",
     "passive_tags": []
   },
@@ -842,7 +842,7 @@
     "ascension": 0,
     "refinement": 4,
     "locked": false,
-    "equipped_char_key": "Illuga",
+    "equipped_char_key": null,
     "substat_key": "enerRech_",
     "passive_tags": [
       "energy_support",
@@ -895,7 +895,7 @@
     "ascension": 1,
     "refinement": 3,
     "locked": false,
-    "equipped_char_key": "Kaveh",
+    "equipped_char_key": null,
     "substat_key": "enerRech_",
     "passive_tags": [
       "em_buff"
@@ -912,7 +912,7 @@
     "ascension": 1,
     "refinement": 3,
     "locked": false,
-    "equipped_char_key": "Razor",
+    "equipped_char_key": null,
     "substat_key": "enerRech_",
     "passive_tags": [
       "energy_support",
@@ -930,7 +930,7 @@
     "ascension": 0,
     "refinement": 3,
     "locked": false,
-    "equipped_char_key": "Sethos",
+    "equipped_char_key": null,
     "substat_key": "critRate_",
     "passive_tags": [
       "burst_dmg",
@@ -1002,7 +1002,7 @@
     "ascension": 6,
     "refinement": 2,
     "locked": false,
-    "equipped_char_key": "Sucrose",
+    "equipped_char_key": null,
     "substat_key": "eleMas",
     "passive_tags": [
       "skill_dmg",
@@ -1054,7 +1054,7 @@
     "ascension": 5,
     "refinement": 2,
     "locked": false,
-    "equipped_char_key": "LanYan",
+    "equipped_char_key": null,
     "substat_key": "enerRech_",
     "passive_tags": [
       "hp_synergy",
@@ -1072,7 +1072,7 @@
     "ascension": 1,
     "refinement": 2,
     "locked": false,
-    "equipped_char_key": "Kirara",
+    "equipped_char_key": null,
     "substat_key": "atk_",
     "passive_tags": [
       "crit_buff",
@@ -1126,7 +1126,7 @@
     "ascension": 0,
     "refinement": 2,
     "locked": false,
-    "equipped_char_key": "Gaming",
+    "equipped_char_key": null,
     "substat_key": "atk_",
     "passive_tags": [
       "crit_buff"
@@ -1228,7 +1228,7 @@
     "ascension": 2,
     "refinement": 1,
     "locked": false,
-    "equipped_char_key": "KukiShinobu",
+    "equipped_char_key": null,
     "substat_key": "atk_",
     "passive_tags": []
   },

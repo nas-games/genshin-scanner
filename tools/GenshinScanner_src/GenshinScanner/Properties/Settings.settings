@@ -50,6 +50,9 @@
     <Setting Name="MinimumArtifactLevel" Type="System.Decimal" Scope="User">
       <Value Profile="(Default)">0</Value>
     </Setting>
+    <Setting Name="MinimumCharacterLevel" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">71</Value>
+    </Setting>
     <Setting Name="LogScreenshots" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>

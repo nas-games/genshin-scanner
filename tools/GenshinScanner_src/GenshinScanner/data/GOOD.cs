@@ -62,6 +62,10 @@ namespace GenshinScanner
 
 
 
+            HashSet<string> characterKeys = Properties.Settings.Default.ScanCharacters && Characters != null
+                ? new HashSet<string>(Characters.Select(c => c.NameGOOD))
+                : null;
+
             string travelerKey = Characters?.FirstOrDefault(c => c.NameGOOD != null && c.NameGOOD.StartsWith("Traveler"))?.NameGOOD;
 
             // Assign Weapons
@@ -75,9 +79,12 @@ namespace GenshinScanner
                     {
                         weapon.EquippedCharacter = "";
                     }
-                    else if (weapon.EquippedCharacter == "Traveler" && !string.IsNullOrEmpty(travelerKey))
+                    else
                     {
-                        weapon.EquippedCharacter = travelerKey;
+                        if (weapon.EquippedCharacter == "Traveler" && !string.IsNullOrEmpty(travelerKey))
+                            weapon.EquippedCharacter = travelerKey;
+                        if (characterKeys != null && !string.IsNullOrEmpty(weapon.EquippedCharacter) && !characterKeys.Contains(weapon.EquippedCharacter))
+                            weapon.EquippedCharacter = "";
                     }
                 }
             }
@@ -93,9 +100,12 @@ namespace GenshinScanner
                     {
                         artifact.EquippedCharacter = "";
                     }
-                    else if (artifact.EquippedCharacter == "Traveler" && !string.IsNullOrEmpty(travelerKey))
+                    else
                     {
-                        artifact.EquippedCharacter = travelerKey;
+                        if (artifact.EquippedCharacter == "Traveler" && !string.IsNullOrEmpty(travelerKey))
+                            artifact.EquippedCharacter = travelerKey;
+                        if (characterKeys != null && !string.IsNullOrEmpty(artifact.EquippedCharacter) && !characterKeys.Contains(artifact.EquippedCharacter))
+                            artifact.EquippedCharacter = "";
                     }
                 }
             }

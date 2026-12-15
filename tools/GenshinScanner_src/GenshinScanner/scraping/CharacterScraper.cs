@@ -16,6 +16,7 @@ namespace GenshinScanner
 		public static void ScanCharacters(ref List<Character> Characters)
 		{
 			int viewed = 0;
+			int minCharLevel = (int)Properties.Settings.Default.MinimumCharacterLevel;
 			string first = null;
 			HashSet<string> scanned = new HashSet<string>();
 
@@ -23,15 +24,33 @@ namespace GenshinScanner
 
 			while (true)
 			{
-				var character = ScanCharacter(first, out bool skipped);
+				var character = ScanCharacter(first, minCharLevel, out bool skipped, out bool belowMinLevel);
 				if (skipped)
 				{
 					Navigation.SelectNextCharacter();
 					UserInterface.ResetCharacterDisplay();
-					if (++viewed > 3 && Characters.Count < 1) break;
+					if (++viewed > 3 && Characters.Count < 1 && first == null) break;
 					continue;
 				}
-				if (Characters.Count > 0 && character.NameGOOD == Characters.ElementAt(0).NameGOOD) break;
+				if (first != null && character.NameGOOD == first) break;
+				if (first == null && !string.IsNullOrWhiteSpace(character.NameGOOD))
+				{
+					first = character.NameGOOD;
+				}
+				if (belowMinLevel)
+				{
+					// Top 4 slots may hold out-of-order party members; once past slot 4, list is level-descending
+					if (viewed >= 4)
+					{
+						Logger.Info("Stopping character scan at {0} (level {1} < minimum {2})", character.NameGOOD, character.Level, minCharLevel);
+						break;
+					}
+					Logger.Info("Skipping {0} (level {1} < minimum {2})", character.NameGOOD, character.Level, minCharLevel);
+					Navigation.SelectNextCharacter();
+					UserInterface.ResetCharacterDisplay();
+					++viewed;
+					continue;
+				}
 				if (character.IsValid())
 				{
                     if (!scanned.Contains(character.NameGOOD))
@@ -39,7 +58,6 @@ namespace GenshinScanner
 						Characters.Add(character);
 						UserInterface.IncrementCharacterCount();
 						Logger.Info("Scanned {0} successfully", character.NameGOOD);
-						if (Characters.Count == 1) first = character.NameGOOD;
 					}
 					else
                     {
@@ -89,9 +107,10 @@ namespace GenshinScanner
             }
 		}
 
-		private static Character ScanCharacter(string firstCharacter, out bool skipped)
+		private static Character ScanCharacter(string firstCharacter, int minCharacterLevel, out bool skipped, out bool belowMinLevel)
 		{
 			skipped = false;
+			belowMinLevel = false;
 			var character = new Character();
 			Navigation.SelectCharacterAttributes();
 			string name = null;
@@ -132,6 +151,12 @@ namespace GenshinScanner
 
 				Logger.Info("{0} Level: {1}", character.NameGOOD, character.Level);
 				Logger.Info("{0} Ascended: {1}", character.NameGOOD, character.Ascended);
+
+				if (character.Level < minCharacterLevel)
+				{
+					belowMinLevel = true;
+					return character;
+				}
 
 				// Scan Experience
 				//experience = ScanExperience();
