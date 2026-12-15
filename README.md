@@ -6,6 +6,8 @@
 
 Windows 11 (`x64`) GOOD v3 inventory/character/recipe scanner (`GenshinScanner`) paired with a schema-validated static JSON database and a **Teyvat Archive** GitHub Pages web app under `/docs`.
 
+**Open the live app:** [Teyvat Archive](https://nas-games.github.io/genshin-scanner/)
+
 ## GitHub Pages Web App (`/docs`)
 
 The static web UI in `docs/` (`index.html`, `styles.css`, `app.js`, `icons.js`) uses a custom **Metro-Genshin** theme (Acrylic pivot bar, live-tile KPIs, sharp tile geometry, and custom Genshin SVG glyphs) and is designed to be served directly from GitHub Pages with zero build step (`docs/.nojekyll` included):
