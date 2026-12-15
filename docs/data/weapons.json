@@ -1,0 +1,2009 @@
+[
+  {
+    "id": "wpn_a3cf227e",
+    "key": "ExaiphanesBlade",
+    "name": "Exaiphanes Blade",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_WeaponQuestSnezhnaya.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "TravelerCryo",
+    "substat_key": "critRate_",
+    "passive_tags": [
+      "crit_buff",
+      "energy_support"
+    ]
+  },
+  {
+    "id": "wpn_c44fcc86",
+    "key": "WolfsGravestone",
+    "name": "Wolf's Gravestone",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Wolfmound.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 2,
+    "locked": false,
+    "equipped_char_key": "Diluc",
+    "substat_key": "atk_",
+    "passive_tags": [
+      "hp_synergy",
+      "team_buff"
+    ]
+  },
+  {
+    "id": "wpn_71def052",
+    "key": "AThousandBlazingSuns",
+    "name": "A Thousand Blazing Suns",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_RadianceSword.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Mavuika",
+    "substat_key": "critRate_",
+    "passive_tags": [
+      "crit_buff",
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  {
+    "id": "wpn_8e904a20",
+    "key": "AmosBow",
+    "name": "Amos' Bow",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Amos.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Yoimiya",
+    "substat_key": "atk_",
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_2bdb1134",
+    "key": "HymnOfTheMaelstrom",
+    "name": "Hymn of the Maelstrom",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Bludnye.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Barbara",
+    "substat_key": "hp_",
+    "passive_tags": [
+      "healing_synergy",
+      "hp_synergy"
+    ]
+  },
+  {
+    "id": "wpn_b3317aef",
+    "key": "SkywardBlade",
+    "name": "Skyward Blade",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Dvalin.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Valeriy",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "burst_dmg",
+      "crit_buff"
+    ]
+  },
+  {
+    "id": "wpn_0ec3846e",
+    "key": "SkywardSpine",
+    "name": "Skyward Spine",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Dvalin.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Escoffier",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "crit_buff",
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_4097f4d8",
+    "key": "VividNotions",
+    "name": "Vivid Notions",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_VaresaTransformer.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Varesa",
+    "substat_key": "critDMG_",
+    "passive_tags": [
+      "crit_buff",
+      "skill_dmg"
+    ]
+  },
+  {
+    "id": "wpn_27e2eedf",
+    "key": "LumidouceElegy",
+    "name": "Lumidouce Elegy",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Muguet.png",
+    "level": 70,
+    "ascension": 4,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Yaoyao",
+    "substat_key": "critRate_",
+    "passive_tags": [
+      "energy_support"
+    ]
+  },
+  {
+    "id": "wpn_33c33097",
+    "key": "AmenomaKageuchi",
+    "name": "Amenoma Kageuchi",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Bakufu.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Jean",
+    "substat_key": "atk_",
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support",
+      "skill_dmg"
+    ]
+  },
+  {
+    "id": "wpn_14f8dae1",
+    "key": "ChainBreaker",
+    "name": "Chain Breaker",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Isikhulu.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Faruzan",
+    "substat_key": "atk_",
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  {
+    "id": "wpn_d60bf72f",
+    "key": "DragonspineSpear",
+    "name": "Dragonspine Spear",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Everfrost.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "physical_dmg_",
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_916b7ff1",
+    "key": "EtherlightSpindlelute",
+    "name": "Etherlight Spindlelute",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_SeeliesLute.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Ifa",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "em_buff",
+      "skill_dmg"
+    ]
+  },
+  {
+    "id": "wpn_f8206c3f",
+    "key": "FavoniusCodex",
+    "name": "Favonius Codex",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Zephyrus.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Prune",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  {
+    "id": "wpn_7517af28",
+    "key": "FavoniusLance",
+    "name": "Favonius Lance",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Zephyrus.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Kachina",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  {
+    "id": "wpn_0786a342",
+    "key": "FavoniusSword",
+    "name": "Favonius Sword",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Zephyrus.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Bennett",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  {
+    "id": "wpn_f646c763",
+    "key": "FavoniusWarbow",
+    "name": "Favonius Warbow",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Zephyrus.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Fischl",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  {
+    "id": "wpn_96b6340b",
+    "key": "FinaleOfTheDeep",
+    "name": "Finale of the Deep",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Vorpal.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Clorinde",
+    "substat_key": "atk_",
+    "passive_tags": [
+      "hp_synergy",
+      "skill_dmg"
+    ]
+  },
+  {
+    "id": "wpn_6b4079af",
+    "key": "FlameForgedInsight",
+    "name": "Flame-Forged Insight",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Polilith.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Aino",
+    "substat_key": "eleMas",
+    "passive_tags": [
+      "em_buff",
+      "energy_support"
+    ]
+  },
+  {
+    "id": "wpn_fb416e95",
+    "key": "PrototypeAmber",
+    "name": "Prototype Amber",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Proto.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Mona",
+    "substat_key": "hp_",
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support",
+      "hp_synergy",
+      "team_buff"
+    ]
+  },
+  {
+    "id": "wpn_8377b0ed",
+    "key": "PrototypeRancour",
+    "name": "Prototype Rancour",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Proto.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Lynette",
+    "substat_key": "physical_dmg_",
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_b8de0169",
+    "key": "RainbowSerpentsRainBow",
+    "name": "Rainbow Serpent's Rain Bow",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_ElegguaBow.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Ororon",
+    "substat_key": "enerRech_",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_f1a8a1f8",
+    "key": "Rainslasher",
+    "name": "Rainslasher",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Perdue.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Beidou",
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_a202b27d",
+    "key": "SacrificialBow",
+    "name": "Sacrificial Bow",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Fossil.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Diona",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  {
+    "id": "wpn_431570c3",
+    "key": "SacrificialFragments",
+    "name": "Sacrificial Fragments",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Fossil.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "YumemizukiMizuki",
+    "substat_key": "eleMas",
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  {
+    "id": "wpn_ea3c8e22",
+    "key": "SacrificialSword",
+    "name": "Sacrificial Sword",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Fossil.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Dahlia",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  {
+    "id": "wpn_578ddc22",
+    "key": "SilverLight",
+    "name": "Silver Light",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Fajian.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Vesna",
+    "substat_key": "atk_",
+    "passive_tags": [
+      "em_buff",
+      "skill_dmg"
+    ]
+  },
+  {
+    "id": "wpn_dd0ebde4",
+    "key": "TamayurateiNoOhanashi",
+    "name": "Tamayuratei no Ohanashi",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Aoandon.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Iansan",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "skill_dmg"
+    ]
+  },
+  {
+    "id": "wpn_fd9c2906",
+    "key": "TheBell",
+    "name": "The Bell",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Troupe.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Dori",
+    "substat_key": "hp_",
+    "passive_tags": [
+      "hp_synergy",
+      "shield_synergy"
+    ]
+  },
+  {
+    "id": "wpn_620c82d4",
+    "key": "TheWidsith",
+    "name": "The Widsith",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Troupe.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Ningguang",
+    "substat_key": "critDMG_",
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  {
+    "id": "wpn_2b0a1bfa",
+    "key": "Whiteblind",
+    "name": "Whiteblind",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Exotic.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Noelle",
+    "substat_key": "def_",
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_f231b333",
+    "key": "DragonsBane",
+    "name": "Dragon's Bane",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Stardust.png",
+    "level": 88,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Xiangling",
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_62fa413f",
+    "key": "Rust",
+    "name": "Rust",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Recluse.png",
+    "level": 50,
+    "ascension": 2,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "KujouSara",
+    "substat_key": "atk_",
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_b37cb001",
+    "key": "TheFlute",
+    "name": "The Flute",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Troupe.png",
+    "level": 50,
+    "ascension": 2,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Xingqiu",
+    "substat_key": "atk_",
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_1e7a2a38",
+    "key": "EyeOfPerception",
+    "name": "Eye of Perception",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Truelens.png",
+    "level": 40,
+    "ascension": 1,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Yanfei",
+    "substat_key": "atk_",
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_ebfc2202",
+    "key": "SacrificialGreatsword",
+    "name": "Sacrificial Greatsword",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Fossil.png",
+    "level": 21,
+    "ascension": 1,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Chongyun",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  {
+    "id": "wpn_18d59fde",
+    "key": "DragonsBane",
+    "name": "Dragon's Bane",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Stardust.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Chevreuse",
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_dd23049a",
+    "key": "FavoniusWarbow",
+    "name": "Favonius Warbow",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Zephyrus.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Gorou",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  {
+    "id": "wpn_5e41ac9e",
+    "key": "Rainslasher",
+    "name": "Rainslasher",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Perdue.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Sayu",
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_42c76f44",
+    "key": "SequenceOfSolitude",
+    "name": "Sequence of Solitude",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Stinger.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Amber",
+    "substat_key": "hp_",
+    "passive_tags": [
+      "hp_synergy"
+    ]
+  },
+  {
+    "id": "wpn_039fdf2a",
+    "key": "SnowTombedStarsilver",
+    "name": "Snow-Tombed Starsilver",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Dragonfell.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Freminet",
+    "substat_key": "physical_dmg_",
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_4a84110a",
+    "key": "Emberwell",
+    "name": "Emberwell",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_GlintstoneSword.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 4,
+    "locked": false,
+    "equipped_char_key": "Odette",
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_01c457b9",
+    "key": "FavoniusCodex",
+    "name": "Favonius Codex",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Zephyrus.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 4,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  {
+    "id": "wpn_ff612e25",
+    "key": "FavoniusSword",
+    "name": "Favonius Sword",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Zephyrus.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 4,
+    "locked": false,
+    "equipped_char_key": "Xilonen",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  {
+    "id": "wpn_0f8d13e3",
+    "key": "LionsRoar",
+    "name": "Lion's Roar",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Rockkiller.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 4,
+    "locked": false,
+    "equipped_char_key": "Keqing",
+    "substat_key": "atk_",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_8ead7ad3",
+    "key": "SacrificialJade",
+    "name": "Sacrificial Jade",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Yue.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 4,
+    "locked": false,
+    "equipped_char_key": "Columbina",
+    "substat_key": "critRate_",
+    "passive_tags": [
+      "em_buff",
+      "hp_synergy",
+      "skill_reset"
+    ]
+  },
+  {
+    "id": "wpn_d16da2d2",
+    "key": "TheStringless",
+    "name": "The Stringless",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Troupe.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 4,
+    "locked": false,
+    "equipped_char_key": "Tighnari",
+    "substat_key": "eleMas",
+    "passive_tags": [
+      "burst_dmg",
+      "skill_dmg"
+    ]
+  },
+  {
+    "id": "wpn_52b304f1",
+    "key": "DragonsBane",
+    "name": "Dragon's Bane",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Stardust.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 4,
+    "locked": false,
+    "equipped_char_key": "YunJin",
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_bf280d7e",
+    "key": "FavoniusLance",
+    "name": "Favonius Lance",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Zephyrus.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 4,
+    "locked": false,
+    "equipped_char_key": "Illuga",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  {
+    "id": "wpn_bb47c60d",
+    "key": "BlackmarrowLantern",
+    "name": "Blackmarrow Lantern",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Ilmarinen.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 3,
+    "locked": false,
+    "equipped_char_key": "Lauma",
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_849a8657",
+    "key": "PrototypeAmber",
+    "name": "Prototype Amber",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Proto.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 3,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "hp_",
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support",
+      "hp_synergy",
+      "team_buff"
+    ]
+  },
+  {
+    "id": "wpn_24293ac2",
+    "key": "ForestRegalia",
+    "name": "Forest Regalia",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Arakalari.png",
+    "level": 40,
+    "ascension": 1,
+    "refinement": 3,
+    "locked": false,
+    "equipped_char_key": "Kaveh",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  {
+    "id": "wpn_852e171e",
+    "key": "FavoniusGreatsword",
+    "name": "Favonius Greatsword",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Zephyrus.png",
+    "level": 21,
+    "ascension": 1,
+    "refinement": 3,
+    "locked": false,
+    "equipped_char_key": "Razor",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  {
+    "id": "wpn_6a562c5a",
+    "key": "BreezeborneRefrain",
+    "name": "Breezeborne Refrain",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Windtalker.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 3,
+    "locked": false,
+    "equipped_char_key": "Sethos",
+    "substat_key": "critRate_",
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support",
+      "skill_dmg",
+      "team_buff"
+    ]
+  },
+  {
+    "id": "wpn_aaa2230f",
+    "key": "Rust",
+    "name": "Rust",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Recluse.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 3,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "atk_",
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_e34deee9",
+    "key": "TheWidsith",
+    "name": "The Widsith",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Troupe.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 3,
+    "locked": false,
+    "equipped_char_key": "Mualani",
+    "substat_key": "critDMG_",
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  {
+    "id": "wpn_edef7680",
+    "key": "FlowingPurity",
+    "name": "Flowing Purity",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Vorpal.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 2,
+    "locked": false,
+    "equipped_char_key": "Nicole",
+    "substat_key": "atk_",
+    "passive_tags": [
+      "hp_synergy",
+      "skill_dmg"
+    ]
+  },
+  {
+    "id": "wpn_8126d8a4",
+    "key": "SacrificialFragments",
+    "name": "Sacrificial Fragments",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Fossil.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 2,
+    "locked": false,
+    "equipped_char_key": "Sucrose",
+    "substat_key": "eleMas",
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  {
+    "id": "wpn_f2cd61d8",
+    "key": "SnareHook",
+    "name": "Snare Hook",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Ilmarinen.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 2,
+    "locked": false,
+    "equipped_char_key": "Linnea",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  {
+    "id": "wpn_ae5019d6",
+    "key": "SongOfTheVigil",
+    "name": "Song of the Vigil",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_GlintstonePolearm.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 2,
+    "locked": false,
+    "equipped_char_key": "Alyosha",
+    "substat_key": "eleMas",
+    "passive_tags": [
+      "energy_support"
+    ]
+  },
+  {
+    "id": "wpn_296ef0db",
+    "key": "WaveridingWhirl",
+    "name": "Waveriding Whirl",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Umpakati.png",
+    "level": 80,
+    "ascension": 5,
+    "refinement": 2,
+    "locked": false,
+    "equipped_char_key": "LanYan",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "hp_synergy",
+      "skill_dmg"
+    ]
+  },
+  {
+    "id": "wpn_f9eb3bc3",
+    "key": "CalamityOfEshu",
+    "name": "Calamity of Eshu",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_SacrificialNgombe.png",
+    "level": 40,
+    "ascension": 1,
+    "refinement": 2,
+    "locked": false,
+    "equipped_char_key": "Kirara",
+    "substat_key": "atk_",
+    "passive_tags": [
+      "crit_buff",
+      "na_ca_dmg",
+      "shield_synergy"
+    ]
+  },
+  {
+    "id": "wpn_4d2a5f54",
+    "key": "SacrificialBow",
+    "name": "Sacrificial Bow",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Fossil.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 2,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  {
+    "id": "wpn_9a40cd9b",
+    "key": "SturdyBone",
+    "name": "Sturdy Bone",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Umpakati.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 2,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "atk_",
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_b120f74c",
+    "key": "FruitfulHook",
+    "name": "Fruitful Hook",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Umpakati.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 2,
+    "locked": false,
+    "equipped_char_key": "Gaming",
+    "substat_key": "atk_",
+    "passive_tags": [
+      "crit_buff"
+    ]
+  },
+  {
+    "id": "wpn_901176e7",
+    "key": "Rainslasher",
+    "name": "Rainslasher",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Perdue.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 2,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_fc2a13cf",
+    "key": "TheBell",
+    "name": "The Bell",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Troupe.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 2,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "hp_",
+    "passive_tags": [
+      "hp_synergy",
+      "shield_synergy"
+    ]
+  },
+  {
+    "id": "wpn_9e87c635",
+    "key": "MoonweaversDawn",
+    "name": "Moonweaver's Dawn",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Miekka.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "atk_",
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support"
+    ]
+  },
+  {
+    "id": "wpn_48e81097",
+    "key": "TheViridescentHunt",
+    "name": "The Viridescent Hunt",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Viridescent.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Jahoda",
+    "substat_key": "critRate_",
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_e585ed25",
+    "key": "WintersHeavyHeart",
+    "name": "Winter's Heavy Heart",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_FrostScepter.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Mitya",
+    "substat_key": "critDMG_",
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  {
+    "id": "wpn_bb90f596",
+    "key": "KagotsurubeIsshin",
+    "name": "Kagotsurube Isshin",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Youtou.png",
+    "level": 50,
+    "ascension": 2,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "KukiShinobu",
+    "substat_key": "atk_",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_436de9c7",
+    "key": "NewBough",
+    "name": "New Bough",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_SpikedStake.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "critDMG_",
+    "passive_tags": [
+      "em_buff",
+      "skill_dmg"
+    ]
+  },
+  {
+    "id": "wpn_6c16e4dc",
+    "key": "SwordOfNarzissenkreuz",
+    "name": "Sword of Narzissenkreuz",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Purewill.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "atk_",
+    "passive_tags": [
+      "energy_support",
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_fdbd6ff4",
+    "key": "Rust",
+    "name": "Rust",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Recluse.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "atk_",
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_79104d53",
+    "key": "SacrificialFragments",
+    "name": "Sacrificial Fragments",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Fossil.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  {
+    "id": "wpn_fb6ad385",
+    "key": "SacrificialFragments",
+    "name": "Sacrificial Fragments",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Fossil.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  {
+    "id": "wpn_5b115615",
+    "key": "SacrificialGreatsword",
+    "name": "Sacrificial Greatsword",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Fossil.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  {
+    "id": "wpn_a04fda9c",
+    "key": "SacrificialGreatsword",
+    "name": "Sacrificial Greatsword",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Fossil.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  {
+    "id": "wpn_5bf8a38d",
+    "key": "BlackTassel",
+    "name": "Black Tassel",
+    "weapon_type": "Polearm",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Noire.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Candace",
+    "substat_key": "hp_",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_34112594",
+    "key": "SharpshootersOath",
+    "name": "Sharpshooter's Oath",
+    "weapon_type": "Bow",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Arjuna.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Collei",
+    "substat_key": "critDMG_",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_2e5d5b41",
+    "key": "TravelersHandySword",
+    "name": "Traveler's Handy Sword",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Traveler.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 2,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "def_",
+    "passive_tags": [
+      "hp_synergy"
+    ]
+  },
+  {
+    "id": "wpn_16858482",
+    "key": "BloodtaintedGreatsword",
+    "name": "Bloodtainted Greatsword",
+    "weapon_type": "Claymore",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Siegfry.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_041be568",
+    "key": "BloodtaintedGreatsword",
+    "name": "Bloodtainted Greatsword",
+    "weapon_type": "Claymore",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Siegfry.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_88fd7bd4",
+    "key": "BloodtaintedGreatsword",
+    "name": "Bloodtainted Greatsword",
+    "weapon_type": "Claymore",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Siegfry.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_f05cafce",
+    "key": "CoolSteel",
+    "name": "Cool Steel",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Steel.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "atk_",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_908d7c4f",
+    "key": "CoolSteel",
+    "name": "Cool Steel",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Steel.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "atk_",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_bc0805fa",
+    "key": "CoolSteel",
+    "name": "Cool Steel",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Steel.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "atk_",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_af41dbea",
+    "key": "EmeraldOrb",
+    "name": "Emerald Orb",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Jade.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_89e2f9d1",
+    "key": "EmeraldOrb",
+    "name": "Emerald Orb",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Jade.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_0888d204",
+    "key": "EmeraldOrb",
+    "name": "Emerald Orb",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Jade.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_57c53faa",
+    "key": "EmeraldOrb",
+    "name": "Emerald Orb",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Jade.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_b199f8df",
+    "key": "EmeraldOrb",
+    "name": "Emerald Orb",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Jade.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_4cd1559d",
+    "key": "FerrousShadow",
+    "name": "Ferrous Shadow",
+    "weapon_type": "Claymore",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Glaive.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "hp_",
+    "passive_tags": [
+      "hp_synergy",
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_d1fa2c61",
+    "key": "FerrousShadow",
+    "name": "Ferrous Shadow",
+    "weapon_type": "Claymore",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Glaive.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "hp_",
+    "passive_tags": [
+      "hp_synergy",
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_89793664",
+    "key": "HarbingerOfDawn",
+    "name": "Harbinger of Dawn",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Dawn.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "critDMG_",
+    "passive_tags": [
+      "crit_buff",
+      "hp_synergy"
+    ]
+  },
+  {
+    "id": "wpn_19592175",
+    "key": "HarbingerOfDawn",
+    "name": "Harbinger of Dawn",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Dawn.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "critDMG_",
+    "passive_tags": [
+      "crit_buff",
+      "hp_synergy"
+    ]
+  },
+  {
+    "id": "wpn_3b1fa64a",
+    "key": "MagicGuide",
+    "name": "Magic Guide",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Intro.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_2495e457",
+    "key": "MagicGuide",
+    "name": "Magic Guide",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Intro.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_1947ad1d",
+    "key": "MagicGuide",
+    "name": "Magic Guide",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Intro.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_18b14632",
+    "key": "RavenBow",
+    "name": "Raven Bow",
+    "weapon_type": "Bow",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Crowfeather.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "eleMas",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_0d9be46c",
+    "key": "SharpshootersOath",
+    "name": "Sharpshooter's Oath",
+    "weapon_type": "Bow",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Arjuna.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "critDMG_",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_4d36e75e",
+    "key": "SharpshootersOath",
+    "name": "Sharpshooter's Oath",
+    "weapon_type": "Bow",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Arjuna.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "critDMG_",
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_e8508b9f",
+    "key": "SkyriderSword",
+    "name": "Skyrider Sword",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Mitsurugi.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "burst_dmg"
+    ]
+  },
+  {
+    "id": "wpn_8b3f9a11",
+    "key": "SkyriderSword",
+    "name": "Skyrider Sword",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Mitsurugi.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "burst_dmg"
+    ]
+  },
+  {
+    "id": "wpn_42ed68e6",
+    "key": "SkyriderSword",
+    "name": "Skyrider Sword",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Mitsurugi.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "burst_dmg"
+    ]
+  },
+  {
+    "id": "wpn_88863329",
+    "key": "SkyriderSword",
+    "name": "Skyrider Sword",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Mitsurugi.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "burst_dmg"
+    ]
+  },
+  {
+    "id": "wpn_b0f1891f",
+    "key": "Slingshot",
+    "name": "Slingshot",
+    "weapon_type": "Bow",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Sling.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "critRate_",
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_97259fda",
+    "key": "ThrillingTalesOfDragonSlayers",
+    "name": "Thrilling Tales of Dragon Slayers",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Pulpfic.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "hp_",
+    "passive_tags": [
+      "team_atk_buff"
+    ]
+  },
+  {
+    "id": "wpn_14b34f85",
+    "key": "ThrillingTalesOfDragonSlayers",
+    "name": "Thrilling Tales of Dragon Slayers",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Pulpfic.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "hp_",
+    "passive_tags": [
+      "team_atk_buff"
+    ]
+  },
+  {
+    "id": "wpn_c0e9ca80",
+    "key": "ThrillingTalesOfDragonSlayers",
+    "name": "Thrilling Tales of Dragon Slayers",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Pulpfic.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "hp_",
+    "passive_tags": [
+      "team_atk_buff"
+    ]
+  },
+  {
+    "id": "wpn_b2842b57",
+    "key": "ThrillingTalesOfDragonSlayers",
+    "name": "Thrilling Tales of Dragon Slayers",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Pulpfic.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "hp_",
+    "passive_tags": [
+      "team_atk_buff"
+    ]
+  },
+  {
+    "id": "wpn_9a7ef320",
+    "key": "ThrillingTalesOfDragonSlayers",
+    "name": "Thrilling Tales of Dragon Slayers",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Pulpfic.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "hp_",
+    "passive_tags": [
+      "team_atk_buff"
+    ]
+  },
+  {
+    "id": "wpn_f9476496",
+    "key": "ApprenticesNotes",
+    "name": "Apprentice's Notes",
+    "weapon_type": "Catalyst",
+    "rarity": 1,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Apprentice.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Charlotte",
+    "substat_key": null,
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_4e51e5c0",
+    "key": "ApprenticesNotes",
+    "name": "Apprentice's Notes",
+    "weapon_type": "Catalyst",
+    "rarity": 1,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Apprentice.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Lisa",
+    "substat_key": null,
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_d757fb4a",
+    "key": "ApprenticesNotes",
+    "name": "Apprentice's Notes",
+    "weapon_type": "Catalyst",
+    "rarity": 1,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Apprentice.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "ShikanoinHeizou",
+    "substat_key": null,
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_340668c6",
+    "key": "BeginnersProtector",
+    "name": "Beginner's Protector",
+    "weapon_type": "Polearm",
+    "rarity": 1,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Gewalt.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Mika",
+    "substat_key": null,
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_c11feef7",
+    "key": "BeginnersProtector",
+    "name": "Beginner's Protector",
+    "weapon_type": "Polearm",
+    "rarity": 1,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Gewalt.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Rosaria",
+    "substat_key": null,
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_a863f233",
+    "key": "DullBlade",
+    "name": "Dull Blade",
+    "weapon_type": "Sword",
+    "rarity": 1,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Blunt.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Kaeya",
+    "substat_key": null,
+    "passive_tags": []
+  },
+  {
+    "id": "wpn_bbe86091",
+    "key": "DullBlade",
+    "name": "Dull Blade",
+    "weapon_type": "Sword",
+    "rarity": 1,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Blunt.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Layla",
+    "substat_key": null,
+    "passive_tags": []
+  }
+]

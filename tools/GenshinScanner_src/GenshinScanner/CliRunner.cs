@@ -1,0 +1,616 @@
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+using WindowsInput.Native;
+
+namespace GenshinScanner
+{
+    internal static class CliRunner
+    {
+        private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool AttachConsole(int dwProcessId);
+
+        private const int ATTACH_PARENT_PROCESS = -1;
+
+        public static int Run(string[] args)
+        {
+            // Attach to parent console so stdout/stderr work in CLI invocations when available
+            AttachConsole(ATTACH_PARENT_PROCESS);
+
+            string mode = null;
+            string outDir = null;
+            string outFile = null;
+            string resultFile = null;
+            bool forceUpdate = false;
+            bool jsonOutput = false;
+            bool saveSettings = false;
+
+            var settings = Properties.Settings.Default;
+            bool scanWeapons = settings.ScanWeapons;
+            bool scanArtifacts = settings.ScanArtifacts;
+            bool scanCharacters = settings.ScanCharacters;
+            bool scanMaterials = settings.ScanMaterials;
+            bool scanDevItems = settings.ScanCharDevItems;
+            int minWeaponRarity = (int)settings.MinimumWeaponRarity;
+            int minWeaponLevel = (int)settings.MinimumWeaponLevel;
+            int minArtifactRarity = (int)settings.MinimumArtifactRarity;
+            int minArtifactLevel = (int)settings.MinimumArtifactLevel;
+            bool equipWeapons = settings.EquipWeapons;
+            bool equipArtifacts = settings.EquipArtifacts;
+            int delayIndex = settings.ScannerDelay;
+            bool logScreenshots = settings.LogScreenshots;
+            string travelerName = settings.TravelerName;
+            string wandererName = settings.WandererName;
+            int inventoryKey = settings.InventoryKey;
+            int characterKey = settings.CharacterKey;
+            int slot1Key = settings.Slot1Key <= 1 ? (int)VirtualKeyCode.VK_1 : settings.Slot1Key;
+            List<string> executablesOverride = null;
+
+            try
+            {
+                for (int i = 0; i < args.Length; i++)
+                {
+                    string arg = args[i];
+                    string NextArg()
+                    {
+                        if (i + 1 >= args.Length) throw new ArgumentException($"Missing value for {arg}");
+                        return args[++i];
+                    }
+
+                    switch (arg.ToLowerInvariant())
+                    {
+                        case "--help":
+                        case "-h":
+                            mode = "help";
+                            break;
+                        case "--version":
+                        case "-v":
+                            mode = "version";
+                            break;
+                        case "--check":
+                            mode = "check";
+                            break;
+                        case "--config":
+                            mode = "config";
+                            break;
+                        case "--check-updates":
+                            mode = "check-updates";
+                            break;
+                        case "--update-db":
+                            mode = "update-db";
+                            break;
+                        case "--scan":
+                            mode = "scan";
+                            break;
+                        case "--force":
+                            forceUpdate = true;
+                            break;
+                        case "--json":
+                            jsonOutput = true;
+                            break;
+                        case "--save-settings":
+                            saveSettings = true;
+                            break;
+                        case "--weapons":
+                            scanWeapons = true;
+                            break;
+                        case "--no-weapons":
+                            scanWeapons = false;
+                            break;
+                        case "--artifacts":
+                            scanArtifacts = true;
+                            break;
+                        case "--no-artifacts":
+                            scanArtifacts = false;
+                            break;
+                        case "--characters":
+                            scanCharacters = true;
+                            break;
+                        case "--no-characters":
+                            scanCharacters = false;
+                            break;
+                        case "--materials":
+                            scanMaterials = true;
+                            break;
+                        case "--no-materials":
+                            scanMaterials = false;
+                            break;
+                        case "--dev-items":
+                            scanDevItems = true;
+                            break;
+                        case "--no-dev-items":
+                            scanDevItems = false;
+                            break;
+                        case "--equip-weapons":
+                            equipWeapons = true;
+                            break;
+                        case "--no-equip-weapons":
+                            equipWeapons = false;
+                            break;
+                        case "--equip-artifacts":
+                            equipArtifacts = true;
+                            break;
+                        case "--no-equip-artifacts":
+                            equipArtifacts = false;
+                            break;
+                        case "--min-weapon-rarity":
+                            minWeaponRarity = int.Parse(NextArg());
+                            break;
+                        case "--min-weapon-level":
+                            minWeaponLevel = int.Parse(NextArg());
+                            break;
+                        case "--min-artifact-rarity":
+                            minArtifactRarity = int.Parse(NextArg());
+                            break;
+                        case "--min-artifact-level":
+                            minArtifactLevel = int.Parse(NextArg());
+                            break;
+                        case "--delay":
+                            delayIndex = int.Parse(NextArg());
+                            break;
+                        case "--traveler-name":
+                            travelerName = NextArg();
+                            break;
+                        case "--wanderer-name":
+                            wandererName = NextArg();
+                            break;
+                        case "--inventory-key":
+                            inventoryKey = ParseKeyCode(NextArg());
+                            break;
+                        case "--character-key":
+                            characterKey = ParseKeyCode(NextArg());
+                            break;
+                        case "--slot1-key":
+                            slot1Key = ParseKeyCode(NextArg());
+                            break;
+                        case "--executables":
+                            executablesOverride = NextArg()
+                                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                                .Select(s => s.Trim().Replace(".exe", ""))
+                                .Where(s => !string.IsNullOrWhiteSpace(s))
+                                .ToList();
+                            break;
+                        case "--out":
+                            outDir = NextArg();
+                            break;
+                        case "--out-file":
+                            outFile = NextArg();
+                            break;
+                        case "--result-file":
+                            resultFile = NextArg();
+                            break;
+                        case "--log-screenshots":
+                            logScreenshots = true;
+                            break;
+                        default:
+                            throw new ArgumentException($"Unknown argument: {arg}");
+                    }
+                }
+
+                if (string.IsNullOrEmpty(mode) || mode == "help")
+                {
+                    PrintHelp();
+                    return 0;
+                }
+
+                object payload;
+                int exitCode = 0;
+
+                switch (mode)
+                {
+                    case "version":
+                        payload = BuildVersionPayload();
+                        break;
+                    case "config":
+                        payload = BuildConfigPayload();
+                        break;
+                    case "check-updates":
+                        payload = RunCheckUpdates(out exitCode);
+                        break;
+                    case "check":
+                        if (executablesOverride != null && executablesOverride.Count > 0)
+                        {
+                            ApplyExecutables(settings, executablesOverride);
+                        }
+                        payload = RunCheck(out exitCode);
+                        break;
+                    case "update-db":
+                        payload = RunUpdateDb(forceUpdate, out exitCode);
+                        break;
+                    case "scan":
+                        settings.ScanWeapons = scanWeapons;
+                        settings.ScanArtifacts = scanArtifacts;
+                        settings.ScanCharacters = scanCharacters;
+                        settings.ScanMaterials = scanMaterials;
+                        settings.ScanCharDevItems = scanDevItems;
+                        settings.MinimumWeaponRarity = (decimal)minWeaponRarity;
+                        settings.MinimumWeaponLevel = (decimal)minWeaponLevel;
+                        settings.MinimumArtifactRarity = (decimal)minArtifactRarity;
+                        settings.MinimumArtifactLevel = (decimal)minArtifactLevel;
+                        settings.EquipWeapons = equipWeapons;
+                        settings.EquipArtifacts = equipArtifacts;
+                        settings.ScannerDelay = delayIndex;
+                        settings.LogScreenshots = logScreenshots;
+                        settings.TravelerName = travelerName;
+                        settings.WandererName = wandererName;
+                        settings.InventoryKey = inventoryKey;
+                        settings.CharacterKey = characterKey;
+                        settings.Slot1Key = slot1Key;
+                        if (executablesOverride != null && executablesOverride.Count > 0)
+                        {
+                            ApplyExecutables(settings, executablesOverride);
+                        }
+                        if (!string.IsNullOrWhiteSpace(outDir))
+                        {
+                            settings.OutputPath = Path.GetFullPath(outDir);
+                        }
+
+                        Navigation.inventoryKey = (VirtualKeyCode)inventoryKey;
+                        Navigation.characterKey = (VirtualKeyCode)characterKey;
+                        Navigation.slotOneKey = (VirtualKeyCode)slot1Key;
+
+                        if (saveSettings)
+                        {
+                            settings.Save();
+                        }
+
+                        payload = RunScan(outDir, outFile, delayIndex, out exitCode);
+                        break;
+                    default:
+                        throw new ArgumentException($"Unsupported mode: {mode}");
+                }
+
+                EmitResult(payload, resultFile, jsonOutput || string.IsNullOrEmpty(resultFile));
+                return exitCode;
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex, "CLI execution failed");
+                var errorPayload = new Dictionary<string, object>
+                {
+                    { "status", "error" },
+                    { "error", ex.Message },
+                    { "details", ex.ToString() }
+                };
+                EmitResult(errorPayload, resultFile, true);
+                return 1;
+            }
+        }
+
+        private static int ParseKeyCode(string input)
+        {
+            if (int.TryParse(input, out int numeric))
+            {
+                if (numeric >= 0 && numeric <= 9 && input.Length == 1)
+                {
+                    return (int)Keys.D0 + numeric;
+                }
+                return numeric;
+            }
+
+            if (Enum.TryParse<Keys>(input, true, out Keys parsed))
+            {
+                return (int)parsed;
+            }
+
+            if (input.Length == 1 && char.IsLetterOrDigit(input[0]))
+            {
+                char ch = char.ToUpperInvariant(input[0]);
+                return (int)ch;
+            }
+
+            throw new ArgumentException($"Invalid key code: {input}");
+        }
+
+        private static void ApplyExecutables(Properties.Settings settings, List<string> names)
+        {
+            var col = new StringCollection();
+            foreach (var n in names) col.Add(n);
+            settings.Executables = col;
+        }
+
+        private static object BuildVersionPayload()
+        {
+            var version = Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
+            var db = new DatabaseManager();
+            return new Dictionary<string, object>
+            {
+                { "status", "ok" },
+                { "app", "GenshinScanner" },
+                { "version", version },
+                { "gameDataVersion", db.LocalVersion.ToString(2) }
+            };
+        }
+
+        private static object BuildConfigPayload()
+        {
+            var s = Properties.Settings.Default;
+            var exes = new List<string>();
+            if (s.Executables != null)
+            {
+                foreach (string item in s.Executables) exes.Add(item);
+            }
+
+            return new Dictionary<string, object>
+            {
+                { "status", "ok" },
+                { "scanWeapons", s.ScanWeapons },
+                { "scanArtifacts", s.ScanArtifacts },
+                { "scanCharacters", s.ScanCharacters },
+                { "scanMaterials", s.ScanMaterials },
+                { "scanCharDevItems", s.ScanCharDevItems },
+                { "equipWeapons", s.EquipWeapons },
+                { "equipArtifacts", s.EquipArtifacts },
+                { "minWeaponRarity", s.MinimumWeaponRarity },
+                { "minWeaponLevel", s.MinimumWeaponLevel },
+                { "minArtifactRarity", s.MinimumArtifactRarity },
+                { "minArtifactLevel", s.MinimumArtifactLevel },
+                { "scannerDelay", s.ScannerDelay },
+                { "logScreenshots", s.LogScreenshots },
+                { "travelerName", s.TravelerName },
+                { "wandererName", s.WandererName },
+                { "inventoryKey", s.InventoryKey },
+                { "characterKey", s.CharacterKey },
+                { "slot1Key", s.Slot1Key },
+                { "outputPath", string.IsNullOrWhiteSpace(s.OutputPath) ? ResolveDefaultOutputDir() : s.OutputPath },
+                { "executables", exes }
+            };
+        }
+
+        private static object RunCheckUpdates(out int exitCode)
+        {
+            var db = new DatabaseManager();
+            try
+            {
+                bool available = db.UpdateAvailable();
+                exitCode = 0;
+                return new Dictionary<string, object>
+                {
+                    { "status", "ok" },
+                    { "updateAvailable", available },
+                    { "localVersion", db.LocalVersion.ToString(3) },
+                    { "remoteVersion", db.RemoteVersion.ToString(3) }
+                };
+            }
+            catch (Exception ex)
+            {
+                exitCode = 1;
+                return new Dictionary<string, object>
+                {
+                    { "status", "error" },
+                    { "localVersion", db.LocalVersion.ToString(3) },
+                    { "error", ex.Message }
+                };
+            }
+        }
+
+        private static object RunCheck(out int exitCode)
+        {
+            exitCode = 0;
+            var db = new DatabaseManager();
+            bool gameFound = false;
+            int width = 0, height = 0, left = 0, top = 0;
+            string aspect = null;
+            bool supportedAspect = false;
+            string error = null;
+
+            try
+            {
+                Navigation.Reset();
+                Navigation.Initialize();
+                gameFound = true;
+                width = Navigation.GetWidth();
+                height = Navigation.GetHeight();
+                left = Navigation.GetPosition().Left;
+                top = Navigation.GetPosition().Top;
+                var ratio = Navigation.GetAspectRatio();
+                aspect = $"{ratio.Width}:{ratio.Height}";
+                supportedAspect = Navigation.IsTargetResolution();
+                if (!supportedAspect)
+                {
+                    error = $"{width}x{height} ({aspect}) is unsupported. Requires {Navigation.TargetWidth}x{Navigation.TargetHeight} Borderless.";
+                    exitCode = 2;
+                }
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+                exitCode = 2;
+            }
+            finally
+            {
+                Navigation.Reset();
+            }
+
+            return new Dictionary<string, object>
+            {
+                { "status", exitCode == 0 ? "ok" : "not_ready" },
+                { "appVersion", Assembly.GetExecutingAssembly().GetName().Version.ToString(3) },
+                { "gameDataVersion", db.LocalVersion.ToString(2) },
+                { "gameRunning", gameFound },
+                { "resolution", gameFound ? $"{width}x{height}" : null },
+                { "windowPosition", gameFound ? new { left, top } : null },
+                { "aspectRatio", aspect },
+                { "supportedAspect", supportedAspect },
+                { "tessdataReady", Directory.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "tessdata")) },
+                { "error", error }
+            };
+        }
+
+        private static object RunUpdateDb(bool force, out int exitCode)
+        {
+            var db = new DatabaseManager();
+            var status = db.UpdateGameData(force);
+            exitCode = status == UpdateStatus.Fail ? 1 : 0;
+            return new Dictionary<string, object>
+            {
+                { "status", status.ToString().ToLowerInvariant() },
+                { "gameDataVersion", db.LocalVersion.ToString(2) }
+            };
+        }
+
+        private static object RunScan(string outDir, string outFile, int delayIndex, out int exitCode)
+        {
+            var stopwatch = Stopwatch.StartNew();
+            exitCode = 0;
+            ScannerEngine data = null;
+            var outputFiles = new List<string>();
+
+            try
+            {
+                UserInterface.ResetErrors();
+                Navigation.Reset();
+                Navigation.Initialize();
+
+                var ratio = Navigation.GetAspectRatio();
+                if (!Navigation.IsTargetResolution())
+                {
+                    throw new NotImplementedException($"{Navigation.GetSize().Width}x{Navigation.GetSize().Height} is unsupported. Requires {Navigation.TargetWidth}x{Navigation.TargetHeight} Borderless.");
+                }
+
+                if (Navigation.GetSize() != Navigation.CaptureWindow().Size)
+                {
+                    throw new FormatException("Window size and screenshot size mismatch. Ensure Genshin Impact is in Borderless or Windowed mode.");
+                }
+
+                data = new ScannerEngine();
+                double delayMult = delayIndex == 0 ? 0.5 : (delayIndex == 2 ? 1.5 : 1.0);
+                Navigation.SetDelay(delayMult);
+
+                Logger.Info("CLI scan started ({0}x{1})", Navigation.GetWidth(), Navigation.GetHeight());
+                data.GatherData();
+
+                GOOD good = new GOOD(data);
+                if (!string.IsNullOrWhiteSpace(outFile))
+                {
+                    string resolvedFile = Path.GetFullPath(outFile);
+                    good.WriteToFile(resolvedFile);
+                    outputFiles.Add(resolvedFile);
+                }
+
+                if (!string.IsNullOrWhiteSpace(outDir) || string.IsNullOrWhiteSpace(outFile))
+                {
+                    string targetDir = !string.IsNullOrWhiteSpace(outDir)
+                        ? Path.GetFullPath(outDir)
+                        : ResolveDefaultOutputDir();
+                    string written = good.WriteToJSON(targetDir);
+                    outputFiles.Add(written);
+                }
+
+                stopwatch.Stop();
+                var errors = UserInterface.GetRecordedErrors();
+                return new Dictionary<string, object>
+                {
+                    { "status", errors.Count == 0 ? "ok" : "completed_with_errors" },
+                    { "resolution", $"{Navigation.GetWidth()}x{Navigation.GetHeight()}" },
+                    { "aspectRatio", $"{ratio.Width}:{ratio.Height}" },
+                    { "durationSeconds", Math.Round(stopwatch.Elapsed.TotalSeconds, 2) },
+                    { "counts", new Dictionary<string, int>
+                        {
+                            { "characters", good.Characters?.Count ?? 0 },
+                            { "weapons", good.Weapons?.Count ?? 0 },
+                            { "artifacts", good.Artifacts?.Count ?? 0 },
+                            { "materials", good.Materials?.Count ?? 0 }
+                        }
+                    },
+                    { "outputFiles", outputFiles },
+                    { "errors", errors }
+                };
+            }
+            catch (Exception ex)
+            {
+                data?.StopImageProcessorWorkers();
+                exitCode = 1;
+                stopwatch.Stop();
+                var errors = UserInterface.GetRecordedErrors();
+                errors.Add(ex.Message);
+                return new Dictionary<string, object>
+                {
+                    { "status", "error" },
+                    { "durationSeconds", Math.Round(stopwatch.Elapsed.TotalSeconds, 2) },
+                    { "error", ex.Message },
+                    { "errors", errors }
+                };
+            }
+            finally
+            {
+                Navigation.Reset();
+            }
+        }
+
+        private static string ResolveDefaultOutputDir()
+        {
+            string repoDataRaw = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\data\raw"));
+            return Directory.Exists(repoDataRaw)
+                ? repoDataRaw
+                : Path.Combine(Directory.GetCurrentDirectory(), "GenshinData");
+        }
+
+        private static void EmitResult(object payload, string resultFile, bool printJson)
+        {
+            string json = JsonConvert.SerializeObject(payload, Formatting.Indented);
+            if (!string.IsNullOrWhiteSpace(resultFile))
+            {
+                string fullPath = Path.GetFullPath(resultFile);
+                string dir = Path.GetDirectoryName(fullPath);
+                if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+                File.WriteAllText(fullPath, json);
+            }
+            if (printJson)
+            {
+                Console.WriteLine(json);
+            }
+        }
+
+        private static void PrintHelp()
+        {
+            Console.WriteLine(
+@"GenshinScanner CLI (runs GUI when invoked with no arguments)
+
+Commands:
+  --check                   Verify game process, resolution, aspect ratio, and data files
+  --config                  Dump effective scanner configuration as JSON
+  --check-updates           Check Dimbreath AnimeGameData for newer game data
+  --update-db [--force]     Update inventorylists from Dimbreath AnimeGameData
+  --scan                    Run automated OCR scan and export GOOD v3 JSON
+  --version                 Print scanner and game data versions
+  --help                    Show this help message
+
+Scan Options:
+  --weapons / --no-weapons               Toggle weapon scanning
+  --artifacts / --no-artifacts           Toggle artifact scanning
+  --characters / --no-characters         Toggle character scanning
+  --materials / --no-materials           Toggle material scanning
+  --dev-items / --no-dev-items           Toggle character dev item scanning
+  --equip-weapons / --no-equip-weapons   Toggle equipped weapon attribution
+  --equip-artifacts / --no-equip-artifacts Toggle equipped artifact attribution
+  --min-weapon-rarity <1-5>              Minimum weapon rarity
+  --min-weapon-level <1-90>              Minimum weapon level
+  --min-artifact-rarity <1-5>            Minimum artifact rarity
+  --min-artifact-level <0-20>            Minimum artifact level
+  --delay <0|1|2>                        Scanner speed (0=fast, 1=normal, 2=slow)
+  --traveler-name <name>                 Custom Traveler in-game name
+  --wanderer-name <name>                 Custom Wanderer in-game name
+  --inventory-key <key>                  Inventory keybind (default B)
+  --character-key <key>                  Character screen keybind (default C)
+  --slot1-key <key>                      Party slot 1 keybind (default 1)
+  --executables <list>                   Comma-separated game process names
+  --save-settings                        Persist CLI settings to user config
+  --out <directory>                      Output directory for timestamped GOOD JSON
+  --out-file <path>                      Exact output file path (e.g. data/raw/good-export.json)
+  --log-screenshots                      Save debug crops under ./logging/
+  --result-file <path>                   Write structured JSON execution report to path
+  --json                                 Print JSON result to stdout");
+        }
+    }
+}

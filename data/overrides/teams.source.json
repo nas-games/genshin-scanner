@@ -1,0 +1,174 @@
+[
+  {
+    "id": "team_abyss_12_1",
+    "name": "Floor 12-1: Mualani Vaporize",
+    "mode": "abyss",
+    "abyss_pair_id": "abyss_floor_12",
+    "archetype": "Vaporize",
+    "slots": [
+      {
+        "slot_index": 1,
+        "char_key": "Mualani",
+        "role": "on_field_dps",
+        "target_er": 115,
+        "assigned_weapon_id": "wpn_e34deee9",
+        "artifact_set_goal": [
+          "ObsidianCodex"
+        ],
+        "assigned_artifact_ids": [
+          "art_0e318540",
+          "art_dba9d15d",
+          "art_95dd0e37",
+          "art_21174f3f",
+          "art_5ba63f6a"
+        ],
+        "slot_notes": "Forward-Vaporize Sharky bites on Pyro aura."
+      },
+      {
+        "slot_index": 2,
+        "char_key": "Mavuika",
+        "role": "off_field_dps",
+        "target_er": 100,
+        "assigned_weapon_id": "wpn_71def052",
+        "artifact_set_goal": [
+          "ScrollOfTheHeroOfCinderCity"
+        ],
+        "assigned_artifact_ids": [
+          "art_a6b1d86a",
+          "art_4e986163",
+          "art_b06765e6",
+          "art_6026537a",
+          "art_4969336b"
+        ],
+        "slot_notes": "Off-field Pyro Ring application for Mualani vapes."
+      },
+      {
+        "slot_index": 3,
+        "char_key": "Xilonen",
+        "role": "buffer",
+        "target_er": 160,
+        "assigned_weapon_id": "wpn_ff612e25",
+        "artifact_set_goal": [
+          "ScrollOfTheHeroOfCinderCity"
+        ],
+        "assigned_artifact_ids": [
+          "art_bdda9cf1",
+          "art_39bb7559",
+          "art_5408ee09",
+          "art_cecf2f9e",
+          "art_1fa1a676"
+        ],
+        "slot_notes": "Hydro/Pyro RES shred + Favonius particles (note duplicate Scroll 4pc with Mavuika)."
+      },
+      {
+        "slot_index": 4,
+        "char_key": "Bennett",
+        "role": "buffer",
+        "target_er": 200,
+        "assigned_weapon_id": "wpn_0786a342",
+        "artifact_set_goal": [
+          "NoblesseOblige"
+        ],
+        "assigned_artifact_ids": [
+          "art_c95f98cc"
+        ],
+        "slot_notes": "Pyro Resonance + Mavuika ATK buff."
+      }
+    ],
+    "rotation": [
+      "Mualani N1 -> Xilonen E N2 (Q)",
+      "Bennett E -> Q",
+      "Mavuika tE -> Q",
+      "Mualani E -> 3x Sharky Bite -> Q"
+    ],
+    "notes": "First-half Natlan Vaporize core."
+  },
+  {
+    "id": "team_abyss_12_2",
+    "name": "Floor 12-2: Varesa Electro-Pyro Overload",
+    "mode": "abyss",
+    "abyss_pair_id": "abyss_floor_12",
+    "archetype": "Overload",
+    "slots": [
+      {
+        "slot_index": 1,
+        "char_key": "Varesa",
+        "role": "on_field_dps",
+        "target_er": 125,
+        "assigned_weapon_id": "wpn_4097f4d8",
+        "artifact_set_goal": [
+          "LongNightsOath"
+        ],
+        "assigned_artifact_ids": [
+          "art_5de74395",
+          "art_0607b842",
+          "art_b1cdcb9b",
+          "art_f6295607",
+          "art_12dbe336"
+        ],
+        "slot_notes": "C2 Plunge combo carry."
+      },
+      {
+        "slot_index": 2,
+        "char_key": "Iansan",
+        "role": "buffer",
+        "target_er": 175,
+        "assigned_weapon_id": "wpn_dd0ebde4",
+        "artifact_set_goal": [
+          "ScrollOfTheHeroOfCinderCity"
+        ],
+        "assigned_artifact_ids": [
+          "art_8b652f2f",
+          "art_3fc484c0",
+          "art_fa1e272a",
+          "art_ea9d79de",
+          "art_02a52fd8"
+        ],
+        "slot_notes": "C6 ATK buffer + Scroll of the Hero of Cinder City."
+      },
+      {
+        "slot_index": 3,
+        "char_key": "Fischl",
+        "role": "off_field_dps",
+        "target_er": 125,
+        "assigned_weapon_id": "wpn_f646c763",
+        "artifact_set_goal": [
+          "GoldenTroupe"
+        ],
+        "assigned_artifact_ids": [
+          "art_6098203c",
+          "art_d3e00b05",
+          "art_1697f337",
+          "art_c5303d2f",
+          "art_e213829c"
+        ],
+        "slot_notes": "Oz off-field Electro + Favonius Warbow particles."
+      },
+      {
+        "slot_index": 4,
+        "char_key": "Xiangling",
+        "role": "off_field_dps",
+        "target_er": 200,
+        "assigned_weapon_id": "wpn_f231b333",
+        "artifact_set_goal": [
+          "EmblemOfSeveredFate"
+        ],
+        "assigned_artifact_ids": [
+          "art_c425f1df",
+          "art_3c0d3d88",
+          "art_29656974",
+          "art_f8854294",
+          "art_f58f5034"
+        ],
+        "slot_notes": "Off-field Pyro application for Overload."
+      }
+    ],
+    "rotation": [
+      "Fischl E",
+      "Xiangling E -> Q",
+      "Iansan E -> N1 -> Q",
+      "Varesa E -> Plunge combo -> Q"
+    ],
+    "notes": "Second-half Electro-Pyro core with zero overlap against Floor 12-1."
+  }
+]

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genshin Impact — Personal Roster &amp; Team Builder</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div>
+          <h1>Genshin Roster &amp; Team Builder</h1>
+          <p id="manifest-summary" class="manifest-meta">Loading compiled inventory…</p>
+        </div>
+      </div>
+
+      <nav class="tab-nav" aria-label="Primary Views">
+        <button class="tab-btn is-active" data-view="roster" type="button">Roster</button>
+        <button class="tab-btn" data-view="weapons" type="button">Weapons</button>
+        <button class="tab-btn" data-view="artifacts" type="button">Artifacts</button>
+        <button class="tab-btn" data-view="teams" type="button">Team Builder</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div id="load-error" class="error-banner hidden" role="alert"></div>
+
+    <!-- ROSTER VIEW -->
+    <section id="view-roster" class="view-section">
+      <div class="toolbar">
+        <input id="roster-search" class="input" type="search" placeholder="Search character, archetype, notes…" />
+        <select id="roster-element" class="select" aria-label="Filter by element">
+          <option value="">All Elements</option>
+          <option value="Anemo">Anemo</option>
+          <option value="Cryo">Cryo</option>
+          <option value="Dendro">Dendro</option>
+          <option value="Electro">Electro</option>
+          <option value="Geo">Geo</option>
+          <option value="Hydro">Hydro</option>
+          <option value="Pyro">Pyro</option>
+          <option value="Adaptive">Adaptive</option>
+        </select>
+        <select id="roster-weapon" class="select" aria-label="Filter by weapon type">
+          <option value="">All Weapons</option>
+          <option value="Sword">Sword</option>
+          <option value="Claymore">Claymore</option>
+          <option value="Polearm">Polearm</option>
+          <option value="Bow">Bow</option>
+          <option value="Catalyst">Catalyst</option>
+        </select>
+        <select id="roster-role" class="select" aria-label="Filter by primary role">
+          <option value="">All Roles</option>
+          <option value="on_field_dps">On-Field DPS</option>
+          <option value="off_field_dps">Off-Field DPS</option>
+          <option value="driver">Driver</option>
+          <option value="buffer">Buffer</option>
+          <option value="healer">Healer</option>
+          <option value="shielder">Shielder</option>
+          <option value="hybrid">Hybrid</option>
+        </select>
+        <select id="roster-status" class="select" aria-label="Filter by build status">
+          <option value="">All Statuses</option>
+          <option value="built">Built</option>
+          <option value="in_progress">In Progress</option>
+          <option value="unbuilt">Unbuilt</option>
+          <option value="benched">Benched</option>
+        </select>
+      </div>
+      <div id="roster-count" class="results-count"></div>
+      <div id="roster-grid" class="card-grid"></div>
+    </section>
+
+    <!-- WEAPONS VIEW -->
+    <section id="view-weapons" class="view-section hidden">
+      <div class="toolbar">
+        <input id="weapons-search" class="input" type="search" placeholder="Search weapon, passive tag, owner…" />
+        <select id="weapons-type" class="select" aria-label="Filter by weapon type">
+          <option value="">All Types</option>
+          <option value="Sword">Sword</option>
+          <option value="Claymore">Claymore</option>
+          <option value="Polearm">Polearm</option>
+          <option value="Bow">Bow</option>
+          <option value="Catalyst">Catalyst</option>
+        </select>
+        <select id="weapons-rarity" class="select" aria-label="Filter by rarity">
+          <option value="">All Rarities</option>
+          <option value="5">5★</option>
+          <option value="4">4★</option>
+          <option value="3">3★</option>
+        </select>
+        <select id="weapons-equipped" class="select" aria-label="Filter by equipped status">
+          <option value="">All Equipped States</option>
+          <option value="equipped">Equipped</option>
+          <option value="unequipped">Unequipped</option>
+        </select>
+      </div>
+      <div id="weapons-count" class="results-count"></div>
+      <div id="weapons-grid" class="card-grid"></div>
+    </section>
+
+    <!-- ARTIFACTS VIEW -->
+    <section id="view-artifacts" class="view-section hidden">
+      <div class="toolbar">
+        <input id="artifacts-search" class="input" type="search" placeholder="Search set name, substat, owner…" />
+        <select id="artifacts-set" class="select" aria-label="Filter by set">
+          <option value="">All Sets</option>
+        </select>
+        <select id="artifacts-slot" class="select" aria-label="Filter by slot">
+          <option value="">All Slots</option>
+          <option value="flower">Flower</option>
+          <option value="plume">Plume</option>
+          <option value="sands">Sands</option>
+          <option value="goblet">Goblet</option>
+          <option value="circlet">Circlet</option>
+        </select>
+        <select id="artifacts-main" class="select" aria-label="Filter by main stat">
+          <option value="">All Main Stats</option>
+        </select>
+        <label class="inline-field">
+          <span>Min Sub CV</span>
+          <input id="artifacts-min-cv" class="input input-sm" type="number" min="0" max="60" step="1" value="0" />
+        </label>
+        <label class="checkbox-pill">
+          <input id="artifacts-astral" type="checkbox" />
+          <span>Astral Mark</span>
+        </label>
+        <label class="checkbox-pill">
+          <input id="artifacts-elixir" type="checkbox" />
+          <span>Elixir Crafted</span>
+        </label>
+        <label class="checkbox-pill">
+          <input id="artifacts-unequipped" type="checkbox" />
+          <span>Unequipped Only</span>
+        </label>
+      </div>
+      <div id="artifacts-count" class="results-count"></div>
+      <div id="artifacts-grid" class="card-grid"></div>
+    </section>
+
+    <!-- TEAM BUILDER VIEW -->
+    <section id="view-teams" class="view-section hidden">
+      <div class="team-actions-bar">
+        <div class="team-actions-left">
+          <button id="btn-new-team" class="btn btn-primary" type="button">+ New Team</button>
+          <span id="draft-status-badge" class="pill pill-muted">Synced with Repo</span>
+        </div>
+        <div class="team-actions-right">
+          <button id="btn-reset-teams" class="btn btn-secondary" type="button">Reset to Repo</button>
+          <button id="btn-export-teams" class="btn btn-accent" type="button">Export teams.source.json</button>
+        </div>
+      </div>
+
+      <div id="team-editor-panel" class="editor-panel hidden"></div>
+      <div id="teams-list" class="teams-stack"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

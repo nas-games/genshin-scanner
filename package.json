@@ -1,0 +1,13 @@
+{
+  "name": "genshin-personal-roster",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal Genshin Impact Roster & Team Builder",
+  "scripts": {
+    "sync:ref": "node scripts/sync_ref.mjs"
+  },
+  "dependencies": {
+    "genshin-db": "latest"
+  }
+}

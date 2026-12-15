@@ -1,0 +1,3129 @@
+{
+  "Absolution": {
+    "key": "Absolution",
+    "name": "Absolution",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Estoc.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff"
+    ]
+  },
+  "Akuoumaru": {
+    "key": "Akuoumaru",
+    "name": "Akuoumaru",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Maria.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support"
+    ]
+  },
+  "AlleyHunter": {
+    "key": "AlleyHunter",
+    "name": "Alley Hunter",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Outlaw.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "AmenomaKageuchi": {
+    "key": "AmenomaKageuchi",
+    "name": "Amenoma Kageuchi",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Bakufu.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support",
+      "skill_dmg"
+    ]
+  },
+  "AmosBow": {
+    "key": "AmosBow",
+    "name": "Amos' Bow",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Amos.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "AngelosHeptades": {
+    "key": "AngelosHeptades",
+    "name": "Angelos' Heptades",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_FairyGarden.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "energy_support",
+      "shield_synergy"
+    ]
+  },
+  "ApprenticesNotes": {
+    "key": "ApprenticesNotes",
+    "name": "Apprentice's Notes",
+    "weapon_type": "Catalyst",
+    "rarity": 1,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Apprentice.png",
+    "substat_key": null,
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "AquaSimulacra": {
+    "key": "AquaSimulacra",
+    "name": "Aqua Simulacra",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Kirin.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy"
+    ]
+  },
+  "AquilaFavonia": {
+    "key": "AquilaFavonia",
+    "name": "Aquila Favonia",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Falcon.png",
+    "substat_key": "physical_dmg_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy"
+    ]
+  },
+  "AshGravenDrinkingHorn": {
+    "key": "AshGravenDrinkingHorn",
+    "name": "Ash-Graven Drinking Horn",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_ConchSprayer.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy"
+    ]
+  },
+  "AstralVulturesCrimsonPlumage": {
+    "key": "AstralVulturesCrimsonPlumage",
+    "name": "Astral Vulture's Crimson Plumage",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Qoyllorsnova.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "na_ca_dmg"
+    ]
+  },
+  "ATeaspoonOfTranscendence": {
+    "key": "ATeaspoonOfTranscendence",
+    "name": "A Teaspoon of Transcendence",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_CrystallineSword.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "AthameArtis": {
+    "key": "AthameArtis",
+    "name": "Athame Artis",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Motsognir.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "crit_buff",
+      "team_buff"
+    ]
+  },
+  "AThousandBlazingSuns": {
+    "key": "AThousandBlazingSuns",
+    "name": "A Thousand Blazing Suns",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_RadianceSword.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff",
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "AThousandFloatingDreams": {
+    "key": "AThousandFloatingDreams",
+    "name": "A Thousand Floating Dreams",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Ayus.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "team_buff"
+    ]
+  },
+  "Azurelight": {
+    "key": "Azurelight",
+    "name": "Azurelight",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_OuterSword.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff",
+      "energy_support",
+      "skill_dmg"
+    ]
+  },
+  "BalladOfTheBoundlessBlue": {
+    "key": "BalladOfTheBoundlessBlue",
+    "name": "Ballad of the Boundless Blue",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_DandelionPoem.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 30.6,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "BalladOfTheFjords": {
+    "key": "BalladOfTheFjords",
+    "name": "Ballad of the Fjords",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Shanty.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  "BeaconOfTheReedSea": {
+    "key": "BeaconOfTheReedSea",
+    "name": "Beacon of the Reed Sea",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Deshret.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy",
+      "shield_synergy",
+      "skill_dmg"
+    ]
+  },
+  "BeginnersProtector": {
+    "key": "BeginnersProtector",
+    "name": "Beginner's Protector",
+    "weapon_type": "Polearm",
+    "rarity": 1,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Gewalt.png",
+    "substat_key": null,
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "BeyondTheChrysalis": {
+    "key": "BeyondTheChrysalis",
+    "name": "Beyond the Chrysalis",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Samosvist.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "crit_buff",
+      "energy_support",
+      "skill_dmg"
+    ]
+  },
+  "BlackcliffAgate": {
+    "key": "BlackcliffAgate",
+    "name": "Blackcliff Agate",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Blackrock.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "BlackcliffLongsword": {
+    "key": "BlackcliffLongsword",
+    "name": "Blackcliff Longsword",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Blackrock.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "BlackcliffPole": {
+    "key": "BlackcliffPole",
+    "name": "Blackcliff Pole",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Blackrock.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "BlackcliffSlasher": {
+    "key": "BlackcliffSlasher",
+    "name": "Blackcliff Slasher",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Blackrock.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "BlackcliffWarbow": {
+    "key": "BlackcliffWarbow",
+    "name": "Blackcliff Warbow",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Blackrock.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "BlackmarrowLantern": {
+    "key": "BlackmarrowLantern",
+    "name": "Blackmarrow Lantern",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Ilmarinen.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "BlackTassel": {
+    "key": "BlackTassel",
+    "name": "Black Tassel",
+    "weapon_type": "Polearm",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Noire.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "BladeOfAtonement": {
+    "key": "BladeOfAtonement",
+    "name": "Blade of Atonement",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_GlintstoneClaymore.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  "BloodsoakedRuins": {
+    "key": "BloodsoakedRuins",
+    "name": "Bloodsoaked Ruins",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_TummaLyhty.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "crit_buff",
+      "energy_support"
+    ]
+  },
+  "BloodtaintedGreatsword": {
+    "key": "BloodtaintedGreatsword",
+    "name": "Bloodtainted Greatsword",
+    "weapon_type": "Claymore",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Siegfry.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "BreezeborneRefrain": {
+    "key": "BreezeborneRefrain",
+    "name": "Breezeborne Refrain",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Windtalker.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support",
+      "skill_dmg",
+      "team_buff"
+    ]
+  },
+  "CalamityOfEshu": {
+    "key": "CalamityOfEshu",
+    "name": "Calamity of Eshu",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_SacrificialNgombe.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff",
+      "na_ca_dmg",
+      "shield_synergy"
+    ]
+  },
+  "CalamityQueller": {
+    "key": "CalamityQueller",
+    "name": "Calamity Queller",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Santika.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "skill_dmg"
+    ]
+  },
+  "CashflowSupervision": {
+    "key": "CashflowSupervision",
+    "name": "Cashflow Supervision",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Wheatley.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy",
+      "na_ca_dmg"
+    ]
+  },
+  "ChainBreaker": {
+    "key": "ChainBreaker",
+    "name": "Chain Breaker",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Isikhulu.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  "CinnabarSpindle": {
+    "key": "CinnabarSpindle",
+    "name": "Cinnabar Spindle",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Opus.png",
+    "substat_key": "def_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "skill_dmg"
+    ]
+  },
+  "ClashOfKings": {
+    "key": "ClashOfKings",
+    "name": "Clash of Kings",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_SandMemoria.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "Cloudforged": {
+    "key": "Cloudforged",
+    "name": "Cloudforged",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Ultimatum.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "energy_support"
+    ]
+  },
+  "CompoundBow": {
+    "key": "CompoundBow",
+    "name": "Compound Bow",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Exotic.png",
+    "substat_key": "physical_dmg_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "CoolSteel": {
+    "key": "CoolSteel",
+    "name": "Cool Steel",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Steel.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "CovenantOfFrostAndSnow": {
+    "key": "CovenantOfFrostAndSnow",
+    "name": "Covenant of Frost and Snow",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_GlintstoneBow.png",
+    "substat_key": "def_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "skill_dmg"
+    ]
+  },
+  "CranesEchoingCall": {
+    "key": "CranesEchoingCall",
+    "name": "Crane's Echoing Call",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_MountainGale.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "energy_support",
+      "team_buff"
+    ]
+  },
+  "CrescentPike": {
+    "key": "CrescentPike",
+    "name": "Crescent Pike",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Exotic.png",
+    "substat_key": "physical_dmg_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "CrimsonMoonsSemblance": {
+    "key": "CrimsonMoonsSemblance",
+    "name": "Crimson Moon's Semblance",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_BloodMoon.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy",
+      "na_ca_dmg"
+    ]
+  },
+  "DarkIronSword": {
+    "key": "DarkIronSword",
+    "name": "Dark Iron Sword",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Darker.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "DawningFrost": {
+    "key": "DawningFrost",
+    "name": "Dawning Frost",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Ziedas.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "Deathmatch": {
+    "key": "Deathmatch",
+    "name": "Deathmatch",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Gladiator.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "DebateClub": {
+    "key": "DebateClub",
+    "name": "Debate Club",
+    "weapon_type": "Claymore",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Reasoning.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "DialoguesOfTheDesertSages": {
+    "key": "DialoguesOfTheDesertSages",
+    "name": "Dialogues of the Desert Sages",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Caduceus.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "energy_support",
+      "healing_synergy"
+    ]
+  },
+  "DisasterAndRemorse": {
+    "key": "DisasterAndRemorse",
+    "name": "Disaster and Remorse",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Carbine.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "DodocoTales": {
+    "key": "DodocoTales",
+    "name": "Dodoco Tales",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Ludiharpastum.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "DragonsBane": {
+    "key": "DragonsBane",
+    "name": "Dragon's Bane",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Stardust.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "DragonspineSpear": {
+    "key": "DragonspineSpear",
+    "name": "Dragonspine Spear",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Everfrost.png",
+    "substat_key": "physical_dmg_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "DullBlade": {
+    "key": "DullBlade",
+    "name": "Dull Blade",
+    "weapon_type": "Sword",
+    "rarity": 1,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Blunt.png",
+    "substat_key": null,
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "EarthShaker": {
+    "key": "EarthShaker",
+    "name": "Earth Shaker",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Isikhulu.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "skill_dmg"
+    ]
+  },
+  "EchoesOfTheHeart": {
+    "key": "EchoesOfTheHeart",
+    "name": "Echoes of the Heart",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_GlintstoneCatalyst.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  "ElegyForTheEnd": {
+    "key": "ElegyForTheEnd",
+    "name": "Elegy for the End",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Widsith.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 55.1,
+    "passive_tags": [
+      "burst_dmg",
+      "em_buff",
+      "skill_dmg",
+      "team_buff"
+    ]
+  },
+  "Emberwell": {
+    "key": "Emberwell",
+    "name": "Emberwell",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_GlintstoneSword.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "EmeraldOrb": {
+    "key": "EmeraldOrb",
+    "name": "Emerald Orb",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Jade.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "EndOfTheLine": {
+    "key": "EndOfTheLine",
+    "name": "End of the Line",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Fin.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 45.9,
+    "passive_tags": [
+      "skill_dmg"
+    ]
+  },
+  "EngulfingLightning": {
+    "key": "EngulfingLightning",
+    "name": "Engulfing Lightning",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Narukami.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 55.1,
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support"
+    ]
+  },
+  "EtherlightSpindlelute": {
+    "key": "EtherlightSpindlelute",
+    "name": "Etherlight Spindlelute",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_SeeliesLute.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 45.9,
+    "passive_tags": [
+      "em_buff",
+      "skill_dmg"
+    ]
+  },
+  "EverlastingMoonglow": {
+    "key": "EverlastingMoonglow",
+    "name": "Everlasting Moonglow",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Kaleido.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support",
+      "healing_synergy",
+      "hp_synergy",
+      "na_ca_dmg"
+    ]
+  },
+  "ExaiphanesBlade": {
+    "key": "ExaiphanesBlade",
+    "name": "Exaiphanes Blade",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_WeaponQuestSnezhnaya.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff",
+      "energy_support"
+    ]
+  },
+  "EyeOfPerception": {
+    "key": "EyeOfPerception",
+    "name": "Eye of Perception",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Truelens.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "FadingTwilight": {
+    "key": "FadingTwilight",
+    "name": "Fading Twilight",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Fallensun.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 30.6,
+    "passive_tags": []
+  },
+  "FangOfTheMountainKing": {
+    "key": "FangOfTheMountainKing",
+    "name": "Fang of the Mountain King",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_EmeraldSword.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "skill_dmg"
+    ]
+  },
+  "FavoniusCodex": {
+    "key": "FavoniusCodex",
+    "name": "Favonius Codex",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Zephyrus.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 45.9,
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  "FavoniusGreatsword": {
+    "key": "FavoniusGreatsword",
+    "name": "Favonius Greatsword",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Zephyrus.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 61.3,
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  "FavoniusLance": {
+    "key": "FavoniusLance",
+    "name": "Favonius Lance",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Zephyrus.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 30.6,
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  "FavoniusSword": {
+    "key": "FavoniusSword",
+    "name": "Favonius Sword",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Zephyrus.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 61.3,
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  "FavoniusWarbow": {
+    "key": "FavoniusWarbow",
+    "name": "Favonius Warbow",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Zephyrus.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 61.3,
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  "FerrousShadow": {
+    "key": "FerrousShadow",
+    "name": "Ferrous Shadow",
+    "weapon_type": "Claymore",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Glaive.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy",
+      "na_ca_dmg"
+    ]
+  },
+  "FesteringDesire": {
+    "key": "FesteringDesire",
+    "name": "Festering Desire",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Magnum.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 45.9,
+    "passive_tags": [
+      "crit_buff",
+      "skill_dmg"
+    ]
+  },
+  "FilletBlade": {
+    "key": "FilletBlade",
+    "name": "Fillet Blade",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Sashimi.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "FinaleOfTheDeep": {
+    "key": "FinaleOfTheDeep",
+    "name": "Finale of the Deep",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Vorpal.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy",
+      "skill_dmg"
+    ]
+  },
+  "FlameForgedInsight": {
+    "key": "FlameForgedInsight",
+    "name": "Flame-Forged Insight",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Polilith.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "energy_support"
+    ]
+  },
+  "FleuveCendreFerryman": {
+    "key": "FleuveCendreFerryman",
+    "name": "Fleuve Cendre Ferryman",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Machination.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 45.9,
+    "passive_tags": [
+      "crit_buff",
+      "energy_support",
+      "skill_dmg"
+    ]
+  },
+  "FlowerWreathedFeathers": {
+    "key": "FlowerWreathedFeathers",
+    "name": "Flower-Wreathed Feathers",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Umpakati.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "FlowingPurity": {
+    "key": "FlowingPurity",
+    "name": "Flowing Purity",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Vorpal.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy",
+      "skill_dmg"
+    ]
+  },
+  "FluteOfEzpitzal": {
+    "key": "FluteOfEzpitzal",
+    "name": "Flute of Ezpitzal",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Isikhulu.png",
+    "substat_key": "def_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "skill_dmg"
+    ]
+  },
+  "FootprintOfTheRainbow": {
+    "key": "FootprintOfTheRainbow",
+    "name": "Footprint of the Rainbow",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Isikhulu.png",
+    "substat_key": "def_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "skill_dmg"
+    ]
+  },
+  "ForestRegalia": {
+    "key": "ForestRegalia",
+    "name": "Forest Regalia",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Arakalari.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 30.6,
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  "ForgedByTheGoldenMelody": {
+    "key": "ForgedByTheGoldenMelody",
+    "name": "Forged by the Golden Melody",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_EscapeWheel.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  "FracturedHalo": {
+    "key": "FracturedHalo",
+    "name": "Fractured Halo",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Perdix.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "shield_synergy",
+      "skill_dmg",
+      "team_buff"
+    ]
+  },
+  "FreedomSworn": {
+    "key": "FreedomSworn",
+    "name": "Freedom-Sworn",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Widsith.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "team_buff"
+    ]
+  },
+  "Frostbearer": {
+    "key": "Frostbearer",
+    "name": "Frostbearer",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Everfrost.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "Frostbreath": {
+    "key": "Frostbreath",
+    "name": "Frostbreath",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_FaesCrystalle.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 45.9,
+    "passive_tags": [
+      "energy_support"
+    ]
+  },
+  "FruitfulHook": {
+    "key": "FruitfulHook",
+    "name": "Fruitful Hook",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Umpakati.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff"
+    ]
+  },
+  "FruitOfFulfillment": {
+    "key": "FruitOfFulfillment",
+    "name": "Fruit of Fulfillment",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Arakalari.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 45.9,
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  "GestOfTheMightyWolf": {
+    "key": "GestOfTheMightyWolf",
+    "name": "Gest of the Mighty Wolf",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_EnsisAquilonis.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff",
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "GoldenFrostboundOath": {
+    "key": "GoldenFrostboundOath",
+    "name": "Golden Frostbound Oath",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Alkonost.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "skill_dmg",
+      "team_buff"
+    ]
+  },
+  "HakushinRing": {
+    "key": "HakushinRing",
+    "name": "Hakushin Ring",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Bakufu.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 30.6,
+    "passive_tags": [
+      "team_buff"
+    ]
+  },
+  "Halberd": {
+    "key": "Halberd",
+    "name": "Halberd",
+    "weapon_type": "Polearm",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Halberd.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "Hamayumi": {
+    "key": "Hamayumi",
+    "name": "Hamayumi",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Bakufu.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "energy_support",
+      "na_ca_dmg"
+    ]
+  },
+  "HaranGeppakuFutsu": {
+    "key": "HaranGeppakuFutsu",
+    "name": "Haran Geppaku Futsu",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Amenoma.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg",
+      "skill_dmg",
+      "team_buff"
+    ]
+  },
+  "HarbingerOfDawn": {
+    "key": "HarbingerOfDawn",
+    "name": "Harbinger of Dawn",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Dawn.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff",
+      "hp_synergy"
+    ]
+  },
+  "HereticsMoltenBlade": {
+    "key": "HereticsMoltenBlade",
+    "name": "Heretic's Molten Blade",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_SerpentTooth.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "skill_dmg"
+    ]
+  },
+  "HuntersBow": {
+    "key": "HuntersBow",
+    "name": "Hunter's Bow",
+    "weapon_type": "Bow",
+    "rarity": 1,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Hunters.png",
+    "substat_key": null,
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "HuntersPath": {
+    "key": "HuntersPath",
+    "name": "Hunter's Path",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Ayus.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "na_ca_dmg"
+    ]
+  },
+  "HymnOfTheMaelstrom": {
+    "key": "HymnOfTheMaelstrom",
+    "name": "Hymn of the Maelstrom",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Bludnye.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "healing_synergy",
+      "hp_synergy"
+    ]
+  },
+  "IbisPiercer": {
+    "key": "IbisPiercer",
+    "name": "Ibis Piercer",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Ibis.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "na_ca_dmg"
+    ]
+  },
+  "IronPoint": {
+    "key": "IronPoint",
+    "name": "Iron Point",
+    "weapon_type": "Polearm",
+    "rarity": 2,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Rod.png",
+    "substat_key": null,
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "IronSting": {
+    "key": "IronSting",
+    "name": "Iron Sting",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Exotic.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "JadefallsSplendor": {
+    "key": "JadefallsSplendor",
+    "name": "Jadefall's Splendor",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Morax.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support",
+      "hp_synergy",
+      "shield_synergy"
+    ]
+  },
+  "JadeVista": {
+    "key": "JadeVista",
+    "name": "Jade Vista",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_ShatteredMirror.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  "KagotsurubeIsshin": {
+    "key": "KagotsurubeIsshin",
+    "name": "Kagotsurube Isshin",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Youtou.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "KagurasVerity": {
+    "key": "KagurasVerity",
+    "name": "Kagura's Verity",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Narukami.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "skill_dmg"
+    ]
+  },
+  "KatsuragikiriNagamasa": {
+    "key": "KatsuragikiriNagamasa",
+    "name": "Katsuragikiri Nagamasa",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Bakufu.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 45.9,
+    "passive_tags": [
+      "energy_support",
+      "skill_dmg"
+    ]
+  },
+  "KeyOfKhajNisut": {
+    "key": "KeyOfKhajNisut",
+    "name": "Key of Khaj-Nisut",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Deshret.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "hp_synergy",
+      "skill_dmg",
+      "team_buff"
+    ]
+  },
+  "KingsSquire": {
+    "key": "KingsSquire",
+    "name": "King's Squire",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Arakalari.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "skill_dmg"
+    ]
+  },
+  "KitainCrossSpear": {
+    "key": "KitainCrossSpear",
+    "name": "Kitain Cross Spear",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Bakufu.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "energy_support",
+      "skill_dmg"
+    ]
+  },
+  "LightbearingMoonshard": {
+    "key": "LightbearingMoonshard",
+    "name": "Lightbearing Moonshard",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_SilverwareSaw.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "skill_dmg"
+    ]
+  },
+  "LightOfFoliarIncision": {
+    "key": "LightOfFoliarIncision",
+    "name": "Light of Foliar Incision",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Ayus.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff",
+      "em_buff",
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "LionsRoar": {
+    "key": "LionsRoar",
+    "name": "Lion's Roar",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Rockkiller.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "LithicBlade": {
+    "key": "LithicBlade",
+    "name": "Lithic Blade",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Lapis.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff"
+    ]
+  },
+  "LithicSpear": {
+    "key": "LithicSpear",
+    "name": "Lithic Spear",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Lapis.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff"
+    ]
+  },
+  "LostPrayerToTheSacredWinds": {
+    "key": "LostPrayerToTheSacredWinds",
+    "name": "Lost Prayer to the Sacred Winds",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Fourwinds.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "LumidouceElegy": {
+    "key": "LumidouceElegy",
+    "name": "Lumidouce Elegy",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Muguet.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "energy_support"
+    ]
+  },
+  "LuxuriousSeaLord": {
+    "key": "LuxuriousSeaLord",
+    "name": "Luxurious Sea-Lord",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_MillenniaTuna.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg"
+    ]
+  },
+  "MagicGuide": {
+    "key": "MagicGuide",
+    "name": "Magic Guide",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Intro.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "MailedFlower": {
+    "key": "MailedFlower",
+    "name": "Mailed Flower",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Fleurfair.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "skill_dmg"
+    ]
+  },
+  "MakhairaAquamarine": {
+    "key": "MakhairaAquamarine",
+    "name": "Makhaira Aquamarine",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Pleroma.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "team_buff"
+    ]
+  },
+  "MappaMare": {
+    "key": "MappaMare",
+    "name": "Mappa Mare",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Exotic.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "MasterKey": {
+    "key": "MasterKey",
+    "name": "Master Key",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Ilmarinen.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 61.3,
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  "MemoryOfDust": {
+    "key": "MemoryOfDust",
+    "name": "Memory of Dust",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Kunwu.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "shield_synergy"
+    ]
+  },
+  "Messenger": {
+    "key": "Messenger",
+    "name": "Messenger",
+    "weapon_type": "Bow",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Msg.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff",
+      "na_ca_dmg"
+    ]
+  },
+  "MissiveWindspear": {
+    "key": "MissiveWindspear",
+    "name": "Missive Windspear",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Windvane.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  "MistsplitterReforged": {
+    "key": "MistsplitterReforged",
+    "name": "Mistsplitter Reforged",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Narukami.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support",
+      "na_ca_dmg"
+    ]
+  },
+  "MitternachtsWaltz": {
+    "key": "MitternachtsWaltz",
+    "name": "Mitternachts Waltz",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Nachtblind.png",
+    "substat_key": "physical_dmg_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "Moonpiercer": {
+    "key": "Moonpiercer",
+    "name": "Moonpiercer",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Arakalari.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "MoonweaversDawn": {
+    "key": "MoonweaversDawn",
+    "name": "Moonweaver's Dawn",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Miekka.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support"
+    ]
+  },
+  "MountainBracingBolt": {
+    "key": "MountainBracingBolt",
+    "name": "Mountain-Bracing Bolt",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Umpakati.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 30.6,
+    "passive_tags": [
+      "skill_dmg",
+      "team_buff"
+    ]
+  },
+  "MouunsMoon": {
+    "key": "MouunsMoon",
+    "name": "Mouun's Moon",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Maria.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support"
+    ]
+  },
+  "NewBough": {
+    "key": "NewBough",
+    "name": "New Bough",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_SpikedStake.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "skill_dmg"
+    ]
+  },
+  "NightweaversLookingGlass": {
+    "key": "NightweaversLookingGlass",
+    "name": "Nightweaver's Looking Glass",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_MenulisRing.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "skill_dmg",
+      "team_buff"
+    ]
+  },
+  "NocturnesCurtainCall": {
+    "key": "NocturnesCurtainCall",
+    "name": "Nocturne's Curtain Call",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Brisingamen.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff",
+      "energy_support",
+      "hp_synergy"
+    ]
+  },
+  "OathswornEye": {
+    "key": "OathswornEye",
+    "name": "Oathsworn Eye",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Jyanome.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "energy_support",
+      "skill_dmg"
+    ]
+  },
+  "OldMercsPal": {
+    "key": "OldMercsPal",
+    "name": "Old Merc's Pal",
+    "weapon_type": "Claymore",
+    "rarity": 2,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Oyaji.png",
+    "substat_key": null,
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "OtherworldlyStory": {
+    "key": "OtherworldlyStory",
+    "name": "Otherworldly Story",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Lightnov.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 39,
+    "passive_tags": [
+      "hp_synergy"
+    ]
+  },
+  "PeakPatrolSong": {
+    "key": "PeakPatrolSong",
+    "name": "Peak Patrol Song",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_XochitlsTube.png",
+    "substat_key": "def_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "team_buff"
+    ]
+  },
+  "PocketGrimoire": {
+    "key": "PocketGrimoire",
+    "name": "Pocket Grimoire",
+    "weapon_type": "Catalyst",
+    "rarity": 2,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Pocket.png",
+    "substat_key": null,
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "PolarStar": {
+    "key": "PolarStar",
+    "name": "Polar Star",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Worldbane.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "PortablePowerSaw": {
+    "key": "PortablePowerSaw",
+    "name": "Portable Power Saw",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Mechanic.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "energy_support",
+      "healing_synergy",
+      "skill_dmg"
+    ]
+  },
+  "Predator": {
+    "key": "Predator",
+    "name": "Predator",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Predator.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "PrimordialJadeCutter": {
+    "key": "PrimordialJadeCutter",
+    "name": "Primordial Jade Cutter",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Morax.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy"
+    ]
+  },
+  "PrimordialJadeWingedSpear": {
+    "key": "PrimordialJadeWingedSpear",
+    "name": "Primordial Jade Winged-Spear",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Morax.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "PrizedIsshinBlade": {
+    "key": "PrizedIsshinBlade",
+    "name": "Prized Isshin Blade",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_YoutouEnchanted.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy"
+    ]
+  },
+  "ProspectorsDrill": {
+    "key": "ProspectorsDrill",
+    "name": "Prospector's Drill",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Mechanic.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "healing_synergy",
+      "skill_dmg"
+    ]
+  },
+  "ProspectorsShovel": {
+    "key": "ProspectorsShovel",
+    "name": "Prospector's Shovel",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Ilmarinen.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "PrototypeAmber": {
+    "key": "PrototypeAmber",
+    "name": "Prototype Amber",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Proto.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support",
+      "hp_synergy",
+      "team_buff"
+    ]
+  },
+  "PrototypeArchaic": {
+    "key": "PrototypeArchaic",
+    "name": "Prototype Archaic",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Proto.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "PrototypeCrescent": {
+    "key": "PrototypeCrescent",
+    "name": "Prototype Crescent",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Proto.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "PrototypeRancour": {
+    "key": "PrototypeRancour",
+    "name": "Prototype Rancour",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Proto.png",
+    "substat_key": "physical_dmg_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "PrototypeStarglitter": {
+    "key": "PrototypeStarglitter",
+    "name": "Prototype Starglitter",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Proto.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 45.9,
+    "passive_tags": [
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "RainbowSerpentsRainBow": {
+    "key": "RainbowSerpentsRainBow",
+    "name": "Rainbow Serpent's Rain Bow",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_ElegguaBow.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 45.9,
+    "passive_tags": []
+  },
+  "Rainslasher": {
+    "key": "Rainslasher",
+    "name": "Rainslasher",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Perdue.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "RangeGauge": {
+    "key": "RangeGauge",
+    "name": "Range Gauge",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Mechanic.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "healing_synergy",
+      "skill_dmg"
+    ]
+  },
+  "RavenBow": {
+    "key": "RavenBow",
+    "name": "Raven Bow",
+    "weapon_type": "Bow",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Crowfeather.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "RecurveBow": {
+    "key": "RecurveBow",
+    "name": "Recurve Bow",
+    "weapon_type": "Bow",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Curve.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy"
+    ]
+  },
+  "RedhornStonethresher": {
+    "key": "RedhornStonethresher",
+    "name": "Redhorn Stonethresher",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Itadorimaru.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "ReliquaryOfTruth": {
+    "key": "ReliquaryOfTruth",
+    "name": "Reliquary of Truth",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Sistrum.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff",
+      "em_buff",
+      "skill_dmg"
+    ]
+  },
+  "RightfulReward": {
+    "key": "RightfulReward",
+    "name": "Rightful Reward",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Vorpal.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "energy_support",
+      "healing_synergy"
+    ]
+  },
+  "RingOfYaxche": {
+    "key": "RingOfYaxche",
+    "name": "Ring of Yaxche",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Isikhulu.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy",
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "RoyalBow": {
+    "key": "RoyalBow",
+    "name": "Royal Bow",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Theocrat.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff"
+    ]
+  },
+  "RoyalGreatsword": {
+    "key": "RoyalGreatsword",
+    "name": "Royal Greatsword",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Theocrat.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff"
+    ]
+  },
+  "RoyalGrimoire": {
+    "key": "RoyalGrimoire",
+    "name": "Royal Grimoire",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Theocrat.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff"
+    ]
+  },
+  "RoyalLongsword": {
+    "key": "RoyalLongsword",
+    "name": "Royal Longsword",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Theocrat.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff"
+    ]
+  },
+  "RoyalSpear": {
+    "key": "RoyalSpear",
+    "name": "Royal Spear",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Theocrat.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff"
+    ]
+  },
+  "Rust": {
+    "key": "Rust",
+    "name": "Rust",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Recluse.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "SacrificersStaff": {
+    "key": "SacrificersStaff",
+    "name": "Sacrificer's Staff",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Krivule.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "energy_support",
+      "skill_dmg"
+    ]
+  },
+  "SacrificialBow": {
+    "key": "SacrificialBow",
+    "name": "Sacrificial Bow",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Fossil.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 30.6,
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  "SacrificialFragments": {
+    "key": "SacrificialFragments",
+    "name": "Sacrificial Fragments",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Fossil.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  "SacrificialGreatsword": {
+    "key": "SacrificialGreatsword",
+    "name": "Sacrificial Greatsword",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Fossil.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 30.6,
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  "SacrificialJade": {
+    "key": "SacrificialJade",
+    "name": "Sacrificial Jade",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Yue.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "hp_synergy",
+      "skill_reset"
+    ]
+  },
+  "SacrificialSword": {
+    "key": "SacrificialSword",
+    "name": "Sacrificial Sword",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Fossil.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 61.3,
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  "SapwoodBlade": {
+    "key": "SapwoodBlade",
+    "name": "Sapwood Blade",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Arakalari.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 30.6,
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  "ScionOfTheBlazingSun": {
+    "key": "ScionOfTheBlazingSun",
+    "name": "Scion of the Blazing Sun",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Gurabad.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "SeasonedHuntersBow": {
+    "key": "SeasonedHuntersBow",
+    "name": "Seasoned Hunter's Bow",
+    "weapon_type": "Bow",
+    "rarity": 2,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Old.png",
+    "substat_key": null,
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "SequenceOfSolitude": {
+    "key": "SequenceOfSolitude",
+    "name": "Sequence of Solitude",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Stinger.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy"
+    ]
+  },
+  "SerenitysCall": {
+    "key": "SerenitysCall",
+    "name": "Serenity's Call",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Ilmarinen.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 61.3,
+    "passive_tags": [
+      "hp_synergy"
+    ]
+  },
+  "SerpentSpine": {
+    "key": "SerpentSpine",
+    "name": "Serpent Spine",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Kione.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "SharpshootersOath": {
+    "key": "SharpshootersOath",
+    "name": "Sharpshooter's Oath",
+    "weapon_type": "Bow",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Arjuna.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "SilverLight": {
+    "key": "SilverLight",
+    "name": "Silver Light",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Fajian.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "skill_dmg"
+    ]
+  },
+  "SilvershowerHeartstrings": {
+    "key": "SilvershowerHeartstrings",
+    "name": "Silvershower Heartstrings",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Arcdange.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "crit_buff",
+      "healing_synergy",
+      "hp_synergy",
+      "skill_dmg"
+    ]
+  },
+  "SilverSword": {
+    "key": "SilverSword",
+    "name": "Silver Sword",
+    "weapon_type": "Sword",
+    "rarity": 2,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Silver.png",
+    "substat_key": null,
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "SkyriderGreatsword": {
+    "key": "SkyriderGreatsword",
+    "name": "Skyrider Greatsword",
+    "weapon_type": "Claymore",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Mitsurugi.png",
+    "substat_key": "physical_dmg_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "SkyriderSword": {
+    "key": "SkyriderSword",
+    "name": "Skyrider Sword",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Mitsurugi.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 52.1,
+    "passive_tags": [
+      "burst_dmg"
+    ]
+  },
+  "SkywardAtlas": {
+    "key": "SkywardAtlas",
+    "name": "Skyward Atlas",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Dvalin.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "SkywardBlade": {
+    "key": "SkywardBlade",
+    "name": "Skyward Blade",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Dvalin.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 55.1,
+    "passive_tags": [
+      "burst_dmg",
+      "crit_buff"
+    ]
+  },
+  "SkywardHarp": {
+    "key": "SkywardHarp",
+    "name": "Skyward Harp",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Dvalin.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff"
+    ]
+  },
+  "SkywardPride": {
+    "key": "SkywardPride",
+    "name": "Skyward Pride",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Dvalin.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 36.8,
+    "passive_tags": [
+      "burst_dmg",
+      "na_ca_dmg"
+    ]
+  },
+  "SkywardSpine": {
+    "key": "SkywardSpine",
+    "name": "Skyward Spine",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Dvalin.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 36.8,
+    "passive_tags": [
+      "crit_buff",
+      "na_ca_dmg"
+    ]
+  },
+  "Slingshot": {
+    "key": "Slingshot",
+    "name": "Slingshot",
+    "weapon_type": "Bow",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Sling.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "SnareHook": {
+    "key": "SnareHook",
+    "name": "Snare Hook",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Ilmarinen.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 61.3,
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  "SnowTombedStarsilver": {
+    "key": "SnowTombedStarsilver",
+    "name": "Snow-Tombed Starsilver",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Dragonfell.png",
+    "substat_key": "physical_dmg_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "SolarPearl": {
+    "key": "SolarPearl",
+    "name": "Solar Pearl",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Resurrection.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "SongOfBrokenPines": {
+    "key": "SongOfBrokenPines",
+    "name": "Song of Broken Pines",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Widsith.png",
+    "substat_key": "physical_dmg_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg",
+      "team_buff"
+    ]
+  },
+  "SongOfStillness": {
+    "key": "SongOfStillness",
+    "name": "Song of Stillness",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Vorpal.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "healing_synergy"
+    ]
+  },
+  "SongOfTheVigil": {
+    "key": "SongOfTheVigil",
+    "name": "Song of the Vigil",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_GlintstonePolearm.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "energy_support"
+    ]
+  },
+  "SplendorOfTranquilWaters": {
+    "key": "SplendorOfTranquilWaters",
+    "name": "Splendor of Tranquil Waters",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Regalis.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy",
+      "skill_dmg",
+      "team_buff"
+    ]
+  },
+  "StaffOfHoma": {
+    "key": "StaffOfHoma",
+    "name": "Staff of Homa",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Homa.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy"
+    ]
+  },
+  "StaffOfTheScarletSands": {
+    "key": "StaffOfTheScarletSands",
+    "name": "Staff of the Scarlet Sands",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Deshret.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "skill_dmg"
+    ]
+  },
+  "StarcallersWatch": {
+    "key": "StarcallersWatch",
+    "name": "Starcaller's Watch",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Figurines.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "shield_synergy"
+    ]
+  },
+  "StarsealedEdict": {
+    "key": "StarsealedEdict",
+    "name": "Starsealed Edict",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Chernaya.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff",
+      "em_buff",
+      "skill_dmg"
+    ]
+  },
+  "SturdyBone": {
+    "key": "SturdyBone",
+    "name": "Sturdy Bone",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Umpakati.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "SummitShaper": {
+    "key": "SummitShaper",
+    "name": "Summit Shaper",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Kunwu.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "shield_synergy"
+    ]
+  },
+  "SunnyMorningSleepIn": {
+    "key": "SunnyMorningSleepIn",
+    "name": "Sunny Morning Sleep-In",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_SakuraFan.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "em_buff",
+      "skill_dmg"
+    ]
+  },
+  "SurfsUp": {
+    "key": "SurfsUp",
+    "name": "Surf's Up",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_MechaPufferfish.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy",
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "SwordOfDescension": {
+    "key": "SwordOfDescension",
+    "name": "Sword of Descension",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Psalmus.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "SwordOfNarzissenkreuz": {
+    "key": "SwordOfNarzissenkreuz",
+    "name": "Sword of Narzissenkreuz",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Purewill.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "energy_support",
+      "na_ca_dmg"
+    ]
+  },
+  "SymphonistOfScents": {
+    "key": "SymphonistOfScents",
+    "name": "Symphonist of Scents",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Trident.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "healing_synergy"
+    ]
+  },
+  "TalkingStick": {
+    "key": "TalkingStick",
+    "name": "Talking Stick",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_BeastTamer.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "TamayurateiNoOhanashi": {
+    "key": "TamayurateiNoOhanashi",
+    "name": "Tamayuratei no Ohanashi",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Aoandon.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 30.6,
+    "passive_tags": [
+      "skill_dmg"
+    ]
+  },
+  "TheAlleyFlash": {
+    "key": "TheAlleyFlash",
+    "name": "The Alley Flash",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Outlaw.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "TheBell": {
+    "key": "TheBell",
+    "name": "The Bell",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Troupe.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy",
+      "shield_synergy"
+    ]
+  },
+  "TheBlackSword": {
+    "key": "TheBlackSword",
+    "name": "The Black Sword",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Bloodstained.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy",
+      "na_ca_dmg"
+    ]
+  },
+  "TheCatch": {
+    "key": "TheCatch",
+    "name": "\"The Catch\"",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Mori.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 45.9,
+    "passive_tags": [
+      "burst_dmg",
+      "crit_buff"
+    ]
+  },
+  "TheDaybreakChronicles": {
+    "key": "TheDaybreakChronicles",
+    "name": "The Daybreak Chronicles",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Arianna.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "TheDockhandsAssistant": {
+    "key": "TheDockhandsAssistant",
+    "name": "The Dockhand's Assistant",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Mechanic.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "energy_support",
+      "healing_synergy",
+      "skill_dmg"
+    ]
+  },
+  "TheFirstGreatMagic": {
+    "key": "TheFirstGreatMagic",
+    "name": "The First Great Magic",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Pledge.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "TheFlute": {
+    "key": "TheFlute",
+    "name": "The Flute",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Troupe.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "TheStringless": {
+    "key": "TheStringless",
+    "name": "The Stringless",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Troupe.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "skill_dmg"
+    ]
+  },
+  "TheUnforged": {
+    "key": "TheUnforged",
+    "name": "The Unforged",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Kunwu.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "shield_synergy"
+    ]
+  },
+  "TheViridescentHunt": {
+    "key": "TheViridescentHunt",
+    "name": "The Viridescent Hunt",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Viridescent.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "TheWidsith": {
+    "key": "TheWidsith",
+    "name": "The Widsith",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Troupe.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  "ThrillingTalesOfDragonSlayers": {
+    "key": "ThrillingTalesOfDragonSlayers",
+    "name": "Thrilling Tales of Dragon Slayers",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Pulpfic.png",
+    "substat_key": "hp_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "team_atk_buff"
+    ]
+  },
+  "ThunderingPulse": {
+    "key": "ThunderingPulse",
+    "name": "Thundering Pulse",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Narukami.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "energy_support",
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "TidalShadow": {
+    "key": "TidalShadow",
+    "name": "Tidal Shadow",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Vorpal.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "healing_synergy"
+    ]
+  },
+  "TomeOfTheEternalFlow": {
+    "key": "TomeOfTheEternalFlow",
+    "name": "Tome of the Eternal Flow",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Iudex.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "energy_support",
+      "hp_synergy",
+      "na_ca_dmg"
+    ]
+  },
+  "ToukabouShigure": {
+    "key": "ToukabouShigure",
+    "name": "Toukabou Shigure",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Kasabouzu.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "TravelersHandySword": {
+    "key": "TravelersHandySword",
+    "name": "Traveler's Handy Sword",
+    "weapon_type": "Sword",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Traveler.png",
+    "substat_key": "def_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy"
+    ]
+  },
+  "TulaytullahsRemembrance": {
+    "key": "TulaytullahsRemembrance",
+    "name": "Tulaytullah's Remembrance",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Alaya.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "TwinNephrite": {
+    "key": "TwinNephrite",
+    "name": "Twin Nephrite",
+    "weapon_type": "Catalyst",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Phoney.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "UltimateOverlordsMegaMagicSword": {
+    "key": "UltimateOverlordsMegaMagicSword",
+    "name": "\"Ultimate Overlord's Mega Magic Sword\"",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Champion.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 30.6,
+    "passive_tags": []
+  },
+  "UrakuMisugiri": {
+    "key": "UrakuMisugiri",
+    "name": "Uraku Misugiri",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Needle.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg",
+      "skill_dmg"
+    ]
+  },
+  "Verdict": {
+    "key": "Verdict",
+    "name": "Verdict",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_GoldenVerdict.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "skill_dmg",
+      "team_buff"
+    ]
+  },
+  "VividNotions": {
+    "key": "VividNotions",
+    "name": "Vivid Notions",
+    "weapon_type": "Catalyst",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_VaresaTransformer.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff",
+      "skill_dmg"
+    ]
+  },
+  "VortexVanquisher": {
+    "key": "VortexVanquisher",
+    "name": "Vortex Vanquisher",
+    "weapon_type": "Polearm",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Kunwu.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "shield_synergy"
+    ]
+  },
+  "WanderingEvenstar": {
+    "key": "WanderingEvenstar",
+    "name": "Wandering Evenstar",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Pleroma.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "team_buff"
+    ]
+  },
+  "WasterGreatsword": {
+    "key": "WasterGreatsword",
+    "name": "Waster Greatsword",
+    "weapon_type": "Claymore",
+    "rarity": 1,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Aniki.png",
+    "substat_key": null,
+    "er_value_max": 0,
+    "passive_tags": []
+  },
+  "WavebreakersFin": {
+    "key": "WavebreakersFin",
+    "name": "Wavebreaker's Fin",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Maria.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support"
+    ]
+  },
+  "WaveridingWhirl": {
+    "key": "WaveridingWhirl",
+    "name": "Waveriding Whirl",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Umpakati.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 61.3,
+    "passive_tags": [
+      "hp_synergy",
+      "skill_dmg"
+    ]
+  },
+  "Whiteblind": {
+    "key": "Whiteblind",
+    "name": "Whiteblind",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Exotic.png",
+    "substat_key": "def_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "WhiteIronGreatsword": {
+    "key": "WhiteIronGreatsword",
+    "name": "White Iron Greatsword",
+    "weapon_type": "Claymore",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Tin.png",
+    "substat_key": "def_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy"
+    ]
+  },
+  "WhitelakeFrostfeather": {
+    "key": "WhitelakeFrostfeather",
+    "name": "Whitelake Frostfeather",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Swanlake.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "crit_buff",
+      "energy_support",
+      "skill_dmg"
+    ]
+  },
+  "WhiteTassel": {
+    "key": "WhiteTassel",
+    "name": "White Tassel",
+    "weapon_type": "Polearm",
+    "rarity": 3,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Pole_Ruby.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "WindblumeOde": {
+    "key": "WindblumeOde",
+    "name": "Windblume Ode",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Bow_Fleurfair.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "skill_dmg"
+    ]
+  },
+  "WineAndSong": {
+    "key": "WineAndSong",
+    "name": "Wine and Song",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_Outlaw.png",
+    "substat_key": "enerRech_",
+    "er_value_max": 30.6,
+    "passive_tags": [
+      "na_ca_dmg"
+    ]
+  },
+  "WintersHeavyHeart": {
+    "key": "WintersHeavyHeart",
+    "name": "Winter's Heavy Heart",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Catalyst_FrostScepter.png",
+    "substat_key": "critDMG_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff"
+    ]
+  },
+  "WolfFang": {
+    "key": "WolfFang",
+    "name": "Wolf-Fang",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Boreas.png",
+    "substat_key": "critRate_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "burst_dmg",
+      "crit_buff",
+      "skill_dmg"
+    ]
+  },
+  "WolfsGravestone": {
+    "key": "WolfsGravestone",
+    "name": "Wolf's Gravestone",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Wolfmound.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "hp_synergy",
+      "team_buff"
+    ]
+  },
+  "XiphosMoonlight": {
+    "key": "XiphosMoonlight",
+    "name": "Xiphos' Moonlight",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Sword_Pleroma.png",
+    "substat_key": "eleMas",
+    "er_value_max": 0,
+    "passive_tags": [
+      "em_buff",
+      "energy_support",
+      "team_buff"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "teams.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "name", "mode", "archetype", "slots"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^team_[a-zA-Z0-9_-]+$" },
+      "name": { "type": "string", "minLength": 1 },
+      "mode": {
+        "type": "string",
+        "enum": ["abyss", "theater", "stygian", "overworld", "boss"]
+      },
+      "abyss_pair_id": { "type": ["string", "null"] },
+      "archetype": { "type": "string", "minLength": 1 },
+      "resonances": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "slots": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 4,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["slot_index", "char_key", "role"],
+          "properties": {
+            "slot_index": { "type": "integer", "minimum": 1, "maximum": 4 },
+            "char_key": { "type": "string", "minLength": 1 },
+            "role": {
+              "type": "string",
+              "enum": ["on_field_dps", "off_field_dps", "driver", "buffer", "healer", "shielder", "flex"]
+            },
+            "target_er": { "type": ["number", "null"], "minimum": 100, "maximum": 350 },
+            "assigned_weapon_id": { "type": ["string", "null"] },
+            "artifact_set_goal": {
+              "type": "array",
+              "maxItems": 2,
+              "items": { "type": "string" }
+            },
+            "assigned_artifact_ids": {
+              "type": "array",
+              "maxItems": 5,
+              "items": { "type": "string", "pattern": "^art_[a-zA-Z0-9_-]+$" },
+              "uniqueItems": true
+            },
+            "slot_notes": { "type": "string" }
+          }
+        }
+      },
+      "rotation": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "notes": { "type": "string" },
+      "warnings": {
+        "type": "array",
+        "items": { "type": "string" }
+      }
+    }
+  }
+}

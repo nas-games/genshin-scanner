@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.pyc
+.env*
+tools/GenshinScanner/logging/
+tools/GenshinScanner_src/**/bin/
+tools/GenshinScanner_src/**/obj/
+

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "weapons.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id", "key", "name", "weapon_type", "rarity",
+      "level", "ascension", "refinement", "locked", "equipped_char_key"
+    ],
+    "properties": {
+      "id": { "type": "string", "pattern": "^wpn_[a-zA-Z0-9_-]+$" },
+      "key": { "type": "string", "minLength": 1 },
+      "name": { "type": "string", "minLength": 1 },
+      "weapon_type": {
+        "type": "string",
+        "enum": ["Sword", "Claymore", "Polearm", "Bow", "Catalyst"]
+      },
+      "rarity": { "type": "integer", "minimum": 1, "maximum": 5 },
+      "icon_url": { "type": ["string", "null"] },
+      "level": { "type": "integer", "minimum": 1, "maximum": 90 },
+      "ascension": { "type": "integer", "minimum": 0, "maximum": 6 },
+      "refinement": { "type": "integer", "minimum": 1, "maximum": 5 },
+      "locked": { "type": "boolean" },
+      "equipped_char_key": { "type": ["string", "null"] },
+      "substat_key": { "type": ["string", "null"] },
+      "passive_tags": {
+        "type": "array",
+        "items": { "type": "string" },
+        "uniqueItems": true
+      }
+    }
+  }
+}

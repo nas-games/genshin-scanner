@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "good_format": "GOOD",
+  "good_version": 3,
+  "good_source": "GenshinScanner",
+  "built_at": "2026-12-15T06:51:23.306972+00:00",
+  "counts": {
+    "characters": 71,
+    "weapons": 119,
+    "artifacts": 288,
+    "teams": 2
+  }
+}

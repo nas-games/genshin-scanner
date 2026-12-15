@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "characters.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "key", "name", "element", "weapon_type", "rarity",
+      "level", "ascension", "constellation", "talents",
+      "build_status", "team_meta"
+    ],
+    "properties": {
+      "key": { "type": "string", "minLength": 1 },
+      "name": { "type": "string", "minLength": 1 },
+      "element": {
+        "type": "string",
+        "enum": ["Anemo", "Cryo", "Dendro", "Electro", "Geo", "Hydro", "Pyro", "Adaptive"]
+      },
+      "weapon_type": {
+        "type": "string",
+        "enum": ["Sword", "Claymore", "Polearm", "Bow", "Catalyst"]
+      },
+      "rarity": { "type": "integer", "enum": [4, 5] },
+      "icon_url": { "type": ["string", "null"] },
+      "level": { "type": "integer", "minimum": 1, "maximum": 100 },
+      "ascension": { "type": "integer", "minimum": 0, "maximum": 6 },
+      "constellation": { "type": "integer", "minimum": 0, "maximum": 6 },
+      "talents": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["auto", "skill", "burst"],
+        "properties": {
+          "auto": { "type": "integer", "minimum": 1, "maximum": 15 },
+          "skill": { "type": "integer", "minimum": 1, "maximum": 15 },
+          "burst": { "type": "integer", "minimum": 1, "maximum": 15 }
+        }
+      },
+      "build_status": {
+        "type": "string",
+        "enum": ["built", "in_progress", "unbuilt", "benched"]
+      },
+      "equipped_weapon_id": { "type": ["string", "null"] },
+      "team_meta": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "primary_role", "roles", "scaling_stats",
+          "burst_cost", "off_field_app", "archetypes"
+        ],
+        "properties": {
+          "primary_role": {
+            "type": "string",
+            "enum": ["on_field_dps", "off_field_dps", "driver", "buffer", "healer", "shielder", "hybrid"]
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["on_field_dps", "off_field_dps", "driver", "buffer", "healer", "shielder", "battery", "grouping"]
+            },
+            "uniqueItems": true
+          },
+          "scaling_stats": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["ATK", "HP", "DEF", "EM", "ER"] },
+            "uniqueItems": true
+          },
+          "burst_cost": { "type": ["integer", "null"], "minimum": 0, "maximum": 120 },
+          "off_field_app": { "type": "boolean" },
+          "default_er_target": { "type": "number", "minimum": 100, "maximum": 350 },
+          "archetypes": {
+            "type": "array",
+            "items": { "type": "string" },
+            "uniqueItems": true
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}
