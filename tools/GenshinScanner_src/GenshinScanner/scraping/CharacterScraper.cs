@@ -13,18 +13,62 @@ namespace GenshinScanner
 	{
 		private static NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
 
+		internal static List<string> RawTargetCharacters { get; set; }
+
+		internal static bool HasTargetFilter => RawTargetCharacters != null && RawTargetCharacters.Count > 0;
+
+		private static HashSet<string> ResolveTargetCharacterKeys()
+		{
+			var keys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+			if (RawTargetCharacters == null) return keys;
+
+			foreach (string raw in RawTargetCharacters)
+			{
+				if (string.IsNullOrWhiteSpace(raw)) continue;
+				string normalized = Regex.Replace(raw.Trim(), @"[\W]", string.Empty).ToLowerInvariant();
+				if (string.IsNullOrWhiteSpace(normalized)) continue;
+
+				if (normalized == "traveler" || normalized.StartsWith("traveler"))
+				{
+					keys.Add("Traveler");
+					continue;
+				}
+
+				string resolved = GenshinProcesor.FindClosestCharacterName(normalized);
+				keys.Add(!string.IsNullOrWhiteSpace(resolved) ? resolved : raw.Trim());
+			}
+			return keys;
+		}
+
+		private static bool IsTargetedCharacter(string goodName, HashSet<string> targetKeys)
+		{
+			if (string.IsNullOrWhiteSpace(goodName) || targetKeys == null || targetKeys.Count == 0)
+				return true;
+			if (targetKeys.Contains(goodName))
+				return true;
+			return targetKeys.Contains("Traveler") && goodName.StartsWith("Traveler", StringComparison.OrdinalIgnoreCase);
+		}
+
 		public static void ScanCharacters(ref List<Character> Characters)
 		{
 			int viewed = 0;
 			int minCharLevel = (int)Properties.Settings.Default.MinimumCharacterLevel;
+			HashSet<string> targetKeys = ResolveTargetCharacterKeys();
+			bool hasTargets = targetKeys.Count > 0;
+			HashSet<string> matchedTargets = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			string first = null;
 			HashSet<string> scanned = new HashSet<string>();
+
+			if (hasTargets)
+			{
+				Logger.Info("Targeted character scan active for: {0}", string.Join(", ", targetKeys));
+			}
 
 			UserInterface.ResetCharacterDisplay();
 
 			while (true)
 			{
-				var character = ScanCharacter(first, minCharLevel, out bool skipped, out bool belowMinLevel);
+				var character = ScanCharacter(first, minCharLevel, targetKeys, out bool skipped, out bool belowMinLevel, out bool notTargeted);
 				if (skipped)
 				{
 					Navigation.SelectNextCharacter();
@@ -51,6 +95,13 @@ namespace GenshinScanner
 					++viewed;
 					continue;
 				}
+				if (notTargeted)
+				{
+					Navigation.SelectNextCharacter();
+					UserInterface.ResetCharacterDisplay();
+					++viewed;
+					continue;
+				}
 				if (character.IsValid())
 				{
                     if (!scanned.Contains(character.NameGOOD))
@@ -58,6 +109,18 @@ namespace GenshinScanner
 						Characters.Add(character);
 						UserInterface.IncrementCharacterCount();
 						Logger.Info("Scanned {0} successfully", character.NameGOOD);
+						if (hasTargets)
+						{
+							string matchedKey = character.NameGOOD.StartsWith("Traveler", StringComparison.OrdinalIgnoreCase) && targetKeys.Contains("Traveler")
+								? "Traveler"
+								: character.NameGOOD;
+							matchedTargets.Add(matchedKey);
+							if (matchedTargets.Count >= targetKeys.Count)
+							{
+								Logger.Info("All {0} targeted character(s) scanned; stopping early.", matchedTargets.Count);
+								break;
+							}
+						}
 					}
 					else
                     {
@@ -107,10 +170,11 @@ namespace GenshinScanner
             }
 		}
 
-		private static Character ScanCharacter(string firstCharacter, int minCharacterLevel, out bool skipped, out bool belowMinLevel)
+		private static Character ScanCharacter(string firstCharacter, int minCharacterLevel, HashSet<string> targetKeys, out bool skipped, out bool belowMinLevel, out bool notTargeted)
 		{
 			skipped = false;
 			belowMinLevel = false;
+			notTargeted = false;
 			var character = new Character();
 			Navigation.SelectCharacterAttributes();
 			string name = null;
@@ -137,6 +201,9 @@ namespace GenshinScanner
 			// Check if character was first scanned
 			if (character.NameGOOD != firstCharacter)
 			{
+				bool hasTargets = targetKeys != null && targetKeys.Count > 0;
+				bool isTarget = !hasTargets || IsTargetedCharacter(character.NameGOOD, targetKeys);
+
 				bool ascended = false;
 				// Scan Level and ascension
 				int level = ScanLevel(ref ascended);
@@ -155,6 +222,12 @@ namespace GenshinScanner
 				if (character.Level < minCharacterLevel)
 				{
 					belowMinLevel = true;
+					return character;
+				}
+
+				if (!isTarget)
+				{
+					notTargeted = true;
 					return character;
 				}
 

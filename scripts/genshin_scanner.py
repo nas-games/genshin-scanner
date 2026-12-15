@@ -619,9 +619,15 @@ def cmd_scan(args: argparse.Namespace) -> int:
         return 2
 
     cli_args = ["--scan"]
+    characters = True if (args.only_characters and args.characters is None) else (
+        True if (args.sync_db and args.characters is None) else args.characters
+    )
     weapons = True if (args.sync_db and args.weapons is None) else args.weapons
     artifacts = True if (args.sync_db and args.artifacts is None) else args.artifacts
-    characters = True if (args.sync_db and args.characters is None) else args.characters
+    partial_scan = bool(args.only_characters) or (
+        args.sync_db and (weapons is False or artifacts is False or characters is False)
+    )
+    merge_output = partial_scan if args.merge is None else args.merge
 
     toggle_map = [
         (weapons, "--weapons", "--no-weapons"),
@@ -648,6 +654,12 @@ def cmd_scan(args: argparse.Namespace) -> int:
         cli_args.extend(["--min-artifact-level", str(args.min_artifact_level)])
     if args.min_character_level is not None:
         cli_args.extend(["--min-character-level", str(args.min_character_level)])
+    if args.only_characters:
+        cli_args.extend(["--only-characters", args.only_characters])
+    if merge_output:
+        cli_args.append("--merge")
+    elif args.merge is False:
+        cli_args.append("--no-merge")
     if args.delay is not None:
         cli_args.extend(["--delay", str(args.delay)])
     if args.traveler_name is not None:
@@ -668,7 +680,7 @@ def cmd_scan(args: argparse.Namespace) -> int:
         cli_args.extend(["--out", str(Path(args.out_dir).resolve())])
     if args.out_file:
         cli_args.extend(["--out-file", str(Path(args.out_file).resolve())])
-    elif args.sync_db:
+    elif args.sync_db or merge_output:
         cli_args.extend(["--out-file", str(GOOD_EXPORT_PATH)])
     if args.log_screenshots:
         cli_args.append("--log-screenshots")
@@ -750,6 +762,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_scan.add_argument("--min-artifact-rarity", type=int)
     p_scan.add_argument("--min-artifact-level", type=int)
     p_scan.add_argument("--min-character-level", type=int)
+    p_scan.add_argument("--only-characters", help="Comma-separated character names to scan selectively (e.g. Varesa,Mavuika)")
+    p_scan.add_argument("--merge", action=argparse.BooleanOptionalAction, default=None, help="Merge scanned sections/characters into existing GOOD export JSON")
     p_scan.add_argument("--delay", type=int, choices=[0, 1, 2])
     p_scan.add_argument("--traveler-name")
     p_scan.add_argument("--wanderer-name")

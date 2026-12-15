@@ -62,7 +62,7 @@ namespace GenshinScanner
 
 
 
-            HashSet<string> characterKeys = Properties.Settings.Default.ScanCharacters && Characters != null
+            HashSet<string> characterKeys = Properties.Settings.Default.ScanCharacters && !CharacterScraper.HasTargetFilter && Characters != null
                 ? new HashSet<string>(Characters.Select(c => c.NameGOOD))
                 : null;
 
