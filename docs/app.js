@@ -224,6 +224,18 @@ function getCvTierClass(cv) {
   return 'pill-muted';
 }
 
+function getMaxWeaponLevel(wpn) {
+  return (wpn?.rarity || 4) <= 2 ? 70 : 90;
+}
+
+function getMaxArtifactLevel(art) {
+  const r = art?.rarity || 5;
+  if (r >= 5) return 20;
+  if (r === 4) return 16;
+  if (r === 3) return 12;
+  return 4;
+}
+
 function deepClone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
@@ -775,7 +787,7 @@ function openCharModal(charKey) {
                 <strong>${escapeHtml(wpn.name)}</strong>
                 <div class="card-subtitle">
                   <span>${wpn.rarity}★ ${escapeHtml(wpn.weapon_type)}</span>
-                  <span>Lv.${wpn.level} · R${wpn.refinement}</span>
+                  <span class="${wpn.level < getMaxWeaponLevel(wpn) ? 'text-danger' : ''}">Lv.${wpn.level}</span><span>· R${wpn.refinement}</span>
                   ${wpn.substat_key ? `<span class="pill pill-accent">${escapeHtml(formatStatKey(wpn.substat_key))}</span>` : ''}
                 </div>
               </div>
@@ -796,7 +808,7 @@ function openCharModal(charKey) {
                   ${makeAvatar(a.icon_url, `${a.set_name} ${a.slot_key}`, a.rarity)}
                   <div class="card-title-block">
                     <div class="cv-header">
-                      <strong class="slot-title-line">${artifactSlotIcon(a.slot_key)}${escapeHtml(a.slot_key)} · +${a.level}</strong>
+                      <strong class="slot-title-line">${artifactSlotIcon(a.slot_key)}${escapeHtml(a.slot_key)} · <span class="${a.level < getMaxArtifactLevel(a) ? 'text-danger' : ''}">+${a.level}</span></strong>
                       <span class="pill ${getCvTierClass(a.substat_cv)}">CV ${a.substat_cv.toFixed(1)}</span>
                     </div>
                     <div class="notes-text">${escapeHtml(a.set_name)}</div>
@@ -1022,7 +1034,7 @@ function renderWeapons() {
               <h3 class="card-title">${escapeHtml(w.name)}</h3>
               <div class="card-subtitle">
                 <span>${w.rarity}★ ${weaponTypeIcon(w.weapon_type)} ${escapeHtml(w.weapon_type)}</span>
-                <span>Lv.${w.level} · R${w.refinement}</span>
+                <span class="${w.level < getMaxWeaponLevel(w) ? 'text-danger' : ''}">Lv.${w.level}</span><span>· R${w.refinement}</span>
               </div>
             </div>
           </div>
@@ -1186,7 +1198,7 @@ function renderArtifacts() {
               <h3 class="card-title">${escapeHtml(a.set_name)}</h3>
               <div class="card-subtitle">
                 <span class="slot-title-line">${artifactSlotIcon(a.slot_key)}${escapeHtml(a.slot_key)}</span>
-                <span>+${a.level}</span>
+                <span class="${a.level < getMaxArtifactLevel(a) ? 'text-danger' : ''}">+${a.level}</span>
                 <span>${a.rarity}★</span>
               </div>
             </div>
@@ -2221,7 +2233,9 @@ function renderTeamsList() {
 
                     <div class="notes-text">
                       <strong>Weapon:</strong> ${
-                        wpn ? `${escapeHtml(wpn.name)} (R${wpn.refinement} Lv.${wpn.level})` : 'None'
+                        wpn
+                          ? `${escapeHtml(wpn.name)} (R${wpn.refinement} <span class="${wpn.level < getMaxWeaponLevel(wpn) ? 'text-danger' : ''}">Lv.${wpn.level}</span>)`
+                          : 'None'
                       }
                     </div>
                     <div class="notes-text">

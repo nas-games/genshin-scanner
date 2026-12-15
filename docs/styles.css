@@ -902,6 +902,11 @@ a.tab-btn {
   color: var(--danger);
 }
 
+.text-danger {
+  color: var(--danger);
+  font-weight: 600;
+}
+
 .pill-success {
   background: var(--success-soft);
   border-color: rgba(45, 212, 191, 0.45);

@@ -109,6 +109,18 @@ function getCvTierClass(cv) {
   return 'pill-muted';
 }
 
+function getMaxWeaponLevel(wpn) {
+  return (wpn?.rarity || 4) <= 2 ? 70 : 90;
+}
+
+function getMaxArtifactLevel(art) {
+  const r = art?.rarity || 5;
+  if (r >= 5) return 20;
+  if (r === 4) return 16;
+  if (r === 3) return 12;
+  return 4;
+}
+
 function applyTheme(theme) {
   const next = theme === 'light' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
@@ -218,9 +230,13 @@ function computeTeamStats(team, ctx) {
     }
     const wpn = slot.assigned_weapon_id ? ctx.weaponsById.get(slot.assigned_weapon_id) : null;
     if (wpn && wpn.equipped_char_key !== slot.char_key) {
+      const maxWpnLv = getMaxWeaponLevel(wpn);
+      const wpnLvHtml = wpn.level < maxWpnLv
+        ? `<span class="text-danger">Lv.${wpn.level} → Assumed Lv.${maxWpnLv}</span>`
+        : `Lv.${wpn.level}`;
       swaps.push({
         kind: 'Weapon',
-        itemName: `${wpn.name} (R${wpn.refinement} Lv.${wpn.level})`,
+        itemHtml: `${escapeHtml(wpn.name)} (R${wpn.refinement} ${wpnLvHtml})`,
         fromChar: wpn.equipped_char_key ? (ctx.charsByKey.get(wpn.equipped_char_key)?.name || wpn.equipped_char_key) : 'Bag (Unequipped)',
         toChar: charName,
       });
@@ -231,9 +247,13 @@ function computeTeamStats(team, ctx) {
       subCv += Number(art.substat_cv || 0);
       totalCv += Number(art.total_cv || 0);
       if (art.equipped_char_key !== slot.char_key) {
+        const maxArtLv = getMaxArtifactLevel(art);
+        const artLvHtml = art.level < maxArtLv
+          ? `<span class="text-danger">+${art.level} → +${maxArtLv}</span>`
+          : `+${art.level}`;
         swaps.push({
           kind: `Artifact (${art.slot_key})`,
-          itemName: `${art.set_name} · ${formatStatKey(art.main_stat_key)} (+${art.level}, ${art.substat_cv.toFixed(1)} CV)`,
+          itemHtml: `${escapeHtml(art.set_name)} · ${escapeHtml(formatStatKey(art.main_stat_key))} (${artLvHtml}, ${art.substat_cv.toFixed(1)} CV)`,
           fromChar: art.equipped_char_key ? (ctx.charsByKey.get(art.equipped_char_key)?.name || art.equipped_char_key) : 'Bag (Unequipped)',
           toChar: charName,
         });
@@ -307,7 +327,11 @@ function renderSlotCard(slot, ctx) {
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <strong>${escapeHtml(wpn.name)}</strong>
                   <span class="pill pill-gold">${wpn.rarity}★ R${wpn.refinement}</span>
-                  <span class="pill ${wpn.level < 90 ? 'pill-accent' : 'pill-muted'}">${wpn.level < 90 ? `Lv.${wpn.level} → Assumed Lv.90` : `Lv.${wpn.level}`}</span>
+                  ${(() => {
+                    const maxWpnLv = getMaxWeaponLevel(wpn);
+                    const isLow = wpn.level < maxWpnLv;
+                    return `<span class="pill ${isLow ? 'pill-danger' : 'pill-muted'}">${isLow ? `Lv.${wpn.level} → Assumed Lv.${maxWpnLv}` : `Lv.${wpn.level}`}</span>`;
+                  })()}
                 </div>
                 <div class="notes-text">
                   ${weaponTypeIcon(wpn.weapon_type)} ${escapeHtml(wpn.weapon_type)} · Substat: ${escapeHtml(formatStatKey(wpn.substat_key || '—'))}
@@ -331,7 +355,13 @@ function renderSlotCard(slot, ctx) {
                   ${a.icon_url ? `<img class="rarity-bg-${a.rarity}" src="${escapeHtml(a.icon_url)}" alt="${escapeHtml(a.set_name)}" loading="lazy" />` : ''}
                   <div style="min-width:0;flex:1;">
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-                      <strong style="font-size:0.81rem;">${artifactSlotIcon(a.slot_key)} ${escapeHtml(a.set_name)} ${a.level < 20 ? `(+${a.level} → +20)` : `(+${a.level})`}</strong>
+                      ${(() => {
+                        const maxArtLv = getMaxArtifactLevel(a);
+                        const lvHtml = a.level < maxArtLv
+                          ? `<span class="text-danger">(+${a.level} → +${maxArtLv})</span>`
+                          : `(+${a.level})`;
+                        return `<strong style="font-size:0.81rem;">${artifactSlotIcon(a.slot_key)} ${escapeHtml(a.set_name)} ${lvHtml}</strong>`;
+                      })()}
                       <span class="pill ${getCvTierClass(a.substat_cv)}">CV ${a.substat_cv.toFixed(1)}</span>
                     </div>
                     <div class="notes-text">
@@ -467,7 +497,7 @@ function renderSingleTeamPage(mainEl, ctx) {
                       (s) => `
                         <tr>
                           <td><span class="pill pill-muted">${escapeHtml(s.kind)}</span></td>
-                          <td><strong>${escapeHtml(s.itemName)}</strong></td>
+                          <td><strong>${s.itemHtml}</strong></td>
                           <td>${escapeHtml(s.fromChar)}</td>
                           <td><span class="pill pill-gold">${escapeHtml(s.toChar)}</span></td>
                         </tr>
