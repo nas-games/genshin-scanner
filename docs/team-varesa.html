@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Varesa C2 most powerful team built from your Teyvat Archive roster: Varesa C2, Mavuika C1, Iansan C6, and Xilonen." />
+  <title>Varesa Peak Team — Teyvat Archive</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="./assets/brand/logo.svg" alt="Teyvat Archive logo" width="44" height="44" />
+        <div>
+          <div class="brand-title-row">
+            <h1>Teyvat Archive</h1>
+            <span class="brand-badge">Varesa C2 Peak</span>
+          </div>
+          <p id="manifest-summary" class="manifest-meta">Loading compiled inventory…</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <nav class="tab-nav" aria-label="Team Showcase Navigation">
+          <a class="tab-btn" href="./index.html"><span>Archive</span></a>
+          <a class="tab-btn" href="./stellar-swirl.html"><span>Stellar Swirl</span></a>
+          <a class="tab-btn is-active" href="./team-varesa.html"><span>Varesa</span></a>
+          <a class="tab-btn" href="./team-vaporize.html"><span>Vaporize</span></a>
+          <a class="tab-btn" href="./team-overload.html"><span>Overload</span></a>
+          <a class="tab-btn" href="./team-lunar-bloom.html"><span>Lunar-Bloom</span></a>
+          <a class="tab-btn" href="./team-stellar-conduct.html"><span>Stellar-Conduct</span></a>
+          <a class="tab-btn" href="./recommended-teams.html"><span>All Best Teams</span></a>
+        </nav>
+
+        <button id="btn-theme-toggle" class="btn-icon" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+          <span id="theme-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="team-showcase-main" class="app-main" data-page-mode="single" data-team-id="team_varesa_peak">
+    <div class="empty-state">Loading Varesa C2 peak team…</div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span>Teyvat Archive · Varesa C2 Unrestricted Peak Hypercarry</span>
+      <span class="footer-meta">Live Data from docs/data/*.json</span>
+    </div>
+  </footer>
+
+  <script id="team-page-meta" type="application/json">
+    {
+      "headline": "Varesa C2 Peak Hypercarry: Varesa C2 · Mavuika C1 · Iansan C6 · Xilonen",
+      "subtitle": "Unrestricted ceiling team for your C2 Vivid Notions Varesa—combining Xilonen's 36% Electro/Pyro RES shred and 4pc Scroll, C6 Iansan on 4pc Noblesse + Skyward Spine, and C1 Mavuika on 169.5 total CV 4pc Obsidian Codex.",
+      "synergies": [
+        {
+          "title": "Xilonen -36% RES Shred + 4pc Scroll (+40% DMG)",
+          "detail": "Replacing Xiangling/Fischl with Xilonen (R5 Favonius Sword) adds 36% Electro & Pyro RES shred and 40% Scroll DMG Bonus without restricting Varesa's high-mobility plunges to a Bennett circle."
+        },
+        {
+          "title": "Iansan C6 on 4pc Noblesse + Skyward Spine",
+          "detail": "Moving 4pc Scroll exclusively to Xilonen frees C6 Iansan to carry 4pc Noblesse Oblige (+20% ATK) and Skyward Spine (674 Base ATK, 164.6% ER) with an ATK% Goblet for maximum flat ATK + DMG% buffs."
+        },
+        {
+          "title": "169.5 Total CV C1 Mavuika + Triple Natlan Nightsoul",
+          "detail": "Mavuika C1 equips Mualani's Obsidian Codex Flower/Plume and Ororon's 21.0% CD Sands (107.3 sub CV / 169.5 total CV), triggering off-field Overloads, +40% decaying active DMG%, and rapid Triple-Natlan Nightsoul Bursts."
+        },
+        {
+          "title": "C2 Varesa + Vivid Notions + 38.0 CV Sands",
+          "detail": "Varesa C2 refunds 11.5 Energy per Plunge impact and triggers Apex Drive immediately, reaching ~81.7% CR / ~188.5% Plunge CD with Vivid Notions and 4pc Long Night's Oath."
+        }
+      ]
+    }
+  </script>
+  <script type="module" src="./team-page.js"></script>
+</body>
+</html>

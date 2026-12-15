@@ -70,6 +70,7 @@ const ER_2PC_SETS = new Set([
 const TEAM_PAGE_LINKS = {
   team_stellar_swirl_peak: './stellar-swirl.html',
   team_stellar_swirl_shield: './stellar-swirl.html#shield-variant',
+  team_varesa_peak: './team-varesa.html',
   team_abyss_12_1: './team-vaporize.html',
   team_abyss_12_2: './team-overload.html',
   team_peak_lunar_bloom: './team-lunar-bloom.html',
@@ -505,6 +506,7 @@ function renderSingleTeamPage(mainEl, ctx) {
 function renderRecommendedHub(mainEl, ctx) {
   const order = [
     'team_stellar_swirl_peak',
+    'team_varesa_peak',
     'team_abyss_12_1',
     'team_abyss_12_2',
     'team_peak_lunar_bloom',

@@ -553,5 +553,97 @@
     ],
     "notes": "Triple-Cryo Stellar Swirl shield variant trading Jean's 40% Cryo VV shred for Diona's interruption resistance, Cryo particle funneling, +200 EM, and +20% Noblesse ATK.",
     "warnings": []
+  },
+  {
+    "id": "team_varesa_peak",
+    "name": "Varesa C2 Peak Hypercarry: Varesa + Mavuika C1 + Iansan C6 + Xilonen",
+    "mode": "boss",
+    "abyss_pair_id": null,
+    "archetype": "Overload",
+    "resonances": [
+      "High Voltage (Electro)"
+    ],
+    "slots": [
+      {
+        "slot_index": 1,
+        "char_key": "Varesa",
+        "role": "on_field_dps",
+        "target_er": 115,
+        "assigned_weapon_id": "wpn_4097f4d8",
+        "artifact_set_goal": [
+          "LongNightsOath"
+        ],
+        "assigned_artifact_ids": [
+          "art_b1cdcb9b",
+          "art_12dbe336",
+          "art_5de74395",
+          "art_f6295607",
+          "art_0607b842"
+        ],
+        "slot_notes": "C2 + R1 Vivid Notions + 4pc Long Night's Oath + 38.0 CV ATK% Gladiator Sands (~81.7% CR / ~188.5% Plunge CD with passive)."
+      },
+      {
+        "slot_index": 2,
+        "char_key": "Mavuika",
+        "role": "off_field_dps",
+        "target_er": 100,
+        "assigned_weapon_id": "wpn_71def052",
+        "artifact_set_goal": [
+          "ObsidianCodex"
+        ],
+        "assigned_artifact_ids": [
+          "art_95dd0e37",
+          "art_21174f3f",
+          "art_6139d3a2",
+          "art_a6b1d86a",
+          "art_4e986163"
+        ],
+        "slot_notes": "C1 + R1 A Thousand Blazing Suns + 4pc Obsidian Codex (107.3 sub CV / 169.5 total CV using Mualani's Flower/Plume & Ororon's 21.0% CD Sands); grants up to +40% decaying active DMG%."
+      },
+      {
+        "slot_index": 3,
+        "char_key": "Iansan",
+        "role": "buffer",
+        "target_er": 160,
+        "assigned_weapon_id": "wpn_0ec3846e",
+        "artifact_set_goal": [
+          "NoblesseOblige"
+        ],
+        "assigned_artifact_ids": [
+          "art_fe6eee3b",
+          "art_a844e73e",
+          "art_781e87f0",
+          "art_ffc18351",
+          "art_77ce86d1"
+        ],
+        "slot_notes": "C6 ATK/DMG% buffer + re-equipped Skyward Spine (674 Base ATK, 164.6% ER) + 4pc Noblesse Oblige (+20% ATK, avoiding Scroll clash with Xilonen) + Maiden ATK% Goblet (15.5% ER)."
+      },
+      {
+        "slot_index": 4,
+        "char_key": "Xilonen",
+        "role": "buffer",
+        "target_er": 160,
+        "assigned_weapon_id": "wpn_0786a342",
+        "artifact_set_goal": [
+          "ScrollOfTheHeroOfCinderCity"
+        ],
+        "assigned_artifact_ids": [
+          "art_5408ee09",
+          "art_cecf2f9e",
+          "art_1fa1a676",
+          "art_bdda9cf1",
+          "art_39bb7559"
+        ],
+        "slot_notes": "Re-equipped R5 Favonius Sword (from Bennett) + 4pc Scroll (+40% Electro/Pyro DMG) + 36% Electro/Pyro RES shred + burst healing (178.1% ER)."
+      }
+    ],
+    "rotation": [
+      "Varesa N1 or Iansan E -> N1 -> Q (apply Electro, Noblesse +20% ATK & C6 ATK buff)",
+      "Xilonen E -> N2 (Q) (trigger 4pc Scroll +40% Electro/Pyro DMG, -36% RES shred & Favonius R5)",
+      "Mavuika tE -> Q (off-field Pyro Ring, C1 burst nuke & +40% decaying active DMG%)",
+      "Varesa E -> Plunge -> E -> Plunge -> Q -> repeat Apex Drive Plunge combos"
+    ],
+    "notes": "Unrestricted peak Varesa C2 team: triple Natlan Nightsoul Bursts, zero Scroll clash, -36% RES shred, +40% Scroll DMG, +20% Noblesse ATK, and C6 Iansan + C1 Mavuika amplification.",
+    "warnings": []
   }
 ]
