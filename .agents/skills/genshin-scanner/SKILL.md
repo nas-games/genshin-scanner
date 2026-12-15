@@ -49,7 +49,7 @@ python scripts/genshin_scanner.py scan --sync-db
 python scripts/genshin_scanner.py scan `
   --weapons --artifacts --characters --no-materials --no-dev-items `
   --equip-weapons --equip-artifacts `
-  --min-weapon-rarity 3 --min-weapon-level 1 `
+  --min-weapon-rarity 4 --min-weapon-level 1 `
   --min-artifact-rarity 4 --min-artifact-level 0 `
   --traveler-name mororon --delay 0 `
   --out-file data/raw/good-export.json

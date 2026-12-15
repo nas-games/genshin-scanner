@@ -464,7 +464,7 @@ namespace GenshinScanner
 						break;
 					}
 				}
-				if (character.Weapon is null)
+				if (character.Weapon is null && Properties.Settings.Default.MinimumWeaponRarity <= 1)
 				{
 					Inventory.Add(new Weapon(character.WeaponType, character.NameGOOD));
 					Logger.Info("Default weapon assigned to {character}", character.NameGOOD);

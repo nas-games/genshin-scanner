@@ -1430,7 +1430,7 @@
       "burst": 1
     },
     "build_status": "unbuilt",
-    "equipped_weapon_id": "wpn_4e51e5c0",
+    "equipped_weapon_id": null,
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -1682,7 +1682,7 @@
       "burst": 1
     },
     "build_status": "unbuilt",
-    "equipped_weapon_id": "wpn_d757fb4a",
+    "equipped_weapon_id": null,
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -1738,7 +1738,7 @@
       "burst": 1
     },
     "build_status": "unbuilt",
-    "equipped_weapon_id": "wpn_f9476496",
+    "equipped_weapon_id": null,
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -1766,7 +1766,7 @@
       "burst": 1
     },
     "build_status": "unbuilt",
-    "equipped_weapon_id": "wpn_340668c6",
+    "equipped_weapon_id": null,
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -1794,7 +1794,7 @@
       "burst": 1
     },
     "build_status": "unbuilt",
-    "equipped_weapon_id": "wpn_bbe86091",
+    "equipped_weapon_id": null,
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -1822,7 +1822,7 @@
       "burst": 1
     },
     "build_status": "unbuilt",
-    "equipped_weapon_id": "wpn_c11feef7",
+    "equipped_weapon_id": null,
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -1878,7 +1878,7 @@
       "burst": 1
     },
     "build_status": "unbuilt",
-    "equipped_weapon_id": "wpn_a863f233",
+    "equipped_weapon_id": null,
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -2074,7 +2074,7 @@
       "burst": 1
     },
     "build_status": "unbuilt",
-    "equipped_weapon_id": "wpn_34112594",
+    "equipped_weapon_id": null,
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -2130,7 +2130,7 @@
       "burst": 1
     },
     "build_status": "unbuilt",
-    "equipped_weapon_id": "wpn_5bf8a38d",
+    "equipped_weapon_id": null,
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
