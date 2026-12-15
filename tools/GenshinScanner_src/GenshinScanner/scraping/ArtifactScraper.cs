@@ -30,10 +30,12 @@ namespace GenshinScanner
 			int totalRows = (int)Math.Ceiling(artifactCount / (decimal)cols);
 			int cardsQueued = 0;
 			int rowsQueued = 0;
-			int row0RefY = rectangles.Count > 0 ? rectangles[0].Y : 0;
+			int bottomRefY = (rows > 0 && cols > 0 && rectangles.Count >= rows * cols)
+				? rectangles[(rows - 1) * cols].Y
+				: 1153;
 			double rowPitchPx = (rows > 1 && rectangles.Count >= rows * cols)
 				? (rectangles[(rows - 1) * cols].Y - rectangles[0].Y) / (double)(rows - 1)
-				: 290.0;
+				: 233.0;
 			UserInterface.SetArtifact_Max(artifactCount);
 
 			StopScanning = false;
@@ -126,7 +128,7 @@ namespace GenshinScanner
 				// only scroll a few rows
 				if (totalRows - rowsQueued <= rows)
 				{
-					int scrollCount = (int)Math.Round(9.88 * (totalRows - rowsQueued));
+					int scrollCount = (int)Math.Round(9.80 * (totalRows - rowsQueued));
 					for (int i = 0; i < scrollCount; i++)
 					{
 						Navigation.sim.Mouse.VerticalScroll(-1);
@@ -153,12 +155,14 @@ namespace GenshinScanner
 						prevLastRowCol1 = Navigation.CaptureRegion(r1.Center().X - prevW / 2, r1.Center().Y - prevH / 2, prevW, prevH);
 					}
 
-					// Closed-loop 5-row pitch (~9.88 notches/row = 49/50 notches for ~233px rows at 23.625px/notch)
-					double pxPerNotch = rowPitchPx / 9.88;
-					int curRow0Y = rectangles.Count > 0 ? rectangles[0].Y : row0RefY;
-					int driftNotches = pxPerNotch > 1 ? Math.Max(-1, Math.Min(1, (int)Math.Round((curRow0Y - row0RefY) / pxPerNotch))) : 0;
-					int scrollCount = (int)Math.Round(rowsQueued * 9.88) - (int)Math.Round((rowsQueued - rows) * 9.88) + driftNotches;
-					Logger.Debug("Artifact page {0} scrolling {1} notches (curY={2}, refY={3}, drift={4})", page, scrollCount, curRow0Y, row0RefY, driftNotches);
+					// Closed-loop 5-row pitch (~9.80 notches/row = 49 notches/page), tracking unclipped bottom row
+					double pxPerNotch = rowPitchPx / 9.80;
+					int curBottomY = (rows > 0 && cols > 0 && rectangles.Count >= rows * cols)
+						? rectangles[(rows - 1) * cols].Y
+						: bottomRefY;
+					int driftNotches = pxPerNotch > 1 ? Math.Max(-1, Math.Min(1, (int)Math.Round((curBottomY - bottomRefY) / pxPerNotch))) : 0;
+					int scrollCount = (int)Math.Round(rowsQueued * 9.80) - (int)Math.Round((rowsQueued - rows) * 9.80) + driftNotches;
+					Logger.Debug("Artifact page {0} scrolling {1} notches (curBottomY={2}, refBottomY={3}, drift={4})", page, scrollCount, curBottomY, bottomRefY, driftNotches);
 					for (int i = 0; i < scrollCount; i++)
 					{
 						Navigation.sim.Mouse.VerticalScroll(-1);

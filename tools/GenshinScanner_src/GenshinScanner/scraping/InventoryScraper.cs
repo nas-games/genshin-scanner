@@ -391,7 +391,7 @@ namespace GenshinScanner
                     switch (inventoryPage)
                     {
                         case InventoryPage.Artifacts:
-                            g.FillRectangle(brush, 0, 0, processedScreenshot.Width, (int)(processedScreenshot.Height * 0.130));
+                            g.FillRectangle(brush, 0, 0, processedScreenshot.Width, (int)(processedScreenshot.Height * 0.125));
                             break;
                         default:
                             g.FillRectangle(brush, 0, 0, processedScreenshot.Width, (int)(processedScreenshot.Height * 0.075));
@@ -449,8 +449,11 @@ namespace GenshinScanner
                     if (Properties.Settings.Default.LogScreenshots)
                     {
                         SaveInventoryBitmap(screenshot, $"{inventoryPage}Inventory.png");
-                        using (Graphics g = Graphics.FromImage(screenshot))
-                            rectangles.ForEach(r => g.DrawRectangle(new Pen(Color.Green, 2), r));
+                        if (rectangles != null)
+                        {
+                            using (Graphics g = Graphics.FromImage(screenshot))
+                                rectangles.ForEach(r => g.DrawRectangle(new Pen(Color.Green, 2), r));
+                        }
 
                         SaveInventoryBitmap(screenshot, $"{inventoryPage}Inventory{pageNum}_{cols}x{rows} - weight {weight}.png");
                     }
