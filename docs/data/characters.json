@@ -35,14 +35,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "off_field_dps",
+      "roles": [
+        "off_field_dps",
+        "buffer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "EM"
       ],
       "burst_cost": 60,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Stellar Swirl",
+        "Stellar-Conduct"
+      ],
+      "default_er_target": 120.0,
+      "notes": "BiS off-field Cryo Stellar Glimmer enabler/buffer with 4pc Heart of the Furnace and R4 Emberwell."
     }
   },
   {
@@ -64,14 +73,24 @@
     "equipped_weapon_id": "wpn_a3cf227e",
     "talent_upgrade": null,
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
-      "scaling_stats": [
-        "ATK"
+      "primary_role": "buffer",
+      "roles": [
+        "buffer",
+        "off_field_dps"
       ],
-      "burst_cost": null,
-      "off_field_app": false,
-      "archetypes": []
+      "scaling_stats": [
+        "ATK",
+        "ER"
+      ],
+      "burst_cost": 60,
+      "off_field_app": true,
+      "archetypes": [
+        "Stellar Swirl",
+        "Stellar-Conduct",
+        "Freeze"
+      ],
+      "default_er_target": 135.0,
+      "notes": "C6 Cryo Traveler with R5 Exaiphanes Blade (+40% Stellar DMG team buff) and 4pc Tenacity."
     }
   },
   {
@@ -166,14 +185,22 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "on_field_dps",
+      "roles": [
+        "on_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "EM"
       ],
       "burst_cost": 60,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Stellar Swirl",
+        "Swirl"
+      ],
+      "default_er_target": 115.0,
+      "notes": "Anemo Sword Stellar Swirl hypercarry with 4pc Scarlet Proof and R5 Silver Light."
     }
   },
   {
@@ -266,14 +293,20 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "on_field_dps",
+      "roles": [
+        "on_field_dps"
+      ],
       "scaling_stats": [
         "ATK"
       ],
       "burst_cost": 40,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Mono Geo"
+      ],
+      "default_er_target": 110.0,
+      "notes": "C5 Geo Catalyst burst carry."
     }
   },
   {
@@ -483,14 +516,24 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "healer",
+      "roles": [
+        "healer",
+        "buffer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "ER"
       ],
       "burst_cost": 80,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Stellar Swirl",
+        "Freeze",
+        "Taser"
+      ],
+      "default_er_target": 160.0,
+      "notes": "C1 teamwide burst healer and 4pc Viridescent Venerer Cryo RES shredder."
     }
   },
   {
@@ -585,14 +628,22 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "on_field_dps",
+      "roles": [
+        "on_field_dps",
+        "off_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "EM"
       ],
       "burst_cost": 60,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Stellar-Conduct"
+      ],
+      "default_er_target": 115.0,
+      "notes": "Electro Catalyst Stellar-Conduct DPS with Winter's Heavy Heart and 4pc Disenchantment in Deep Shadow."
     }
   },
   {
@@ -964,14 +1015,25 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "buffer",
+      "roles": [
+        "buffer",
+        "shielder",
+        "off_field_dps"
+      ],
       "scaling_stats": [
         "ATK"
       ],
       "burst_cost": 60,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Vaporize",
+        "Melt",
+        "Overload",
+        "Hexerei"
+      ],
+      "default_er_target": 140.0,
+      "notes": "Pyro Catalyst Hexerei ATK buffer and shielder with 4pc Celestial Gift."
     }
   },
   {
@@ -1233,14 +1295,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "buffer",
+      "roles": [
+        "buffer",
+        "off_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "ER"
       ],
       "burst_cost": 70,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Swirl",
+        "Hexerei"
+      ],
+      "default_er_target": 160.0,
+      "notes": "C5 Anemo Catalyst Swirl DMG% buffer and Hexerei partner."
     }
   },
   {
@@ -1279,14 +1350,24 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "healer",
+      "roles": [
+        "healer",
+        "buffer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "ER"
       ],
       "burst_cost": 70,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Lunar-Bloom",
+        "Lunar-Charged",
+        "Swirl"
+      ],
+      "default_er_target": 160.0,
+      "notes": "C1 Nod-Krai Anemo Bow healer with elemental absorption and 4pc Viridescent Venerer."
     }
   },
   {
@@ -1718,14 +1799,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "buffer",
+      "roles": [
+        "buffer",
+        "off_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "DEF",
+        "ER"
       ],
       "burst_cost": 70,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Lunar-Crystallize",
+        "Mono Geo"
+      ],
+      "default_er_target": 150.0,
+      "notes": "C3 Geo Polearm off-field Turbo Twirly Scroll holder."
     }
   },
   {
@@ -1821,14 +1911,22 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "healer",
+      "roles": [
+        "healer",
+        "buffer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "ER"
       ],
       "burst_cost": 70,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Stellar-Conduct"
+      ],
+      "default_er_target": 160.0,
+      "notes": "C3 Electro Polearm Stellar-Conduct healer and buffer with Song of the Vigil."
     }
   }
 ]

@@ -1,7 +1,95 @@
 [
   {
+    "id": "team_stellar_swirl_peak",
+    "name": "Stellar Swirl Hypercarry: Vesna + Odette Double Resonance",
+    "mode": "boss",
+    "abyss_pair_id": null,
+    "archetype": "Stellar Swirl",
+    "slots": [
+      {
+        "slot_index": 1,
+        "char_key": "Vesna",
+        "role": "on_field_dps",
+        "target_er": 115,
+        "assigned_weapon_id": "wpn_578ddc22",
+        "artifact_set_goal": [
+          "ScarletProof"
+        ],
+        "assigned_artifact_ids": [
+          "art_d316d084",
+          "art_d5bbc10f",
+          "art_a08834e0",
+          "art_2e7e0ef8",
+          "art_9df43e75"
+        ],
+        "slot_notes": "R5 Silver Light (+41.3% ATK, +208 EM) + 4pc Scarlet Proof (+16% CR, +40% Stellar Swirl DMG) + 75.4 CV off-piece CD circlet; reaches ~88.2% effective CR with Cryo Resonance."
+      },
+      {
+        "slot_index": 2,
+        "char_key": "Odette",
+        "role": "off_field_dps",
+        "target_er": 120,
+        "assigned_weapon_id": "wpn_4a84110a",
+        "artifact_set_goal": [
+          "HeartOfTheFurnace"
+        ],
+        "assigned_artifact_ids": [
+          "art_864686bb",
+          "art_39ca2bff",
+          "art_88532a47",
+          "art_ccc17c64",
+          "art_f58f5034"
+        ],
+        "slot_notes": "R4 Emberwell + 4pc Heart of the Furnace (+50% team Stellar DMG) + re-equipped 82.4 CV CR circlet (art_f58f5034) from Xiangling; boosts base & reaction Stellar Swirl multipliers."
+      },
+      {
+        "slot_index": 3,
+        "char_key": "TravelerCryo",
+        "role": "buffer",
+        "target_er": 135,
+        "assigned_weapon_id": "wpn_a3cf227e",
+        "artifact_set_goal": [
+          "TenacityOfTheMillelith"
+        ],
+        "assigned_artifact_ids": [
+          "art_843c1848",
+          "art_99ed1463",
+          "art_82de486a",
+          "art_b200dc89",
+          "art_dab8be4e"
+        ],
+        "slot_notes": "C6 (+40% Stellar reaction DMG) + R5 Exaiphanes Blade + 4pc Tenacity of the Millelith (+20% team ATK via Frostpierce Star off-field hits)."
+      },
+      {
+        "slot_index": 4,
+        "char_key": "Jean",
+        "role": "healer",
+        "target_er": 160,
+        "assigned_weapon_id": "wpn_0786a342",
+        "artifact_set_goal": [
+          "ViridescentVenerer"
+        ],
+        "assigned_artifact_ids": [
+          "art_e7c398b6",
+          "art_3505554a",
+          "art_c3dad0ef",
+          "art_ccbf198d",
+          "art_a5b1d8b0"
+        ],
+        "slot_notes": "Re-equipped R5 Favonius Sword (from Bennett) + 4pc Viridescent Venerer (-40% Cryo RES shred for Stellar Vortex & Cryo sub-DPS, +20% Stellar Swirl DMG) + 77.0 CV CR circlet for reliable Favonius procs & instant burst heal."
+      }
+    ],
+    "rotation": [
+      "Odette E -> Q (deploy Solo Dance Double & Heart of the Furnace)",
+      "Traveler (Cryo) E -> Q (summon Frostpierce Star, Tenacity +20% ATK & C6 +40% Stellar DMG)",
+      "Jean E -> Q (trigger 4pc VV -40% Cryo RES shred, Favonius particles & burst heal)",
+      "Vesna E -> N3C combo -> Windborne Sword x3 -> Q -> weave NAs during Radiance: Stellar Swirl"
+    ],
+    "notes": "Peak Stellar Swirl team from owned roster with Double Resonance (Anemo + Cryo), zero overlapping 4pc sets, 345.3 total team sub-CV, and full weapon/artifact optimization."
+  },
+  {
     "id": "team_abyss_12_1",
-    "name": "Floor 12-1: Mualani Vaporize",
+    "name": "Floor 12-1: Mualani & Mavuika C1 Forward-Vaporize",
     "mode": "abyss",
     "abyss_pair_id": "abyss_floor_12",
     "archetype": "Vaporize",
@@ -11,18 +99,18 @@
         "char_key": "Mualani",
         "role": "on_field_dps",
         "target_er": 115,
-        "assigned_weapon_id": "wpn_e34deee9",
+        "assigned_weapon_id": "wpn_8ead7ad3",
         "artifact_set_goal": [
           "ObsidianCodex"
         ],
         "assigned_artifact_ids": [
-          "art_0e318540",
-          "art_dba9d15d",
           "art_95dd0e37",
           "art_21174f3f",
-          "art_5ba63f6a"
+          "art_5ba63f6a",
+          "art_0e318540",
+          "art_dba9d15d"
         ],
-        "slot_notes": "Forward-Vaporize Sharky bites on Pyro aura."
+        "slot_notes": "Re-equipped R4 Sacrificial Jade (+36.8% CR, HP%, EM) from Columbina + 4pc Obsidian Codex (+40% CR) for ~92% effective CR without Widsith RNG."
       },
       {
         "slot_index": 2,
@@ -31,16 +119,16 @@
         "target_er": 100,
         "assigned_weapon_id": "wpn_71def052",
         "artifact_set_goal": [
-          "ScrollOfTheHeroOfCinderCity"
+          "ObsidianCodex"
         ],
         "assigned_artifact_ids": [
+          "art_1bdc6a11",
+          "art_699a8c24",
+          "art_c2c2cd71",
           "art_a6b1d86a",
-          "art_4e986163",
-          "art_b06765e6",
-          "art_6026537a",
-          "art_4969336b"
+          "art_4e986163"
         ],
-        "slot_notes": "Off-field Pyro Ring application for Mualani vapes."
+        "slot_notes": "C1 with R1 A Thousand Blazing Suns + 4pc Obsidian Codex (eliminates Scroll duplicate with Xilonen) for massive burst nuke + off-field Pyro Ring."
       },
       {
         "slot_index": 3,
@@ -52,27 +140,31 @@
           "ScrollOfTheHeroOfCinderCity"
         ],
         "assigned_artifact_ids": [
-          "art_bdda9cf1",
-          "art_39bb7559",
           "art_5408ee09",
           "art_cecf2f9e",
-          "art_1fa1a676"
+          "art_1fa1a676",
+          "art_bdda9cf1",
+          "art_39bb7559"
         ],
-        "slot_notes": "Hydro/Pyro RES shred + Favonius particles (note duplicate Scroll 4pc with Mavuika)."
+        "slot_notes": "4pc Scroll (+40% Hydro/Pyro DMG) + 36% Hydro/Pyro RES shred + R4 Favonius Sword."
       },
       {
         "slot_index": 4,
         "char_key": "Bennett",
         "role": "buffer",
         "target_er": 200,
-        "assigned_weapon_id": "wpn_0786a342",
+        "assigned_weapon_id": "wpn_b3317aef",
         "artifact_set_goal": [
           "NoblesseOblige"
         ],
         "assigned_artifact_ids": [
-          "art_c95f98cc"
+          "art_fe6eee3b",
+          "art_a844e73e",
+          "art_781e87f0",
+          "art_c95f98cc",
+          "art_77ce86d1"
         ],
-        "slot_notes": "Pyro Resonance + Mavuika ATK buff."
+        "slot_notes": "Re-equipped Skyward Blade (608 Base ATK, 55.1% ER) + completed 4pc Noblesse Oblige (+20% ATK) + Pyro Resonance."
       }
     ],
     "rotation": [
@@ -81,11 +173,11 @@
       "Mavuika tE -> Q",
       "Mualani E -> 3x Sharky Bite -> Q"
     ],
-    "notes": "First-half Natlan Vaporize core."
+    "notes": "Upgraded Natlan Forward-Vaporize core: Sacrificial Jade R4 on Mualani, 4pc Obsidian on Mavuika (zero Scroll conflict), and Skyward Blade + 4pc Noblesse on Bennett."
   },
   {
     "id": "team_abyss_12_2",
-    "name": "Floor 12-2: Varesa Electro-Pyro Overload",
+    "name": "Floor 12-2: Varesa C2 Overload Plunge",
     "mode": "abyss",
     "abyss_pair_id": "abyss_floor_12",
     "archetype": "Overload",
@@ -94,37 +186,37 @@
         "slot_index": 1,
         "char_key": "Varesa",
         "role": "on_field_dps",
-        "target_er": 125,
+        "target_er": 115,
         "assigned_weapon_id": "wpn_4097f4d8",
         "artifact_set_goal": [
           "LongNightsOath"
         ],
         "assigned_artifact_ids": [
-          "art_5de74395",
-          "art_0607b842",
           "art_b1cdcb9b",
+          "art_12dbe336",
+          "art_5de74395",
           "art_f6295607",
-          "art_12dbe336"
+          "art_0607b842"
         ],
-        "slot_notes": "C2 Plunge combo carry."
+        "slot_notes": "C2 with R1 Vivid Notions + 4pc Long Night's Oath + 38.0 CV ATK% Gladiator Sands."
       },
       {
         "slot_index": 2,
         "char_key": "Iansan",
         "role": "buffer",
-        "target_er": 175,
+        "target_er": 160,
         "assigned_weapon_id": "wpn_dd0ebde4",
         "artifact_set_goal": [
           "ScrollOfTheHeroOfCinderCity"
         ],
         "assigned_artifact_ids": [
           "art_8b652f2f",
-          "art_3fc484c0",
           "art_fa1e272a",
           "art_ea9d79de",
+          "art_3fc484c0",
           "art_02a52fd8"
         ],
-        "slot_notes": "C6 ATK buffer + Scroll of the Hero of Cinder City."
+        "slot_notes": "C6 ATK buffer + 4pc Scroll of the Hero of Cinder City + R5 Tamayuratei no Ohanashi."
       },
       {
         "slot_index": 3,
@@ -136,31 +228,32 @@
           "GoldenTroupe"
         ],
         "assigned_artifact_ids": [
-          "art_6098203c",
           "art_d3e00b05",
-          "art_1697f337",
           "art_c5303d2f",
-          "art_e213829c"
+          "art_e213829c",
+          "art_1697f337",
+          "art_6098203c"
         ],
-        "slot_notes": "Oz off-field Electro + Favonius Warbow particles."
+        "slot_notes": "C6 Oz off-field Electro + R5 Favonius Warbow particles + Electro Resonance."
       },
       {
         "slot_index": 4,
         "char_key": "Xiangling",
         "role": "off_field_dps",
-        "target_er": 200,
-        "assigned_weapon_id": "wpn_f231b333",
+        "target_er": 195,
+        "assigned_weapon_id": "wpn_0ec3846e",
         "artifact_set_goal": [
-          "EmblemOfSeveredFate"
+          "GladiatorsFinale",
+          "WanderersTroupe"
         ],
         "assigned_artifact_ids": [
           "art_c425f1df",
           "art_3c0d3d88",
-          "art_29656974",
+          "art_a79a3806",
           "art_f8854294",
           "art_f58f5034"
         ],
-        "slot_notes": "Off-field Pyro application for Overload."
+        "slot_notes": "Re-equipped Skyward Spine (674 Base ATK, 36.8% ER, +8% CR) + ER% Sands for 204.8% ER Pyronado uptime + 82.4 CV CR circlet."
       }
     ],
     "rotation": [
@@ -169,6 +262,271 @@
       "Iansan E -> N1 -> Q",
       "Varesa E -> Plunge combo -> Q"
     ],
-    "notes": "Second-half Electro-Pyro core with zero overlap against Floor 12-1."
+    "notes": "Second-half Electro-Pyro Overload core with zero character, weapon, or artifact overlap against Floor 12-1."
+  },
+  {
+    "id": "team_peak_lunar_bloom",
+    "name": "Nod-Krai Ascendant Gleam: Columbina + Lauma Lunar-Bloom",
+    "mode": "stygian",
+    "abyss_pair_id": null,
+    "archetype": "Lunar-Bloom",
+    "slots": [
+      {
+        "slot_index": 1,
+        "char_key": "Columbina",
+        "role": "on_field_dps",
+        "target_er": 130,
+        "assigned_weapon_id": "wpn_8ead7ad3",
+        "artifact_set_goal": [
+          "AubadeOfMorningstarAndMoon"
+        ],
+        "assigned_artifact_ids": [
+          "art_9f731e1d",
+          "art_fa63c3a0",
+          "art_e1577774",
+          "art_6c294006",
+          "art_ded2ba41"
+        ],
+        "slot_notes": "R4 Sacrificial Jade + 4pc Aubade of Morningstar and Moon upgraded with Linnea's 36.5 CV Plume & 21.0 CV/16.2% ER Flower."
+      },
+      {
+        "slot_index": 2,
+        "char_key": "Lauma",
+        "role": "buffer",
+        "target_er": 145,
+        "assigned_weapon_id": "wpn_bb47c60d",
+        "artifact_set_goal": [
+          "SilkenMoonsSerenade"
+        ],
+        "assigned_artifact_ids": [
+          "art_c6fac874",
+          "art_d793a3b0",
+          "art_6d8478a5",
+          "art_c8974947",
+          "art_5ba1ceb0"
+        ],
+        "slot_notes": "R3 Blackmarrow Lantern + 4pc Silken Moon's Serenade with Aino's 18.1% ER Flower (158.1% ER) for continuous off-field Dendro & Lunar-Bloom amplification."
+      },
+      {
+        "slot_index": 3,
+        "char_key": "Aino",
+        "role": "off_field_dps",
+        "target_er": 150,
+        "assigned_weapon_id": "wpn_6b4079af",
+        "artifact_set_goal": [
+          "SilkenMoonsSerenade",
+          "WanderersTroupe"
+        ],
+        "assigned_artifact_ids": [
+          "art_7245f704",
+          "art_e1a6d45b",
+          "art_a79a3806",
+          "art_c5c5d915",
+          "art_f58f5034"
+        ],
+        "slot_notes": "C6 Lunar-Bloom DMG% buffer + R5 Flame-Forged Insight + 2pc Silken (+20% ER) / 2pc Wanderer (+80 EM) + ER% Sands (171.8% ER) & 82.4 CV CR Circlet."
+      },
+      {
+        "slot_index": 4,
+        "char_key": "Jahoda",
+        "role": "healer",
+        "target_er": 160,
+        "assigned_weapon_id": "wpn_f646c763",
+        "artifact_set_goal": [
+          "ViridescentVenerer"
+        ],
+        "assigned_artifact_ids": [
+          "art_e7c398b6",
+          "art_3505554a",
+          "art_c3dad0ef",
+          "art_ccbf198d",
+          "art_d26002e7"
+        ],
+        "slot_notes": "C1 Nod-Krai Ascendant Gleam healer + 4pc VV Hydro RES shred + re-equipped R5 Favonius Warbow (189.8% ER)."
+      }
+    ],
+    "rotation": [
+      "Lauma tE / hE -> Q (Verdant Dew & Silken Moon's Serenade)",
+      "Aino E -> Q (Ascendant Gleam + C6 Lunar-Bloom DMG%)",
+      "Jahoda E -> Q (absorb Hydro, VV shred, Favonius & team heal)",
+      "Columbina E -> Q -> Enhanced Charged Attacks on Verdant Dew"
+    ],
+    "notes": "Full Nod-Krai Ascendant Gleam Lunar-Bloom powerhouse with Hydro Resonance (+25% HP for Columbina) and zero non-stacking set conflicts."
+  },
+  {
+    "id": "team_peak_stellar_conduct",
+    "name": "Snezhnaya Stellar-Conduct: Mitya + Odette Double Resonance",
+    "mode": "boss",
+    "abyss_pair_id": null,
+    "archetype": "Stellar-Conduct",
+    "slots": [
+      {
+        "slot_index": 1,
+        "char_key": "Mitya",
+        "role": "on_field_dps",
+        "target_er": 115,
+        "assigned_weapon_id": "wpn_e585ed25",
+        "artifact_set_goal": [
+          "DisenchantmentInDeepShadow"
+        ],
+        "assigned_artifact_ids": [
+          "art_75237c89",
+          "art_036269e5",
+          "art_5ba4a136",
+          "art_b200dc89",
+          "art_b14fdc0c"
+        ],
+        "slot_notes": "Winter's Heavy Heart (4/4 Cryo+Electro stacks!) + 4pc Disenchantment in Deep Shadow (+16% CR, +40% Stellar-Conduct DMG) upgraded with Mizuki's EM Circlet & 19.4 CV/16.2% ER ATK% Goblet (127.8% ER)."
+      },
+      {
+        "slot_index": 2,
+        "char_key": "Odette",
+        "role": "off_field_dps",
+        "target_er": 120,
+        "assigned_weapon_id": "wpn_4a84110a",
+        "artifact_set_goal": [
+          "HeartOfTheFurnace"
+        ],
+        "assigned_artifact_ids": [
+          "art_864686bb",
+          "art_39ca2bff",
+          "art_88532a47",
+          "art_ccc17c64",
+          "art_f58f5034"
+        ],
+        "slot_notes": "R4 Emberwell + 4pc Heart of the Furnace (+50% team Stellar Glimmer DMG) + 82.4 CV CR Circlet; enables Stellar-Conduct Polestar Field."
+      },
+      {
+        "slot_index": 3,
+        "char_key": "Fischl",
+        "role": "off_field_dps",
+        "target_er": 125,
+        "assigned_weapon_id": "wpn_d16da2d2",
+        "artifact_set_goal": [
+          "GoldenTroupe"
+        ],
+        "assigned_artifact_ids": [
+          "art_d3e00b05",
+          "art_c5303d2f",
+          "art_e213829c",
+          "art_1697f337",
+          "art_6098203c"
+        ],
+        "slot_notes": "C6 Oz off-field Electro + re-equipped R4 The Stringless (165 EM, +42% Skill/Burst DMG) + 4pc Golden Troupe."
+      },
+      {
+        "slot_index": 4,
+        "char_key": "Alyosha",
+        "role": "healer",
+        "target_er": 160,
+        "assigned_weapon_id": "wpn_0ec3846e",
+        "artifact_set_goal": [
+          "NoblesseOblige"
+        ],
+        "assigned_artifact_ids": [
+          "art_fe6eee3b",
+          "art_a844e73e",
+          "art_781e87f0",
+          "art_c95f98cc",
+          "art_77ce86d1"
+        ],
+        "slot_notes": "C3 Stellar-Conduct healer & +20% Stellar DMG buffer + re-equipped Skyward Spine (674 Base ATK, 192.6% ER) + 4pc Noblesse Oblige (+20% ATK)."
+      }
+    ],
+    "rotation": [
+      "Odette E -> Q (apply Cryo & Heart of the Furnace Stellar DMG buff)",
+      "Fischl E / Q (summon C6 Oz for continuous Electro & Electro Resonance)",
+      "Alyosha E -> Q (Noblesse +20% ATK, Stellar DMG buff & healing field)",
+      "Mitya Q -> Hold E -> stamina-free Gradient Detonation Charged Attacks"
+    ],
+    "notes": "Maximum 4/4 Cryo+Electro stacks for Mitya's Winter's Heavy Heart with Double Resonance (Electro + Cryo)."
+  },
+  {
+    "id": "team_stellar_swirl_shield",
+    "name": "Stellar Swirl Comfort: Vesna + Odette + C6 Diona",
+    "mode": "stygian",
+    "abyss_pair_id": null,
+    "archetype": "Stellar Swirl",
+    "slots": [
+      {
+        "slot_index": 1,
+        "char_key": "Vesna",
+        "role": "on_field_dps",
+        "target_er": 115,
+        "assigned_weapon_id": "wpn_578ddc22",
+        "artifact_set_goal": [
+          "ScarletProof"
+        ],
+        "assigned_artifact_ids": [
+          "art_d316d084",
+          "art_d5bbc10f",
+          "art_a08834e0",
+          "art_2e7e0ef8",
+          "art_9df43e75"
+        ],
+        "slot_notes": "R5 Silver Light + 4pc Scarlet Proof; protected from interruption by Diona's shield."
+      },
+      {
+        "slot_index": 2,
+        "char_key": "Odette",
+        "role": "off_field_dps",
+        "target_er": 120,
+        "assigned_weapon_id": "wpn_4a84110a",
+        "artifact_set_goal": [
+          "HeartOfTheFurnace"
+        ],
+        "assigned_artifact_ids": [
+          "art_864686bb",
+          "art_39ca2bff",
+          "art_88532a47",
+          "art_ccc17c64",
+          "art_f58f5034"
+        ],
+        "slot_notes": "R4 Emberwell + 4pc Heart of the Furnace + 82.4 CV CR Circlet."
+      },
+      {
+        "slot_index": 3,
+        "char_key": "TravelerCryo",
+        "role": "buffer",
+        "target_er": 135,
+        "assigned_weapon_id": "wpn_a3cf227e",
+        "artifact_set_goal": [
+          "TenacityOfTheMillelith"
+        ],
+        "assigned_artifact_ids": [
+          "art_843c1848",
+          "art_99ed1463",
+          "art_82de486a",
+          "art_b200dc89",
+          "art_dab8be4e"
+        ],
+        "slot_notes": "C6 (+40% Stellar DMG) + R5 Exaiphanes Blade + 4pc Tenacity (+20% ATK)."
+      },
+      {
+        "slot_index": 4,
+        "char_key": "Diona",
+        "role": "shielder",
+        "target_er": 150,
+        "assigned_weapon_id": "wpn_a202b27d",
+        "artifact_set_goal": [
+          "NoblesseOblige"
+        ],
+        "assigned_artifact_ids": [
+          "art_fe6eee3b",
+          "art_a844e73e",
+          "art_781e87f0",
+          "art_ffc18351",
+          "art_77ce86d1"
+        ],
+        "slot_notes": "C6 (+200 EM inside Burst) + R5 Sacrificial Bow (double Hold-E Cryo battery) + 4pc Noblesse (+20% ATK) + Shield interruption resistance."
+      }
+    ],
+    "rotation": [
+      "Diona Hold E -> (Sacrificial reset Hold E) -> Q (Shield, +200 EM & Noblesse +20% ATK)",
+      "Odette E -> Q (Solo Dance Double & +50% Stellar Glimmer DMG)",
+      "Traveler (Cryo) E -> Q (Frostpierce Star & C6 +40% Stellar DMG)",
+      "Vesna E -> N3C combo -> Windborne Sword x3 -> Q"
+    ],
+    "notes": "Triple-Cryo Stellar Swirl shield variant trading Jean's 40% Cryo VV shred for Diona's interruption resistance, Cryo particle funneling, +200 EM, and +20% Noblesse ATK."
   }
 ]

@@ -262,5 +262,126 @@
     "default_er_target": 140,
     "archetypes": ["Bloom", "Freeze", "Taser"],
     "notes": "C6 with 4pc Ocean-Hued Clam."
+  },
+  "Vesna": {
+    "build_status": "built",
+    "primary_role": "on_field_dps",
+    "roles": ["on_field_dps"],
+    "scaling_stats": ["ATK", "EM"],
+    "burst_cost": 60,
+    "off_field_app": false,
+    "default_er_target": 115,
+    "archetypes": ["Stellar Swirl", "Swirl"],
+    "notes": "Anemo Sword Stellar Swirl hypercarry with 4pc Scarlet Proof and R5 Silver Light."
+  },
+  "Odette": {
+    "build_status": "built",
+    "primary_role": "off_field_dps",
+    "roles": ["off_field_dps", "buffer"],
+    "scaling_stats": ["ATK", "EM"],
+    "burst_cost": 60,
+    "off_field_app": true,
+    "default_er_target": 120,
+    "archetypes": ["Stellar Swirl", "Stellar-Conduct"],
+    "notes": "BiS off-field Cryo Stellar Glimmer enabler/buffer with 4pc Heart of the Furnace and R4 Emberwell."
+  },
+  "TravelerCryo": {
+    "build_status": "built",
+    "primary_role": "buffer",
+    "roles": ["buffer", "off_field_dps"],
+    "scaling_stats": ["ATK", "ER"],
+    "burst_cost": 60,
+    "off_field_app": true,
+    "default_er_target": 135,
+    "archetypes": ["Stellar Swirl", "Stellar-Conduct", "Freeze"],
+    "notes": "C6 Cryo Traveler with R5 Exaiphanes Blade (+40% Stellar DMG team buff) and 4pc Tenacity."
+  },
+  "Jean": {
+    "build_status": "built",
+    "primary_role": "healer",
+    "roles": ["healer", "buffer"],
+    "scaling_stats": ["ATK", "ER"],
+    "burst_cost": 80,
+    "off_field_app": false,
+    "default_er_target": 160,
+    "archetypes": ["Stellar Swirl", "Freeze", "Taser"],
+    "notes": "C1 teamwide burst healer and 4pc Viridescent Venerer Cryo RES shredder."
+  },
+  "Mitya": {
+    "build_status": "built",
+    "primary_role": "on_field_dps",
+    "roles": ["on_field_dps", "off_field_dps"],
+    "scaling_stats": ["ATK", "EM"],
+    "burst_cost": 60,
+    "off_field_app": true,
+    "default_er_target": 115,
+    "archetypes": ["Stellar-Conduct"],
+    "notes": "Electro Catalyst Stellar-Conduct DPS with Winter's Heavy Heart and 4pc Disenchantment in Deep Shadow."
+  },
+  "Nicole": {
+    "build_status": "built",
+    "primary_role": "buffer",
+    "roles": ["buffer", "shielder", "off_field_dps"],
+    "scaling_stats": ["ATK"],
+    "burst_cost": 60,
+    "off_field_app": true,
+    "default_er_target": 140,
+    "archetypes": ["Vaporize", "Melt", "Overload", "Hexerei"],
+    "notes": "Pyro Catalyst Hexerei ATK buffer and shielder with 4pc Celestial Gift."
+  },
+  "Prune": {
+    "build_status": "built",
+    "primary_role": "buffer",
+    "roles": ["buffer", "off_field_dps"],
+    "scaling_stats": ["ATK", "ER"],
+    "burst_cost": 70,
+    "off_field_app": true,
+    "default_er_target": 160,
+    "archetypes": ["Swirl", "Hexerei"],
+    "notes": "C5 Anemo Catalyst Swirl DMG% buffer and Hexerei partner."
+  },
+  "Jahoda": {
+    "build_status": "built",
+    "primary_role": "healer",
+    "roles": ["healer", "buffer"],
+    "scaling_stats": ["ATK", "ER"],
+    "burst_cost": 70,
+    "off_field_app": true,
+    "default_er_target": 160,
+    "archetypes": ["Lunar-Bloom", "Lunar-Charged", "Swirl"],
+    "notes": "C1 Nod-Krai Anemo Bow healer with elemental absorption and 4pc Viridescent Venerer."
+  },
+  "Alyosha": {
+    "build_status": "built",
+    "primary_role": "healer",
+    "roles": ["healer", "buffer"],
+    "scaling_stats": ["ATK", "ER"],
+    "burst_cost": 70,
+    "off_field_app": true,
+    "default_er_target": 160,
+    "archetypes": ["Stellar-Conduct"],
+    "notes": "C3 Electro Polearm Stellar-Conduct healer and buffer with Song of the Vigil."
+  },
+  "Ningguang": {
+    "build_status": "built",
+    "primary_role": "on_field_dps",
+    "roles": ["on_field_dps"],
+    "scaling_stats": ["ATK"],
+    "burst_cost": 40,
+    "off_field_app": false,
+    "default_er_target": 110,
+    "archetypes": ["Mono Geo"],
+    "notes": "C5 Geo Catalyst burst carry."
+  },
+  "Kachina": {
+    "build_status": "built",
+    "primary_role": "buffer",
+    "roles": ["buffer", "off_field_dps"],
+    "scaling_stats": ["DEF", "ER"],
+    "burst_cost": 70,
+    "off_field_app": true,
+    "default_er_target": 150,
+    "archetypes": ["Lunar-Crystallize", "Mono Geo"],
+    "notes": "C3 Geo Polearm off-field Turbo Twirly Scroll holder."
   }
 }

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Optimal Stellar Swirl team built from your Teyvat Archive roster: Vesna, Odette, Traveler (Cryo) C6, and Jean C1 with full weapon and artifact re-equips." />
+  <title>Stellar Swirl Team — Teyvat Archive</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="./assets/brand/logo.svg" alt="Teyvat Archive logo" width="44" height="44" />
+        <div>
+          <div class="brand-title-row">
+            <h1>Teyvat Archive</h1>
+            <span class="brand-badge">Stellar Swirl</span>
+          </div>
+          <p id="manifest-summary" class="manifest-meta">Loading compiled inventory…</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <nav class="tab-nav" aria-label="Team Showcase Navigation">
+          <a class="tab-btn" href="./index.html"><span>Archive</span></a>
+          <a class="tab-btn is-active" href="./stellar-swirl.html"><span>Stellar Swirl</span></a>
+          <a class="tab-btn" href="./team-vaporize.html"><span>Vaporize</span></a>
+          <a class="tab-btn" href="./team-overload.html"><span>Overload</span></a>
+          <a class="tab-btn" href="./team-lunar-bloom.html"><span>Lunar-Bloom</span></a>
+          <a class="tab-btn" href="./team-stellar-conduct.html"><span>Stellar-Conduct</span></a>
+          <a class="tab-btn" href="./recommended-teams.html"><span>All Best Teams</span></a>
+        </nav>
+
+        <button id="btn-theme-toggle" class="btn-icon" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+          <span id="theme-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="team-showcase-main" class="app-main" data-page-mode="single" data-team-id="team_stellar_swirl_peak" data-variant-id="team_stellar_swirl_shield">
+    <div class="empty-state">Loading Stellar Swirl team optimization…</div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span>Teyvat Archive · Stellar Swirl Optimization Showcase</span>
+      <span class="footer-meta">Live Data from docs/data/*.json</span>
+    </div>
+  </footer>
+
+  <script id="team-page-meta" type="application/json">
+    {
+      "headline": "Peak Stellar Swirl: Vesna · Odette · Cryo Traveler · Jean",
+      "subtitle": "Maximum-DPR Stellar Swirl build computed from your 35 characters, 78 weapons, and 288 artifacts—stacking Double Resonance (Anemo + Cryo), zero overlapping 4pc buffs, and targeted weapon/artifact re-equips.",
+      "synergies": [
+        {
+          "title": "Triple Multiplicative Reaction Scaling",
+          "detail": "Vesna (4pc Scarlet Proof +40% Stellar Swirl DMG & +16% CR), Odette (4pc Heart of the Furnace +50% team Stellar DMG & A1/A4 ATK scaling), and C6 Cryo Traveler (+40% team Stellar DMG) stack distinct damage buckets without diminishing overlap."
+        },
+        {
+          "title": "Why R5 Silver Light Beats Exaiphanes on Vesna",
+          "detail": "Vesna ascends +19.2% CR, gains +16% CR from Scarlet Proof, +15% CR from Cryo Resonance, and +26.4% CR from substats (~88.2% CR). R5 Silver Light adds +41.3% ATK and +208 EM while Exaiphanes Blade stays on Cryo Traveler to activate its Traveler-only passive."
+        },
+        {
+          "title": "Odette 82.4 CV Circlet Re-Equip",
+          "detail": "Moving Xiangling's Wanderer's Troupe CRIT Rate circlet (20.2% CD, 16 EM) onto Odette replaces her 0-sub-CV Gladiator circlet, bringing Odette to ~62.7% CR / ~143.6% CD with Cryo Resonance and 122.0% ER."
+        },
+        {
+          "title": "Jean C1 + 4pc VV (-40% Cryo RES) + Favonius R5",
+          "detail": "4pc Viridescent Venerer shreds Cryo RES by 40% (amplifying Stellar Vortex Cryo explosions, Odette, and Cryo Traveler) and boosts Stellar Swirl DMG by 20%, while R5 Favonius Sword feeds white particles and completes Double Resonance."
+        }
+      ]
+    }
+  </script>
+  <script type="module" src="./team-page.js"></script>
+</body>
+</html>
