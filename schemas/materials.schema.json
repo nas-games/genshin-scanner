@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "materials.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "key",
+      "id",
+      "name",
+      "category",
+      "type_text",
+      "rarity",
+      "icon_url",
+      "days_of_week",
+      "domain_name",
+      "count"
+    ],
+    "properties": {
+      "key": { "type": "string", "minLength": 1 },
+      "id": { "type": "integer", "minimum": 0 },
+      "name": { "type": "string", "minLength": 1 },
+      "category": { "type": ["string", "null"] },
+      "type_text": { "type": ["string", "null"] },
+      "rarity": { "type": "integer", "minimum": 1, "maximum": 5 },
+      "icon_url": { "type": ["string", "null"] },
+      "days_of_week": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "domain_name": { "type": ["string", "null"] },
+      "count": { "type": "integer", "minimum": 0 }
+    }
+  }
+}

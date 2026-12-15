@@ -31,12 +31,14 @@ namespace GenshinScanner
             string mode = null;
             string outDir = null;
             string outFile = null;
+            string recipesOutFile = null;
             string resultFile = null;
             bool forceUpdate = false;
             bool jsonOutput = false;
             bool saveSettings = false;
             bool mergeExisting = false;
             bool partyOnly = false;
+            bool scanRecipes = false;
             List<string> onlyCharactersOverride = null;
 
             var settings = Properties.Settings.Default;
@@ -93,6 +95,9 @@ namespace GenshinScanner
                             break;
                         case "--update-db":
                             mode = "update-db";
+                            break;
+                        case "--self-test":
+                            mode = "self-test";
                             break;
                         case "--scan":
                             mode = "scan";
@@ -179,6 +184,15 @@ namespace GenshinScanner
                         case "--no-merge":
                             mergeExisting = false;
                             break;
+                        case "--recipes":
+                            scanRecipes = true;
+                            break;
+                        case "--no-recipes":
+                            scanRecipes = false;
+                            break;
+                        case "--recipes-out-file":
+                            recipesOutFile = NextArg();
+                            break;
                         case "--delay":
                             delayIndex = int.Parse(NextArg());
                             break;
@@ -251,6 +265,9 @@ namespace GenshinScanner
                     case "update-db":
                         payload = RunUpdateDb(forceUpdate, out exitCode);
                         break;
+                    case "self-test":
+                        payload = RunSelfTest(out exitCode);
+                        break;
                     case "scan":
                         settings.ScanWeapons = scanWeapons;
                         settings.ScanArtifacts = scanArtifacts;
@@ -291,7 +308,7 @@ namespace GenshinScanner
                             settings.Save();
                         }
 
-                        payload = RunScan(outDir, outFile, delayIndex, mergeExisting, out exitCode);
+                        payload = RunScan(outDir, outFile, recipesOutFile, scanRecipes, delayIndex, mergeExisting, out exitCode);
                         break;
                     default:
                         throw new ArgumentException($"Unsupported mode: {mode}");
@@ -487,7 +504,14 @@ namespace GenshinScanner
             };
         }
 
-        private static object RunScan(string outDir, string outFile, int delayIndex, bool mergeExisting, out int exitCode)
+        private static object RunScan(
+            string outDir,
+            string outFile,
+            string recipesOutFile,
+            bool scanRecipes,
+            int delayIndex,
+            bool mergeExisting,
+            out int exitCode)
         {
             var stopwatch = Stopwatch.StartNew();
             exitCode = 0;
@@ -506,63 +530,99 @@ namespace GenshinScanner
                     throw new NotImplementedException($"{Navigation.GetSize().Width}x{Navigation.GetSize().Height} is unsupported. Requires {Navigation.TargetWidth}x{Navigation.TargetHeight} Borderless.");
                 }
 
-                if (Navigation.GetSize() != Navigation.CaptureWindow().Size)
+                using (var probeCapture = Navigation.CaptureWindow())
                 {
-                    throw new FormatException("Window size and screenshot size mismatch. Ensure Genshin Impact is in Borderless or Windowed mode.");
+                    if (Navigation.GetSize() != probeCapture.Size)
+                    {
+                        throw new FormatException("Window size and screenshot size mismatch. Ensure Genshin Impact is in Borderless or Windowed mode.");
+                    }
                 }
 
-                data = new ScannerEngine();
+                data = new ScannerEngine
+                {
+                    ScanRecipesEnabled = scanRecipes
+                };
                 double delayMult = delayIndex == 0 ? 0.5 : (delayIndex == 2 ? 1.5 : 1.0);
                 Navigation.SetDelay(delayMult);
 
                 Logger.Info("CLI scan started ({0}x{1})", Navigation.GetWidth(), Navigation.GetHeight());
                 data.GatherData();
 
-                GOOD good = new GOOD(data);
-                JObject outputPayload = JObject.Parse(JsonConvert.SerializeObject(good));
+                bool hasGoodSections = Properties.Settings.Default.ScanWeapons
+                    || Properties.Settings.Default.ScanArtifacts
+                    || Properties.Settings.Default.ScanCharacters
+                    || Properties.Settings.Default.ScanMaterials
+                    || Properties.Settings.Default.ScanCharDevItems;
 
-                if (mergeExisting)
+                JObject outputPayload = new JObject();
+                Dictionary<string, object> mergeSummary = null;
+
+                if (hasGoodSections)
                 {
-                    string mergeSource = !string.IsNullOrWhiteSpace(outFile)
-                        ? Path.GetFullPath(outFile)
-                        : Path.Combine(
-                            !string.IsNullOrWhiteSpace(outDir) ? Path.GetFullPath(outDir) : ResolveDefaultOutputDir(),
-                            "good-export.json");
-                    if (File.Exists(mergeSource))
+                    GOOD good = new GOOD(data);
+                    outputPayload = JObject.Parse(JsonConvert.SerializeObject(good));
+
+                    if (mergeExisting)
                     {
-                        outputPayload = MergeGoodPayload(mergeSource, outputPayload, Properties.Settings.Default);
-                        Logger.Info("Merged partial scan into existing GOOD export: {0}", mergeSource);
+                        string mergeSource = !string.IsNullOrWhiteSpace(outFile)
+                            ? Path.GetFullPath(outFile)
+                            : Path.Combine(
+                                !string.IsNullOrWhiteSpace(outDir) ? Path.GetFullPath(outDir) : ResolveDefaultOutputDir(),
+                                "good-export.json");
+                        if (File.Exists(mergeSource))
+                        {
+                            outputPayload = MergeGoodPayload(mergeSource, outputPayload, Properties.Settings.Default, out mergeSummary);
+                            Logger.Info("Merged partial scan into existing GOOD export: {0}", mergeSource);
+                        }
+                    }
+                    else if (Properties.Settings.Default.ScanCharacters && CharacterScraper.HasTargetFilter)
+                    {
+                        PruneOrphanedLocations(outputPayload);
+                    }
+
+                    string serializedJson = outputPayload.ToString(Formatting.Indented);
+                    if (!string.IsNullOrWhiteSpace(outFile))
+                    {
+                        string resolvedFile = Path.GetFullPath(outFile);
+                        WriteSerializedGood(serializedJson, resolvedFile);
+                        outputFiles.Add(resolvedFile);
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(outDir) || string.IsNullOrWhiteSpace(outFile))
+                    {
+                        string targetDir = !string.IsNullOrWhiteSpace(outDir)
+                            ? Path.GetFullPath(outDir)
+                            : ResolveDefaultOutputDir();
+                        Directory.CreateDirectory(targetDir);
+                        string timestampedFile = Path.Combine(targetDir, $"genshinData_GOOD_{DateTime.Now:yyyy_MM_dd_HH_mm}.json");
+                        WriteSerializedGood(serializedJson, timestampedFile);
+                        outputFiles.Add(timestampedFile);
                     }
                 }
-                else if (Properties.Settings.Default.ScanCharacters && CharacterScraper.HasTargetFilter)
-                {
-                    PruneOrphanedLocations(outputPayload);
-                }
 
-                string serializedJson = outputPayload.ToString(Formatting.Indented);
-                if (!string.IsNullOrWhiteSpace(outFile))
+                if (scanRecipes)
                 {
-                    string resolvedFile = Path.GetFullPath(outFile);
-                    WriteSerializedGood(serializedJson, resolvedFile);
-                    outputFiles.Add(resolvedFile);
-                }
-
-                if (!string.IsNullOrWhiteSpace(outDir) || string.IsNullOrWhiteSpace(outFile))
-                {
-                    string targetDir = !string.IsNullOrWhiteSpace(outDir)
-                        ? Path.GetFullPath(outDir)
-                        : ResolveDefaultOutputDir();
-                    Directory.CreateDirectory(targetDir);
-                    string timestampedFile = Path.Combine(targetDir, $"genshinData_GOOD_{DateTime.Now:yyyy_MM_dd_HH_mm}.json");
-                    WriteSerializedGood(serializedJson, timestampedFile);
-                    outputFiles.Add(timestampedFile);
+                    string targetRecipesPath = !string.IsNullOrWhiteSpace(recipesOutFile)
+                        ? Path.GetFullPath(recipesOutFile)
+                        : Path.Combine(
+                            !string.IsNullOrWhiteSpace(outDir) ? Path.GetFullPath(outDir) : ResolveDefaultOutputDir(),
+                            "recipes-export.json");
+                    var recipesPayload = new JObject
+                    {
+                        { "source", "GenshinScanner" },
+                        { "scanned_at", DateTime.UtcNow.ToString("o") },
+                        { "recipes", JArray.FromObject(data.Recipes ?? new List<ScannedRecipe>()) }
+                    };
+                    WriteSerializedGood(recipesPayload.ToString(Formatting.Indented), targetRecipesPath);
+                    outputFiles.Add(targetRecipesPath);
                 }
 
                 stopwatch.Stop();
                 var errors = UserInterface.GetRecordedErrors();
-                return new Dictionary<string, object>
+                var failedItems = UserInterface.GetFailedItems();
+                var scanResult = new Dictionary<string, object>
                 {
-                    { "status", errors.Count == 0 ? "ok" : "completed_with_errors" },
+                    { "status", errors.Count == 0 && failedItems.Count == 0 ? "ok" : "completed_with_errors" },
                     { "merged", mergeExisting },
                     { "resolution", $"{Navigation.GetWidth()}x{Navigation.GetHeight()}" },
                     { "aspectRatio", $"{ratio.Width}:{ratio.Height}" },
@@ -572,12 +632,19 @@ namespace GenshinScanner
                             { "characters", (outputPayload["characters"] as JArray)?.Count ?? 0 },
                             { "weapons", (outputPayload["weapons"] as JArray)?.Count ?? 0 },
                             { "artifacts", (outputPayload["artifacts"] as JArray)?.Count ?? 0 },
-                            { "materials", (outputPayload["materials"] as JObject)?.Count ?? 0 }
+                            { "materials", (outputPayload["materials"] as JObject)?.Count ?? 0 },
+                            { "recipes", data.Recipes?.Count ?? 0 }
                         }
                     },
                     { "outputFiles", outputFiles },
-                    { "errors", errors }
+                    { "errors", errors },
+                    { "failedItems", failedItems }
                 };
+                if (mergeSummary != null)
+                {
+                    scanResult["mergeSummary"] = mergeSummary;
+                }
+                return scanResult;
             }
             catch (Exception ex)
             {
@@ -591,7 +658,8 @@ namespace GenshinScanner
                     { "status", "error" },
                     { "durationSeconds", Math.Round(stopwatch.Elapsed.TotalSeconds, 2) },
                     { "error", ex.Message },
-                    { "errors", errors }
+                    { "errors", errors },
+                    { "failedItems", UserInterface.GetFailedItems() }
                 };
             }
             finally
@@ -602,7 +670,11 @@ namespace GenshinScanner
             }
         }
 
-        private static JObject MergeGoodPayload(string existingPath, JObject freshObj, Properties.Settings settings)
+        private static JObject MergeGoodPayload(
+            string existingPath,
+            JObject freshObj,
+            Properties.Settings settings,
+            out Dictionary<string, object> mergeSummary)
         {
             JObject existingObj = JObject.Parse(File.ReadAllText(existingPath));
             var merged = (JObject)existingObj.DeepClone();
@@ -611,6 +683,11 @@ namespace GenshinScanner
                 if (freshObj[metaKey] != null)
                     merged[metaKey] = freshObj[metaKey].DeepClone();
             }
+
+            var addedCharacters = new List<string>();
+            var updatedCharacters = new List<string>();
+            string oldTravelerKey = null;
+            string newTravelerKey = null;
 
             if (settings.ScanCharacters)
             {
@@ -627,27 +704,91 @@ namespace GenshinScanner
                             || (fkey.StartsWith("Traveler", StringComparison.OrdinalIgnoreCase)
                                 && ckey.StartsWith("Traveler", StringComparison.OrdinalIgnoreCase)))
                         {
+                            if (fkey.StartsWith("Traveler", StringComparison.OrdinalIgnoreCase)
+                                && !string.Equals(ckey, fkey, StringComparison.OrdinalIgnoreCase))
+                            {
+                                oldTravelerKey = ckey;
+                                newTravelerKey = fkey;
+                            }
                             existingIdx = i;
                             break;
                         }
                     }
                     if (existingIdx >= 0)
+                    {
                         mergedChars[existingIdx] = fc.DeepClone();
+                        if (!string.IsNullOrWhiteSpace(fkey)) updatedCharacters.Add(fkey);
+                    }
                     else
+                    {
                         mergedChars.Add(fc.DeepClone());
+                        if (!string.IsNullOrWhiteSpace(fkey)) addedCharacters.Add(fkey);
+                    }
                 }
                 merged["characters"] = mergedChars;
             }
 
-            if (settings.ScanWeapons && freshObj["weapons"] != null)
+            bool weaponsReplaced = settings.ScanWeapons && freshObj["weapons"] != null;
+            if (weaponsReplaced)
                 merged["weapons"] = freshObj["weapons"].DeepClone();
-            if (settings.ScanArtifacts && freshObj["artifacts"] != null)
+
+            bool artifactsReplaced = settings.ScanArtifacts && freshObj["artifacts"] != null;
+            if (artifactsReplaced)
                 merged["artifacts"] = freshObj["artifacts"].DeepClone();
-            if ((settings.ScanMaterials || settings.ScanCharDevItems) && freshObj["materials"] != null)
-                merged["materials"] = freshObj["materials"].DeepClone();
+
+            if ((settings.ScanMaterials || settings.ScanCharDevItems) && freshObj["materials"] is JObject freshMaterials)
+            {
+                if (settings.ScanMaterials && settings.ScanCharDevItems)
+                {
+                    merged["materials"] = freshMaterials.DeepClone();
+                }
+                else
+                {
+                    var existingMaterials = (merged["materials"] as JObject) ?? new JObject();
+                    foreach (var prop in freshMaterials.Properties())
+                    {
+                        existingMaterials[prop.Name] = prop.Value.DeepClone();
+                    }
+                    merged["materials"] = existingMaterials;
+                }
+            }
+
+            int travelerLocationsRemapped = 0;
+            if (!string.IsNullOrEmpty(oldTravelerKey) && !string.IsNullOrEmpty(newTravelerKey))
+            {
+                if (!weaponsReplaced)
+                    travelerLocationsRemapped += RemapLocationKey(merged["weapons"] as JArray, oldTravelerKey, newTravelerKey);
+                if (!artifactsReplaced)
+                    travelerLocationsRemapped += RemapLocationKey(merged["artifacts"] as JArray, oldTravelerKey, newTravelerKey);
+            }
 
             PruneOrphanedLocations(merged);
+
+            mergeSummary = new Dictionary<string, object>
+            {
+                { "addedCharacters", addedCharacters },
+                { "updatedCharacters", updatedCharacters },
+                { "weaponsReplaced", weaponsReplaced },
+                { "artifactsReplaced", artifactsReplaced },
+                { "travelerLocationRemapped", !string.IsNullOrEmpty(newTravelerKey) ? $"{oldTravelerKey} -> {newTravelerKey} ({travelerLocationsRemapped})" : null }
+            };
             return merged;
+        }
+
+        private static int RemapLocationKey(JArray items, string oldKey, string newKey)
+        {
+            if (items == null) return 0;
+            int count = 0;
+            foreach (var item in items)
+            {
+                string loc = (string)item["location"];
+                if (string.Equals(loc, oldKey, StringComparison.OrdinalIgnoreCase))
+                {
+                    item["location"] = newKey;
+                    count++;
+                }
+            }
+            return count;
         }
 
         private static void PruneOrphanedLocations(JObject payload)
@@ -684,6 +825,139 @@ namespace GenshinScanner
             File.WriteAllText(path, json);
         }
 
+        private static object RunSelfTest(out int exitCode)
+        {
+            var checks = new List<Dictionary<string, object>>();
+            int failures = 0;
+
+            void AssertCheck(string name, bool passed, string detail = null)
+            {
+                if (!passed) failures++;
+                checks.Add(new Dictionary<string, object>
+                {
+                    { "name", name },
+                    { "passed", passed },
+                    { "detail", detail }
+                });
+            }
+
+            try
+            {
+                GenshinProcesor.ReloadData();
+
+                var char95 = new Character("Mavuika", "pyro", 95, true, 0, 0, new[] { 10, 10, 10 }) { NameGOOD = "Mavuika" };
+                var char100 = new Character("Mavuika", "pyro", 100, false, 0, 0, new[] { 10, 10, 10 }) { NameGOOD = "Mavuika" };
+                var char101 = new Character("Mavuika", "pyro", 101, false, 0, 0, new[] { 10, 10, 10 }) { NameGOOD = "Mavuika" };
+                AssertCheck("character_lv95_valid", char95.HasValidLevel() && char95.Ascension == 6);
+                AssertCheck("character_lv100_valid", char100.HasValidLevel() && char100.Ascension == 6);
+                AssertCheck("character_lv101_invalid", !char101.HasValidLevel());
+
+                AssertCheck("traveler_cryo_element", GenshinProcesor.CharacterMatchesElement("Traveler", "cryo"));
+                AssertCheck("stat_fuzzy_critrate", GenshinProcesor.FindClosestStat("critrate", 80) == "critRate_");
+                AssertCheck("stat_fuzzy_hp_percent", GenshinProcesor.FindClosestStat("hp%", 80) == "hp_");
+                AssertCheck("weapon_lookup", GenshinProcesor.IsValidWeapon("AThousandBlazingSuns"));
+
+                var art = new Artifact(
+                    "ObsidianCodex", 5, 20, "circlet", "critDMG_",
+                    new List<Artifact.SubStat>
+                    {
+                        new Artifact.SubStat { stat = "critRate_", value = 10.5m, unactivated = false },
+                        new Artifact.SubStat { stat = "atk_", value = 9.9m, unactivated = false },
+                        new Artifact.SubStat { stat = "eleMas", value = 23m, unactivated = true },
+                    },
+                    "Mavuika", 1, true, true, true);
+                AssertCheck("artifact_good_v3_valid", art.IsValid() && art.AstralMark && art.ElixirCrafted);
+
+                string tempPath = Path.Combine(Path.GetTempPath(), $"genshin_merge_test_{Guid.NewGuid():N}.json");
+                try
+                {
+                    var existing = new JObject
+                    {
+                        { "format", "GOOD" },
+                        { "version", 3 },
+                        { "characters", new JArray
+                            {
+                                new JObject { { "key", "TravelerPyro" }, { "level", 90 } },
+                                new JObject { { "key", "Mavuika" }, { "level", 90 } }
+                            }
+                        },
+                        { "weapons", new JArray
+                            {
+                                new JObject { { "key", "SacrificialSword" }, { "location", "TravelerPyro" } },
+                                new JObject { { "key", "FavoniusSword" }, { "location", "RemovedChar" } }
+                            }
+                        },
+                        { "artifacts", new JArray
+                            {
+                                new JObject { { "setKey", "ScrollOfTheHeroOfCinderCity" }, { "location", "TravelerPyro" } }
+                            }
+                        }
+                    };
+                    File.WriteAllText(tempPath, existing.ToString());
+
+                    var fresh = new JObject
+                    {
+                        { "format", "GOOD" },
+                        { "version", 3 },
+                        { "characters", new JArray
+                            {
+                                new JObject { { "key", "TravelerCryo" }, { "level", 90 } },
+                                new JObject { { "key", "Varesa" }, { "level", 90 } }
+                            }
+                        }
+                    };
+
+                    var s = Properties.Settings.Default;
+                    bool prevChar = s.ScanCharacters, prevWpn = s.ScanWeapons, prevArt = s.ScanArtifacts, prevMat = s.ScanMaterials, prevDev = s.ScanCharDevItems;
+                    try
+                    {
+                        s.ScanCharacters = true;
+                        s.ScanWeapons = false;
+                        s.ScanArtifacts = false;
+                        s.ScanMaterials = false;
+                        s.ScanCharDevItems = false;
+
+                        var merged = MergeGoodPayload(tempPath, fresh, s, out var mergeSummary);
+                        string wpnLoc = (string)merged["weapons"][0]["location"];
+                        string orphanLoc = (string)merged["weapons"][1]["location"];
+                        string artLoc = (string)merged["artifacts"][0]["location"];
+                        int charCount = (merged["characters"] as JArray)?.Count ?? 0;
+
+                        AssertCheck("merge_traveler_remaps_gear", wpnLoc == "TravelerCryo" && artLoc == "TravelerCryo", $"{wpnLoc}/{artLoc}");
+                        AssertCheck("merge_prunes_orphan_location", orphanLoc == "", $"got '{orphanLoc}'");
+                        AssertCheck("merge_char_count", charCount == 3, $"got {charCount}");
+                        AssertCheck("merge_summary_populated", mergeSummary != null && ((List<string>)mergeSummary["addedCharacters"]).Contains("Varesa"));
+                    }
+                    finally
+                    {
+                        s.ScanCharacters = prevChar;
+                        s.ScanWeapons = prevWpn;
+                        s.ScanArtifacts = prevArt;
+                        s.ScanMaterials = prevMat;
+                        s.ScanCharDevItems = prevDev;
+                    }
+                }
+                finally
+                {
+                    if (File.Exists(tempPath)) File.Delete(tempPath);
+                }
+            }
+            catch (Exception ex)
+            {
+                failures++;
+                checks.Add(new Dictionary<string, object> { { "name", "self_test_exception" }, { "passed", false }, { "detail", ex.ToString() } });
+            }
+
+            exitCode = failures == 0 ? 0 : 1;
+            return new Dictionary<string, object>
+            {
+                { "status", failures == 0 ? "ok" : "failed" },
+                { "passed", checks.Count - failures },
+                { "failed", failures },
+                { "checks", checks }
+            };
+        }
+
         private static string ResolveDefaultOutputDir()
         {
             string repoDataRaw = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\data\raw"));
@@ -718,6 +992,7 @@ Commands:
   --config                  Dump effective scanner configuration as JSON
   --check-updates           Check Dimbreath AnimeGameData for newer game data
   --update-db [--force]     Update inventorylists from Dimbreath AnimeGameData
+  --self-test               Run offline C# validation and merge self-tests
   --scan                    Run automated OCR scan and export GOOD v3 JSON
   --version                 Print scanner and game data versions
   --help                    Show this help message
@@ -728,6 +1003,7 @@ Scan Options:
   --characters / --no-characters         Toggle character scanning
   --materials / --no-materials           Toggle material scanning
   --dev-items / --no-dev-items           Toggle character dev item scanning
+  --recipes / --no-recipes               Toggle unlocked cooking recipe scanning (Cook menu)
   --equip-weapons / --no-equip-weapons   Toggle equipped weapon attribution
   --equip-artifacts / --no-equip-artifacts Toggle equipped artifact attribution
   --min-weapon-rarity <1-5>              Minimum weapon rarity
@@ -748,6 +1024,7 @@ Scan Options:
   --save-settings                        Persist CLI settings to user config
   --out <directory>                      Output directory for timestamped GOOD JSON
   --out-file <path>                      Exact output file path (e.g. data/raw/good-export.json)
+  --recipes-out-file <path>              Exact recipe export path (e.g. data/raw/recipes-export.json)
   --log-screenshots                      Save debug crops under ./logging/
   --result-file <path>                   Write structured JSON execution report to path
   --json                                 Print JSON result to stdout");

@@ -11,6 +11,22 @@ description: >-
 
 Use [scripts/genshin_scanner.py](file:///D:/GitHub/games/GenshinImpact/scripts/genshin_scanner.py) as the primary interface to `GenshinScanner`. All commands output structured JSON.
 
+## 0. Quick Scenario Decision Table
+
+| User Goal | Exact Command |
+|---|---|
+| Check readiness, build staleness & DB sync | `python scripts/genshin_scanner.py check` |
+| Full inventory + characters + DB rebuild | `python scripts/genshin_scanner.py scan --sync-db` |
+| Fast active 4-character party update (~25s, auto-merges) | `python scripts/genshin_scanner.py scan --party --sync-db` |
+| Fast 1-2 named characters only (~15s, auto-merges) | `python scripts/genshin_scanner.py scan --only-characters Varesa,Mavuika --sync-db` |
+| Party or named characters **plus** weapon/artifact swap | `python scripts/genshin_scanner.py scan --only-characters Varesa,Mavuika --with-gear --sync-db` |
+| Cooking recipes (Cook menu or stove `F Cook` visible) | `python scripts/genshin_scanner.py scan --recipes --sync-db` |
+| Game patch update (scanner lists + genshin-db + DB) | `python scripts/genshin_scanner.py update-db --force --sync-ref` |
+| Rebuild `GenshinScanner.exe` after C# edits | `python scripts/genshin_scanner.py build` |
+| Run offline wrapper, schema & DB validation tests | `python scripts/test_scanner.py` |
+
+Note: `--party` and `--only-characters` default `--weapons` and `--artifacts` to **off** so targeted character updates do not trigger a multi-minute bag scan unless `--with-gear` (or `--weapons`/`--artifacts`) is explicitly passed.
+
 ## 1. Preflight, Config & Update Checks (No UAC Prompt)
 
 Always inspect readiness and configuration before running a scan:
@@ -28,9 +44,11 @@ python scripts/genshin_scanner.py check-updates
 
 Verify in `check` JSON before scanning:
 - `ready_to_scan: true`
+- `scanner_exe.up_to_date: true` (if `false`, run `python scripts/genshin_scanner.py build` before scanning)
 - `game_window.running: true`, `window_visible: true`, `minimized: false`
 - `game_window.supported_resolution: true` (`2560x1600` Borderless)
 - `tessdata.ready: true` and `inventorylists.exists: true`
+- `docs_db.in_sync_with_export`: whether `docs/data/manifest.json` is up to date with `data/raw/good-export.json`
 
 ## 2. Running a Headless Scan
 
@@ -38,7 +56,8 @@ Verify in `check` JSON before scanning:
 
 **In-game preconditions before scanning:**
 - Genshin Impact is in **English**, **Keyboard** controls, **2560x1600 Borderless**, HDR off.
-- Leave the game **in-world outside the Paimon menu** (`Navigation.cs` opens Inventory via `B` and Character screen via `1` + `C` directly).
+- For standard GOOD scans (`--weapons`, `--artifacts`, `--characters`): leave the game **in-world outside the Paimon menu** (`Navigation.cs` opens Inventory via `B` and Character screen via `1` + `C` directly).
+- For cooking recipe scans (`--recipes`): either **open the Cook menu** beforehand or leave the character **in-world standing near a stove with `F Cook` visible**.
 - Tell the user not to move the mouse or touch the keyboard while scanning is active.
 
 ```powershell
@@ -46,13 +65,19 @@ Verify in `check` JSON before scanning:
 python scripts/genshin_scanner.py scan --sync-db
 
 # Fast update after leveling/upgrading active 4-character party only (~25s, auto-merges)
-python scripts/genshin_scanner.py scan --party --no-weapons --no-artifacts --sync-db
+python scripts/genshin_scanner.py scan --party --sync-db
 
 # Fast update after leveling/upgrading 1-2 named characters only (~15s, merges into good-export.json & rebuilds DB)
-python scripts/genshin_scanner.py scan --only-characters Varesa,Mavuika --no-weapons --no-artifacts --sync-db
+python scripts/genshin_scanner.py scan --only-characters Varesa,Mavuika --sync-db
 
 # Fast update for 1-2 newly built characters including weapon/artifact swaps (~75s)
-python scripts/genshin_scanner.py scan --only-characters Varesa,Mavuika --sync-db
+python scripts/genshin_scanner.py scan --only-characters Varesa,Mavuika --with-gear --sync-db
+
+# Scan unlocked cooking recipes from Cook menu (stove) -> data/raw/recipes-export.json -> rebuild docs/data/
+python scripts/genshin_scanner.py scan --recipes --sync-db
+
+# Scan inventory materials & character development items (auto-merges into good-export.json)
+python scripts/genshin_scanner.py scan --materials --dev-items --sync-db
 
 # Full patch update (scanner inventorylists + genshin-db ref JSON + DB rebuild)
 python scripts/genshin_scanner.py update-db --force --sync-ref
@@ -75,13 +100,18 @@ python scripts/genshin_scanner.py gui
 ```
 
 All `scan` flags:
-- Toggles: `--weapons/--no-weapons`, `--artifacts/--no-artifacts`, `--characters/--no-characters`, `--materials/--no-materials`, `--dev-items/--no-dev-items`, `--equip-weapons/--no-equip-weapons`, `--equip-artifacts/--no-equip-artifacts`
-- Targeting & merge: `--party`, `--only-characters <n1,n2>`, `--merge/--no-merge` (auto-enabled with `--party` or `--only-characters`)
+- Toggles: `--weapons/--no-weapons`, `--artifacts/--no-artifacts`, `--characters/--no-characters`, `--materials/--no-materials`, `--dev-items/--no-dev-items`, `--recipes/--no-recipes`, `--equip-weapons/--no-equip-weapons`, `--equip-artifacts/--no-equip-artifacts`
+- Targeting & merge: `--party`, `--only-characters <n1,n2>`, `--with-gear`, `--merge/--no-merge` (auto-enabled for `--party` or `--only-characters`)
 - Thresholds & speed: `--min-weapon-rarity`, `--min-weapon-level`, `--min-artifact-rarity`, `--min-artifact-level`, `--min-character-level`, `--delay <0|1|2>`
 - Identity & bindings: `--traveler-name`, `--wanderer-name`, `--inventory-key`, `--character-key`, `--slot1-key`, `--executables`, `--save-settings`
-- Output & debug: `--out-dir`, `--out-file`, `--sync-db`, `--log-screenshots`
+- Output & debug: `--out-dir`, `--out-file`, `--recipes-out-file`, `--sync-db`, `--log-screenshots`
 
-## 3. Debugging OCR Failures & Logs
+## 3. Post-Scan Verification & Self-Healing OCR Loop
+
+After every `scan`:
+1. Inspect the returned JSON fields: `status`, `counts`, `mergeSummary`, `errors`, `failedItems`, `build_warning`, and `build_db`.
+2. If `failedItems` is non-empty, inspect each item's `reason` and open the PNG crops inside its `cropDir` directly with `read_file` before deciding whether to re-scan or fix OCR logic.
+3. If `errors` is non-empty or warnings occur, inspect:
 
 ```powershell
 # Info log summary + errors/warnings (JSON)
@@ -90,7 +120,7 @@ python scripts/genshin_scanner.py logs --tail 50
 # Errors only
 python scripts/genshin_scanner.py logs --errors-only
 
-# Detailed debug OCR log
+# Detailed debug OCR log (includes low-confidence fuzzy match warnings)
 python scripts/genshin_scanner.py logs --debug --tail 100
 
 # List saved debug PNG crops under tools/GenshinScanner/logging/

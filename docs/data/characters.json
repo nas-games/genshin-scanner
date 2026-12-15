@@ -5,7 +5,7 @@
     "element": "Cryo",
     "weapon_type": "Sword",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Odette.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Odette.png",
     "level": 90,
     "ascension": 6,
     "constellation": 0,
@@ -16,6 +16,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_4a84110a",
+    "talent_upgrade": {
+      "book_series": "Charity",
+      "book_keys": [
+        "TeachingsOfCharity",
+        "GuideToCharity",
+        "PhilosophiesOfCharity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Contemplation",
+      "boss_drop": {
+        "key": "TwistedWitheredBranch",
+        "name": "Twisted Withered Branch"
+      }
+    },
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -33,7 +51,7 @@
     "element": "Cryo",
     "weapon_type": "Sword",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_PlayerBoy.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_PlayerBoy.png",
     "level": 90,
     "ascension": 6,
     "constellation": 6,
@@ -44,6 +62,7 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_a3cf227e",
+    "talent_upgrade": null,
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -61,7 +80,7 @@
     "element": "Cryo",
     "weapon_type": "Bow",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Diona.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Diona.png",
     "level": 90,
     "ascension": 6,
     "constellation": 6,
@@ -72,6 +91,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_a202b27d",
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "ShardOfAFoulLegacy",
+        "name": "Shard of a Foul Legacy"
+      }
+    },
     "team_meta": {
       "primary_role": "shielder",
       "roles": [
@@ -99,7 +136,7 @@
     "element": "Anemo",
     "weapon_type": "Sword",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Vesna.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Vesna.png",
     "level": 90,
     "ascension": 6,
     "constellation": 0,
@@ -110,6 +147,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_578ddc22",
+    "talent_upgrade": {
+      "book_series": "Glory",
+      "book_keys": [
+        "TeachingsOfGlory",
+        "GuideToGlory",
+        "PhilosophiesOfGlory"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Shared Vision",
+      "boss_drop": {
+        "key": "ProfanedSprout",
+        "name": "Profaned Sprout"
+      }
+    },
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -127,7 +182,7 @@
     "element": "Hydro",
     "weapon_type": "Catalyst",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Mualani.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Mualani.png",
     "level": 90,
     "ascension": 6,
     "constellation": 0,
@@ -138,6 +193,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_e34deee9",
+    "talent_upgrade": {
+      "book_series": "Contention",
+      "book_keys": [
+        "TeachingsOfContention",
+        "GuideToContention",
+        "PhilosophiesOfContention"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Sublime Turning",
+      "boss_drop": {
+        "key": "LightlessMass",
+        "name": "Lightless Mass"
+      }
+    },
     "team_meta": {
       "primary_role": "on_field_dps",
       "roles": [
@@ -163,7 +236,7 @@
     "element": "Geo",
     "weapon_type": "Catalyst",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Ningguang.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Ningguang.png",
     "level": 90,
     "ascension": 6,
     "constellation": 5,
@@ -174,6 +247,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_620c82d4",
+    "talent_upgrade": {
+      "book_series": "Prosperity",
+      "book_keys": [
+        "TeachingsOfProsperity",
+        "GuideToProsperity",
+        "PhilosophiesOfProsperity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Altar of Flames",
+      "boss_drop": {
+        "key": "SpiritLocketOfBoreas",
+        "name": "Spirit Locket of Boreas"
+      }
+    },
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -191,7 +282,7 @@
     "element": "Geo",
     "weapon_type": "Bow",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Linnea.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Linnea.png",
     "level": 90,
     "ascension": 6,
     "constellation": 0,
@@ -202,6 +293,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_f2cd61d8",
+    "talent_upgrade": {
+      "book_series": "Vagrancy",
+      "book_keys": [
+        "TeachingsOfVagrancy",
+        "GuideToVagrancy",
+        "PhilosophiesOfVagrancy"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Overturned Roost",
+      "boss_drop": {
+        "key": "ElixirOfTheHeretic",
+        "name": "Elixir of the Heretic"
+      }
+    },
     "team_meta": {
       "primary_role": "off_field_dps",
       "roles": [
@@ -228,7 +337,7 @@
     "element": "Geo",
     "weapon_type": "Sword",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Xilonen.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Xilonen.png",
     "level": 90,
     "ascension": 6,
     "constellation": 0,
@@ -239,6 +348,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_ff612e25",
+    "talent_upgrade": {
+      "book_series": "Kindling",
+      "book_keys": [
+        "TeachingsOfKindling",
+        "GuideToKindling",
+        "PhilosophiesOfKindling"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Myriad Illusions",
+      "boss_drop": {
+        "key": "MirrorOfMushin",
+        "name": "Mirror of Mushin"
+      }
+    },
     "team_meta": {
       "primary_role": "buffer",
       "roles": [
@@ -269,7 +396,7 @@
     "element": "Anemo",
     "weapon_type": "Catalyst",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Mizuki.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Mizuki.png",
     "level": 90,
     "ascension": 6,
     "constellation": 5,
@@ -280,6 +407,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_431570c3",
+    "talent_upgrade": {
+      "book_series": "Transience",
+      "book_keys": [
+        "TeachingsOfTransience",
+        "GuideToTransience",
+        "PhilosophiesOfTransience"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Reign of Violet",
+      "boss_drop": {
+        "key": "FadingCandle",
+        "name": "Fading Candle"
+      }
+    },
     "team_meta": {
       "primary_role": "driver",
       "roles": [
@@ -308,7 +453,7 @@
     "element": "Anemo",
     "weapon_type": "Sword",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Qin.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Qin.png",
     "level": 90,
     "ascension": 6,
     "constellation": 1,
@@ -319,6 +464,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_33c33097",
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "DvalinsPlume",
+        "name": "Dvalin's Plume"
+      }
+    },
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -336,7 +499,7 @@
     "element": "Cryo",
     "weapon_type": "Polearm",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Escoffier.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Escoffier.png",
     "level": 90,
     "ascension": 6,
     "constellation": 0,
@@ -347,6 +510,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_0ec3846e",
+    "talent_upgrade": {
+      "book_series": "Justice",
+      "book_keys": [
+        "TeachingsOfJustice",
+        "GuideToJustice",
+        "PhilosophiesOfJustice"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Admonishing Engraving",
+      "boss_drop": {
+        "key": "ErodedHorn",
+        "name": "Eroded Horn"
+      }
+    },
     "team_meta": {
       "primary_role": "off_field_dps",
       "roles": [
@@ -385,6 +566,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_e585ed25",
+    "talent_upgrade": {
+      "book_series": "Charity",
+      "book_keys": [
+        "TeachingsOfCharity",
+        "GuideToCharity",
+        "PhilosophiesOfCharity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Contemplation",
+      "boss_drop": {
+        "key": "MaskOfTheVirtuousDoctor",
+        "name": "Mask of the Virtuous Doctor"
+      }
+    },
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -402,7 +601,7 @@
     "element": "Electro",
     "weapon_type": "Catalyst",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Varesa.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Varesa.png",
     "level": 90,
     "ascension": 6,
     "constellation": 2,
@@ -413,6 +612,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_4097f4d8",
+    "talent_upgrade": {
+      "book_series": "Conflict",
+      "book_keys": [
+        "TeachingsOfConflict",
+        "GuideToConflict",
+        "PhilosophiesOfConflict"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Return",
+      "boss_drop": {
+        "key": "ErodedScaleFeather",
+        "name": "Eroded Scale-Feather"
+      }
+    },
     "team_meta": {
       "primary_role": "on_field_dps",
       "roles": [
@@ -439,7 +656,7 @@
     "element": "Electro",
     "weapon_type": "Sword",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Clorinde.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Clorinde.png",
     "level": 90,
     "ascension": 6,
     "constellation": 0,
@@ -450,6 +667,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_96b6340b",
+    "talent_upgrade": {
+      "book_series": "Justice",
+      "book_keys": [
+        "TeachingsOfJustice",
+        "GuideToJustice",
+        "PhilosophiesOfJustice"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Admonishing Engraving",
+      "boss_drop": {
+        "key": "Everamber",
+        "name": "Everamber"
+      }
+    },
     "team_meta": {
       "primary_role": "on_field_dps",
       "roles": [
@@ -476,7 +711,7 @@
     "element": "Dendro",
     "weapon_type": "Catalyst",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Lauma.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Lauma.png",
     "level": 90,
     "ascension": 6,
     "constellation": 0,
@@ -487,6 +722,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_bb47c60d",
+    "talent_upgrade": {
+      "book_series": "Moonlight",
+      "book_keys": [
+        "TeachingsOfMoonlight",
+        "GuideToMoonlight",
+        "PhilosophiesOfMoonlight"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Fallen City",
+      "boss_drop": {
+        "key": "ErodedScaleFeather",
+        "name": "Eroded Scale-Feather"
+      }
+    },
     "team_meta": {
       "primary_role": "buffer",
       "roles": [
@@ -514,7 +767,7 @@
     "element": "Dendro",
     "weapon_type": "Bow",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Tighnari.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Tighnari.png",
     "level": 90,
     "ascension": 6,
     "constellation": 5,
@@ -525,6 +778,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_d16da2d2",
+    "talent_upgrade": {
+      "book_series": "Admonition",
+      "book_keys": [
+        "TeachingsOfAdmonition",
+        "GuideToAdmonition",
+        "PhilosophiesOfAdmonition"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Full Moon",
+      "boss_drop": {
+        "key": "TheMeaningOfAeons",
+        "name": "The Meaning of Aeons"
+      }
+    },
     "team_meta": {
       "primary_role": "on_field_dps",
       "roles": [
@@ -550,7 +821,7 @@
     "element": "Hydro",
     "weapon_type": "Catalyst",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Columbina.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Columbina.png",
     "level": 90,
     "ascension": 6,
     "constellation": 0,
@@ -561,6 +832,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_8ead7ad3",
+    "talent_upgrade": {
+      "book_series": "Moonlight",
+      "book_keys": [
+        "TeachingsOfMoonlight",
+        "GuideToMoonlight",
+        "PhilosophiesOfMoonlight"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Fallen City",
+      "boss_drop": {
+        "key": "MaskOfTheVirtuousDoctor",
+        "name": "Mask of the Virtuous Doctor"
+      }
+    },
     "team_meta": {
       "primary_role": "off_field_dps",
       "roles": [
@@ -589,7 +878,7 @@
     "element": "Hydro",
     "weapon_type": "Catalyst",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Mona.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Mona.png",
     "level": 90,
     "ascension": 6,
     "constellation": 3,
@@ -600,6 +889,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_fb416e95",
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "RingOfBoreas",
+        "name": "Ring of Boreas"
+      }
+    },
     "team_meta": {
       "primary_role": "buffer",
       "roles": [
@@ -627,7 +934,7 @@
     "element": "Pyro",
     "weapon_type": "Catalyst",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Nicole.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Nicole.png",
     "level": 90,
     "ascension": 6,
     "constellation": 0,
@@ -638,6 +945,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_edef7680",
+    "talent_upgrade": {
+      "book_series": "Elysium",
+      "book_keys": [
+        "TeachingsOfElysium",
+        "GuideToElysium",
+        "PhilosophiesOfElysium"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Shadowed Legacy",
+      "boss_drop": {
+        "key": "CounterfeitResin",
+        "name": "Counterfeit Resin"
+      }
+    },
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -655,7 +980,7 @@
     "element": "Pyro",
     "weapon_type": "Claymore",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Mavuika.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Mavuika.png",
     "level": 90,
     "ascension": 6,
     "constellation": 1,
@@ -666,6 +991,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_71def052",
+    "talent_upgrade": {
+      "book_series": "Contention",
+      "book_keys": [
+        "TeachingsOfContention",
+        "GuideToContention",
+        "PhilosophiesOfContention"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Sublime Turning",
+      "boss_drop": {
+        "key": "ErodedHorn",
+        "name": "Eroded Horn"
+      }
+    },
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [
@@ -694,7 +1037,7 @@
     "element": "Pyro",
     "weapon_type": "Bow",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Yoimiya.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Yoimiya.png",
     "level": 90,
     "ascension": 6,
     "constellation": 1,
@@ -705,6 +1048,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_8e904a20",
+    "talent_upgrade": {
+      "book_series": "Transience",
+      "book_keys": [
+        "TeachingsOfTransience",
+        "GuideToTransience",
+        "PhilosophiesOfTransience"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Reign of Violet",
+      "boss_drop": {
+        "key": "DragonLordsCrown",
+        "name": "Dragon Lord's Crown"
+      }
+    },
     "team_meta": {
       "primary_role": "on_field_dps",
       "roles": [
@@ -731,7 +1092,7 @@
     "element": "Pyro",
     "weapon_type": "Claymore",
     "rarity": 5,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Diluc.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Diluc.png",
     "level": 90,
     "ascension": 6,
     "constellation": 0,
@@ -742,6 +1103,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_c44fcc86",
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "DvalinsPlume",
+        "name": "Dvalin's Plume"
+      }
+    },
     "team_meta": {
       "primary_role": "on_field_dps",
       "roles": [
@@ -768,7 +1147,7 @@
     "element": "Geo",
     "weapon_type": "Claymore",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Noel.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Noel.png",
     "level": 90,
     "ascension": 6,
     "constellation": 6,
@@ -779,6 +1158,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_2b0a1bfa",
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "DvalinsClaw",
+        "name": "Dvalin's Claw"
+      }
+    },
     "team_meta": {
       "primary_role": "on_field_dps",
       "roles": [
@@ -806,7 +1203,7 @@
     "element": "Anemo",
     "weapon_type": "Catalyst",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Prune.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Prune.png",
     "level": 90,
     "ascension": 6,
     "constellation": 5,
@@ -817,6 +1214,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_f8206c3f",
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "MaskOfTheVirtuousDoctor",
+        "name": "Mask of the Virtuous Doctor"
+      }
+    },
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -834,7 +1249,7 @@
     "element": "Anemo",
     "weapon_type": "Bow",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Jahoda.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Jahoda.png",
     "level": 90,
     "ascension": 6,
     "constellation": 1,
@@ -845,6 +1260,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_48e81097",
+    "talent_upgrade": {
+      "book_series": "Vagrancy",
+      "book_keys": [
+        "TeachingsOfVagrancy",
+        "GuideToVagrancy",
+        "PhilosophiesOfVagrancy"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Overturned Roost",
+      "boss_drop": {
+        "key": "AscendedSampleKnight",
+        "name": "Ascended Sample: Knight"
+      }
+    },
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -862,7 +1295,7 @@
     "element": "Anemo",
     "weapon_type": "Catalyst",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Ifa.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Ifa.png",
     "level": 90,
     "ascension": 6,
     "constellation": 6,
@@ -873,6 +1306,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_916b7ff1",
+    "talent_upgrade": {
+      "book_series": "Conflict",
+      "book_keys": [
+        "TeachingsOfConflict",
+        "GuideToConflict",
+        "PhilosophiesOfConflict"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Return",
+      "boss_drop": {
+        "key": "AscendedSampleRook",
+        "name": "Ascended Sample: Rook"
+      }
+    },
     "team_meta": {
       "primary_role": "driver",
       "roles": [
@@ -899,7 +1350,7 @@
     "element": "Electro",
     "weapon_type": "Polearm",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Iansan.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Iansan.png",
     "level": 90,
     "ascension": 6,
     "constellation": 6,
@@ -910,6 +1361,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_dd0ebde4",
+    "talent_upgrade": {
+      "book_series": "Contention",
+      "book_keys": [
+        "TeachingsOfContention",
+        "GuideToContention",
+        "PhilosophiesOfContention"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Sublime Turning",
+      "boss_drop": {
+        "key": "DenialAndJudgment",
+        "name": "Denial and Judgment"
+      }
+    },
     "team_meta": {
       "primary_role": "buffer",
       "roles": [
@@ -937,7 +1406,7 @@
     "element": "Electro",
     "weapon_type": "Bow",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Olorun.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Olorun.png",
     "level": 90,
     "ascension": 6,
     "constellation": 5,
@@ -948,6 +1417,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_b8de0169",
+    "talent_upgrade": {
+      "book_series": "Kindling",
+      "book_keys": [
+        "TeachingsOfKindling",
+        "GuideToKindling",
+        "PhilosophiesOfKindling"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Myriad Illusions",
+      "boss_drop": {
+        "key": "LightlessSilkString",
+        "name": "Lightless Silk String"
+      }
+    },
     "team_meta": {
       "primary_role": "off_field_dps",
       "roles": [
@@ -974,7 +1461,7 @@
     "element": "Electro",
     "weapon_type": "Bow",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Fischl.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Fischl.png",
     "level": 90,
     "ascension": 6,
     "constellation": 6,
@@ -985,6 +1472,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_f646c763",
+    "talent_upgrade": {
+      "book_series": "Ballad",
+      "book_keys": [
+        "TeachingsOfBallad",
+        "GuideToBallad",
+        "PhilosophiesOfBallad"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Realm of Slumber",
+      "boss_drop": {
+        "key": "SpiritLocketOfBoreas",
+        "name": "Spirit Locket of Boreas"
+      }
+    },
     "team_meta": {
       "primary_role": "off_field_dps",
       "roles": [
@@ -1013,7 +1518,7 @@
     "element": "Hydro",
     "weapon_type": "Claymore",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Aino.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Aino.png",
     "level": 90,
     "ascension": 6,
     "constellation": 6,
@@ -1024,6 +1529,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_6b4079af",
+    "talent_upgrade": {
+      "book_series": "Elysium",
+      "book_keys": [
+        "TeachingsOfElysium",
+        "GuideToElysium",
+        "PhilosophiesOfElysium"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Shadowed Legacy",
+      "boss_drop": {
+        "key": "SilkenFeather",
+        "name": "Silken Feather"
+      }
+    },
     "team_meta": {
       "primary_role": "off_field_dps",
       "roles": [
@@ -1050,7 +1573,7 @@
     "element": "Hydro",
     "weapon_type": "Catalyst",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Barbara.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Barbara.png",
     "level": 90,
     "ascension": 6,
     "constellation": 6,
@@ -1061,6 +1584,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_2bdb1134",
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "RingOfBoreas",
+        "name": "Ring of Boreas"
+      }
+    },
     "team_meta": {
       "primary_role": "healer",
       "roles": [
@@ -1087,7 +1628,7 @@
     "element": "Pyro",
     "weapon_type": "Sword",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Bennett.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Bennett.png",
     "level": 90,
     "ascension": 6,
     "constellation": 6,
@@ -1098,6 +1639,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_0786a342",
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "DvalinsPlume",
+        "name": "Dvalin's Plume"
+      }
+    },
     "team_meta": {
       "primary_role": "buffer",
       "roles": [
@@ -1129,7 +1688,7 @@
     "element": "Geo",
     "weapon_type": "Polearm",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Kachina.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Kachina.png",
     "level": 82,
     "ascension": 6,
     "constellation": 3,
@@ -1140,6 +1699,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_7517af28",
+    "talent_upgrade": {
+      "book_series": "Conflict",
+      "book_keys": [
+        "TeachingsOfConflict",
+        "GuideToConflict",
+        "PhilosophiesOfConflict"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Return",
+      "boss_drop": {
+        "key": "FadingCandle",
+        "name": "Fading Candle"
+      }
+    },
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],
@@ -1157,7 +1734,7 @@
     "element": "Pyro",
     "weapon_type": "Polearm",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Xiangling.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Xiangling.png",
     "level": 81,
     "ascension": 6,
     "constellation": 6,
@@ -1168,6 +1745,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_f231b333",
+    "talent_upgrade": {
+      "book_series": "Diligence",
+      "book_keys": [
+        "TeachingsOfDiligence",
+        "GuideToDiligence",
+        "PhilosophiesOfDiligence"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Heart of the Flames",
+      "boss_drop": {
+        "key": "DvalinsClaw",
+        "name": "Dvalin's Claw"
+      }
+    },
     "team_meta": {
       "primary_role": "off_field_dps",
       "roles": [
@@ -1196,7 +1791,7 @@
     "element": "Electro",
     "weapon_type": "Polearm",
     "rarity": 4,
-    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Alyosha.png",
+    "icon_url": "./assets/icons/UI_AvatarIcon_Alyosha.png",
     "level": 80,
     "ascension": 6,
     "constellation": 3,
@@ -1207,6 +1802,24 @@
     },
     "build_status": "built",
     "equipped_weapon_id": "wpn_ae5019d6",
+    "talent_upgrade": {
+      "book_series": "Fortitude",
+      "book_keys": [
+        "TeachingsOfFortitude",
+        "GuideToFortitude",
+        "PhilosophiesOfFortitude"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Hermitage",
+      "boss_drop": {
+        "key": "ElixirOfTheHeretic",
+        "name": "Elixir of the Heretic"
+      }
+    },
     "team_meta": {
       "primary_role": "hybrid",
       "roles": [],

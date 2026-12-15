@@ -28,6 +28,7 @@ namespace GenshinScanner
 		public static VirtualKeyCode characterKey = VirtualKeyCode.VK_C;
 		public static VirtualKeyCode inventoryKey = VirtualKeyCode.VK_B;
 		public static VirtualKeyCode slotOneKey = VirtualKeyCode.VK_1;
+		public static VirtualKeyCode interactKey = VirtualKeyCode.VK_F;
 
 		[StructLayout(LayoutKind.Sequential)]
 		private struct POINT
@@ -250,6 +251,12 @@ namespace GenshinScanner
 		public static void MainMenuScreen()
 		{
 			sim.Keyboard.KeyPress(escapeKey);
+			SystemWait(Speed.UI);
+		}
+
+		public static void Interact()
+		{
+			sim.Keyboard.KeyPress(interactKey);
 			SystemWait(Speed.UI);
 		}
 
@@ -517,6 +524,30 @@ namespace GenshinScanner
 		public static void Wait(int ms = 1000)
 		{
 			Thread.Sleep(ms);
+		}
+
+		public static void WaitForCardUpdate(Rectangle probeRegion, Bitmap beforeProbe, int minWaitMs, int maxWaitMs, int pollMs = 20)
+		{
+			if (minWaitMs > 0) Wait(minWaitMs);
+			if (beforeProbe == null || probeRegion.Width <= 0 || probeRegion.Height <= 0)
+			{
+				if (maxWaitMs > minWaitMs) Wait(maxWaitMs - minWaitMs);
+				return;
+			}
+
+			var sw = Stopwatch.StartNew();
+			while (sw.ElapsedMilliseconds < maxWaitMs)
+			{
+				using (Bitmap current = CaptureRegion(probeRegion))
+				{
+					if (!GenshinProcesor.CompareBitmapsFast(beforeProbe, current))
+					{
+						Wait(20);
+						return;
+					}
+				}
+				Wait(pollMs);
+			}
 		}
 
 		public static void SetDelay(double _delay)

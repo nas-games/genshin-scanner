@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Teyvat Archive logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b14"/><stop offset="1" stop-color="#12203a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7db94"/><stop offset="1" stop-color="#b58938"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e6be6a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e6be6a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="14" fill="url(#bg)"/>
+  <rect x="3" y="3" width="122" height="122" rx="12" fill="none" stroke="#e6be6a" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="64" cy="64" r="52" fill="url(#glow)"/>
+
+  <g fill="none" stroke="#e6be6a" stroke-width="1.4" opacity="0.85">
+    <circle cx="64" cy="64" r="46"/>
+    <circle cx="64" cy="64" r="35.9" stroke="#00b7c3" opacity="0.8"/>
+    <circle cx="64" cy="64" r="26.7" stroke-dasharray="3 6"/>
+    <g stroke-width="1.2"><line x1="104.5" y1="64.0" x2="110.0" y2="64.0"/><line x1="106.4" y1="69.6" x2="109.6" y2="70.0"/><line x1="105.3" y1="75.1" x2="108.4" y2="75.9"/><line x1="103.5" y1="80.4" x2="106.5" y2="81.6"/><line x1="99.1" y1="84.2" x2="103.8" y2="87.0"/><line x1="97.9" y1="90.0" x2="100.5" y2="92.0"/><line x1="94.3" y1="94.3" x2="96.5" y2="96.5"/><line x1="90.0" y1="97.9" x2="92.0" y2="100.5"/><line x1="84.2" y1="99.1" x2="87.0" y2="103.8"/><line x1="80.4" y1="103.5" x2="81.6" y2="106.5"/><line x1="75.1" y1="105.3" x2="75.9" y2="108.4"/><line x1="69.6" y1="106.4" x2="70.0" y2="109.6"/><line x1="64.0" y1="104.5" x2="64.0" y2="110.0"/><line x1="58.4" y1="106.4" x2="58.0" y2="109.6"/><line x1="52.9" y1="105.3" x2="52.1" y2="108.4"/><line x1="47.6" y1="103.5" x2="46.4" y2="106.5"/><line x1="43.8" y1="99.1" x2="41.0" y2="103.8"/><line x1="38.0" y1="97.9" x2="36.0" y2="100.5"/><line x1="33.7" y1="94.3" x2="31.5" y2="96.5"/><line x1="30.1" y1="90.0" x2="27.5" y2="92.0"/><line x1="28.9" y1="84.2" x2="24.2" y2="87.0"/><line x1="24.5" y1="80.4" x2="21.5" y2="81.6"/><line x1="22.7" y1="75.1" x2="19.6" y2="75.9"/><line x1="21.6" y1="69.6" x2="18.4" y2="70.0"/><line x1="23.5" y1="64.0" x2="18.0" y2="64.0"/><line x1="21.6" y1="58.4" x2="18.4" y2="58.0"/><line x1="22.7" y1="52.9" x2="19.6" y2="52.1"/><line x1="24.5" y1="47.6" x2="21.5" y2="46.4"/><line x1="28.9" y1="43.8" x2="24.2" y2="41.0"/><line x1="30.1" y1="38.0" x2="27.5" y2="36.0"/><line x1="33.7" y1="33.7" x2="31.5" y2="31.5"/><line x1="38.0" y1="30.1" x2="36.0" y2="27.5"/><line x1="43.8" y1="28.9" x2="41.0" y2="24.2"/><line x1="47.6" y1="24.5" x2="46.4" y2="21.5"/><line x1="52.9" y1="22.7" x2="52.1" y2="19.6"/><line x1="58.4" y1="21.6" x2="58.0" y2="18.4"/><line x1="64.0" y1="23.5" x2="64.0" y2="18.0"/><line x1="69.6" y1="21.6" x2="70.0" y2="18.4"/><line x1="75.1" y1="22.7" x2="75.9" y2="19.6"/><line x1="80.4" y1="24.5" x2="81.6" y2="21.5"/><line x1="84.2" y1="28.9" x2="87.0" y2="24.2"/><line x1="90.0" y1="30.1" x2="92.0" y2="27.5"/><line x1="94.3" y1="33.7" x2="96.5" y2="31.5"/><line x1="97.9" y1="38.0" x2="100.5" y2="36.0"/><line x1="99.1" y1="43.8" x2="103.8" y2="41.0"/><line x1="103.5" y1="47.6" x2="106.5" y2="46.4"/><line x1="105.3" y1="52.9" x2="108.4" y2="52.1"/><line x1="106.4" y1="58.4" x2="109.6" y2="58.0"/></g>
+  </g>
+  <g transform="translate(44.7 44.7) scale(0.3864)"><path d="M50 6 L59 41 L94 50 L59 59 L50 94 L41 59 L6 50 L41 41 Z" fill="url(#gold)"/></g>
+  <path d="M14 14h16M14 14v16M114 114H98M114 114V98" stroke="#00b7c3" stroke-width="2" fill="none"/>
+</svg>

@@ -13,6 +13,7 @@ namespace GenshinScanner
     internal class WeaponScraper : InventoryScraper
     {
 		private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
+		private string activeSortMethod;
 
 		public WeaponScraper()
         {
@@ -41,6 +42,8 @@ namespace GenshinScanner
             Logger.Info("Found {0} for weapon count.", weaponCount);
 
             SelectSortingMethod();
+            activeSortMethod = CurrentSortingMethod();
+            Logger.Info("Detected weapon sorting method: {0}", activeSortMethod ?? "unknown");
 
             // Go through weapon list
             while (cardsQueued < weaponCount)
@@ -54,9 +57,7 @@ namespace GenshinScanner
                 for (int i = cardsRemaining < fullPage ? (rows - (totalRows - rowsQueued)) * cols : 0; i < rectangles.Count; i++)
                 {
                     Rectangle item = rectangles[i];
-                    Navigation.SetCursor(item.Center().X, item.Center().Y + offset);
-                    Navigation.Click();
-                    Navigation.SystemWait(Navigation.Speed.SelectNextInventoryItem);
+                    ClickItemAndWaitForCard(item, offset);
 
                     // Queue card for scanning
                     QueueScan(cardsQueued);
@@ -187,9 +188,11 @@ namespace GenshinScanner
 
             bool a = false;
 
+            bool canStopByLevel = string.Equals(activeSortMethod, "level", StringComparison.OrdinalIgnoreCase);
+            bool canStopByQuality = string.Equals(activeSortMethod, "quality", StringComparison.OrdinalIgnoreCase);
             bool belowRarity = GetQuality(name) < Properties.Settings.Default.MinimumWeaponRarity;
             bool belowLevel = ScanLevel(level, ref a) < Properties.Settings.Default.MinimumWeaponLevel;
-            StopScanning = (SortByLevel && belowLevel) || (!SortByLevel && belowRarity);
+            StopScanning = (SortByLevel && canStopByLevel && belowLevel) || (!SortByLevel && canStopByQuality && belowRarity);
 
             if (StopScanning || belowRarity || belowLevel)
             {

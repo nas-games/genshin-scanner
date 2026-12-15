@@ -41,6 +41,25 @@
         "enum": ["built", "in_progress", "unbuilt", "benched"]
       },
       "equipped_weapon_id": { "type": ["string", "null"] },
+      "talent_upgrade": {
+        "type": ["object", "null"],
+        "additionalProperties": false,
+        "properties": {
+          "book_series": { "type": ["string", "null"] },
+          "book_keys": { "type": "array", "items": { "type": "string" } },
+          "book_days": { "type": "array", "items": { "type": "string" } },
+          "domain_name": { "type": ["string", "null"] },
+          "boss_drop": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["key", "name"],
+            "properties": {
+              "key": { "type": "string" },
+              "name": { "type": "string" }
+            }
+          }
+        }
+      },
       "team_meta": {
         "type": "object",
         "additionalProperties": false,

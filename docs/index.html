@@ -1,38 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Genshin Impact — Personal Roster &amp; Team Builder</title>
+  <meta name="description" content="Personal Genshin Impact roster, weapons, artifacts, recipes, materials, and Abyss/Theater/Stygian team builder powered by GOOD v3 JSON." />
+  <meta property="og:title" content="Teyvat Archive — Genshin Roster &amp; Team Builder" />
+  <meta property="og:description" content="Personal Genshin Impact roster, weapons, artifacts, recipes, materials, and Abyss/Theater/Stygian team builder powered by GOOD v3 JSON." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#070b14" />
+  <title>Teyvat Archive — Genshin Roster &amp; Team Builder</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/logo.svg" />
+  <meta property="og:image" content="./assets/brand/hero.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">✦</div>
+        <img class="brand-logo" src="./assets/brand/logo.svg" alt="Teyvat Archive logo" width="44" height="44" />
         <div>
-          <h1>Genshin Roster &amp; Team Builder</h1>
+          <div class="brand-title-row">
+            <h1>Teyvat Archive</h1>
+            <span class="brand-badge">GOOD v3</span>
+          </div>
           <p id="manifest-summary" class="manifest-meta">Loading compiled inventory…</p>
         </div>
       </div>
 
-      <nav class="tab-nav" aria-label="Primary Views">
-        <button class="tab-btn is-active" data-view="roster" type="button">Roster</button>
-        <button class="tab-btn" data-view="weapons" type="button">Weapons</button>
-        <button class="tab-btn" data-view="artifacts" type="button">Artifacts</button>
-        <button class="tab-btn" data-view="teams" type="button">Team Builder</button>
-      </nav>
+      <div class="header-controls">
+        <nav class="tab-nav" aria-label="Primary Views">
+          <button class="tab-btn is-active" data-view="roster" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0ZM4 20c0-3.3 3.6-5.5 8-5.5s8 2.2 8 5.5v1H4v-1Z" fill="currentColor"/></svg>
+            <span>Roster</span>
+            <span id="nav-count-roster" class="tab-count">—</span>
+          </button>
+          <button class="tab-btn" data-view="weapons" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 3.3a1 1 0 0 0-1.4 0l-6.6 6.6-1.4-1.4-1.4 1.4 1.4 1.4-5.9 5.9V20h2.8l5.9-5.9 1.4 1.4 1.4-1.4-1.4-1.4 6.6-6.6a1 1 0 0 0 0-1.4Z" fill="currentColor"/></svg>
+            <span>Weapons</span>
+            <span id="nav-count-weapons" class="tab-count">—</span>
+          </button>
+          <button class="tab-btn" data-view="artifacts" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 9.5 12 22l7.5-12.5L12 2Zm0 3.2 4.3 4.3L12 17 7.7 9.5 12 5.2Z" fill="currentColor"/></svg>
+            <span>Artifacts</span>
+            <span id="nav-count-artifacts" class="tab-count">—</span>
+          </button>
+          <button class="tab-btn" data-view="recipes" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v2a7 7 0 0 1-14 0v-2h-2Zm3-4h10v2H7V6Zm3-3h4v2h-4V3Zm-4 15h12v2H6v-2Z" fill="currentColor"/></svg>
+            <span>Recipes</span>
+            <span id="nav-count-recipes" class="tab-count">—</span>
+          </button>
+          <button class="tab-btn" data-view="materials" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 6.8v10.4L12 22l8.5-4.8V6.8L12 2Zm0 2.3 6 3.4-6 3.4-6-3.4 6-3.4Zm-6.5 5.2 5.5 3.1v6.6l-5.5-3.1V9.5Zm13 0v6.6L13 19.2v-6.6l5.5-3.1Z" fill="currentColor"/></svg>
+            <span>Materials</span>
+            <span id="nav-count-materials" class="tab-count">—</span>
+          </button>
+          <button class="tab-btn" data-view="teams" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z" fill="currentColor"/></svg>
+            <span>Team Builder</span>
+            <span id="nav-count-teams" class="tab-count">—</span>
+          </button>
+        </nav>
+
+        <button id="btn-theme-toggle" class="btn-icon" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+          <span id="theme-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </header>
+
+  <div class="site-banner" aria-hidden="true"><img src="./assets/brand/banner.svg" alt="" /></div>
 
   <main class="app-main">
     <div id="load-error" class="error-banner hidden" role="alert"></div>
 
     <!-- ROSTER VIEW -->
     <section id="view-roster" class="view-section">
+      <div id="roster-stats" class="kpi-strip"></div>
       <div class="toolbar">
-        <input id="roster-search" class="input" type="search" placeholder="Search character, archetype, notes…" />
+        <div class="search-wrap">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+          <input id="roster-search" class="input" type="search" placeholder="Search character, archetype, talent book… ( / )" />
+        </div>
         <select id="roster-element" class="select" aria-label="Filter by element">
           <option value="">All Elements</option>
           <option value="Anemo">Anemo</option>
@@ -68,7 +118,16 @@
           <option value="in_progress">In Progress</option>
           <option value="unbuilt">Unbuilt</option>
           <option value="benched">Benched</option>
+          <option value="needs_talents">Needs Talents (&lt;8)</option>
+          <option value="farm_today">Farmable Today</option>
         </select>
+        <select id="roster-sort" class="select" aria-label="Sort characters">
+          <option value="level_desc">Sort: Level ↓</option>
+          <option value="rarity_desc">Sort: Rarity ↓</option>
+          <option value="cv_desc">Sort: Equipped CV ↓</option>
+          <option value="name_asc">Sort: Name A–Z</option>
+        </select>
+        <button id="roster-clear" class="btn btn-sm btn-secondary" type="button">Reset</button>
       </div>
       <div id="roster-count" class="results-count"></div>
       <div id="roster-grid" class="card-grid"></div>
@@ -76,8 +135,12 @@
 
     <!-- WEAPONS VIEW -->
     <section id="view-weapons" class="view-section hidden">
+      <div id="weapons-stats" class="kpi-strip"></div>
       <div class="toolbar">
-        <input id="weapons-search" class="input" type="search" placeholder="Search weapon, passive tag, owner…" />
+        <div class="search-wrap">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+          <input id="weapons-search" class="input" type="search" placeholder="Search weapon, passive tag, owner… ( / )" />
+        </div>
         <select id="weapons-type" class="select" aria-label="Filter by weapon type">
           <option value="">All Types</option>
           <option value="Sword">Sword</option>
@@ -97,6 +160,13 @@
           <option value="equipped">Equipped</option>
           <option value="unequipped">Unequipped</option>
         </select>
+        <select id="weapons-sort" class="select" aria-label="Sort weapons">
+          <option value="rarity_level">Sort: Rarity &amp; Level ↓</option>
+          <option value="level_desc">Sort: Level ↓</option>
+          <option value="refinement_desc">Sort: Refinement ↓</option>
+          <option value="name_asc">Sort: Name A–Z</option>
+        </select>
+        <button id="weapons-clear" class="btn btn-sm btn-secondary" type="button">Reset</button>
       </div>
       <div id="weapons-count" class="results-count"></div>
       <div id="weapons-grid" class="card-grid"></div>
@@ -104,8 +174,12 @@
 
     <!-- ARTIFACTS VIEW -->
     <section id="view-artifacts" class="view-section hidden">
+      <div id="artifacts-stats" class="kpi-strip"></div>
       <div class="toolbar">
-        <input id="artifacts-search" class="input" type="search" placeholder="Search set name, substat, owner…" />
+        <div class="search-wrap">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+          <input id="artifacts-search" class="input" type="search" placeholder="Search set name, substat, owner… ( / )" />
+        </div>
         <select id="artifacts-set" class="select" aria-label="Filter by set">
           <option value="">All Sets</option>
         </select>
@@ -119,6 +193,16 @@
         </select>
         <select id="artifacts-main" class="select" aria-label="Filter by main stat">
           <option value="">All Main Stats</option>
+        </select>
+        <select id="artifacts-rv-char" class="select" aria-label="Score artifact Roll Value for character">
+          <option value="">RV% Score: Select Character…</option>
+        </select>
+        <select id="artifacts-sort" class="select" aria-label="Sort artifacts">
+          <option value="sub_cv_desc">Sort: Sub CV ↓</option>
+          <option value="total_cv_desc">Sort: Total CV ↓</option>
+          <option value="rv_desc">Sort: Character RV% ↓</option>
+          <option value="level_desc">Sort: Level ↓</option>
+          <option value="set_asc">Sort: Set Name A–Z</option>
         </select>
         <label class="inline-field">
           <span>Min Sub CV</span>
@@ -136,21 +220,124 @@
           <input id="artifacts-unequipped" type="checkbox" />
           <span>Unequipped Only</span>
         </label>
+        <label class="checkbox-pill">
+          <input id="artifacts-fodder" type="checkbox" />
+          <span>Strongbox Fodder</span>
+        </label>
+        <button id="artifacts-clear" class="btn btn-sm btn-secondary" type="button">Reset</button>
       </div>
       <div id="artifacts-count" class="results-count"></div>
       <div id="artifacts-grid" class="card-grid"></div>
     </section>
 
+    <!-- RECIPES VIEW -->
+    <section id="view-recipes" class="view-section hidden">
+      <div id="recipes-stats" class="kpi-strip"></div>
+      <div id="recipes-planner" class="planner-panel"></div>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+          <input id="recipes-search" class="input" type="search" placeholder="Search dish, effect, ingredient, specialty… ( / )" />
+        </div>
+        <select id="recipes-category" class="select" aria-label="Filter by dish category">
+          <option value="">All Categories</option>
+        </select>
+        <select id="recipes-buff" class="select" aria-label="Filter by buff effect">
+          <option value="">All Effects</option>
+          <option value="atk">ATK Buff</option>
+          <option value="crit">CRIT Buff</option>
+          <option value="def_shield">DEF / Shield</option>
+          <option value="healing">Healing</option>
+          <option value="revive">Revive</option>
+          <option value="stamina">Stamina</option>
+        </select>
+        <select id="recipes-rarity" class="select" aria-label="Filter by rarity">
+          <option value="">All Rarities</option>
+          <option value="5">5★</option>
+          <option value="4">4★</option>
+          <option value="3">3★</option>
+          <option value="2">2★</option>
+          <option value="1">1★</option>
+        </select>
+        <select id="recipes-status" class="select" aria-label="Filter by unlock status">
+          <option value="">All Recipes</option>
+          <option value="unlocked">Unlocked</option>
+          <option value="unmastered">Unlocked · Unmastered</option>
+          <option value="mastered">Mastered</option>
+          <option value="locked">Not Yet Unlocked</option>
+          <option value="specialty">Has Character Specialty</option>
+          <option value="specialty_owned">Owned Character Specialty</option>
+        </select>
+        <select id="recipes-sort" class="select" aria-label="Sort recipes">
+          <option value="unlocked_rarity">Sort: Unlocked &amp; Rarity ↓</option>
+          <option value="rarity_desc">Sort: Rarity ↓</option>
+          <option value="name_asc">Sort: Name A–Z</option>
+        </select>
+        <button id="recipes-clear" class="btn btn-sm btn-secondary" type="button">Reset</button>
+      </div>
+      <div id="recipes-count" class="results-count"></div>
+      <div id="recipes-grid" class="card-grid"></div>
+    </section>
+
+    <!-- MATERIALS VIEW -->
+    <section id="view-materials" class="view-section hidden">
+      <div id="materials-stats" class="kpi-strip"></div>
+      <div id="materials-scan-hint" class="info-banner hidden"></div>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+          <input id="materials-search" class="input" type="search" placeholder="Search material, domain, day… ( / )" />
+        </div>
+        <select id="materials-type" class="select" aria-label="Filter by material type">
+          <option value="">All Material Types</option>
+        </select>
+        <select id="materials-rarity" class="select" aria-label="Filter by rarity">
+          <option value="">All Rarities</option>
+          <option value="5">5★</option>
+          <option value="4">4★</option>
+          <option value="3">3★</option>
+          <option value="2">2★</option>
+          <option value="1">1★</option>
+        </select>
+        <label class="checkbox-pill">
+          <input id="materials-owned" type="checkbox" />
+          <span>Owned Only</span>
+        </label>
+        <label class="checkbox-pill">
+          <input id="materials-today" type="checkbox" />
+          <span>Farmable Today</span>
+        </label>
+        <button id="materials-clear" class="btn btn-sm btn-secondary" type="button">Reset</button>
+      </div>
+      <div id="materials-count" class="results-count"></div>
+      <div id="materials-grid" class="card-grid"></div>
+    </section>
+
     <!-- TEAM BUILDER VIEW -->
     <section id="view-teams" class="view-section hidden">
+      <div id="theater-checker" class="planner-panel"></div>
+
       <div class="team-actions-bar">
         <div class="team-actions-left">
-          <button id="btn-new-team" class="btn btn-primary" type="button">+ New Team</button>
+          <button id="btn-new-team" class="btn btn-primary" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4Z" fill="currentColor"/></svg>
+            <span>New Team</span>
+          </button>
+          <button id="btn-new-stygian-trio" class="btn btn-secondary" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4Z" fill="currentColor"/></svg>
+            <span>Stygian Trio</span>
+          </button>
           <span id="draft-status-badge" class="pill pill-muted">Synced with Repo</span>
         </div>
         <div class="team-actions-right">
-          <button id="btn-reset-teams" class="btn btn-secondary" type="button">Reset to Repo</button>
-          <button id="btn-export-teams" class="btn btn-accent" type="button">Export teams.source.json</button>
+          <button id="btn-reset-teams" class="btn btn-secondary" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 4v6h-6l2.3-2.3A6 6 0 1 0 18 13h2a8 8 0 0 1-16-1Z" fill="currentColor"/></svg>
+            <span>Reset to Repo</span>
+          </button>
+          <button id="btn-export-teams" class="btn btn-accent" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3ZM4 19h16v2H4v-2Z" fill="currentColor"/></svg>
+            <span>Export teams.source.json</span>
+          </button>
         </div>
       </div>
 
@@ -158,6 +345,26 @@
       <div id="teams-list" class="teams-stack"></div>
     </section>
   </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span>Teyvat Archive · Metro-Genshin GitHub Pages UI</span>
+      <span id="footer-meta" class="footer-meta">Schema v1.0.0 · GOOD v3 Pipeline</span>
+    </div>
+  </footer>
+
+  <!-- Character Build Detail Modal -->
+  <div id="char-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="char-modal-title">
+    <div class="modal-dialog">
+      <button id="char-modal-close" class="modal-close" type="button" aria-label="Close character details">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4 6.4 5Z" fill="currentColor"/></svg>
+      </button>
+      <div id="char-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
 
   <script type="module" src="./app.js"></script>
 </body>

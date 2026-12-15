@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run & Debug Web (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:8765/",
+      "webRoot": "${workspaceFolder}/docs",
+      "preLaunchTask": "Serve Docs (8765)",
+      "postDebugTask": "Stop Docs Server (8765)"
+    },
+    {
+      "name": "Run & Debug Web (Edge)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://127.0.0.1:8765/",
+      "webRoot": "${workspaceFolder}/docs",
+      "preLaunchTask": "Serve Docs (8765)",
+      "postDebugTask": "Stop Docs Server (8765)"
+    },
+    {
+      "name": "Build DB, Run & Debug Web (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:8765/",
+      "webRoot": "${workspaceFolder}/docs",
+      "preLaunchTask": "Build DB & Serve Docs (8765)",
+      "postDebugTask": "Stop Docs Server (8765)"
+    },
+    {
+      "name": "Debug build_db.py",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/build_db.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

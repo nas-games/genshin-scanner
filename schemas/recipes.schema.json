@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recipes.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "key",
+      "id",
+      "name",
+      "rarity",
+      "filter_type",
+      "filter_text",
+      "buff_tags",
+      "effect",
+      "description",
+      "ingredients",
+      "icon_url",
+      "version",
+      "specialties",
+      "unlocked",
+      "proficiency",
+      "max_proficiency",
+      "mastered"
+    ],
+    "properties": {
+      "key": { "type": "string", "minLength": 1 },
+      "id": { "type": "integer", "minimum": 1 },
+      "name": { "type": "string", "minLength": 1 },
+      "rarity": { "type": "integer", "minimum": 1, "maximum": 5 },
+      "filter_type": { "type": ["string", "null"] },
+      "filter_text": { "type": ["string", "null"] },
+      "buff_tags": {
+        "type": "array",
+        "items": { "type": "string" },
+        "uniqueItems": true
+      },
+      "effect": { "type": ["string", "null"] },
+      "description": { "type": ["string", "null"] },
+      "ingredients": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "count"],
+          "properties": {
+            "key": { "type": "string", "minLength": 1 },
+            "name": { "type": "string", "minLength": 1 },
+            "count": { "type": "integer", "minimum": 1 }
+          }
+        }
+      },
+      "icon_url": { "type": ["string", "null"] },
+      "version": { "type": ["string", "null"] },
+      "specialties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["key", "name", "character_key", "character_name", "effect", "icon_url"],
+          "properties": {
+            "key": { "type": "string", "minLength": 1 },
+            "name": { "type": "string", "minLength": 1 },
+            "character_key": { "type": ["string", "null"] },
+            "character_name": { "type": ["string", "null"] },
+            "effect": { "type": ["string", "null"] },
+            "icon_url": { "type": ["string", "null"] }
+          }
+        }
+      },
+      "unlocked": { "type": "boolean" },
+      "proficiency": { "type": ["integer", "null"], "minimum": 0 },
+      "max_proficiency": { "type": ["integer", "null"], "minimum": 1 },
+      "mastered": { "type": "boolean" }
+    }
+  }
+}

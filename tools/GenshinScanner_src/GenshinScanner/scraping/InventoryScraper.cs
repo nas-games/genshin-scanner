@@ -73,6 +73,29 @@ namespace GenshinScanner
         internal bool StopScanning { get; set; }
 
         /// <summary>
+        /// Clicks an inventory grid item and polls the right-side item card until it updates (with safe min/max bounds).
+        /// </summary>
+        protected void ClickItemAndWaitForCard(Rectangle item, int offsetY = 0)
+        {
+            Rectangle probeRect = new Rectangle(
+                x: (int)(Navigation.GetWidth() * 0.695),
+                y: (int)(Navigation.GetHeight() * 0.105),
+                width: (int)(Navigation.GetWidth() * 0.220),
+                height: (int)(Navigation.GetHeight() * 0.380));
+
+            double d = Navigation.GetDelay();
+            int minWait = (int)(70 * d);
+            int maxWait = Math.Max(minWait + 40, (int)(320 * d));
+
+            using (Bitmap before = Navigation.CaptureRegion(probeRect))
+            {
+                Navigation.SetCursor(item.Center().X, item.Center().Y + offsetY);
+                Navigation.Click();
+                Navigation.WaitForCardUpdate(probeRect, before, minWait, maxWait);
+            }
+        }
+
+        /// <summary>
         /// Gets the item card on the right side of the in-game screen
         /// </summary>
         /// <returns>An image of the in-game item card</returns>
@@ -102,16 +125,14 @@ namespace GenshinScanner
         /// <returns>String parsed from nameplate</returns>
         internal string ScanItemName(Bitmap nameplate)
         {
-            GenshinProcesor.SetGamma(0.2, 0.2, 0.2, ref nameplate);
-            Bitmap n = GenshinProcesor.ConvertToGrayscale(nameplate);
-            GenshinProcesor.SetInvert(ref n);
+            using (Bitmap gamma = GenshinProcesor.WithGamma(nameplate, 0.2, 0.2, 0.2))
+            using (Bitmap n = GenshinProcesor.ConvertToGrayscale(gamma))
+            {
+                GenshinProcesor.SetInvert(n);
 
-            // Analyze
-            string text = Regex.Replace(GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.SingleBlock).ToLower(), @"[\W]", string.Empty);
-
-            n.Dispose();
-
-            return text;
+                // Analyze
+                return Regex.Replace(GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.SingleBlock).ToLower(), @"[\W]", string.Empty);
+            }
         }
 
         /// <summary>
@@ -217,14 +238,23 @@ namespace GenshinScanner
             }
 
             using (var bm = Navigation.CaptureRegion(region))
+            using (var g = GenshinProcesor.ConvertToGrayscale(bm))
             {
-                var g = GenshinProcesor.ConvertToGrayscale(bm);
                 var mode = GenshinProcesor.AnalyzeText(g).Trim().ToLower();
                 return mode.Contains("level") ? "level" : mode.Contains("quality") ? "quality" : null;
             }
         }
 
-        internal (List<Rectangle> rectangles, int cols, int rows) ProcessScreenshot(Bitmap screenshot, double weight = 0)
+        internal static Bitmap PreprocessEdgeMap(Bitmap screenshot)
+        {
+            using (Bitmap edges = new KirschEdgeDetector().Apply(screenshot))
+            using (Bitmap gray = new Grayscale(0.2125, 0.7154, 0.0721).Apply(edges))
+            {
+                return new Threshold(75).Apply(gray);
+            }
+        }
+
+        internal (List<Rectangle> rectangles, int cols, int rows) ProcessScreenshot(Bitmap screenshot, double weight = 0, Bitmap precomputedEdgeMap = null)
         {
             // Size of an item card in 16:10 (2560x1600)
             double base_aspect_width = 1280.0;
@@ -240,21 +270,20 @@ namespace GenshinScanner
             int iconMaxHeight = icon.Height + ((int)(icon.Height * 0.15));
             int iconMinWidth = icon.Width - ((int)(icon.Width * 0.15));
             int iconMaxWidth = icon.Width + ((int)(icon.Width * 0.15));
-            using (BlobCounter blobCounter = new BlobCounter
+            Bitmap ownedEdgeMap = null;
+            try
             {
-                FilterBlobs = true,
-                MinHeight = Math.Max(90, (int)(iconMinHeight * (1 - weight))),
-                MaxHeight = (int)(iconMaxHeight * (1 + weight)),
-                MinWidth = Math.Max(90, (int)(iconMinWidth * (1 - weight))),
-                MaxWidth = (int)(iconMaxWidth * (1 + weight)),
-            })
-            {
-                // Image pre-processing
-                screenshot = new KirschEdgeDetector().Apply(screenshot); // Algorithm to find edges. Really good but can take ~1s
-                screenshot = new Grayscale(0.2125, 0.7154, 0.0721).Apply(screenshot);
-                screenshot = new Threshold(75).Apply(screenshot); // Convert to black and white only based on pixel intensity			
-
-                blobCounter.ProcessImage(screenshot);
+                Bitmap edgeMap = precomputedEdgeMap ?? (ownedEdgeMap = PreprocessEdgeMap(screenshot));
+                using (BlobCounter blobCounter = new BlobCounter
+                {
+                    FilterBlobs = true,
+                    MinHeight = Math.Max(90, (int)(iconMinHeight * (1 - weight))),
+                    MaxHeight = (int)(iconMaxHeight * (1 + weight)),
+                    MinWidth = Math.Max(90, (int)(iconMinWidth * (1 - weight))),
+                    MaxWidth = (int)(iconMaxWidth * (1 + weight)),
+                })
+                {
+                    blobCounter.ProcessImage(edgeMap);
                 // Note: Processing won't always detect all item rectangles on screen. Since the
                 // background isn't a solid color it's a bit trickier to filter out.
 
@@ -375,6 +404,11 @@ namespace GenshinScanner
                 });
 
                 return (rectangles, colCoords.Count, rowCoords.Count);
+                }
+            }
+            finally
+            {
+                ownedEdgeMap?.Dispose();
             }
         }
 
@@ -404,8 +438,10 @@ namespace GenshinScanner
                     // Fill Right region
                     g.FillRectangle(brush, (int)(processedScreenshot.Width * 0.7), 0, processedScreenshot.Width, processedScreenshot.Height);
 
-                    // Fill Bottom Region (0.873 cleanly frames 5 full Artifact rows on 2560x1600 without peeking row 6)
-                    double bottomMask = inventoryPage == InventoryPage.Artifacts ? 0.873 : 0.915;
+                    // Fill Bottom Region (0.873 for Artifacts, 0.888 for Cook recipes, 0.915 for Weapons/Materials)
+                    double bottomMask = inventoryPage == InventoryPage.Artifacts
+                        ? 0.873
+                        : inventoryPage == InventoryPage.Food ? 0.888 : 0.915;
                     g.FillRectangle(brush, 0, (int)(processedScreenshot.Height * bottomMask), processedScreenshot.Width, processedScreenshot.Height);
                 }
                 try
@@ -414,37 +450,39 @@ namespace GenshinScanner
                     int cols, rows, itemCount, counter = 0;
                     double weight = 0;
                     int itemPerPage = 40;
-                    do
+                    using (Bitmap edgeMap = PreprocessEdgeMap(processedScreenshot))
                     {
-                        (rectangles, cols, rows) = ProcessScreenshot(processedScreenshot, weight);
-                        itemCount = rows * cols;
-                        if (itemCount != itemPerPage && !acceptLess)
+                        do
                         {
-                            Logger.Warn("Unable to locate full page of weapons with weight {0}", weight);
-                            Logger.Warn("Detected {0} rows and {1} columns of items", rows, cols);
-
-                            // Generate rectangles
-                            using (Bitmap copy = (Bitmap)screenshot.Clone())
+                            (rectangles, cols, rows) = ProcessScreenshot(processedScreenshot, weight, edgeMap);
+                            itemCount = rows * cols;
+                            if (itemCount != itemPerPage && !acceptLess)
                             {
-                                SaveInventoryBitmap(copy, $"{inventoryPage}Inventory{pageNum}_{cols}x{rows}.png");
-                                using (Graphics g = Graphics.FromImage(copy))
-                                    rectangles.ForEach(r => g.DrawRectangle(new Pen(Color.Green, 2), r));
-                                SaveInventoryBitmap(copy, $"{inventoryPage}Inventory{pageNum}_{cols}x{rows} - weight {weight}.png");
-#if DEBUG
-                                //Navigation.DisplayBitmap(copy, $"weight = {weight}");
-#endif
-                            }
-                        }
-                        else break;
+                                Logger.Warn("Unable to locate full page of {0} with weight {1}", inventoryPage, weight);
+                                Logger.Warn("Detected {0} rows and {1} columns of items", rows, cols);
 
-                        if (itemCount <= 32)
-                            weight += 0.125;
-                        else
-                        { weight -= 0.095; ++counter; }
-                        weight = Math.Min(weight, 1);
-                        rectangles = null;
+                                if (Properties.Settings.Default.LogScreenshots)
+                                {
+                                    using (Bitmap copy = (Bitmap)screenshot.Clone())
+                                    {
+                                        SaveInventoryBitmap(copy, $"{inventoryPage}Inventory{pageNum}_{cols}x{rows}.png");
+                                        using (Graphics g = Graphics.FromImage(copy))
+                                            rectangles.ForEach(r => g.DrawRectangle(new Pen(Color.Green, 2), r));
+                                        SaveInventoryBitmap(copy, $"{inventoryPage}Inventory{pageNum}_{cols}x{rows} - weight {weight}.png");
+                                    }
+                                }
+                            }
+                            else break;
+
+                            if (itemCount <= 32)
+                                weight += 0.125;
+                            else
+                            { weight -= 0.095; ++counter; }
+                            weight = Math.Min(weight, 1);
+                            rectangles = null;
+                        }
+                        while (itemCount != itemPerPage && weight < 1 && counter < 25);
                     }
-                    while (itemCount != itemPerPage && weight < 1 && counter < 25);
 
                     if (Properties.Settings.Default.LogScreenshots)
                     {

@@ -5,6 +5,7 @@
     "set_name": "A Day Carved From Rising Winds",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15044_3.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -34,7 +35,9 @@
       }
     ],
     "substat_cv": 12.4,
-    "total_cv": 12.4
+    "total_cv": 12.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_02f89e91",
@@ -42,6 +45,7 @@
     "set_name": "A Day Carved From Rising Winds",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15044_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -71,7 +75,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_b57c8047",
@@ -79,6 +85,7 @@
     "set_name": "Archaic Petra",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15014_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -108,7 +115,9 @@
       }
     ],
     "substat_cv": 23.3,
-    "total_cv": 23.3
+    "total_cv": 23.3,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_5fbf7cd6",
@@ -116,6 +125,7 @@
     "set_name": "Aubade of Morningstar and Moon",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15043_3.png",
     "level": 20,
     "main_stat_key": "critDMG_",
     "locked": true,
@@ -145,7 +155,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 62.2
+    "total_cv": 62.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_9f731e1d",
@@ -153,6 +165,7 @@
     "set_name": "Aubade of Morningstar and Moon",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15043_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -182,7 +195,9 @@
       }
     ],
     "substat_cv": 21.0,
-    "total_cv": 21.0
+    "total_cv": 21.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_255e51aa",
@@ -190,6 +205,7 @@
     "set_name": "Aubade of Morningstar and Moon",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15043_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -219,7 +235,9 @@
       }
     ],
     "substat_cv": 19.4,
-    "total_cv": 19.4
+    "total_cv": 19.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_613bd1d6",
@@ -227,6 +245,7 @@
     "set_name": "Aubade of Morningstar and Moon",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15043_1.png",
     "level": 20,
     "main_stat_key": "def_",
     "locked": true,
@@ -256,7 +275,9 @@
       }
     ],
     "substat_cv": 26.4,
-    "total_cv": 26.4
+    "total_cv": 26.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_6c294006",
@@ -264,6 +285,7 @@
     "set_name": "Aubade of Morningstar and Moon",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15043_1.png",
     "level": 20,
     "main_stat_key": "hp_",
     "locked": true,
@@ -293,7 +315,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_eaf91ef3",
@@ -301,6 +325,7 @@
     "set_name": "Aubade of Morningstar and Moon",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15043_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -330,7 +355,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_fa63c3a0",
@@ -338,6 +365,7 @@
     "set_name": "Aubade of Morningstar and Moon",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15043_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -367,7 +395,9 @@
       }
     ],
     "substat_cv": 36.5,
-    "total_cv": 36.5
+    "total_cv": 36.5,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_e1577774",
@@ -375,6 +405,7 @@
     "set_name": "Aubade of Morningstar and Moon",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15043_5.png",
     "level": 20,
     "main_stat_key": "hp_",
     "locked": true,
@@ -404,7 +435,9 @@
       }
     ],
     "substat_cv": 18.6,
-    "total_cv": 18.6
+    "total_cv": 18.6,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_62308c70",
@@ -412,6 +445,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_3.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -441,7 +475,9 @@
       }
     ],
     "substat_cv": 20.2,
-    "total_cv": 20.2
+    "total_cv": 20.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_9728c479",
@@ -449,6 +485,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -478,7 +515,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_f4dec6f3",
@@ -486,6 +525,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -515,7 +555,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 5.4
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_d4f324fc",
@@ -523,6 +565,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_1.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -552,7 +595,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_5f1a0506",
@@ -560,6 +605,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_1.png",
     "level": 20,
     "main_stat_key": "hp_",
     "locked": true,
@@ -589,7 +635,9 @@
       }
     ],
     "substat_cv": 27.2,
-    "total_cv": 27.2
+    "total_cv": 27.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_a6855970",
@@ -597,6 +645,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -626,7 +675,9 @@
       }
     ],
     "substat_cv": 7.0,
-    "total_cv": 7.0
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_092a5898",
@@ -634,6 +685,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -663,7 +715,9 @@
       }
     ],
     "substat_cv": 13.2,
-    "total_cv": 13.2
+    "total_cv": 13.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c2ffa440",
@@ -671,6 +725,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_5.png",
     "level": 20,
     "main_stat_key": "def_",
     "locked": true,
@@ -700,7 +755,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_b14fdc0c",
@@ -708,6 +765,7 @@
     "set_name": "Disenchantment in Deep Shadow",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15046_3.png",
     "level": 20,
     "main_stat_key": "eleMas",
     "locked": true,
@@ -737,7 +795,9 @@
       }
     ],
     "substat_cv": 13.2,
-    "total_cv": 13.2
+    "total_cv": 13.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_75237c89",
@@ -745,6 +805,7 @@
     "set_name": "Disenchantment in Deep Shadow",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15046_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -774,7 +835,9 @@
       }
     ],
     "substat_cv": 21.0,
-    "total_cv": 21.0
+    "total_cv": 21.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_f119553a",
@@ -782,6 +845,7 @@
     "set_name": "Disenchantment in Deep Shadow",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15046_1.png",
     "level": 20,
     "main_stat_key": "dendro_dmg_",
     "locked": true,
@@ -811,7 +875,9 @@
       }
     ],
     "substat_cv": 14.8,
-    "total_cv": 14.8
+    "total_cv": 14.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_036269e5",
@@ -819,6 +885,7 @@
     "set_name": "Disenchantment in Deep Shadow",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15046_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -848,7 +915,9 @@
       }
     ],
     "substat_cv": 19.4,
-    "total_cv": 19.4
+    "total_cv": 19.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_5ba4a136",
@@ -856,6 +925,7 @@
     "set_name": "Disenchantment in Deep Shadow",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15046_5.png",
     "level": 20,
     "main_stat_key": "hp_",
     "locked": true,
@@ -885,7 +955,9 @@
       }
     ],
     "substat_cv": 17.8,
-    "total_cv": 17.8
+    "total_cv": 17.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_1f9f7f41",
@@ -893,6 +965,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
     "level": 20,
     "main_stat_key": "critDMG_",
     "locked": true,
@@ -922,7 +995,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 62.2
+    "total_cv": 62.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_a5b1d8b0",
@@ -930,6 +1005,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
     "level": 20,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -959,7 +1035,9 @@
       }
     ],
     "substat_cv": 14.8,
-    "total_cv": 77.0
+    "total_cv": 77.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_024fc101",
@@ -967,6 +1045,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
     "level": 20,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -996,7 +1075,9 @@
       }
     ],
     "substat_cv": 17.1,
-    "total_cv": 79.3
+    "total_cv": 79.3,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c355a7bf",
@@ -1004,6 +1085,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
     "level": 20,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -1033,7 +1115,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 62.2
+    "total_cv": 62.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_bc64bc5a",
@@ -1041,6 +1125,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -1070,7 +1155,9 @@
       }
     ],
     "substat_cv": 26.4,
-    "total_cv": 26.4
+    "total_cv": 26.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_cdb1c3f3",
@@ -1078,6 +1165,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -1107,7 +1195,9 @@
       }
     ],
     "substat_cv": 40.4,
-    "total_cv": 40.4
+    "total_cv": 40.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_1c1482a4",
@@ -1115,6 +1205,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -1144,7 +1235,9 @@
       }
     ],
     "substat_cv": 30.4,
-    "total_cv": 30.4
+    "total_cv": 30.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c425f1df",
@@ -1152,6 +1245,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -1181,7 +1275,9 @@
       }
     ],
     "substat_cv": 14.8,
-    "total_cv": 14.8
+    "total_cv": 14.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_3f0f27ed",
@@ -1189,6 +1285,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -1218,7 +1315,9 @@
       }
     ],
     "substat_cv": 17.1,
-    "total_cv": 17.1
+    "total_cv": 17.1,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_b200dc89",
@@ -1226,6 +1325,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -1255,7 +1355,9 @@
       }
     ],
     "substat_cv": 19.4,
-    "total_cv": 19.4
+    "total_cv": 19.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_91655ed1",
@@ -1263,6 +1365,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -1292,7 +1395,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_bdda9cf1",
@@ -1300,6 +1405,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
     "level": 20,
     "main_stat_key": "def_",
     "locked": true,
@@ -1329,7 +1435,9 @@
       }
     ],
     "substat_cv": 25.6,
-    "total_cv": 25.6
+    "total_cv": 25.6,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_afc12220",
@@ -1337,6 +1445,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
     "level": 20,
     "main_stat_key": "electro_dmg_",
     "locked": true,
@@ -1366,7 +1475,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_52cc2233",
@@ -1374,6 +1485,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -1403,7 +1515,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 5.4
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_4dc3ea12",
@@ -1411,6 +1525,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -1440,7 +1555,9 @@
       }
     ],
     "substat_cv": 22.5,
-    "total_cv": 22.5
+    "total_cv": 22.5,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_3c0d3d88",
@@ -1448,6 +1565,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -1477,7 +1595,9 @@
       }
     ],
     "substat_cv": 35.0,
-    "total_cv": 35.0
+    "total_cv": 35.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_b7b3824c",
@@ -1485,6 +1605,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -1514,7 +1635,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_8b20eaba",
@@ -1522,6 +1645,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -1551,7 +1675,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_5de74395",
@@ -1559,6 +1685,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -1588,7 +1715,9 @@
       }
     ],
     "substat_cv": 38.0,
-    "total_cv": 38.0
+    "total_cv": 38.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_8af905ab",
@@ -1596,6 +1725,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -1625,7 +1755,9 @@
       }
     ],
     "substat_cv": 22.6,
-    "total_cv": 22.6
+    "total_cv": 22.6,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_d8f7f646",
@@ -1633,6 +1765,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -1662,7 +1795,9 @@
       }
     ],
     "substat_cv": 12.4,
-    "total_cv": 12.4
+    "total_cv": 12.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_29656974",
@@ -1670,6 +1805,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -1699,7 +1835,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_a8dca62a",
@@ -1707,6 +1845,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -1736,7 +1875,9 @@
       }
     ],
     "substat_cv": 21.0,
-    "total_cv": 21.0
+    "total_cv": 21.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_6041109a",
@@ -1744,6 +1885,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
     "level": 20,
     "main_stat_key": "def_",
     "locked": true,
@@ -1773,7 +1915,9 @@
       }
     ],
     "substat_cv": 14.0,
-    "total_cv": 14.0
+    "total_cv": 14.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_5d9c6ca5",
@@ -1781,6 +1925,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
     "level": 20,
     "main_stat_key": "def_",
     "locked": true,
@@ -1810,7 +1955,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_37f5b2a7",
@@ -1818,6 +1965,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
     "level": 20,
     "main_stat_key": "eleMas",
     "locked": true,
@@ -1847,7 +1995,9 @@
       }
     ],
     "substat_cv": 15.5,
-    "total_cv": 15.5
+    "total_cv": 15.5,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_6267692c",
@@ -1855,6 +2005,7 @@
     "set_name": "Golden Troupe",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15032_3.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -1884,7 +2035,9 @@
       }
     ],
     "substat_cv": 18.6,
-    "total_cv": 18.6
+    "total_cv": 18.6,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_6098203c",
@@ -1892,6 +2045,7 @@
     "set_name": "Golden Troupe",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15032_3.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -1921,7 +2075,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_b99cf3fe",
@@ -1929,6 +2085,7 @@
     "set_name": "Golden Troupe",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15032_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -1958,7 +2115,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_d3e00b05",
@@ -1966,6 +2125,7 @@
     "set_name": "Golden Troupe",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15032_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -1995,7 +2155,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_1697f337",
@@ -2003,6 +2165,7 @@
     "set_name": "Golden Troupe",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15032_1.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": false,
@@ -2032,7 +2195,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 5.4
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_a3ca98cc",
@@ -2040,6 +2205,7 @@
     "set_name": "Golden Troupe",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15032_1.png",
     "level": 20,
     "main_stat_key": "hp_",
     "locked": true,
@@ -2069,7 +2235,9 @@
       }
     ],
     "substat_cv": 13.2,
-    "total_cv": 13.2
+    "total_cv": 13.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_d1f3ef11",
@@ -2077,6 +2245,7 @@
     "set_name": "Golden Troupe",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15032_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -2106,7 +2275,9 @@
       }
     ],
     "substat_cv": 12.4,
-    "total_cv": 12.4
+    "total_cv": 12.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c5303d2f",
@@ -2114,6 +2285,7 @@
     "set_name": "Golden Troupe",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15032_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -2143,7 +2315,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_b64fd07e",
@@ -2151,6 +2325,7 @@
     "set_name": "Golden Troupe",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15032_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -2180,7 +2355,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_864686bb",
@@ -2188,6 +2365,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -2217,7 +2395,9 @@
       }
     ],
     "substat_cv": 7.0,
-    "total_cv": 7.0
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_ccc17c64",
@@ -2225,6 +2405,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_1.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -2254,7 +2435,9 @@
       }
     ],
     "substat_cv": 31.0,
-    "total_cv": 31.0
+    "total_cv": 31.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_39ca2bff",
@@ -2262,6 +2445,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -2291,7 +2475,9 @@
       }
     ],
     "substat_cv": 20.2,
-    "total_cv": 20.2
+    "total_cv": 20.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_88532a47",
@@ -2299,6 +2485,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -2328,7 +2515,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_0607b842",
@@ -2336,6 +2525,7 @@
     "set_name": "Long Night's Oath",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15039_3.png",
     "level": 20,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -2365,7 +2555,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 62.2
+    "total_cv": 62.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_b1cdcb9b",
@@ -2373,6 +2565,7 @@
     "set_name": "Long Night's Oath",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15039_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -2402,7 +2595,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_f6295607",
@@ -2410,6 +2605,7 @@
     "set_name": "Long Night's Oath",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15039_1.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -2439,7 +2635,9 @@
       }
     ],
     "substat_cv": 21.0,
-    "total_cv": 21.0
+    "total_cv": 21.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_12dbe336",
@@ -2447,6 +2645,7 @@
     "set_name": "Long Night's Oath",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15039_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -2476,7 +2675,9 @@
       }
     ],
     "substat_cv": 20.2,
-    "total_cv": 20.2
+    "total_cv": 20.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_aa468fbc",
@@ -2484,6 +2685,7 @@
     "set_name": "Maiden Beloved",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -2513,7 +2715,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_ffc18351",
@@ -2521,6 +2725,7 @@
     "set_name": "Maiden Beloved",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_1.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -2550,7 +2755,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_3c3c68ef",
@@ -2558,6 +2765,7 @@
     "set_name": "Maiden Beloved",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -2587,7 +2795,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_f812a7b0",
@@ -2595,6 +2805,7 @@
     "set_name": "Maiden Beloved",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_5.png",
     "level": 20,
     "main_stat_key": "hp_",
     "locked": true,
@@ -2624,7 +2835,9 @@
       }
     ],
     "substat_cv": 13.2,
-    "total_cv": 13.2
+    "total_cv": 13.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_ded2ba41",
@@ -2632,6 +2845,7 @@
     "set_name": "Night of the Sky's Unveiling",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15041_3.png",
     "level": 20,
     "main_stat_key": "critDMG_",
     "locked": true,
@@ -2661,7 +2875,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 62.2
+    "total_cv": 62.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_0e318540",
@@ -2669,6 +2885,7 @@
     "set_name": "Night of the Sky's Unveiling",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15041_1.png",
     "level": 20,
     "main_stat_key": "hydro_dmg_",
     "locked": true,
@@ -2698,7 +2915,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_77ce86d1",
@@ -2706,6 +2925,7 @@
     "set_name": "Noblesse Oblige",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15007_3.png",
     "level": 20,
     "main_stat_key": "heal_",
     "locked": true,
@@ -2735,7 +2955,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_fe6eee3b",
@@ -2743,6 +2965,7 @@
     "set_name": "Noblesse Oblige",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15007_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -2772,7 +2995,9 @@
       }
     ],
     "substat_cv": 20.2,
-    "total_cv": 20.2
+    "total_cv": 20.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_a844e73e",
@@ -2780,6 +3005,7 @@
     "set_name": "Noblesse Oblige",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15007_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -2809,7 +3035,9 @@
       }
     ],
     "substat_cv": 14.0,
-    "total_cv": 14.0
+    "total_cv": 14.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_781e87f0",
@@ -2817,6 +3045,7 @@
     "set_name": "Noblesse Oblige",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15007_5.png",
     "level": 20,
     "main_stat_key": "def_",
     "locked": true,
@@ -2846,7 +3075,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_dba9d15d",
@@ -2854,6 +3085,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_3.png",
     "level": 20,
     "main_stat_key": "critDMG_",
     "locked": true,
@@ -2883,7 +3115,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 62.2
+    "total_cv": 62.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_fd9017af",
@@ -2891,6 +3125,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_3.png",
     "level": 20,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -2920,7 +3155,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 62.2
+    "total_cv": 62.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_95dd0e37",
@@ -2928,6 +3165,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -2957,7 +3195,9 @@
       }
     ],
     "substat_cv": 25.6,
-    "total_cv": 25.6
+    "total_cv": 25.6,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_1bdc6a11",
@@ -2965,6 +3205,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -2994,7 +3235,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_f8854294",
@@ -3002,6 +3245,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_1.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -3031,7 +3275,9 @@
       }
     ],
     "substat_cv": 13.2,
-    "total_cv": 13.2
+    "total_cv": 13.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c0c38d0c",
@@ -3039,6 +3285,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_1.png",
     "level": 20,
     "main_stat_key": "dendro_dmg_",
     "locked": true,
@@ -3068,7 +3315,9 @@
       }
     ],
     "substat_cv": 28.0,
-    "total_cv": 28.0
+    "total_cv": 28.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_a6b1d86a",
@@ -3076,6 +3325,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_1.png",
     "level": 20,
     "main_stat_key": "pyro_dmg_",
     "locked": true,
@@ -3105,7 +3355,9 @@
       }
     ],
     "substat_cv": 22.6,
-    "total_cv": 22.6
+    "total_cv": 22.6,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c95f98cc",
@@ -3113,6 +3365,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_1.png",
     "level": 20,
     "main_stat_key": "pyro_dmg_",
     "locked": true,
@@ -3142,7 +3395,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_699a8c24",
@@ -3150,6 +3405,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -3179,7 +3435,9 @@
       }
     ],
     "substat_cv": 21.0,
-    "total_cv": 21.0
+    "total_cv": 21.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_21174f3f",
@@ -3187,6 +3445,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -3216,7 +3475,9 @@
       }
     ],
     "substat_cv": 24.9,
-    "total_cv": 24.9
+    "total_cv": 24.9,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_e213829c",
@@ -3224,6 +3485,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -3253,7 +3515,9 @@
       }
     ],
     "substat_cv": 21.0,
-    "total_cv": 21.0
+    "total_cv": 21.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_6139d3a2",
@@ -3261,6 +3525,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -3290,7 +3555,9 @@
       }
     ],
     "substat_cv": 21.0,
-    "total_cv": 21.0
+    "total_cv": 21.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c2c2cd71",
@@ -3298,6 +3565,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_5.png",
     "level": 20,
     "main_stat_key": "eleMas",
     "locked": true,
@@ -3327,7 +3595,9 @@
       }
     ],
     "substat_cv": 12.4,
-    "total_cv": 12.4
+    "total_cv": 12.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_5ba63f6a",
@@ -3335,6 +3605,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_5.png",
     "level": 20,
     "main_stat_key": "hp_",
     "locked": true,
@@ -3364,7 +3635,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_9e076d36",
@@ -3372,6 +3645,7 @@
     "set_name": "Ocean-Hued Clam",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15022_3.png",
     "level": 20,
     "main_stat_key": "heal_",
     "locked": true,
@@ -3401,7 +3675,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_da0b1cb3",
@@ -3409,6 +3685,7 @@
     "set_name": "Ocean-Hued Clam",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15022_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -3438,7 +3715,9 @@
       }
     ],
     "substat_cv": 21.8,
-    "total_cv": 21.8
+    "total_cv": 21.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_f0aa3786",
@@ -3446,6 +3725,7 @@
     "set_name": "Ocean-Hued Clam",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15022_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -3475,7 +3755,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_041c622c",
@@ -3483,6 +3765,7 @@
     "set_name": "Ocean-Hued Clam",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15022_5.png",
     "level": 20,
     "main_stat_key": "hp_",
     "locked": true,
@@ -3512,7 +3795,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_d316d084",
@@ -3520,6 +3805,7 @@
     "set_name": "Scarlet Proof",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15047_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -3549,7 +3835,9 @@
       }
     ],
     "substat_cv": 38.8,
-    "total_cv": 38.8
+    "total_cv": 38.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_2e7e0ef8",
@@ -3557,6 +3845,7 @@
     "set_name": "Scarlet Proof",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15047_1.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -3586,7 +3875,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_d5bbc10f",
@@ -3594,6 +3885,7 @@
     "set_name": "Scarlet Proof",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15047_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -3623,7 +3915,9 @@
       }
     ],
     "substat_cv": 30.3,
-    "total_cv": 30.3
+    "total_cv": 30.3,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_a08834e0",
@@ -3631,6 +3925,7 @@
     "set_name": "Scarlet Proof",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15047_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -3660,7 +3955,9 @@
       }
     ],
     "substat_cv": 13.2,
-    "total_cv": 13.2
+    "total_cv": 13.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_4e986163",
@@ -3668,6 +3965,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_3.png",
     "level": 20,
     "main_stat_key": "critDMG_",
     "locked": true,
@@ -3697,7 +3995,9 @@
       }
     ],
     "substat_cv": 13.2,
-    "total_cv": 75.4
+    "total_cv": 75.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_fb8ef519",
@@ -3705,6 +4005,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_3.png",
     "level": 20,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -3734,7 +4035,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 62.2
+    "total_cv": 62.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_39bb7559",
@@ -3742,6 +4045,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_3.png",
     "level": 20,
     "main_stat_key": "def_",
     "locked": true,
@@ -3771,7 +4075,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_5ba1ceb0",
@@ -3779,6 +4085,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_3.png",
     "level": 20,
     "main_stat_key": "eleMas",
     "locked": true,
@@ -3808,7 +4115,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_8b652f2f",
@@ -3816,6 +4125,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -3845,7 +4155,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_b06765e6",
@@ -3853,6 +4165,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -3882,7 +4195,9 @@
       }
     ],
     "substat_cv": 20.2,
-    "total_cv": 20.2
+    "total_cv": 20.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_5408ee09",
@@ -3890,6 +4205,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -3919,7 +4235,9 @@
       }
     ],
     "substat_cv": 18.6,
-    "total_cv": 18.6
+    "total_cv": 18.6,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_3fc484c0",
@@ -3927,6 +4245,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_1.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -3956,7 +4275,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_7cc89f60",
@@ -3964,6 +4285,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_1.png",
     "level": 20,
     "main_stat_key": "electro_dmg_",
     "locked": true,
@@ -3993,7 +4315,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_6026537a",
@@ -4001,6 +4325,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -4030,7 +4355,9 @@
       }
     ],
     "substat_cv": 35.0,
-    "total_cv": 35.0
+    "total_cv": 35.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_fa1e272a",
@@ -4038,6 +4365,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -4067,7 +4395,9 @@
       }
     ],
     "substat_cv": 13.2,
-    "total_cv": 13.2
+    "total_cv": 13.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_cecf2f9e",
@@ -4075,6 +4405,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -4104,7 +4435,9 @@
       }
     ],
     "substat_cv": 27.2,
-    "total_cv": 27.2
+    "total_cv": 27.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_ea9d79de",
@@ -4112,6 +4445,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -4141,7 +4475,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_4969336b",
@@ -4149,6 +4485,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -4178,7 +4515,9 @@
       }
     ],
     "substat_cv": 14.0,
-    "total_cv": 14.0
+    "total_cv": 14.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_1fa1a676",
@@ -4186,6 +4525,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_5.png",
     "level": 20,
     "main_stat_key": "def_",
     "locked": true,
@@ -4215,7 +4555,9 @@
       }
     ],
     "substat_cv": 14.0,
-    "total_cv": 14.0
+    "total_cv": 14.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_82f59e7e",
@@ -4223,6 +4565,7 @@
     "set_name": "Shimenawa's Reminiscence",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15019_3.png",
     "level": 20,
     "main_stat_key": "critDMG_",
     "locked": true,
@@ -4252,7 +4595,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 62.2
+    "total_cv": 62.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_9c0fb9f4",
@@ -4260,6 +4605,7 @@
     "set_name": "Shimenawa's Reminiscence",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15019_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -4289,7 +4635,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_bd6f4148",
@@ -4297,6 +4645,7 @@
     "set_name": "Shimenawa's Reminiscence",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15019_1.png",
     "level": 20,
     "main_stat_key": "pyro_dmg_",
     "locked": true,
@@ -4326,7 +4675,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_a79a3806",
@@ -4334,6 +4685,7 @@
     "set_name": "Shimenawa's Reminiscence",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15019_5.png",
     "level": 20,
     "main_stat_key": "enerRech_",
     "locked": true,
@@ -4363,7 +4715,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_315db6dd",
@@ -4371,6 +4725,7 @@
     "set_name": "Silken Moon's Serenade",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15042_3.png",
     "level": 20,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -4400,7 +4755,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 62.2
+    "total_cv": 62.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_d214ec75",
@@ -4408,6 +4765,7 @@
     "set_name": "Silken Moon's Serenade",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15042_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -4437,7 +4795,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c6fac874",
@@ -4445,6 +4805,7 @@
     "set_name": "Silken Moon's Serenade",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15042_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -4474,7 +4835,9 @@
       }
     ],
     "substat_cv": 11.6,
-    "total_cv": 11.6
+    "total_cv": 11.6,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c8974947",
@@ -4482,6 +4845,7 @@
     "set_name": "Silken Moon's Serenade",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15042_1.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -4511,7 +4875,9 @@
       }
     ],
     "substat_cv": 14.8,
-    "total_cv": 14.8
+    "total_cv": 14.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c5c5d915",
@@ -4519,6 +4885,7 @@
     "set_name": "Silken Moon's Serenade",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15042_1.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -4548,7 +4915,9 @@
       }
     ],
     "substat_cv": 15.6,
-    "total_cv": 15.6
+    "total_cv": 15.6,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_e1a6d45b",
@@ -4556,6 +4925,7 @@
     "set_name": "Silken Moon's Serenade",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15042_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -4585,7 +4955,9 @@
       }
     ],
     "substat_cv": 21.0,
-    "total_cv": 21.0
+    "total_cv": 21.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_d793a3b0",
@@ -4593,6 +4965,7 @@
     "set_name": "Silken Moon's Serenade",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15042_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -4622,7 +4995,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_6d8478a5",
@@ -4630,6 +5005,7 @@
     "set_name": "Silken Moon's Serenade",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15042_5.png",
     "level": 20,
     "main_stat_key": "enerRech_",
     "locked": true,
@@ -4659,7 +5035,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_dab8be4e",
@@ -4667,6 +5045,7 @@
     "set_name": "Tenacity of the Millelith",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15017_3.png",
     "level": 20,
     "main_stat_key": "hp_",
     "locked": true,
@@ -4696,7 +5075,9 @@
       }
     ],
     "substat_cv": 13.2,
-    "total_cv": 13.2
+    "total_cv": 13.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_843c1848",
@@ -4704,6 +5085,7 @@
     "set_name": "Tenacity of the Millelith",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15017_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -4733,7 +5115,9 @@
       }
     ],
     "substat_cv": 21.0,
-    "total_cv": 21.0
+    "total_cv": 21.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_99ed1463",
@@ -4741,6 +5125,7 @@
     "set_name": "Tenacity of the Millelith",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15017_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -4770,7 +5155,9 @@
       }
     ],
     "substat_cv": 19.4,
-    "total_cv": 19.4
+    "total_cv": 19.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_82de486a",
@@ -4778,6 +5165,7 @@
     "set_name": "Tenacity of the Millelith",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15017_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -4807,7 +5195,9 @@
       }
     ],
     "substat_cv": 17.9,
-    "total_cv": 17.9
+    "total_cv": 17.9,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_84a69ddf",
@@ -4815,6 +5205,7 @@
     "set_name": "Thundering Fury",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15005_1.png",
     "level": 20,
     "main_stat_key": "def_",
     "locked": true,
@@ -4844,7 +5235,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_d271691e",
@@ -4852,6 +5245,7 @@
     "set_name": "Thundering Fury",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15005_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -4881,7 +5275,9 @@
       }
     ],
     "substat_cv": 34.2,
-    "total_cv": 34.2
+    "total_cv": 34.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_3d3012a7",
@@ -4889,6 +5285,7 @@
     "set_name": "Thundersoother",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14002_3.png",
     "level": 20,
     "main_stat_key": "heal_",
     "locked": true,
@@ -4918,7 +5315,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_9df43e75",
@@ -4926,6 +5325,7 @@
     "set_name": "Viridescent Venerer",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_3.png",
     "level": 20,
     "main_stat_key": "critDMG_",
     "locked": true,
@@ -4955,7 +5355,9 @@
       }
     ],
     "substat_cv": 13.2,
-    "total_cv": 75.4
+    "total_cv": 75.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_d26002e7",
@@ -4963,6 +5365,7 @@
     "set_name": "Viridescent Venerer",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_3.png",
     "level": 20,
     "main_stat_key": "heal_",
     "locked": true,
@@ -4992,7 +5395,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_e7c398b6",
@@ -5000,6 +5405,7 @@
     "set_name": "Viridescent Venerer",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -5029,7 +5435,9 @@
       }
     ],
     "substat_cv": 20.2,
-    "total_cv": 20.2
+    "total_cv": 20.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_b345a234",
@@ -5037,6 +5445,7 @@
     "set_name": "Viridescent Venerer",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -5066,7 +5475,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_5408779d",
@@ -5074,6 +5485,7 @@
     "set_name": "Viridescent Venerer",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -5103,7 +5515,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_11dcb5e2",
@@ -5111,6 +5525,7 @@
     "set_name": "Viridescent Venerer",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -5140,7 +5555,9 @@
       }
     ],
     "substat_cv": 11.7,
-    "total_cv": 11.7
+    "total_cv": 11.7,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_cf8fa0d1",
@@ -5148,6 +5565,7 @@
     "set_name": "Viridescent Venerer",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_1.png",
     "level": 20,
     "main_stat_key": "anemo_dmg_",
     "locked": true,
@@ -5177,7 +5595,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_35205e78",
@@ -5185,6 +5605,7 @@
     "set_name": "Viridescent Venerer",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_1.png",
     "level": 20,
     "main_stat_key": "anemo_dmg_",
     "locked": true,
@@ -5214,7 +5635,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_ccbf198d",
@@ -5222,6 +5645,7 @@
     "set_name": "Viridescent Venerer",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_1.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -5251,7 +5675,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 5.4
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_d8a11a77",
@@ -5259,6 +5685,7 @@
     "set_name": "Viridescent Venerer",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -5288,7 +5715,9 @@
       }
     ],
     "substat_cv": 21.8,
-    "total_cv": 21.8
+    "total_cv": 21.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_3505554a",
@@ -5296,6 +5725,7 @@
     "set_name": "Viridescent Venerer",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -5325,7 +5755,9 @@
       }
     ],
     "substat_cv": 28.0,
-    "total_cv": 28.0
+    "total_cv": 28.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_e4ca46e7",
@@ -5333,6 +5765,7 @@
     "set_name": "Viridescent Venerer",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -5362,7 +5795,9 @@
       }
     ],
     "substat_cv": 13.2,
-    "total_cv": 13.2
+    "total_cv": 13.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_ab2057c7",
@@ -5370,6 +5805,7 @@
     "set_name": "Viridescent Venerer",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -5399,7 +5835,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c3dad0ef",
@@ -5407,6 +5845,7 @@
     "set_name": "Viridescent Venerer",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -5436,7 +5875,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_02a52fd8",
@@ -5444,6 +5885,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_3.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -5473,7 +5915,9 @@
       }
     ],
     "substat_cv": 17.8,
-    "total_cv": 17.8
+    "total_cv": 17.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_5de67f0f",
@@ -5481,6 +5925,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_3.png",
     "level": 20,
     "main_stat_key": "critDMG_",
     "locked": true,
@@ -5510,7 +5955,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 62.2
+    "total_cv": 62.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_f58f5034",
@@ -5518,6 +5965,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_3.png",
     "level": 20,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -5547,7 +5995,9 @@
       }
     ],
     "substat_cv": 20.2,
-    "total_cv": 82.4
+    "total_cv": 82.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_7245f704",
@@ -5555,6 +6005,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_4.png",
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
@@ -5584,7 +6035,9 @@
       }
     ],
     "substat_cv": 7.0,
-    "total_cv": 7.0
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_f483db12",
@@ -5592,6 +6045,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_1.png",
     "level": 20,
     "main_stat_key": "cryo_dmg_",
     "locked": true,
@@ -5621,7 +6075,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c9c43726",
@@ -5629,6 +6085,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_2.png",
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
@@ -5658,7 +6115,9 @@
       }
     ],
     "substat_cv": 14.0,
-    "total_cv": 14.0
+    "total_cv": 14.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_a5fddfd1",
@@ -5666,6 +6125,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_5.png",
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
@@ -5695,7 +6155,9 @@
       }
     ],
     "substat_cv": 14.8,
-    "total_cv": 14.8
+    "total_cv": 14.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c582d199",
@@ -5703,6 +6165,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_5.png",
     "level": 20,
     "main_stat_key": "eleMas",
     "locked": true,
@@ -5732,7 +6195,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_2bde2099",
@@ -5740,6 +6205,7 @@
     "set_name": "Fragment of Harmonic Whimsy",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15035_4.png",
     "level": 19,
     "main_stat_key": "hp",
     "locked": true,
@@ -5769,7 +6235,9 @@
       }
     ],
     "substat_cv": 7.0,
-    "total_cv": 7.0
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_743a57e4",
@@ -5777,6 +6245,7 @@
     "set_name": "Archaic Petra",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15014_3.png",
     "level": 17,
     "main_stat_key": "atk_",
     "locked": true,
@@ -5806,7 +6275,9 @@
       }
     ],
     "substat_cv": 7.0,
-    "total_cv": 7.0
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_9a5d13a9",
@@ -5814,6 +6285,7 @@
     "set_name": "A Day Carved From Rising Winds",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15044_1.png",
     "level": 16,
     "main_stat_key": "hp_",
     "locked": true,
@@ -5843,7 +6315,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_f0d0e630",
@@ -5851,6 +6325,7 @@
     "set_name": "Fragment of Harmonic Whimsy",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15035_3.png",
     "level": 16,
     "main_stat_key": "atk_",
     "locked": true,
@@ -5880,7 +6355,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_ec7ad38a",
@@ -5888,6 +6365,7 @@
     "set_name": "Fragment of Harmonic Whimsy",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15035_1.png",
     "level": 16,
     "main_stat_key": "hp_",
     "locked": true,
@@ -5917,7 +6395,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_52042252",
@@ -5925,6 +6405,7 @@
     "set_name": "Fragment of Harmonic Whimsy",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15035_2.png",
     "level": 16,
     "main_stat_key": "atk",
     "locked": true,
@@ -5954,7 +6435,9 @@
       }
     ],
     "substat_cv": 15.5,
-    "total_cv": 15.5
+    "total_cv": 15.5,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_e63e89eb",
@@ -5962,6 +6445,7 @@
     "set_name": "Fragment of Harmonic Whimsy",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15035_5.png",
     "level": 16,
     "main_stat_key": "hp_",
     "locked": false,
@@ -5991,7 +6475,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_fd6b9283",
@@ -5999,6 +6485,7 @@
     "set_name": "Crimson Witch of Flames",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15006_3.png",
     "level": 8,
     "main_stat_key": "atk_",
     "locked": false,
@@ -6028,7 +6515,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_db89ccfc",
@@ -6036,6 +6525,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_4.png",
     "level": 8,
     "main_stat_key": "hp",
     "locked": true,
@@ -6065,7 +6555,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_3efbbea0",
@@ -6073,6 +6565,7 @@
     "set_name": "Silken Moon's Serenade",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15042_5.png",
     "level": 8,
     "main_stat_key": "enerRech_",
     "locked": true,
@@ -6102,7 +6595,9 @@
       }
     ],
     "substat_cv": 14.8,
-    "total_cv": 14.8
+    "total_cv": 14.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_fc55d8ce",
@@ -6110,6 +6605,7 @@
     "set_name": "Crimson Witch of Flames",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15006_4.png",
     "level": 4,
     "main_stat_key": "hp",
     "locked": true,
@@ -6139,7 +6635,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_23e3ed5c",
@@ -6147,6 +6645,7 @@
     "set_name": "Crimson Witch of Flames",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15006_1.png",
     "level": 4,
     "main_stat_key": "hp_",
     "locked": true,
@@ -6176,7 +6675,9 @@
       }
     ],
     "substat_cv": 14.0,
-    "total_cv": 14.0
+    "total_cv": 14.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_5a38ec55",
@@ -6184,6 +6685,7 @@
     "set_name": "Crimson Witch of Flames",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15006_2.png",
     "level": 4,
     "main_stat_key": "atk",
     "locked": true,
@@ -6213,7 +6715,9 @@
       }
     ],
     "substat_cv": 11.6,
-    "total_cv": 11.6
+    "total_cv": 11.6,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_82989d0b",
@@ -6221,6 +6725,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_3.png",
     "level": 4,
     "main_stat_key": "hp_",
     "locked": false,
@@ -6250,7 +6755,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 5.4
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_ff8cfe78",
@@ -6258,6 +6765,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_4.png",
     "level": 4,
     "main_stat_key": "hp",
     "locked": true,
@@ -6287,7 +6795,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_859b4ed2",
@@ -6295,6 +6805,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_2.png",
     "level": 4,
     "main_stat_key": "atk",
     "locked": true,
@@ -6324,7 +6835,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_4bd6db12",
@@ -6332,6 +6845,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_5.png",
     "level": 4,
     "main_stat_key": "enerRech_",
     "locked": true,
@@ -6361,7 +6875,9 @@
       }
     ],
     "substat_cv": 14.0,
-    "total_cv": 14.0
+    "total_cv": 14.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_bdcbfc25",
@@ -6369,6 +6885,7 @@
     "set_name": "Husk of Opulent Dreams",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15021_3.png",
     "level": 4,
     "main_stat_key": "hp_",
     "locked": true,
@@ -6398,7 +6915,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_4d86f3da",
@@ -6406,6 +6925,7 @@
     "set_name": "Husk of Opulent Dreams",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15021_4.png",
     "level": 4,
     "main_stat_key": "hp",
     "locked": true,
@@ -6435,7 +6955,9 @@
       }
     ],
     "substat_cv": 14.0,
-    "total_cv": 14.0
+    "total_cv": 14.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_f18fd573",
@@ -6443,6 +6965,7 @@
     "set_name": "Husk of Opulent Dreams",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15021_2.png",
     "level": 4,
     "main_stat_key": "atk",
     "locked": true,
@@ -6472,7 +6995,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_579aaf18",
@@ -6480,6 +7005,7 @@
     "set_name": "Husk of Opulent Dreams",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15021_5.png",
     "level": 4,
     "main_stat_key": "atk_",
     "locked": true,
@@ -6509,7 +7035,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_170b46c3",
@@ -6517,6 +7045,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_3.png",
     "level": 4,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -6546,7 +7075,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 17.84
+    "total_cv": 17.84,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_61e75805",
@@ -6554,6 +7085,7 @@
     "set_name": "Scarlet Proof",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15047_5.png",
     "level": 4,
     "main_stat_key": "hp_",
     "locked": false,
@@ -6583,7 +7115,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_565f73ce",
@@ -6591,6 +7125,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_4.png",
     "level": 4,
     "main_stat_key": "hp",
     "locked": true,
@@ -6620,7 +7155,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_6dc519da",
@@ -6628,6 +7165,7 @@
     "set_name": "Thundering Fury",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15005_4.png",
     "level": 4,
     "main_stat_key": "hp",
     "locked": true,
@@ -6657,7 +7195,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 5.4
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_e9a65575",
@@ -6665,6 +7205,7 @@
     "set_name": "Thundering Fury",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15005_5.png",
     "level": 4,
     "main_stat_key": "eleMas",
     "locked": true,
@@ -6694,7 +7235,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_57d3963f",
@@ -6702,6 +7245,7 @@
     "set_name": "Thundersoother",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14002_1.png",
     "level": 4,
     "main_stat_key": "geo_dmg_",
     "locked": true,
@@ -6731,7 +7275,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_e06e9717",
@@ -6739,6 +7285,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_2.png",
     "level": 2,
     "main_stat_key": "atk",
     "locked": true,
@@ -6768,7 +7315,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_cc381e12",
@@ -6776,6 +7325,7 @@
     "set_name": "A Day Carved From Rising Winds",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15044_3.png",
     "level": 0,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -6805,7 +7355,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_bef33532",
@@ -6813,6 +7365,7 @@
     "set_name": "A Day Carved From Rising Winds",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15044_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -6842,7 +7395,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_cea9ccad",
@@ -6850,6 +7405,7 @@
     "set_name": "A Day Carved From Rising Winds",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15044_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -6879,7 +7435,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
   },
   {
     "id": "art_b2e80b64",
@@ -6887,6 +7445,7 @@
     "set_name": "Archaic Petra",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15014_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -6916,7 +7475,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
   },
   {
     "id": "art_a396eef1",
@@ -6924,6 +7485,7 @@
     "set_name": "Aubade of Morningstar and Moon",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15043_3.png",
     "level": 0,
     "main_stat_key": "atk_",
     "locked": true,
@@ -6953,7 +7515,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 5.4
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_aadb05c6",
@@ -6961,6 +7525,7 @@
     "set_name": "Aubade of Morningstar and Moon",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15043_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -6990,7 +7555,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_72c7364b",
@@ -6998,6 +7565,7 @@
     "set_name": "Aubade of Morningstar and Moon",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15043_1.png",
     "level": 0,
     "main_stat_key": "cryo_dmg_",
     "locked": true,
@@ -7027,7 +7595,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_6c318895",
@@ -7035,6 +7605,7 @@
     "set_name": "Aubade of Morningstar and Moon",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15043_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -7064,7 +7635,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
   },
   {
     "id": "art_344c0a54",
@@ -7072,6 +7645,7 @@
     "set_name": "Aubade of Morningstar and Moon",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15043_5.png",
     "level": 0,
     "main_stat_key": "atk_",
     "locked": true,
@@ -7101,7 +7675,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_8bc25235",
@@ -7109,6 +7685,7 @@
     "set_name": "Aubade of Morningstar and Moon",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15043_5.png",
     "level": 0,
     "main_stat_key": "enerRech_",
     "locked": true,
@@ -7138,7 +7715,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_2a6e8471",
@@ -7146,6 +7725,7 @@
     "set_name": "Bloodstained Chivalry",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15008_1.png",
     "level": 0,
     "main_stat_key": "eleMas",
     "locked": true,
@@ -7175,7 +7755,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_bcf90728",
@@ -7183,6 +7765,7 @@
     "set_name": "Bloodstained Chivalry",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15008_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -7212,7 +7795,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_d41a15d6",
@@ -7220,6 +7805,7 @@
     "set_name": "Bloodstained Chivalry",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15008_5.png",
     "level": 0,
     "main_stat_key": "def_",
     "locked": true,
@@ -7249,7 +7835,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_e13d4629",
@@ -7257,6 +7845,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_3.png",
     "level": 0,
     "main_stat_key": "def_",
     "locked": false,
@@ -7286,7 +7875,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_688316ef",
@@ -7294,6 +7885,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_3.png",
     "level": 0,
     "main_stat_key": "def_",
     "locked": false,
@@ -7323,7 +7915,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_b8af049a",
@@ -7331,6 +7925,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_3.png",
     "level": 0,
     "main_stat_key": "hp_",
     "locked": false,
@@ -7360,7 +7955,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_f3c4c886",
@@ -7368,6 +7965,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -7397,7 +7995,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_bca4a9a4",
@@ -7405,6 +8005,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_1.png",
     "level": 0,
     "main_stat_key": "def_",
     "locked": false,
@@ -7434,7 +8035,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_03ac721a",
@@ -7442,6 +8045,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_1.png",
     "level": 0,
     "main_stat_key": "electro_dmg_",
     "locked": true,
@@ -7471,7 +8075,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_75634947",
@@ -7479,6 +8085,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_1.png",
     "level": 0,
     "main_stat_key": "pyro_dmg_",
     "locked": true,
@@ -7508,7 +8115,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_ed0cdb88",
@@ -7516,6 +8125,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -7545,7 +8155,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_14e484b0",
@@ -7553,6 +8165,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": false,
@@ -7582,7 +8195,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c049e5e1",
@@ -7590,6 +8205,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_5.png",
     "level": 0,
     "main_stat_key": "def_",
     "locked": false,
@@ -7619,7 +8235,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
   },
   {
     "id": "art_28161548",
@@ -7627,6 +8245,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_5.png",
     "level": 0,
     "main_stat_key": "def_",
     "locked": true,
@@ -7656,7 +8275,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_100635d4",
@@ -7664,6 +8285,7 @@
     "set_name": "Celestial Gift",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15045_5.png",
     "level": 0,
     "main_stat_key": "hp_",
     "locked": false,
@@ -7693,7 +8315,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 0 utility stat"
   },
   {
     "id": "art_4d0c5dfd",
@@ -7701,6 +8325,7 @@
     "set_name": "Crimson Witch of Flames",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15006_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -7730,7 +8355,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_785371c1",
@@ -7738,6 +8365,7 @@
     "set_name": "Desert Pavilion Chronicle",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15027_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -7767,7 +8395,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
   },
   {
     "id": "art_a46116d6",
@@ -7775,6 +8405,7 @@
     "set_name": "Desert Pavilion Chronicle",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15027_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -7804,7 +8435,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
   },
   {
     "id": "art_f47a77fe",
@@ -7812,6 +8445,7 @@
     "set_name": "Disenchantment in Deep Shadow",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15046_3.png",
     "level": 0,
     "main_stat_key": "critDMG_",
     "locked": true,
@@ -7841,7 +8475,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_19b9db58",
@@ -7849,6 +8485,7 @@
     "set_name": "Disenchantment in Deep Shadow",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15046_3.png",
     "level": 0,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -7878,7 +8515,9 @@
       }
     ],
     "substat_cv": 7.0,
-    "total_cv": 7.0
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_9ffba971",
@@ -7886,6 +8525,7 @@
     "set_name": "Disenchantment in Deep Shadow",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15046_1.png",
     "level": 0,
     "main_stat_key": "atk_",
     "locked": false,
@@ -7915,7 +8555,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
   },
   {
     "id": "art_01a834d8",
@@ -7923,6 +8565,7 @@
     "set_name": "Disenchantment in Deep Shadow",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15046_1.png",
     "level": 0,
     "main_stat_key": "physical_dmg_",
     "locked": true,
@@ -7952,7 +8595,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_2c708d99",
@@ -7960,6 +8605,7 @@
     "set_name": "Disenchantment in Deep Shadow",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15046_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": false,
@@ -7989,7 +8635,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_68ba3d08",
@@ -7997,6 +8645,7 @@
     "set_name": "Emblem of Severed Fate",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15020_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -8026,7 +8675,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_dc8a3d64",
@@ -8034,6 +8685,7 @@
     "set_name": "Finale of the Deep Galleries",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15040_3.png",
     "level": 0,
     "main_stat_key": "hp_",
     "locked": true,
@@ -8063,7 +8715,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_9569a3ef",
@@ -8071,6 +8725,7 @@
     "set_name": "Finale of the Deep Galleries",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15040_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -8100,7 +8755,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_848fd7e6",
@@ -8108,6 +8765,7 @@
     "set_name": "Finale of the Deep Galleries",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15040_1.png",
     "level": 0,
     "main_stat_key": "eleMas",
     "locked": true,
@@ -8137,7 +8795,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_2e38bae9",
@@ -8145,6 +8805,7 @@
     "set_name": "Finale of the Deep Galleries",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15040_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -8174,7 +8835,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_8cc5ad28",
@@ -8182,6 +8845,7 @@
     "set_name": "Finale of the Deep Galleries",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15040_5.png",
     "level": 0,
     "main_stat_key": "enerRech_",
     "locked": true,
@@ -8211,7 +8875,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_b60cdc16",
@@ -8219,6 +8885,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -8248,7 +8915,9 @@
       }
     ],
     "substat_cv": 7.0,
-    "total_cv": 7.0
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_2b14f001",
@@ -8256,6 +8925,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -8285,7 +8955,9 @@
       }
     ],
     "substat_cv": 7.0,
-    "total_cv": 7.0
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_09a88e67",
@@ -8293,6 +8965,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -8322,7 +8995,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_32d1905c",
@@ -8330,6 +9005,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
     "level": 0,
     "main_stat_key": "electro_dmg_",
     "locked": true,
@@ -8359,7 +9035,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_b7a2444f",
@@ -8367,6 +9045,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -8396,7 +9075,9 @@
       }
     ],
     "substat_cv": 7.0,
-    "total_cv": 7.0
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_8e42b6c5",
@@ -8404,6 +9085,7 @@
     "set_name": "Gladiator's Finale",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
     "level": 0,
     "main_stat_key": "def_",
     "locked": true,
@@ -8433,7 +9115,9 @@
       }
     ],
     "substat_cv": 14.8,
-    "total_cv": 14.8
+    "total_cv": 14.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_a751e151",
@@ -8441,6 +9125,7 @@
     "set_name": "Golden Troupe",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15032_3.png",
     "level": 0,
     "main_stat_key": "critDMG_",
     "locked": true,
@@ -8470,7 +9155,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_460537f5",
@@ -8478,6 +9165,7 @@
     "set_name": "Golden Troupe",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15032_3.png",
     "level": 0,
     "main_stat_key": "hp_",
     "locked": true,
@@ -8507,7 +9195,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 0 utility stat"
   },
   {
     "id": "art_a22369c7",
@@ -8515,6 +9205,7 @@
     "set_name": "Golden Troupe",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15032_3.png",
     "level": 0,
     "main_stat_key": "hp_",
     "locked": true,
@@ -8544,7 +9235,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c39ea46c",
@@ -8552,6 +9245,7 @@
     "set_name": "Golden Troupe",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15032_5.png",
     "level": 0,
     "main_stat_key": "hp_",
     "locked": true,
@@ -8581,7 +9275,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_a35d9dde",
@@ -8589,6 +9285,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_3.png",
     "level": 0,
     "main_stat_key": "atk_",
     "locked": false,
@@ -8618,7 +9315,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_ffe12e43",
@@ -8626,6 +9325,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_3.png",
     "level": 0,
     "main_stat_key": "atk_",
     "locked": false,
@@ -8655,7 +9355,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_f71d4e64",
@@ -8663,6 +9365,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_3.png",
     "level": 0,
     "main_stat_key": "hp_",
     "locked": true,
@@ -8692,7 +9395,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
   },
   {
     "id": "art_38521717",
@@ -8700,6 +9405,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -8729,7 +9435,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_27e5491a",
@@ -8737,6 +9445,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_1.png",
     "level": 0,
     "main_stat_key": "atk_",
     "locked": true,
@@ -8766,7 +9475,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_53861d05",
@@ -8774,6 +9485,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_1.png",
     "level": 0,
     "main_stat_key": "hydro_dmg_",
     "locked": true,
@@ -8803,7 +9515,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_9e62e6b0",
@@ -8811,6 +9525,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": false,
@@ -8840,7 +9555,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_5ff1a006",
@@ -8848,6 +9565,7 @@
     "set_name": "Heart of the Furnace",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15048_5.png",
     "level": 0,
     "main_stat_key": "atk_",
     "locked": true,
@@ -8877,7 +9595,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
   },
   {
     "id": "art_06eb2fd7",
@@ -8885,6 +9605,7 @@
     "set_name": "Husk of Opulent Dreams",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15021_1.png",
     "level": 0,
     "main_stat_key": "atk_",
     "locked": true,
@@ -8914,7 +9635,9 @@
       }
     ],
     "substat_cv": 7.0,
-    "total_cv": 7.0
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_eba2a7b9",
@@ -8922,6 +9645,7 @@
     "set_name": "Lavawalker",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14003_3.png",
     "level": 0,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -8951,7 +9675,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_631ebd04",
@@ -8959,6 +9685,7 @@
     "set_name": "Lavawalker",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14003_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -8988,7 +9715,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_67411482",
@@ -8996,6 +9725,7 @@
     "set_name": "Lavawalker",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14003_5.png",
     "level": 0,
     "main_stat_key": "atk_",
     "locked": true,
@@ -9025,7 +9755,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_4f88c88a",
@@ -9033,6 +9765,7 @@
     "set_name": "Marechaussee Hunter",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15031_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -9062,7 +9795,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_8d532366",
@@ -9070,6 +9805,7 @@
     "set_name": "Marechaussee Hunter",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15031_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -9099,7 +9835,9 @@
       }
     ],
     "substat_cv": 7.0,
-    "total_cv": 7.0
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_4a919e1e",
@@ -9107,6 +9845,7 @@
     "set_name": "Marechaussee Hunter",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15031_1.png",
     "level": 0,
     "main_stat_key": "cryo_dmg_",
     "locked": true,
@@ -9136,7 +9875,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_62310320",
@@ -9144,6 +9885,7 @@
     "set_name": "Marechaussee Hunter",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15031_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -9173,7 +9915,9 @@
       }
     ],
     "substat_cv": 7.0,
-    "total_cv": 7.0
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_b2d2250d",
@@ -9181,6 +9925,7 @@
     "set_name": "Marechaussee Hunter",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15031_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -9210,7 +9955,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_59cfa9d2",
@@ -9218,6 +9965,7 @@
     "set_name": "Marechaussee Hunter",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15031_5.png",
     "level": 0,
     "main_stat_key": "eleMas",
     "locked": true,
@@ -9247,7 +9995,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_3e2d9a68",
@@ -9255,6 +10005,7 @@
     "set_name": "Night of the Sky's Unveiling",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15041_3.png",
     "level": 0,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -9284,7 +10035,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_61c171bf",
@@ -9292,6 +10045,7 @@
     "set_name": "Night of the Sky's Unveiling",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15041_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -9321,7 +10075,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 5.4
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_21bf5898",
@@ -9329,6 +10085,7 @@
     "set_name": "Night of the Sky's Unveiling",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15041_1.png",
     "level": 0,
     "main_stat_key": "def_",
     "locked": true,
@@ -9358,7 +10115,9 @@
       }
     ],
     "substat_cv": 14.0,
-    "total_cv": 14.0
+    "total_cv": 14.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_937d51bc",
@@ -9366,6 +10125,7 @@
     "set_name": "Night of the Sky's Unveiling",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15041_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -9395,7 +10155,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
   },
   {
     "id": "art_91eb890c",
@@ -9403,6 +10165,7 @@
     "set_name": "Night of the Sky's Unveiling",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15041_5.png",
     "level": 0,
     "main_stat_key": "atk_",
     "locked": true,
@@ -9432,7 +10195,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_398f15f4",
@@ -9440,6 +10205,7 @@
     "set_name": "Obsidian Codex",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15038_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -9469,7 +10235,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 5.4
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_cd314456",
@@ -9477,6 +10245,7 @@
     "set_name": "Ocean-Hued Clam",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15022_1.png",
     "level": 0,
     "main_stat_key": "def_",
     "locked": true,
@@ -9506,7 +10275,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
   },
   {
     "id": "art_aad7a0cd",
@@ -9514,6 +10285,7 @@
     "set_name": "Pale Flame",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15018_3.png",
     "level": 0,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -9543,7 +10315,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_62f817fc",
@@ -9551,6 +10325,7 @@
     "set_name": "Retracing Bolide",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15015_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -9580,7 +10355,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
   },
   {
     "id": "art_ab18b31b",
@@ -9588,6 +10365,7 @@
     "set_name": "Retracing Bolide",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15015_5.png",
     "level": 0,
     "main_stat_key": "hp_",
     "locked": true,
@@ -9617,7 +10395,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_b77eb238",
@@ -9625,6 +10405,7 @@
     "set_name": "Scarlet Proof",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15047_3.png",
     "level": 0,
     "main_stat_key": "atk_",
     "locked": true,
@@ -9654,7 +10435,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c237cc68",
@@ -9662,6 +10445,7 @@
     "set_name": "Scarlet Proof",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15047_3.png",
     "level": 0,
     "main_stat_key": "critDMG_",
     "locked": true,
@@ -9691,7 +10475,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_1812bb65",
@@ -9699,6 +10485,7 @@
     "set_name": "Scarlet Proof",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15047_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -9728,7 +10515,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 5.4
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_63a62447",
@@ -9736,6 +10525,7 @@
     "set_name": "Scarlet Proof",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15047_1.png",
     "level": 0,
     "main_stat_key": "anemo_dmg_",
     "locked": true,
@@ -9765,7 +10555,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 5.4
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_a5e59c95",
@@ -9773,6 +10565,7 @@
     "set_name": "Scarlet Proof",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15047_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -9802,7 +10595,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_bb5767aa",
@@ -9810,6 +10605,7 @@
     "set_name": "Scarlet Proof",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15047_5.png",
     "level": 0,
     "main_stat_key": "hp_",
     "locked": true,
@@ -9839,7 +10635,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
   },
   {
     "id": "art_513b764f",
@@ -9847,6 +10645,7 @@
     "set_name": "Scroll of the Hero of Cinder City",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15037_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": false,
@@ -9876,7 +10675,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_8dd06422",
@@ -9884,6 +10685,7 @@
     "set_name": "Silken Moon's Serenade",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15042_3.png",
     "level": 0,
     "main_stat_key": "def_",
     "locked": true,
@@ -9913,7 +10715,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_cc67eb03",
@@ -9921,6 +10725,7 @@
     "set_name": "Silken Moon's Serenade",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15042_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -9950,7 +10755,9 @@
       }
     ],
     "substat_cv": 7.0,
-    "total_cv": 7.0
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_4dd49cd6",
@@ -9958,6 +10765,7 @@
     "set_name": "Silken Moon's Serenade",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15042_5.png",
     "level": 0,
     "main_stat_key": "atk_",
     "locked": true,
@@ -9987,7 +10795,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_3f071e5e",
@@ -9995,6 +10805,7 @@
     "set_name": "Tenacity of the Millelith",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15017_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -10024,7 +10835,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_0977edc0",
@@ -10032,6 +10845,7 @@
     "set_name": "Tenacity of the Millelith",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15017_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -10061,7 +10875,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
   },
   {
     "id": "art_3ad121f0",
@@ -10069,6 +10885,7 @@
     "set_name": "Thundering Fury",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15005_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -10098,7 +10915,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_9c1cd092",
@@ -10106,6 +10925,7 @@
     "set_name": "Thundering Fury",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15005_1.png",
     "level": 0,
     "main_stat_key": "cryo_dmg_",
     "locked": true,
@@ -10135,7 +10955,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_9c713129",
@@ -10143,6 +10965,7 @@
     "set_name": "Thundering Fury",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15005_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -10172,7 +10995,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_8ac9a877",
@@ -10180,6 +11005,7 @@
     "set_name": "Thundersoother",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14002_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -10209,7 +11035,9 @@
       }
     ],
     "substat_cv": 11.6,
-    "total_cv": 11.6
+    "total_cv": 11.6,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_dabd4c64",
@@ -10217,6 +11045,7 @@
     "set_name": "Thundersoother",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14002_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -10246,7 +11075,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 5.4
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_c391770f",
@@ -10254,6 +11085,7 @@
     "set_name": "Unfinished Reverie",
     "slot_key": "goblet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15036_1.png",
     "level": 0,
     "main_stat_key": "atk_",
     "locked": true,
@@ -10283,7 +11115,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_be5b1f6e",
@@ -10291,6 +11125,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "circlet",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_3.png",
     "level": 0,
     "main_stat_key": "critRate_",
     "locked": true,
@@ -10320,7 +11155,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_2e87c27e",
@@ -10328,6 +11165,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -10357,7 +11195,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_412ab81a",
@@ -10365,6 +11205,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "flower",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_4.png",
     "level": 0,
     "main_stat_key": "hp",
     "locked": true,
@@ -10394,7 +11235,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_9dbc4fab",
@@ -10402,6 +11245,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -10431,7 +11275,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_498befdf",
@@ -10439,6 +11285,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -10468,7 +11315,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 5.4
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_ed0aa44f",
@@ -10476,6 +11325,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -10505,7 +11355,9 @@
       }
     ],
     "substat_cv": 5.4,
-    "total_cv": 5.4
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_94795aec",
@@ -10513,6 +11365,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "plume",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_2.png",
     "level": 0,
     "main_stat_key": "atk",
     "locked": true,
@@ -10542,7 +11395,9 @@
       }
     ],
     "substat_cv": 0.0,
-    "total_cv": 0.0
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_f90a4db4",
@@ -10550,6 +11405,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_5.png",
     "level": 0,
     "main_stat_key": "atk_",
     "locked": true,
@@ -10579,7 +11435,9 @@
       }
     ],
     "substat_cv": 7.8,
-    "total_cv": 7.8
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_eada6af8",
@@ -10587,6 +11445,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_5.png",
     "level": 0,
     "main_stat_key": "eleMas",
     "locked": true,
@@ -10616,7 +11475,9 @@
       }
     ],
     "substat_cv": 6.2,
-    "total_cv": 6.2
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
   },
   {
     "id": "art_4972f8e8",
@@ -10624,6 +11485,7 @@
     "set_name": "Wanderer's Troupe",
     "slot_key": "sands",
     "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_5.png",
     "level": 0,
     "main_stat_key": "eleMas",
     "locked": true,
@@ -10653,6 +11515,8 @@
       }
     ],
     "substat_cv": 7.0,
-    "total_cv": 7.0
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
   }
 ]

@@ -20,6 +20,12 @@ namespace GenshinScanner
 		[JsonProperty]
 		public Inventory Inventory;
 
+		[JsonIgnore]
+		public List<ScannedRecipe> Recipes { get; private set; }
+
+		[JsonIgnore]
+		public bool ScanRecipesEnabled { get; set; }
+
 		private List<Artifact> equippedArtifacts;
 		private List<Weapon> equippedWeapons;
 		public static Queue<OCRImageCollection> workerQueue;
@@ -28,6 +34,7 @@ namespace GenshinScanner
 		private WeaponScraper weaponScraper;
 		private ArtifactScraper artifactScraper;
 		private MaterialScraper materialScraper;
+		private RecipeScraper recipeScraper;
 
 		private volatile bool b_threadCancel;
 		private readonly int NumWorkers;
@@ -42,6 +49,7 @@ namespace GenshinScanner
 		{
 			Characters = new List<Character>();
 			Inventory = new Inventory();
+			Recipes = new List<ScannedRecipe>();
 			equippedArtifacts = new List<Artifact>();
 			equippedWeapons = new List<Weapon>();
 			ImageProcessors = new List<Thread>();
@@ -50,6 +58,7 @@ namespace GenshinScanner
 			weaponScraper = new WeaponScraper();
 			artifactScraper = new ArtifactScraper();
 			materialScraper = new MaterialScraper();
+			recipeScraper = new RecipeScraper();
 
 			b_threadCancel = false;
 
@@ -73,6 +82,7 @@ namespace GenshinScanner
 				Directory.Delete("./logging/artifacts", true);
 				Directory.Delete("./logging/characters", true);
 				Directory.Delete("./logging/materials", true);
+				Directory.Delete("./logging/Food", true);
 			}
 			catch { }
 
@@ -80,6 +90,7 @@ namespace GenshinScanner
 			Directory.CreateDirectory("./logging/artifacts");
 			Directory.CreateDirectory("./logging/characters");
 			Directory.CreateDirectory("./logging/materials");
+			Directory.CreateDirectory("./logging/Food");
 
 			Logger.Info("Logging directory reset");
 		}
@@ -110,11 +121,16 @@ namespace GenshinScanner
 			GenshinProcesor.RestartEngines();
 
 
-			// Assign Traveler's custom name
-			GenshinProcesor.AssignTravelerName(Properties.Settings.Default.TravelerName);
-            
-			// Assign Wanderer's custom name
-			GenshinProcesor.UpdateCharacterName("wanderer", Properties.Settings.Default.WandererName);
+			// Assign Traveler/Wanderer names only when scanning GOOD entities (skip for standalone recipe scans)
+			if (Properties.Settings.Default.ScanWeapons
+				|| Properties.Settings.Default.ScanArtifacts
+				|| Properties.Settings.Default.ScanCharacters
+				|| Properties.Settings.Default.ScanMaterials
+				|| Properties.Settings.Default.ScanCharDevItems)
+			{
+				GenshinProcesor.AssignTravelerName(Properties.Settings.Default.TravelerName);
+				GenshinProcesor.UpdateCharacterName("wanderer", Properties.Settings.Default.WandererName);
+			}
 
 
 			if (Properties.Settings.Default.ScanWeapons)
@@ -235,14 +251,35 @@ namespace GenshinScanner
 				Navigation.MainMenuScreen();
 				Logger.Info("Done scanning materials");
 			}
+
+			if (ScanRecipesEnabled)
+			{
+				Logger.Info("Scanning unlocked cooking recipes...");
+				try
+				{
+					Recipes = recipeScraper.ScanRecipes();
+					Navigation.MainMenuScreen();
+				}
+				catch (ThreadAbortException) { }
+				catch (Exception ex)
+				{
+					UserInterface.AddError(ex.Message + "\n" + ex.StackTrace);
+					throw;
+				}
+				Logger.Info("Done scanning recipes ({0} unique)", Recipes.Count);
+			}
 		}
 
 		private void AwaitProcessors()
 		{
-			while (ImageProcessors.Count > 0)
+			foreach (Thread process in ImageProcessors)
 			{
-				ImageProcessors.RemoveAll(process => !process.IsAlive);
+				if (process != null && process.IsAlive)
+				{
+					process.Join();
+				}
 			}
+			ImageProcessors.Clear();
 			b_threadCancel = false;
 		}
 
@@ -299,6 +336,7 @@ namespace GenshinScanner
 								if (!weapon.HasValidRefinementLevel()) error += "Invalid refinement level\n";
 								if (!weapon.HasValidEquippedCharacter()) error += "Inavlid equipped character\n";
 								UserInterface.AddError(error + weapon.ToString());
+								UserInterface.AddFailedItem("weapon", weapon.Id.ToString(), error.Trim(), Path.GetFullPath(weaponPath));
 								Directory.CreateDirectory(weaponPath);
 								using (var writer = File.CreateText(weaponPath + "log.txt"))
 								{
@@ -368,6 +406,7 @@ namespace GenshinScanner
 								if (!artifact.HasValidSubStats()) error += "Invalid artifact sub stats\n";
 								if (!artifact.HasValidEquippedCharacter()) error += "Invalid equipped character\n";
 								UserInterface.AddError(error + artifact.ToString());
+								UserInterface.AddFailedItem("artifact", artifact.Id.ToString(), error.Trim(), Path.GetFullPath(artifactPath));
 								Directory.CreateDirectory(artifactPath);
 								using (var writer = File.CreateText(artifactPath + "log.txt"))
 								{
@@ -414,8 +453,8 @@ namespace GenshinScanner
 				}
 				else
 				{
-					// Wait for more images to process
-					Thread.Sleep(250);
+					// Wait briefly for more images to process
+					Thread.Sleep(25);
 				}
 			}
 			Logger.Debug("Thread {threadId} exit", Thread.CurrentThread.ManagedThreadId);

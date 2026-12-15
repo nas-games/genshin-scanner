@@ -80,7 +80,7 @@ namespace GenshinScanner
 
 		internal static ConcurrentBag<TesseractEngine> engines;
 
-		internal static Dictionary<string, string> Weapons, DevItems, Materials, Elements;
+		internal static Dictionary<string, string> Weapons, DevItems, Materials, Elements, Foods;
 
 		internal static Dictionary<string, JObject> Characters, Artifacts;
 
@@ -109,6 +109,7 @@ namespace GenshinScanner
 			Weapons = listManager.LoadWeapons();
 			DevItems = listManager.LoadDevItems();
 			Materials = listManager.LoadMaterials();
+			Foods = listManager.LoadFoods();
 
 		}
 
@@ -298,6 +299,17 @@ namespace GenshinScanner
 			return FindClosestInDict(source: name, targets: Weapons, minConfidence: maxEdits);
 		}
 
+		internal static string FindClosestFood(string name, int minConfidence = 78)
+		{
+			if (Foods == null || Foods.Count == 0 || string.IsNullOrWhiteSpace(name))
+				return "";
+			string normalized = name.ToLowerInvariant();
+			if (Foods.TryGetValue(normalized, out string exact))
+				return exact;
+			string matched = FindClosestInDict(source: normalized, targets: Foods, minConfidence: minConfidence);
+			return !string.IsNullOrWhiteSpace(matched) && Foods.ContainsValue(matched) ? matched : "";
+		}
+
 		internal static string FindClosestSetName(string name, int minConfidence = 90)
 		{
 			return FindClosestInDict(source: name, targets: Artifacts, minConfidence: minConfidence);
@@ -329,6 +341,13 @@ namespace GenshinScanner
 				}
 			}
 
+			if (!string.IsNullOrWhiteSpace(closestMatch))
+			{
+				if (highestConfidence < 93.0)
+					Logger.Warn("Low-confidence artifact set match: '{0}' -> {1} ({2:F1}%)", name, closestMatch, highestConfidence);
+				else
+					Logger.Debug("Matched artifact set '{0}' -> {1} ({2:F1}%)", name, closestMatch, highestConfidence);
+			}
             return closestMatch;
 		}
 
@@ -404,8 +423,13 @@ namespace GenshinScanner
 				}
 			}
 
-			if (!string.IsNullOrWhiteSpace(mostSimilarString) && !targets.Contains("critrate"))	// Only print this statement when not looking to match for a closest stat
-				Logger.Debug("Most similar string found for {0} as {1} ({2}%)", source, mostSimilarString, mostSimilarValue);
+			if (!string.IsNullOrWhiteSpace(mostSimilarString))
+			{
+				if (mostSimilarValue < 93.0)
+					Logger.Warn("Low-confidence OCR match: '{0}' -> '{1}' ({2:F1}%)", source, mostSimilarString, mostSimilarValue);
+				else if (!targets.Contains("critrate"))
+					Logger.Debug("Most similar string found for {0} as {1} ({2:F1}%)", source, mostSimilarString, mostSimilarValue);
+			}
 
 			return mostSimilarString;
 		}
@@ -743,27 +767,25 @@ namespace GenshinScanner
 
 		internal static void SetContrast(double contrast, ref Bitmap bitmap)
 		{
+			SetContrast(contrast, bitmap);
+		}
+
+		internal static void SetContrast(double contrast, Bitmap bitmap)
+		{
 			new ContrastCorrection((int)contrast).ApplyInPlace(bitmap);
 		}
 
 		internal static void SetGamma(double red, double green, double blue, ref Bitmap bitmap)
 		{
-			Bitmap temp = bitmap;
-			Bitmap bmap = (Bitmap)temp.Clone();
-			Color c;
+			bitmap = WithGamma(bitmap, red, green, blue);
+		}
+
+		internal static Bitmap WithGamma(Bitmap source, double red, double green, double blue)
+		{
 			byte[] redGamma = CreateGammaArray(red);
 			byte[] greenGamma = CreateGammaArray(green);
 			byte[] blueGamma = CreateGammaArray(blue);
-			for (int i = 0; i < bmap.Width; i++)
-			{
-				for (int j = 0; j < bmap.Height; j++)
-				{
-					c = bmap.GetPixel(i, j);
-					bmap.SetPixel(i, j, Color.FromArgb(redGamma[c.R],
-					   greenGamma[c.G], blueGamma[c.B]));
-				}
-			}
-			bitmap = (Bitmap)bmap.Clone();
+			return ApplyRgbLut(source, redGamma, greenGamma, blueGamma);
 		}
 
 		private static byte[] CreateGammaArray(double color)
@@ -778,6 +800,11 @@ namespace GenshinScanner
 		}
 
 		internal static void SetInvert(ref Bitmap bitmap)
+		{
+			SetInvert(bitmap);
+		}
+
+		internal static void SetInvert(Bitmap bitmap)
 		{
 			new Invert().ApplyInPlace(bitmap);
 		}
@@ -831,37 +858,94 @@ namespace GenshinScanner
 
 		internal static void SetBrightness(int brightness, ref Bitmap bitmap)
 		{
+			bitmap = WithBrightness(bitmap, brightness);
+		}
+
+		internal static Bitmap WithBrightness(Bitmap source, int brightness)
+		{
 			if (brightness < -255) brightness = -255;
 			if (brightness > 255) brightness = 255;
 
-			Bitmap temp = bitmap;
-			Bitmap bmap = (Bitmap)temp.Clone();
-			Color c;
-			for (int i = 0; i < bmap.Width; i++)
+			byte[] lut = new byte[256];
+			for (int i = 0; i < 256; i++)
 			{
-				for (int j = 0; j < bmap.Height; j++)
+				int v = i + brightness;
+				if (v < 0) v = 1;
+				else if (v > 255) v = 255;
+				lut[i] = (byte)v;
+			}
+			return ApplyRgbLut(source, lut, lut, lut);
+		}
+
+		private static Bitmap ApplyRgbLut(Bitmap source, byte[] redLut, byte[] greenLut, byte[] blueLut)
+		{
+			var rect = new Rectangle(0, 0, source.Width, source.Height);
+			PixelFormat targetFormat = source.PixelFormat == PixelFormat.Format32bppArgb || source.PixelFormat == PixelFormat.Format32bppRgb
+				? source.PixelFormat
+				: PixelFormat.Format24bppRgb;
+
+			Bitmap dest = new Bitmap(source.Width, source.Height, targetFormat);
+			if (source.PixelFormat != targetFormat)
+			{
+				using (Graphics g = Graphics.FromImage(dest))
 				{
-					c = bmap.GetPixel(i, j);
-					int cR = c.R + brightness;
-					int cG = c.G + brightness;
-					int cB = c.B + brightness;
-
-					if (cR < 0) cR = 1;
-					if (cR > 255) cR = 255;
-
-					if (cG < 0) cG = 1;
-					if (cG > 255) cG = 255;
-
-					if (cB < 0) cB = 1;
-					if (cB > 255) cB = 255;
-
-					bmap.SetPixel(i, j, Color.FromArgb((byte)cR, (byte)cG, (byte)cB));
+					g.DrawImage(source, rect);
 				}
 			}
-			bitmap = (Bitmap)bmap.Clone();
+			else
+			{
+				BitmapData srcData = source.LockBits(rect, ImageLockMode.ReadOnly, targetFormat);
+				BitmapData dstData = dest.LockBits(rect, ImageLockMode.WriteOnly, targetFormat);
+				try
+				{
+					int bytes = Math.Abs(srcData.Stride) * source.Height;
+					byte[] buffer = new byte[bytes];
+					Marshal.Copy(srcData.Scan0, buffer, 0, bytes);
+					Marshal.Copy(buffer, 0, dstData.Scan0, bytes);
+				}
+				finally
+				{
+					source.UnlockBits(srcData);
+					dest.UnlockBits(dstData);
+				}
+			}
+
+			int bpp = System.Drawing.Image.GetPixelFormatSize(targetFormat) / 8;
+			BitmapData data = dest.LockBits(rect, ImageLockMode.ReadWrite, targetFormat);
+			try
+			{
+				int stride = Math.Abs(data.Stride);
+				int bytes = stride * dest.Height;
+				byte[] buffer = new byte[bytes];
+				Marshal.Copy(data.Scan0, buffer, 0, bytes);
+
+				for (int y = 0; y < dest.Height; y++)
+				{
+					int rowOffset = y * stride;
+					for (int x = 0; x < dest.Width; x++)
+					{
+						int idx = rowOffset + x * bpp;
+						buffer[idx] = blueLut[buffer[idx]];
+						buffer[idx + 1] = greenLut[buffer[idx + 1]];
+						buffer[idx + 2] = redLut[buffer[idx + 2]];
+					}
+				}
+
+				Marshal.Copy(buffer, 0, data.Scan0, bytes);
+			}
+			finally
+			{
+				dest.UnlockBits(data);
+			}
+			return dest;
 		}
 
 		internal static void SetThreshold(int threshold, ref Bitmap bitmap)
+		{
+			SetThreshold(threshold, bitmap);
+		}
+
+		internal static void SetThreshold(int threshold, Bitmap bitmap)
 		{
 			new Threshold(threshold).ApplyInPlace(bitmap);
 		}

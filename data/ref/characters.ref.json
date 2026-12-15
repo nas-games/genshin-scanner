@@ -8,7 +8,8 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_PlayerBoy.png",
     "region": null,
     "burst_cost": null,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": null
   },
   "Aino": {
     "key": "Aino",
@@ -19,7 +20,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Aino.png",
     "region": "Nod-Krai",
     "burst_cost": 50,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Elysium",
+      "book_keys": [
+        "TeachingsOfElysium",
+        "GuideToElysium",
+        "PhilosophiesOfElysium"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Shadowed Legacy",
+      "boss_drop": {
+        "key": "SilkenFeather",
+        "name": "Silken Feather"
+      }
+    }
   },
   "Albedo": {
     "key": "Albedo",
@@ -30,7 +49,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Albedo.png",
     "region": "Mondstadt",
     "burst_cost": 40,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Ballad",
+      "book_keys": [
+        "TeachingsOfBallad",
+        "GuideToBallad",
+        "PhilosophiesOfBallad"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Realm of Slumber",
+      "boss_drop": {
+        "key": "TuskOfMonocerosCaeli",
+        "name": "Tusk of Monoceros Caeli"
+      }
+    }
   },
   "Alhaitham": {
     "key": "Alhaitham",
@@ -41,7 +78,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Alhatham.png",
     "region": "Sumeru",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Ingenuity",
+      "book_keys": [
+        "TeachingsOfIngenuity",
+        "GuideToIngenuity",
+        "PhilosophiesOfIngenuity"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Witticism",
+      "boss_drop": {
+        "key": "MirrorOfMushin",
+        "name": "Mirror of Mushin"
+      }
+    }
   },
   "Aloy": {
     "key": "Aloy",
@@ -52,7 +107,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Aloy.png",
     "region": null,
     "burst_cost": 40,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "MoltenMoment",
+        "name": "Molten Moment"
+      }
+    }
   },
   "Alyosha": {
     "key": "Alyosha",
@@ -63,7 +136,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Alyosha.png",
     "region": "Snezhnaya",
     "burst_cost": 70,
-    "ascension_er_max": 26.7
+    "ascension_er_max": 26.7,
+    "talent_upgrade": {
+      "book_series": "Fortitude",
+      "book_keys": [
+        "TeachingsOfFortitude",
+        "GuideToFortitude",
+        "PhilosophiesOfFortitude"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Hermitage",
+      "boss_drop": {
+        "key": "ElixirOfTheHeretic",
+        "name": "Elixir of the Heretic"
+      }
+    }
   },
   "Amber": {
     "key": "Amber",
@@ -74,7 +165,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Ambor.png",
     "region": "Mondstadt",
     "burst_cost": 40,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "DvalinsSigh",
+        "name": "Dvalin's Sigh"
+      }
+    }
   },
   "AratakiItto": {
     "key": "AratakiItto",
@@ -85,7 +194,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Itto.png",
     "region": "Inazuma",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Elegance",
+      "book_keys": [
+        "TeachingsOfElegance",
+        "GuideToElegance",
+        "PhilosophiesOfElegance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Thundering Valley",
+      "boss_drop": {
+        "key": "AshenHeart",
+        "name": "Ashen Heart"
+      }
+    }
   },
   "Arlecchino": {
     "key": "Arlecchino",
@@ -96,7 +223,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Arlecchino.png",
     "region": "Snezhnaya",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Order",
+      "book_keys": [
+        "TeachingsOfOrder",
+        "GuideToOrder",
+        "PhilosophiesOfOrder"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Chiming Recitation",
+      "boss_drop": {
+        "key": "FadingCandle",
+        "name": "Fading Candle"
+      }
+    }
   },
   "Baizhu": {
     "key": "Baizhu",
@@ -107,7 +252,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Baizhuer.png",
     "region": "Liyue",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Gold",
+      "book_keys": [
+        "TeachingsOfGold",
+        "GuideToGold",
+        "PhilosophiesOfGold"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Circle of Embers",
+      "boss_drop": {
+        "key": "WorldspanFern",
+        "name": "Worldspan Fern"
+      }
+    }
   },
   "Barbara": {
     "key": "Barbara",
@@ -118,7 +281,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Barbara.png",
     "region": "Mondstadt",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "RingOfBoreas",
+        "name": "Ring of Boreas"
+      }
+    }
   },
   "Beidou": {
     "key": "Beidou",
@@ -129,7 +310,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Beidou.png",
     "region": "Liyue",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Gold",
+      "book_keys": [
+        "TeachingsOfGold",
+        "GuideToGold",
+        "PhilosophiesOfGold"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Circle of Embers",
+      "boss_drop": {
+        "key": "DvalinsSigh",
+        "name": "Dvalin's Sigh"
+      }
+    }
   },
   "Bennett": {
     "key": "Bennett",
@@ -140,7 +339,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Bennett.png",
     "region": "Mondstadt",
     "burst_cost": 60,
-    "ascension_er_max": 26.7
+    "ascension_er_max": 26.7,
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "DvalinsPlume",
+        "name": "Dvalin's Plume"
+      }
+    }
   },
   "Candace": {
     "key": "Candace",
@@ -151,7 +368,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Candace.png",
     "region": "Sumeru",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Admonition",
+      "book_keys": [
+        "TeachingsOfAdmonition",
+        "GuideToAdmonition",
+        "PhilosophiesOfAdmonition"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Full Moon",
+      "boss_drop": {
+        "key": "TearsOfTheCalamitousGod",
+        "name": "Tears of the Calamitous God"
+      }
+    }
   },
   "Charlotte": {
     "key": "Charlotte",
@@ -162,7 +397,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Charlotte.png",
     "region": "Fontaine",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Justice",
+      "book_keys": [
+        "TeachingsOfJustice",
+        "GuideToJustice",
+        "PhilosophiesOfJustice"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Admonishing Engraving",
+      "boss_drop": {
+        "key": "LightlessSilkString",
+        "name": "Lightless Silk String"
+      }
+    }
   },
   "Chasca": {
     "key": "Chasca",
@@ -173,7 +426,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Chasca.png",
     "region": "Natlan",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Conflict",
+      "book_keys": [
+        "TeachingsOfConflict",
+        "GuideToConflict",
+        "PhilosophiesOfConflict"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Return",
+      "boss_drop": {
+        "key": "SilkenFeather",
+        "name": "Silken Feather"
+      }
+    }
   },
   "Chevreuse": {
     "key": "Chevreuse",
@@ -184,7 +455,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Chevreuse.png",
     "region": "Fontaine",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Order",
+      "book_keys": [
+        "TeachingsOfOrder",
+        "GuideToOrder",
+        "PhilosophiesOfOrder"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Chiming Recitation",
+      "boss_drop": {
+        "key": "LightlessEyeOfTheMaelstrom",
+        "name": "Lightless Eye of the Maelstrom"
+      }
+    }
   },
   "Chiori": {
     "key": "Chiori",
@@ -195,7 +484,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Chiori.png",
     "region": "Inazuma",
     "burst_cost": 50,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Light",
+      "book_keys": [
+        "TeachingsOfLight",
+        "GuideToLight",
+        "PhilosophiesOfLight"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Vine-Infested Ruins",
+      "boss_drop": {
+        "key": "LightlessSilkString",
+        "name": "Lightless Silk String"
+      }
+    }
   },
   "Chongyun": {
     "key": "Chongyun",
@@ -206,7 +513,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Chongyun.png",
     "region": "Liyue",
     "burst_cost": 40,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Diligence",
+      "book_keys": [
+        "TeachingsOfDiligence",
+        "GuideToDiligence",
+        "PhilosophiesOfDiligence"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Heart of the Flames",
+      "boss_drop": {
+        "key": "DvalinsSigh",
+        "name": "Dvalin's Sigh"
+      }
+    }
   },
   "Citlali": {
     "key": "Citlali",
@@ -217,7 +542,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Citlali.png",
     "region": "Natlan",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Kindling",
+      "book_keys": [
+        "TeachingsOfKindling",
+        "GuideToKindling",
+        "PhilosophiesOfKindling"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Myriad Illusions",
+      "boss_drop": {
+        "key": "DenialAndJudgment",
+        "name": "Denial and Judgment"
+      }
+    }
   },
   "Clorinde": {
     "key": "Clorinde",
@@ -228,7 +571,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Clorinde.png",
     "region": "Fontaine",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Justice",
+      "book_keys": [
+        "TeachingsOfJustice",
+        "GuideToJustice",
+        "PhilosophiesOfJustice"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Admonishing Engraving",
+      "boss_drop": {
+        "key": "Everamber",
+        "name": "Everamber"
+      }
+    }
   },
   "Collei": {
     "key": "Collei",
@@ -239,7 +600,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Collei.png",
     "region": "Sumeru",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Praxis",
+      "book_keys": [
+        "TeachingsOfPraxis",
+        "GuideToPraxis",
+        "PhilosophiesOfPraxis"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Basket of Discipline",
+      "boss_drop": {
+        "key": "TearsOfTheCalamitousGod",
+        "name": "Tears of the Calamitous God"
+      }
+    }
   },
   "Columbina": {
     "key": "Columbina",
@@ -250,7 +629,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Columbina.png",
     "region": "Nod-Krai",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Moonlight",
+      "book_keys": [
+        "TeachingsOfMoonlight",
+        "GuideToMoonlight",
+        "PhilosophiesOfMoonlight"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Fallen City",
+      "boss_drop": {
+        "key": "MaskOfTheVirtuousDoctor",
+        "name": "Mask of the Virtuous Doctor"
+      }
+    }
   },
   "Cyno": {
     "key": "Cyno",
@@ -261,7 +658,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Cyno.png",
     "region": "Sumeru",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Admonition",
+      "book_keys": [
+        "TeachingsOfAdmonition",
+        "GuideToAdmonition",
+        "PhilosophiesOfAdmonition"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Full Moon",
+      "boss_drop": {
+        "key": "MudraOfTheMaleficGeneral",
+        "name": "Mudra of the Malefic General"
+      }
+    }
   },
   "Dahlia": {
     "key": "Dahlia",
@@ -272,7 +687,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Dahlia.png",
     "region": "Mondstadt",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Ballad",
+      "book_keys": [
+        "TeachingsOfBallad",
+        "GuideToBallad",
+        "PhilosophiesOfBallad"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Realm of Slumber",
+      "boss_drop": {
+        "key": "ErodedScaleFeather",
+        "name": "Eroded Scale-Feather"
+      }
+    }
   },
   "Dehya": {
     "key": "Dehya",
@@ -283,7 +716,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Dehya.png",
     "region": "Sumeru",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Praxis",
+      "book_keys": [
+        "TeachingsOfPraxis",
+        "GuideToPraxis",
+        "PhilosophiesOfPraxis"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Basket of Discipline",
+      "boss_drop": {
+        "key": "PuppetStrings",
+        "name": "Puppet Strings"
+      }
+    }
   },
   "Diluc": {
     "key": "Diluc",
@@ -294,7 +745,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Diluc.png",
     "region": "Mondstadt",
     "burst_cost": 40,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "DvalinsPlume",
+        "name": "Dvalin's Plume"
+      }
+    }
   },
   "Diona": {
     "key": "Diona",
@@ -305,7 +774,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Diona.png",
     "region": "Mondstadt",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "ShardOfAFoulLegacy",
+        "name": "Shard of a Foul Legacy"
+      }
+    }
   },
   "Dori": {
     "key": "Dori",
@@ -316,7 +803,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Dori.png",
     "region": "Sumeru",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Ingenuity",
+      "book_keys": [
+        "TeachingsOfIngenuity",
+        "GuideToIngenuity",
+        "PhilosophiesOfIngenuity"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Witticism",
+      "boss_drop": {
+        "key": "BloodjadeBranch",
+        "name": "Bloodjade Branch"
+      }
+    }
   },
   "Durin": {
     "key": "Durin",
@@ -327,7 +832,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Durin.png",
     "region": "Mondstadt",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Ballad",
+      "book_keys": [
+        "TeachingsOfBallad",
+        "GuideToBallad",
+        "PhilosophiesOfBallad"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Realm of Slumber",
+      "boss_drop": {
+        "key": "ErodedSunfire",
+        "name": "Eroded Sunfire"
+      }
+    }
   },
   "Emilie": {
     "key": "Emilie",
@@ -338,7 +861,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Emilie.png",
     "region": "Fontaine",
     "burst_cost": 50,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Order",
+      "book_keys": [
+        "TeachingsOfOrder",
+        "GuideToOrder",
+        "PhilosophiesOfOrder"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Chiming Recitation",
+      "boss_drop": {
+        "key": "SilkenFeather",
+        "name": "Silken Feather"
+      }
+    }
   },
   "Escoffier": {
     "key": "Escoffier",
@@ -349,7 +890,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Escoffier.png",
     "region": "Fontaine",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Justice",
+      "book_keys": [
+        "TeachingsOfJustice",
+        "GuideToJustice",
+        "PhilosophiesOfJustice"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Admonishing Engraving",
+      "boss_drop": {
+        "key": "ErodedHorn",
+        "name": "Eroded Horn"
+      }
+    }
   },
   "Eula": {
     "key": "Eula",
@@ -360,7 +919,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Eula.png",
     "region": "Mondstadt",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "DragonLordsCrown",
+        "name": "Dragon Lord's Crown"
+      }
+    }
   },
   "Faruzan": {
     "key": "Faruzan",
@@ -371,7 +948,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Faruzan.png",
     "region": "Sumeru",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Admonition",
+      "book_keys": [
+        "TeachingsOfAdmonition",
+        "GuideToAdmonition",
+        "PhilosophiesOfAdmonition"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Full Moon",
+      "boss_drop": {
+        "key": "PuppetStrings",
+        "name": "Puppet Strings"
+      }
+    }
   },
   "Fischl": {
     "key": "Fischl",
@@ -382,7 +977,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Fischl.png",
     "region": "Mondstadt",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Ballad",
+      "book_keys": [
+        "TeachingsOfBallad",
+        "GuideToBallad",
+        "PhilosophiesOfBallad"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Realm of Slumber",
+      "boss_drop": {
+        "key": "SpiritLocketOfBoreas",
+        "name": "Spirit Locket of Boreas"
+      }
+    }
   },
   "Flins": {
     "key": "Flins",
@@ -393,7 +1006,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Flins.png",
     "region": "Nod-Krai",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Vagrancy",
+      "book_keys": [
+        "TeachingsOfVagrancy",
+        "GuideToVagrancy",
+        "PhilosophiesOfVagrancy"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Overturned Roost",
+      "boss_drop": {
+        "key": "AscendedSampleQueen",
+        "name": "Ascended Sample: Queen"
+      }
+    }
   },
   "Freminet": {
     "key": "Freminet",
@@ -404,7 +1035,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Freminet.png",
     "region": "Fontaine",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Justice",
+      "book_keys": [
+        "TeachingsOfJustice",
+        "GuideToJustice",
+        "PhilosophiesOfJustice"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Admonishing Engraving",
+      "boss_drop": {
+        "key": "WorldspanFern",
+        "name": "Worldspan Fern"
+      }
+    }
   },
   "Furina": {
     "key": "Furina",
@@ -415,7 +1064,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Furina.png",
     "region": "Fontaine",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Justice",
+      "book_keys": [
+        "TeachingsOfJustice",
+        "GuideToJustice",
+        "PhilosophiesOfJustice"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Admonishing Engraving",
+      "boss_drop": {
+        "key": "LightlessMass",
+        "name": "Lightless Mass"
+      }
+    }
   },
   "Gaming": {
     "key": "Gaming",
@@ -426,7 +1093,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Gaming.png",
     "region": "Liyue",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Prosperity",
+      "book_keys": [
+        "TeachingsOfProsperity",
+        "GuideToProsperity",
+        "PhilosophiesOfProsperity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Altar of Flames",
+      "boss_drop": {
+        "key": "LightlessMass",
+        "name": "Lightless Mass"
+      }
+    }
   },
   "Ganyu": {
     "key": "Ganyu",
@@ -437,7 +1122,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Ganyu.png",
     "region": "Liyue",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Diligence",
+      "book_keys": [
+        "TeachingsOfDiligence",
+        "GuideToDiligence",
+        "PhilosophiesOfDiligence"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Heart of the Flames",
+      "boss_drop": {
+        "key": "ShadowOfTheWarrior",
+        "name": "Shadow of the Warrior"
+      }
+    }
   },
   "Gorou": {
     "key": "Gorou",
@@ -448,7 +1151,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Gorou.png",
     "region": "Inazuma",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Light",
+      "book_keys": [
+        "TeachingsOfLight",
+        "GuideToLight",
+        "PhilosophiesOfLight"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Vine-Infested Ruins",
+      "boss_drop": {
+        "key": "MoltenMoment",
+        "name": "Molten Moment"
+      }
+    }
   },
   "HuTao": {
     "key": "HuTao",
@@ -459,7 +1180,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Hutao.png",
     "region": "Liyue",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Diligence",
+      "book_keys": [
+        "TeachingsOfDiligence",
+        "GuideToDiligence",
+        "PhilosophiesOfDiligence"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Heart of the Flames",
+      "boss_drop": {
+        "key": "ShardOfAFoulLegacy",
+        "name": "Shard of a Foul Legacy"
+      }
+    }
   },
   "Iansan": {
     "key": "Iansan",
@@ -470,7 +1209,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Iansan.png",
     "region": "Natlan",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Contention",
+      "book_keys": [
+        "TeachingsOfContention",
+        "GuideToContention",
+        "PhilosophiesOfContention"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Sublime Turning",
+      "boss_drop": {
+        "key": "DenialAndJudgment",
+        "name": "Denial and Judgment"
+      }
+    }
   },
   "Ifa": {
     "key": "Ifa",
@@ -481,7 +1238,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Ifa.png",
     "region": "Natlan",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Conflict",
+      "book_keys": [
+        "TeachingsOfConflict",
+        "GuideToConflict",
+        "PhilosophiesOfConflict"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Return",
+      "boss_drop": {
+        "key": "AscendedSampleRook",
+        "name": "Ascended Sample: Rook"
+      }
+    }
   },
   "Illuga": {
     "key": "Illuga",
@@ -492,7 +1267,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Illuga.png",
     "region": "Nod-Krai",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Elysium",
+      "book_keys": [
+        "TeachingsOfElysium",
+        "GuideToElysium",
+        "PhilosophiesOfElysium"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Shadowed Legacy",
+      "boss_drop": {
+        "key": "ErodedHorn",
+        "name": "Eroded Horn"
+      }
+    }
   },
   "Ineffa": {
     "key": "Ineffa",
@@ -503,7 +1296,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Ineffa.png",
     "region": "Nod-Krai",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Conflict",
+      "book_keys": [
+        "TeachingsOfConflict",
+        "GuideToConflict",
+        "PhilosophiesOfConflict"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Return",
+      "boss_drop": {
+        "key": "ErodedSunfire",
+        "name": "Eroded Sunfire"
+      }
+    }
   },
   "Jahoda": {
     "key": "Jahoda",
@@ -514,7 +1325,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Jahoda.png",
     "region": "Nod-Krai",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Vagrancy",
+      "book_keys": [
+        "TeachingsOfVagrancy",
+        "GuideToVagrancy",
+        "PhilosophiesOfVagrancy"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Overturned Roost",
+      "boss_drop": {
+        "key": "AscendedSampleKnight",
+        "name": "Ascended Sample: Knight"
+      }
+    }
   },
   "Jean": {
     "key": "Jean",
@@ -525,7 +1354,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Qin.png",
     "region": "Mondstadt",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "DvalinsPlume",
+        "name": "Dvalin's Plume"
+      }
+    }
   },
   "Kachina": {
     "key": "Kachina",
@@ -536,7 +1383,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Kachina.png",
     "region": "Natlan",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Conflict",
+      "book_keys": [
+        "TeachingsOfConflict",
+        "GuideToConflict",
+        "PhilosophiesOfConflict"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Return",
+      "boss_drop": {
+        "key": "FadingCandle",
+        "name": "Fading Candle"
+      }
+    }
   },
   "KaedeharaKazuha": {
     "key": "KaedeharaKazuha",
@@ -547,7 +1412,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Kazuha.png",
     "region": "Inazuma",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Diligence",
+      "book_keys": [
+        "TeachingsOfDiligence",
+        "GuideToDiligence",
+        "PhilosophiesOfDiligence"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Heart of the Flames",
+      "boss_drop": {
+        "key": "GildedScale",
+        "name": "Gilded Scale"
+      }
+    }
   },
   "Kaeya": {
     "key": "Kaeya",
@@ -558,7 +1441,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Kaeya.png",
     "region": "Mondstadt",
     "burst_cost": 60,
-    "ascension_er_max": 26.7
+    "ascension_er_max": 26.7,
+    "talent_upgrade": {
+      "book_series": "Ballad",
+      "book_keys": [
+        "TeachingsOfBallad",
+        "GuideToBallad",
+        "PhilosophiesOfBallad"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Realm of Slumber",
+      "boss_drop": {
+        "key": "SpiritLocketOfBoreas",
+        "name": "Spirit Locket of Boreas"
+      }
+    }
   },
   "KamisatoAyaka": {
     "key": "KamisatoAyaka",
@@ -569,7 +1470,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Ayaka.png",
     "region": "Inazuma",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Elegance",
+      "book_keys": [
+        "TeachingsOfElegance",
+        "GuideToElegance",
+        "PhilosophiesOfElegance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Thundering Valley",
+      "boss_drop": {
+        "key": "BloodjadeBranch",
+        "name": "Bloodjade Branch"
+      }
+    }
   },
   "KamisatoAyato": {
     "key": "KamisatoAyato",
@@ -580,7 +1499,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Ayato.png",
     "region": "Inazuma",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Elegance",
+      "book_keys": [
+        "TeachingsOfElegance",
+        "GuideToElegance",
+        "PhilosophiesOfElegance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Thundering Valley",
+      "boss_drop": {
+        "key": "MudraOfTheMaleficGeneral",
+        "name": "Mudra of the Malefic General"
+      }
+    }
   },
   "Kaveh": {
     "key": "Kaveh",
@@ -591,7 +1528,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Kaveh.png",
     "region": "Sumeru",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Ingenuity",
+      "book_keys": [
+        "TeachingsOfIngenuity",
+        "GuideToIngenuity",
+        "PhilosophiesOfIngenuity"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Witticism",
+      "boss_drop": {
+        "key": "PrimordialGreenbloom",
+        "name": "Primordial Greenbloom"
+      }
+    }
   },
   "Keqing": {
     "key": "Keqing",
@@ -602,7 +1557,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Keqing.png",
     "region": "Liyue",
     "burst_cost": 40,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Prosperity",
+      "book_keys": [
+        "TeachingsOfProsperity",
+        "GuideToProsperity",
+        "PhilosophiesOfProsperity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Altar of Flames",
+      "boss_drop": {
+        "key": "RingOfBoreas",
+        "name": "Ring of Boreas"
+      }
+    }
   },
   "Kinich": {
     "key": "Kinich",
@@ -613,7 +1586,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Kinich.png",
     "region": "Natlan",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Kindling",
+      "book_keys": [
+        "TeachingsOfKindling",
+        "GuideToKindling",
+        "PhilosophiesOfKindling"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Myriad Illusions",
+      "boss_drop": {
+        "key": "DenialAndJudgment",
+        "name": "Denial and Judgment"
+      }
+    }
   },
   "Kirara": {
     "key": "Kirara",
@@ -624,7 +1615,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Momoka.png",
     "region": "Inazuma",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Transience",
+      "book_keys": [
+        "TeachingsOfTransience",
+        "GuideToTransience",
+        "PhilosophiesOfTransience"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Reign of Violet",
+      "boss_drop": {
+        "key": "Everamber",
+        "name": "Everamber"
+      }
+    }
   },
   "Klee": {
     "key": "Klee",
@@ -635,7 +1644,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Klee.png",
     "region": "Mondstadt",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "RingOfBoreas",
+        "name": "Ring of Boreas"
+      }
+    }
   },
   "KujouSara": {
     "key": "KujouSara",
@@ -646,7 +1673,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Sara.png",
     "region": "Inazuma",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Elegance",
+      "book_keys": [
+        "TeachingsOfElegance",
+        "GuideToElegance",
+        "PhilosophiesOfElegance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Thundering Valley",
+      "boss_drop": {
+        "key": "AshenHeart",
+        "name": "Ashen Heart"
+      }
+    }
   },
   "KukiShinobu": {
     "key": "KukiShinobu",
@@ -657,7 +1702,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Shinobu.png",
     "region": "Inazuma",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Elegance",
+      "book_keys": [
+        "TeachingsOfElegance",
+        "GuideToElegance",
+        "PhilosophiesOfElegance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Thundering Valley",
+      "boss_drop": {
+        "key": "TearsOfTheCalamitousGod",
+        "name": "Tears of the Calamitous God"
+      }
+    }
   },
   "LanYan": {
     "key": "LanYan",
@@ -668,7 +1731,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Lanyan.png",
     "region": "Liyue",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Diligence",
+      "book_keys": [
+        "TeachingsOfDiligence",
+        "GuideToDiligence",
+        "PhilosophiesOfDiligence"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Heart of the Flames",
+      "boss_drop": {
+        "key": "ErodedSunfire",
+        "name": "Eroded Sunfire"
+      }
+    }
   },
   "Lauma": {
     "key": "Lauma",
@@ -679,7 +1760,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Lauma.png",
     "region": "Nod-Krai",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Moonlight",
+      "book_keys": [
+        "TeachingsOfMoonlight",
+        "GuideToMoonlight",
+        "PhilosophiesOfMoonlight"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Fallen City",
+      "boss_drop": {
+        "key": "ErodedScaleFeather",
+        "name": "Eroded Scale-Feather"
+      }
+    }
   },
   "Layla": {
     "key": "Layla",
@@ -690,7 +1789,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Layla.png",
     "region": "Sumeru",
     "burst_cost": 40,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Ingenuity",
+      "book_keys": [
+        "TeachingsOfIngenuity",
+        "GuideToIngenuity",
+        "PhilosophiesOfIngenuity"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Witticism",
+      "boss_drop": {
+        "key": "MirrorOfMushin",
+        "name": "Mirror of Mushin"
+      }
+    }
   },
   "Linnea": {
     "key": "Linnea",
@@ -701,7 +1818,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Linnea.png",
     "region": "Nod-Krai",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Vagrancy",
+      "book_keys": [
+        "TeachingsOfVagrancy",
+        "GuideToVagrancy",
+        "PhilosophiesOfVagrancy"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Overturned Roost",
+      "boss_drop": {
+        "key": "ElixirOfTheHeretic",
+        "name": "Elixir of the Heretic"
+      }
+    }
   },
   "Lisa": {
     "key": "Lisa",
@@ -712,7 +1847,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Lisa.png",
     "region": "Mondstadt",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Ballad",
+      "book_keys": [
+        "TeachingsOfBallad",
+        "GuideToBallad",
+        "PhilosophiesOfBallad"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Realm of Slumber",
+      "boss_drop": {
+        "key": "DvalinsClaw",
+        "name": "Dvalin's Claw"
+      }
+    }
   },
   "Lohen": {
     "key": "Lohen",
@@ -723,7 +1876,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Lohen.png",
     "region": "Mondstadt",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "AscendedSampleKnight",
+        "name": "Ascended Sample: Knight"
+      }
+    }
   },
   "Lumine": {
     "key": "Lumine",
@@ -734,7 +1905,8 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_PlayerGirl.png",
     "region": null,
     "burst_cost": null,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": null
   },
   "Lynette": {
     "key": "Lynette",
@@ -745,7 +1917,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Linette.png",
     "region": "Fontaine",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Order",
+      "book_keys": [
+        "TeachingsOfOrder",
+        "GuideToOrder",
+        "PhilosophiesOfOrder"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Chiming Recitation",
+      "boss_drop": {
+        "key": "Everamber",
+        "name": "Everamber"
+      }
+    }
   },
   "Lyney": {
     "key": "Lyney",
@@ -756,7 +1946,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Liney.png",
     "region": "Fontaine",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Equity",
+      "book_keys": [
+        "TeachingsOfEquity",
+        "GuideToEquity",
+        "PhilosophiesOfEquity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Rhyming Rhythm",
+      "boss_drop": {
+        "key": "PrimordialGreenbloom",
+        "name": "Primordial Greenbloom"
+      }
+    }
   },
   "Manekin": {
     "key": "Manekin",
@@ -767,7 +1975,8 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_MannequinBoy.png",
     "region": null,
     "burst_cost": null,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": null
   },
   "Manekina": {
     "key": "Manekina",
@@ -778,7 +1987,8 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_MannequinGirl.png",
     "region": null,
     "burst_cost": null,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": null
   },
   "Mavuika": {
     "key": "Mavuika",
@@ -789,7 +1999,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Mavuika.png",
     "region": "Natlan",
     "burst_cost": null,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Contention",
+      "book_keys": [
+        "TeachingsOfContention",
+        "GuideToContention",
+        "PhilosophiesOfContention"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Sublime Turning",
+      "boss_drop": {
+        "key": "ErodedHorn",
+        "name": "Eroded Horn"
+      }
+    }
   },
   "Mika": {
     "key": "Mika",
@@ -800,7 +2028,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Mika.png",
     "region": "Mondstadt",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Ballad",
+      "book_keys": [
+        "TeachingsOfBallad",
+        "GuideToBallad",
+        "PhilosophiesOfBallad"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Realm of Slumber",
+      "boss_drop": {
+        "key": "MirrorOfMushin",
+        "name": "Mirror of Mushin"
+      }
+    }
   },
   "Mitya": {
     "key": "Mitya",
@@ -811,7 +2057,25 @@
     "icon_url": null,
     "region": "Snezhnaya",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Charity",
+      "book_keys": [
+        "TeachingsOfCharity",
+        "GuideToCharity",
+        "PhilosophiesOfCharity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Contemplation",
+      "boss_drop": {
+        "key": "MaskOfTheVirtuousDoctor",
+        "name": "Mask of the Virtuous Doctor"
+      }
+    }
   },
   "Mona": {
     "key": "Mona",
@@ -822,7 +2086,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Mona.png",
     "region": "Mondstadt",
     "burst_cost": 60,
-    "ascension_er_max": 32
+    "ascension_er_max": 32,
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "RingOfBoreas",
+        "name": "Ring of Boreas"
+      }
+    }
   },
   "Mualani": {
     "key": "Mualani",
@@ -833,7 +2115,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Mualani.png",
     "region": "Natlan",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Contention",
+      "book_keys": [
+        "TeachingsOfContention",
+        "GuideToContention",
+        "PhilosophiesOfContention"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Sublime Turning",
+      "boss_drop": {
+        "key": "LightlessMass",
+        "name": "Lightless Mass"
+      }
+    }
   },
   "Nahida": {
     "key": "Nahida",
@@ -844,7 +2144,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Nahida.png",
     "region": "Sumeru",
     "burst_cost": 50,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Ingenuity",
+      "book_keys": [
+        "TeachingsOfIngenuity",
+        "GuideToIngenuity",
+        "PhilosophiesOfIngenuity"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Witticism",
+      "boss_drop": {
+        "key": "PuppetStrings",
+        "name": "Puppet Strings"
+      }
+    }
   },
   "Navia": {
     "key": "Navia",
@@ -855,7 +2173,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Navia.png",
     "region": "Fontaine",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Equity",
+      "book_keys": [
+        "TeachingsOfEquity",
+        "GuideToEquity",
+        "PhilosophiesOfEquity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Rhyming Rhythm",
+      "boss_drop": {
+        "key": "LightlessSilkString",
+        "name": "Lightless Silk String"
+      }
+    }
   },
   "Nefer": {
     "key": "Nefer",
@@ -866,7 +2202,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Nefer.png",
     "region": "Nod-Krai",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Elysium",
+      "book_keys": [
+        "TeachingsOfElysium",
+        "GuideToElysium",
+        "PhilosophiesOfElysium"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Shadowed Legacy",
+      "boss_drop": {
+        "key": "AscendedSampleRook",
+        "name": "Ascended Sample: Rook"
+      }
+    }
   },
   "Neuvillette": {
     "key": "Neuvillette",
@@ -877,7 +2231,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Neuvillette.png",
     "region": "Fontaine",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Equity",
+      "book_keys": [
+        "TeachingsOfEquity",
+        "GuideToEquity",
+        "PhilosophiesOfEquity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Rhyming Rhythm",
+      "boss_drop": {
+        "key": "Everamber",
+        "name": "Everamber"
+      }
+    }
   },
   "Nicole": {
     "key": "Nicole",
@@ -888,7 +2260,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Nicole.png",
     "region": null,
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Elysium",
+      "book_keys": [
+        "TeachingsOfElysium",
+        "GuideToElysium",
+        "PhilosophiesOfElysium"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Shadowed Legacy",
+      "boss_drop": {
+        "key": "CounterfeitResin",
+        "name": "Counterfeit Resin"
+      }
+    }
   },
   "Nilou": {
     "key": "Nilou",
@@ -899,7 +2289,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Nilou.png",
     "region": "Sumeru",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Praxis",
+      "book_keys": [
+        "TeachingsOfPraxis",
+        "GuideToPraxis",
+        "PhilosophiesOfPraxis"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Basket of Discipline",
+      "boss_drop": {
+        "key": "TearsOfTheCalamitousGod",
+        "name": "Tears of the Calamitous God"
+      }
+    }
   },
   "Ningguang": {
     "key": "Ningguang",
@@ -910,7 +2318,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Ningguang.png",
     "region": "Liyue",
     "burst_cost": 40,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Prosperity",
+      "book_keys": [
+        "TeachingsOfProsperity",
+        "GuideToProsperity",
+        "PhilosophiesOfProsperity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Altar of Flames",
+      "boss_drop": {
+        "key": "SpiritLocketOfBoreas",
+        "name": "Spirit Locket of Boreas"
+      }
+    }
   },
   "Noelle": {
     "key": "Noelle",
@@ -921,7 +2347,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Noel.png",
     "region": "Mondstadt",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "DvalinsClaw",
+        "name": "Dvalin's Claw"
+      }
+    }
   },
   "Odette": {
     "key": "Odette",
@@ -932,7 +2376,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Odette.png",
     "region": "Snezhnaya",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Charity",
+      "book_keys": [
+        "TeachingsOfCharity",
+        "GuideToCharity",
+        "PhilosophiesOfCharity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Contemplation",
+      "boss_drop": {
+        "key": "TwistedWitheredBranch",
+        "name": "Twisted Withered Branch"
+      }
+    }
   },
   "Ororon": {
     "key": "Ororon",
@@ -943,7 +2405,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Olorun.png",
     "region": "Natlan",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Kindling",
+      "book_keys": [
+        "TeachingsOfKindling",
+        "GuideToKindling",
+        "PhilosophiesOfKindling"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Myriad Illusions",
+      "boss_drop": {
+        "key": "LightlessSilkString",
+        "name": "Lightless Silk String"
+      }
+    }
   },
   "Prune": {
     "key": "Prune",
@@ -954,7 +2434,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Prune.png",
     "region": "Mondstadt",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "MaskOfTheVirtuousDoctor",
+        "name": "Mask of the Virtuous Doctor"
+      }
+    }
   },
   "Qiqi": {
     "key": "Qiqi",
@@ -965,7 +2463,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Qiqi.png",
     "region": "Liyue",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Prosperity",
+      "book_keys": [
+        "TeachingsOfProsperity",
+        "GuideToProsperity",
+        "PhilosophiesOfProsperity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Altar of Flames",
+      "boss_drop": {
+        "key": "TailOfBoreas",
+        "name": "Tail of Boreas"
+      }
+    }
   },
   "RaidenShogun": {
     "key": "RaidenShogun",
@@ -976,7 +2492,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Shougun.png",
     "region": "Inazuma",
     "burst_cost": 90,
-    "ascension_er_max": 32
+    "ascension_er_max": 32,
+    "talent_upgrade": {
+      "book_series": "Light",
+      "book_keys": [
+        "TeachingsOfLight",
+        "GuideToLight",
+        "PhilosophiesOfLight"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Vine-Infested Ruins",
+      "boss_drop": {
+        "key": "MoltenMoment",
+        "name": "Molten Moment"
+      }
+    }
   },
   "Razor": {
     "key": "Razor",
@@ -987,7 +2521,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Razor.png",
     "region": "Mondstadt",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Resistance",
+      "book_keys": [
+        "TeachingsOfResistance",
+        "GuideToResistance",
+        "PhilosophiesOfResistance"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frozen Abyss",
+      "boss_drop": {
+        "key": "DvalinsClaw",
+        "name": "Dvalin's Claw"
+      }
+    }
   },
   "Rosaria": {
     "key": "Rosaria",
@@ -998,7 +2550,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Rosaria.png",
     "region": "Mondstadt",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Ballad",
+      "book_keys": [
+        "TeachingsOfBallad",
+        "GuideToBallad",
+        "PhilosophiesOfBallad"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Realm of Slumber",
+      "boss_drop": {
+        "key": "ShadowOfTheWarrior",
+        "name": "Shadow of the Warrior"
+      }
+    }
   },
   "Sandrone": {
     "key": "Sandrone",
@@ -1009,7 +2579,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_MarionetteNew.png",
     "region": "Snezhnaya",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Vagrancy",
+      "book_keys": [
+        "TeachingsOfVagrancy",
+        "GuideToVagrancy",
+        "PhilosophiesOfVagrancy"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Overturned Roost",
+      "boss_drop": {
+        "key": "MadmansRestraint",
+        "name": "Madman's Restraint"
+      }
+    }
   },
   "SangonomiyaKokomi": {
     "key": "SangonomiyaKokomi",
@@ -1020,7 +2608,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Kokomi.png",
     "region": "Inazuma",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Transience",
+      "book_keys": [
+        "TeachingsOfTransience",
+        "GuideToTransience",
+        "PhilosophiesOfTransience"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Reign of Violet",
+      "boss_drop": {
+        "key": "HellfireButterfly",
+        "name": "Hellfire Butterfly"
+      }
+    }
   },
   "Sayu": {
     "key": "Sayu",
@@ -1031,7 +2637,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Sayu.png",
     "region": "Inazuma",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Light",
+      "book_keys": [
+        "TeachingsOfLight",
+        "GuideToLight",
+        "PhilosophiesOfLight"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Vine-Infested Ruins",
+      "boss_drop": {
+        "key": "GildedScale",
+        "name": "Gilded Scale"
+      }
+    }
   },
   "Sethos": {
     "key": "Sethos",
@@ -1042,7 +2666,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Sethos.png",
     "region": "Sumeru",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Praxis",
+      "book_keys": [
+        "TeachingsOfPraxis",
+        "GuideToPraxis",
+        "PhilosophiesOfPraxis"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Basket of Discipline",
+      "boss_drop": {
+        "key": "DakasBell",
+        "name": "Daka's Bell"
+      }
+    }
   },
   "Shenhe": {
     "key": "Shenhe",
@@ -1053,7 +2695,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Shenhe.png",
     "region": "Liyue",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Prosperity",
+      "book_keys": [
+        "TeachingsOfProsperity",
+        "GuideToProsperity",
+        "PhilosophiesOfProsperity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Altar of Flames",
+      "boss_drop": {
+        "key": "HellfireButterfly",
+        "name": "Hellfire Butterfly"
+      }
+    }
   },
   "ShikanoinHeizou": {
     "key": "ShikanoinHeizou",
@@ -1064,7 +2724,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Heizo.png",
     "region": "Inazuma",
     "burst_cost": 40,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Transience",
+      "book_keys": [
+        "TeachingsOfTransience",
+        "GuideToTransience",
+        "PhilosophiesOfTransience"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Reign of Violet",
+      "boss_drop": {
+        "key": "TheMeaningOfAeons",
+        "name": "The Meaning of Aeons"
+      }
+    }
   },
   "Sigewinne": {
     "key": "Sigewinne",
@@ -1075,7 +2753,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Sigewinne.png",
     "region": "Fontaine",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Equity",
+      "book_keys": [
+        "TeachingsOfEquity",
+        "GuideToEquity",
+        "PhilosophiesOfEquity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Rhyming Rhythm",
+      "boss_drop": {
+        "key": "LightlessEyeOfTheMaelstrom",
+        "name": "Lightless Eye of the Maelstrom"
+      }
+    }
   },
   "Skirk": {
     "key": "Skirk",
@@ -1086,7 +2782,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_SkirkNew.png",
     "region": null,
     "burst_cost": null,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Contention",
+      "book_keys": [
+        "TeachingsOfContention",
+        "GuideToContention",
+        "PhilosophiesOfContention"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Sublime Turning",
+      "boss_drop": {
+        "key": "AscendedSampleKnight",
+        "name": "Ascended Sample: Knight"
+      }
+    }
   },
   "Sucrose": {
     "key": "Sucrose",
@@ -1097,7 +2811,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Sucrose.png",
     "region": "Mondstadt",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "SpiritLocketOfBoreas",
+        "name": "Spirit Locket of Boreas"
+      }
+    }
   },
   "Tartaglia": {
     "key": "Tartaglia",
@@ -1108,7 +2840,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Tartaglia.png",
     "region": "Snezhnaya",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "ShardOfAFoulLegacy",
+        "name": "Shard of a Foul Legacy"
+      }
+    }
   },
   "Thoma": {
     "key": "Thoma",
@@ -1119,7 +2869,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Tohma.png",
     "region": "Inazuma",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Transience",
+      "book_keys": [
+        "TeachingsOfTransience",
+        "GuideToTransience",
+        "PhilosophiesOfTransience"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Reign of Violet",
+      "boss_drop": {
+        "key": "HellfireButterfly",
+        "name": "Hellfire Butterfly"
+      }
+    }
   },
   "Tighnari": {
     "key": "Tighnari",
@@ -1130,7 +2898,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Tighnari.png",
     "region": "Sumeru",
     "burst_cost": 40,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Admonition",
+      "book_keys": [
+        "TeachingsOfAdmonition",
+        "GuideToAdmonition",
+        "PhilosophiesOfAdmonition"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Full Moon",
+      "boss_drop": {
+        "key": "TheMeaningOfAeons",
+        "name": "The Meaning of Aeons"
+      }
+    }
   },
   "TravelerAnemo": {
     "key": "TravelerAnemo",
@@ -1140,8 +2926,27 @@
     "rarity": 5,
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_PlayerBoy.png",
     "region": null,
-    "burst_cost": null,
-    "ascension_er_max": 0
+    "burst_cost": 60,
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToBallad",
+        "PhilosophiesOfBallad",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "DvalinsSigh",
+        "name": "Dvalin's Sigh"
+      }
+    }
   },
   "TravelerCryo": {
     "key": "TravelerCryo",
@@ -1152,7 +2957,8 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_PlayerBoy.png",
     "region": null,
     "burst_cost": null,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": null
   },
   "TravelerDendro": {
     "key": "TravelerDendro",
@@ -1162,8 +2968,27 @@
     "rarity": 5,
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_PlayerBoy.png",
     "region": null,
-    "burst_cost": null,
-    "ascension_er_max": 0
+    "burst_cost": 80,
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Admonition",
+      "book_keys": [
+        "TeachingsOfAdmonition",
+        "GuideToPraxis",
+        "PhilosophiesOfPraxis",
+        "PhilosophiesOfAdmonition"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Full Moon",
+      "boss_drop": {
+        "key": "MudraOfTheMaleficGeneral",
+        "name": "Mudra of the Malefic General"
+      }
+    }
   },
   "TravelerElectro": {
     "key": "TravelerElectro",
@@ -1173,8 +2998,27 @@
     "rarity": 5,
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_PlayerBoy.png",
     "region": null,
-    "burst_cost": null,
-    "ascension_er_max": 0
+    "burst_cost": 80,
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Transience",
+      "book_keys": [
+        "TeachingsOfTransience",
+        "GuideToLight",
+        "PhilosophiesOfLight",
+        "PhilosophiesOfTransience"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Reign of Violet",
+      "boss_drop": {
+        "key": "DragonLordsCrown",
+        "name": "Dragon Lord's Crown"
+      }
+    }
   },
   "TravelerGeo": {
     "key": "TravelerGeo",
@@ -1184,8 +3028,27 @@
     "rarity": 5,
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_PlayerBoy.png",
     "region": null,
-    "burst_cost": null,
-    "ascension_er_max": 0
+    "burst_cost": 60,
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Prosperity",
+      "book_keys": [
+        "TeachingsOfProsperity",
+        "GuideToGold",
+        "PhilosophiesOfGold",
+        "PhilosophiesOfProsperity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Altar of Flames",
+      "boss_drop": {
+        "key": "TailOfBoreas",
+        "name": "Tail of Boreas"
+      }
+    }
   },
   "TravelerHydro": {
     "key": "TravelerHydro",
@@ -1195,8 +3058,27 @@
     "rarity": 5,
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_PlayerBoy.png",
     "region": null,
-    "burst_cost": null,
-    "ascension_er_max": 0
+    "burst_cost": 80,
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Equity",
+      "book_keys": [
+        "TeachingsOfEquity",
+        "GuideToOrder",
+        "PhilosophiesOfOrder",
+        "PhilosophiesOfEquity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Rhyming Rhythm",
+      "boss_drop": {
+        "key": "WorldspanFern",
+        "name": "Worldspan Fern"
+      }
+    }
   },
   "TravelerPyro": {
     "key": "TravelerPyro",
@@ -1206,8 +3088,27 @@
     "rarity": 5,
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_PlayerBoy.png",
     "region": null,
-    "burst_cost": null,
-    "ascension_er_max": 0
+    "burst_cost": 70,
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Contention",
+      "book_keys": [
+        "TeachingsOfContention",
+        "GuideToConflict",
+        "PhilosophiesOfConflict",
+        "PhilosophiesOfContention"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Sublime Turning",
+      "boss_drop": {
+        "key": "TheCornerstoneOfStarsAndFlames",
+        "name": "The Cornerstone of Stars and Flames"
+      }
+    }
   },
   "Valeriy": {
     "key": "Valeriy",
@@ -1218,7 +3119,25 @@
     "icon_url": null,
     "region": "Snezhnaya",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Glory",
+      "book_keys": [
+        "TeachingsOfGlory",
+        "GuideToGlory",
+        "PhilosophiesOfGlory"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Shared Vision",
+      "boss_drop": {
+        "key": "CounterfeitResin",
+        "name": "Counterfeit Resin"
+      }
+    }
   },
   "Varesa": {
     "key": "Varesa",
@@ -1229,7 +3148,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Varesa.png",
     "region": "Natlan",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Conflict",
+      "book_keys": [
+        "TeachingsOfConflict",
+        "GuideToConflict",
+        "PhilosophiesOfConflict"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Return",
+      "boss_drop": {
+        "key": "ErodedScaleFeather",
+        "name": "Eroded Scale-Feather"
+      }
+    }
   },
   "Varka": {
     "key": "Varka",
@@ -1240,7 +3177,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Varka.png",
     "region": "Mondstadt",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "AscendedSampleRook",
+        "name": "Ascended Sample: Rook"
+      }
+    }
   },
   "Venti": {
     "key": "Venti",
@@ -1251,7 +3206,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Venti.png",
     "region": "Mondstadt",
     "burst_cost": 60,
-    "ascension_er_max": 32
+    "ascension_er_max": 32,
+    "talent_upgrade": {
+      "book_series": "Ballad",
+      "book_keys": [
+        "TeachingsOfBallad",
+        "GuideToBallad",
+        "PhilosophiesOfBallad"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Realm of Slumber",
+      "boss_drop": {
+        "key": "TailOfBoreas",
+        "name": "Tail of Boreas"
+      }
+    }
   },
   "Vesna": {
     "key": "Vesna",
@@ -1262,7 +3235,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Vesna.png",
     "region": "Snezhnaya",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Glory",
+      "book_keys": [
+        "TeachingsOfGlory",
+        "GuideToGlory",
+        "PhilosophiesOfGlory"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Shared Vision",
+      "boss_drop": {
+        "key": "ProfanedSprout",
+        "name": "Profaned Sprout"
+      }
+    }
   },
   "Vodyanitsa": {
     "key": "Vodyanitsa",
@@ -1273,7 +3264,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Vodyanitsa.png",
     "region": "Snezhnaya",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Fortitude",
+      "book_keys": [
+        "TeachingsOfFortitude",
+        "GuideToFortitude",
+        "PhilosophiesOfFortitude"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Hermitage",
+      "boss_drop": {
+        "key": "MadmansRestraint",
+        "name": "Madman's Restraint"
+      }
+    }
   },
   "Wanderer": {
     "key": "Wanderer",
@@ -1284,7 +3293,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Wanderer.png",
     "region": "Sumeru",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Praxis",
+      "book_keys": [
+        "TeachingsOfPraxis",
+        "GuideToPraxis",
+        "PhilosophiesOfPraxis"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Basket of Discipline",
+      "boss_drop": {
+        "key": "DakasBell",
+        "name": "Daka's Bell"
+      }
+    }
   },
   "Wriothesley": {
     "key": "Wriothesley",
@@ -1295,7 +3322,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Wriothesley.png",
     "region": "Fontaine",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Order",
+      "book_keys": [
+        "TeachingsOfOrder",
+        "GuideToOrder",
+        "PhilosophiesOfOrder"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Chiming Recitation",
+      "boss_drop": {
+        "key": "PrimordialGreenbloom",
+        "name": "Primordial Greenbloom"
+      }
+    }
   },
   "Xiangling": {
     "key": "Xiangling",
@@ -1306,7 +3351,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Xiangling.png",
     "region": "Liyue",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Diligence",
+      "book_keys": [
+        "TeachingsOfDiligence",
+        "GuideToDiligence",
+        "PhilosophiesOfDiligence"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Heart of the Flames",
+      "boss_drop": {
+        "key": "DvalinsClaw",
+        "name": "Dvalin's Claw"
+      }
+    }
   },
   "Xianyun": {
     "key": "Xianyun",
@@ -1317,7 +3380,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Liuyun.png",
     "region": "Liyue",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Gold",
+      "book_keys": [
+        "TeachingsOfGold",
+        "GuideToGold",
+        "PhilosophiesOfGold"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Circle of Embers",
+      "boss_drop": {
+        "key": "LightlessEyeOfTheMaelstrom",
+        "name": "Lightless Eye of the Maelstrom"
+      }
+    }
   },
   "Xiao": {
     "key": "Xiao",
@@ -1328,7 +3409,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Xiao.png",
     "region": "Liyue",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Prosperity",
+      "book_keys": [
+        "TeachingsOfProsperity",
+        "GuideToProsperity",
+        "PhilosophiesOfProsperity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Altar of Flames",
+      "boss_drop": {
+        "key": "ShadowOfTheWarrior",
+        "name": "Shadow of the Warrior"
+      }
+    }
   },
   "Xilonen": {
     "key": "Xilonen",
@@ -1339,7 +3438,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Xilonen.png",
     "region": "Natlan",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Kindling",
+      "book_keys": [
+        "TeachingsOfKindling",
+        "GuideToKindling",
+        "PhilosophiesOfKindling"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Myriad Illusions",
+      "boss_drop": {
+        "key": "MirrorOfMushin",
+        "name": "Mirror of Mushin"
+      }
+    }
   },
   "Xingqiu": {
     "key": "Xingqiu",
@@ -1350,7 +3467,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Xingqiu.png",
     "region": "Liyue",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Gold",
+      "book_keys": [
+        "TeachingsOfGold",
+        "GuideToGold",
+        "PhilosophiesOfGold"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Circle of Embers",
+      "boss_drop": {
+        "key": "TailOfBoreas",
+        "name": "Tail of Boreas"
+      }
+    }
   },
   "Xinyan": {
     "key": "Xinyan",
@@ -1361,7 +3496,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Xinyan.png",
     "region": "Liyue",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Gold",
+      "book_keys": [
+        "TeachingsOfGold",
+        "GuideToGold",
+        "PhilosophiesOfGold"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Circle of Embers",
+      "boss_drop": {
+        "key": "TuskOfMonocerosCaeli",
+        "name": "Tusk of Monoceros Caeli"
+      }
+    }
   },
   "YaeMiko": {
     "key": "YaeMiko",
@@ -1372,7 +3525,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Yae.png",
     "region": "Inazuma",
     "burst_cost": 90,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Light",
+      "book_keys": [
+        "TeachingsOfLight",
+        "GuideToLight",
+        "PhilosophiesOfLight"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Vine-Infested Ruins",
+      "boss_drop": {
+        "key": "TheMeaningOfAeons",
+        "name": "The Meaning of Aeons"
+      }
+    }
   },
   "Yanfei": {
     "key": "Yanfei",
@@ -1383,7 +3554,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Feiyan.png",
     "region": "Liyue",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Gold",
+      "book_keys": [
+        "TeachingsOfGold",
+        "GuideToGold",
+        "PhilosophiesOfGold"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Circle of Embers",
+      "boss_drop": {
+        "key": "BloodjadeBranch",
+        "name": "Bloodjade Branch"
+      }
+    }
   },
   "Yaoyao": {
     "key": "Yaoyao",
@@ -1394,7 +3583,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Yaoyao.png",
     "region": "Liyue",
     "burst_cost": 80,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Diligence",
+      "book_keys": [
+        "TeachingsOfDiligence",
+        "GuideToDiligence",
+        "PhilosophiesOfDiligence"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Heart of the Flames",
+      "boss_drop": {
+        "key": "DakasBell",
+        "name": "Daka's Bell"
+      }
+    }
   },
   "Yelan": {
     "key": "Yelan",
@@ -1405,7 +3612,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Yelan.png",
     "region": "Liyue",
     "burst_cost": 70,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Prosperity",
+      "book_keys": [
+        "TeachingsOfProsperity",
+        "GuideToProsperity",
+        "PhilosophiesOfProsperity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Altar of Flames",
+      "boss_drop": {
+        "key": "GildedScale",
+        "name": "Gilded Scale"
+      }
+    }
   },
   "Yoimiya": {
     "key": "Yoimiya",
@@ -1416,7 +3641,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Yoimiya.png",
     "region": "Inazuma",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Transience",
+      "book_keys": [
+        "TeachingsOfTransience",
+        "GuideToTransience",
+        "PhilosophiesOfTransience"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Reign of Violet",
+      "boss_drop": {
+        "key": "DragonLordsCrown",
+        "name": "Dragon Lord's Crown"
+      }
+    }
   },
   "YumemizukiMizuki": {
     "key": "YumemizukiMizuki",
@@ -1427,7 +3670,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Mizuki.png",
     "region": "Inazuma",
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Transience",
+      "book_keys": [
+        "TeachingsOfTransience",
+        "GuideToTransience",
+        "PhilosophiesOfTransience"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Reign of Violet",
+      "boss_drop": {
+        "key": "FadingCandle",
+        "name": "Fading Candle"
+      }
+    }
   },
   "YunJin": {
     "key": "YunJin",
@@ -1438,7 +3699,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Yunjin.png",
     "region": "Liyue",
     "burst_cost": 60,
-    "ascension_er_max": 26.7
+    "ascension_er_max": 26.7,
+    "talent_upgrade": {
+      "book_series": "Diligence",
+      "book_keys": [
+        "TeachingsOfDiligence",
+        "GuideToDiligence",
+        "PhilosophiesOfDiligence"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Heart of the Flames",
+      "boss_drop": {
+        "key": "AshenHeart",
+        "name": "Ashen Heart"
+      }
+    }
   },
   "Zhongli": {
     "key": "Zhongli",
@@ -1449,7 +3728,25 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Zhongli.png",
     "region": "Liyue",
     "burst_cost": 40,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Gold",
+      "book_keys": [
+        "TeachingsOfGold",
+        "GuideToGold",
+        "PhilosophiesOfGold"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Circle of Embers",
+      "boss_drop": {
+        "key": "TuskOfMonocerosCaeli",
+        "name": "Tusk of Monoceros Caeli"
+      }
+    }
   },
   "Zibai": {
     "key": "Zibai",
@@ -1460,6 +3757,24 @@
     "icon_url": "https://enka.network/ui/UI_AvatarIcon_Zibai.png",
     "region": null,
     "burst_cost": 60,
-    "ascension_er_max": 0
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Gold",
+      "book_keys": [
+        "TeachingsOfGold",
+        "GuideToGold",
+        "PhilosophiesOfGold"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Circle of Embers",
+      "boss_drop": {
+        "key": "AscendedSampleQueen",
+        "name": "Ascended Sample: Queen"
+      }
+    }
   }
 }

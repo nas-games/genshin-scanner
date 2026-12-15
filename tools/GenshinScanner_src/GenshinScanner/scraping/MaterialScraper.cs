@@ -132,35 +132,15 @@ namespace GenshinScanner
 
 				Logger.Debug("Finished page of materials. Scrolling...");
 
-				// Scroll to next page
-				for (int i = 0; i < rows - 1; i++)
+				// 2560x1600 material card row pitch (~9.67 notches/row): 39, 39, 38 notches for 4-row advance
+				int scrollNotches = (int)Math.Floor(9.67 * Math.Max(1, rows - 1)) + (scrollCount % 3 != 2 ? 1 : 0);
+				for (int k = 0; k < scrollNotches; k++)
 				{
-					scrollCount++;
-
-					// scroll down
-					for (int k = 0; k < 10; k++)
-					{
-						Navigation.sim.Mouse.VerticalScroll(-1);
-						// skip a scroll
-						if (( k == 7 ) && ( ( scrollCount % 3 ) == 0 ))
-						{
-							k++;
-							if (scrollCount % 9 == 0)
-							{
-								if (scrollCount == 18)
-								{
-									scrollCount = 0;
-								}
-								else
-								{
-									Navigation.sim.Mouse.VerticalScroll(-1);
-								}
-							}
-						}
-						Navigation.SystemWait(Navigation.Speed.InventoryScroll);
-					}
+					Navigation.sim.Mouse.VerticalScroll(-1);
+					Navigation.Wait(8);
 				}
-				Navigation.SystemWait(Navigation.Speed.Normal);
+				scrollCount++;
+				Navigation.SystemWait(Navigation.Speed.Fast);
 				++page;
 			}
 
@@ -283,28 +263,27 @@ namespace GenshinScanner
 				Right:  (int)( reference.Right  / refWidth  * width),
 				Bottom: (int)( reference.Bottom / refHeight * height));
 
-			Bitmap bm = Navigation.CaptureRegion(region);
-			nameplate = (Bitmap)bm.Clone();
+			using (Bitmap bm = Navigation.CaptureRegion(region))
+			{
+				nameplate = (Bitmap)bm.Clone();
 
-			// Alter Image
-			GenshinProcesor.SetGamma(0.2, 0.2, 0.2, ref bm);
-			Bitmap n = GenshinProcesor.ConvertToGrayscale(bm);
-			GenshinProcesor.SetInvert(ref n);
+				using (Bitmap gamma = GenshinProcesor.WithGamma(bm, 0.2, 0.2, 0.2))
+				using (Bitmap n = GenshinProcesor.ConvertToGrayscale(gamma))
+				{
+					GenshinProcesor.SetInvert(n);
 
-			string text = GenshinProcesor.AnalyzeText(n,Tesseract.PageSegMode.Auto);
-			text = Regex.Replace(text, @"[\W\s]", string.Empty).ToLower();
+					string text = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.Auto);
+					text = Regex.Replace(text, @"[\W\s]", string.Empty).ToLower();
 
-			//UI
-			n.Dispose();
-			bm.Dispose();
+					if (inventoryPage == InventoryPage.CharacterDevelopmentItems)
+						return GenshinProcesor.FindClosestDevelopmentName(text);
 
-			if (inventoryPage == InventoryPage.CharacterDevelopmentItems)
-				return GenshinProcesor.FindClosestDevelopmentName(text);
+					if (inventoryPage == InventoryPage.Materials)
+						return GenshinProcesor.FindClosestMaterialName(text);
 
-			if (inventoryPage == InventoryPage.Materials)
-				return GenshinProcesor.FindClosestMaterialName(text);
-
-			return null;
+					return null;
+				}
+			}
 		}
 
 		public static int ScanMaterialCount(Rectangle rectangle, out Bitmap quantity)
@@ -332,7 +311,7 @@ namespace GenshinScanner
                         GenshinProcesor.FilterColors(ref copy, rRange, bRange, gRange);
 
                         for (int i = 0; i < copy.Width; i++)
-                            for (int j = 0; j < copy.Height * 0.25; j++)
+                            for (int j = 0; j < copy.Height * 0.33; j++)
                                 copy.SetPixel(i, j, Color.White);
 
                         Bitmap n = GenshinProcesor.ConvertToGrayscale(copy);
@@ -340,12 +319,14 @@ namespace GenshinScanner
 						GenshinProcesor.SetInvert(ref n);
                         n = new Threshold(50).Apply(n);
 
-                        string original = GenshinProcesor.AnalyzeText(n).Trim();
+                        string original = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.SingleWord, numbersOnly: true).Trim();
+                        if (string.IsNullOrEmpty(original))
+                            original = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.SingleLine, numbersOnly: true).Trim();
 
 						n.Dispose();
 						copy.Dispose();
 
-                        if (int.TryParse(original, out int val)) return val;
+                        if (int.TryParse(original, out int val) && val > 0) return val;
 
                         // Might be worth it to train some more numbers
                         var cleaned = original;
@@ -380,7 +361,7 @@ namespace GenshinScanner
 				return 0;
 			
 			counts.Remove(mode.Key);
-			return SafeExtractMaxCounter(counts)?.Value ?? 0;
+			return SafeExtractMaxCounter(counts)?.Key ?? 0;
 		}
 
 		private static KeyValuePair<int, int>? SafeExtractMaxCounter(Dictionary<int, int> counts)

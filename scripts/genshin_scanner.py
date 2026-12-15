@@ -35,6 +35,7 @@ SCANNER_BIN_RELEASE = (
     REPO_ROOT / "tools" / "GenshinScanner_src" / "GenshinScanner" / "bin" / "x64" / "Release"
 )
 GOOD_EXPORT_PATH = REPO_ROOT / "data" / "raw" / "good-export.json"
+RECIPES_EXPORT_PATH = REPO_ROOT / "data" / "raw" / "recipes-export.json"
 BUILD_DB_SCRIPT = REPO_ROOT / "scripts" / "build_db.py"
 DIMBREATH_COMMITS_URL = "https://gitlab.com/api/v4/projects/53216109/repository/commits"
 
@@ -278,6 +279,45 @@ def _parse_json_settings(json_path: Path) -> dict[str, Any]:
     return parsed
 
 
+def _read_docs_db_info() -> dict[str, Any]:
+    manifest_path = REPO_ROOT / "docs" / "data" / "manifest.json"
+    if not manifest_path.exists():
+        return {"exists": False, "path": str(manifest_path)}
+    st = manifest_path.stat()
+    in_sync = not GOOD_EXPORT_PATH.exists() or st.st_mtime >= GOOD_EXPORT_PATH.stat().st_mtime
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        return {
+            "exists": True,
+            "path": str(manifest_path),
+            "built_at": manifest.get("built_at"),
+            "counts": manifest.get("counts"),
+            "in_sync_with_export": in_sync,
+        }
+    except Exception as exc:
+        return {"exists": True, "path": str(manifest_path), "error": str(exc), "in_sync_with_export": in_sync}
+
+
+def _is_exe_up_to_date() -> tuple[bool, str | None]:
+    """Return whether compiled GenshinScanner.exe is at least as recent as its C# sources."""
+    if not SCANNER_EXE.exists():
+        return False, "GenshinScanner.exe missing"
+    exe_mtime = SCANNER_EXE.stat().st_mtime
+    src_root = REPO_ROOT / "tools" / "GenshinScanner_src" / "GenshinScanner"
+    if not src_root.exists():
+        return True, None
+    newer_files: list[str] = []
+    for ext in ("*.cs", "*.csproj", "App.config", "app.manifest"):
+        for path in src_root.rglob(ext):
+            if any(part in ("bin", "obj") for part in path.parts):
+                continue
+            if path.stat().st_mtime > exe_mtime + 1.0:
+                newer_files.append(str(path.relative_to(REPO_ROOT)))
+    if newer_files:
+        return False, f"Source newer than exe ({len(newer_files)} file(s), e.g. {newer_files[0]}). Run build."
+    return True, None
+
+
 def cmd_check(_args: argparse.Namespace) -> int:
     tess_dir = SCANNER_DIR / "tessdata"
     tess_files = (
@@ -286,12 +326,17 @@ def cmd_check(_args: argparse.Namespace) -> int:
     game = _find_game_window()
     inv_lists = _read_inventory_lists_info()
     good_info = _read_good_export_info()
+    docs_db = _read_docs_db_info()
 
     exe_info: dict[str, Any] = {"exists": SCANNER_EXE.exists(), "path": str(SCANNER_EXE)}
     if SCANNER_EXE.exists():
         st = SCANNER_EXE.stat()
+        up_to_date, stale_reason = _is_exe_up_to_date()
         exe_info["size_bytes"] = st.st_size
         exe_info["modified_utc"] = datetime.fromtimestamp(st.st_mtime, tz=timezone.utc).isoformat()
+        exe_info["up_to_date"] = up_to_date
+        if stale_reason:
+            exe_info["stale_reason"] = stale_reason
 
     ready_to_scan = bool(
         exe_info["exists"]
@@ -312,6 +357,7 @@ def cmd_check(_args: argparse.Namespace) -> int:
         "inventorylists": inv_lists,
         "game_window": game,
         "good_export": good_info,
+        "docs_db": docs_db,
     }
     print(json.dumps(payload, indent=2))
     return 0
@@ -401,7 +447,7 @@ def cmd_check_updates(_args: argparse.Namespace) -> int:
 
 def cmd_screenshots(args: argparse.Namespace) -> int:
     log_dir = SCANNER_DIR / "logging"
-    categories = ["weapons", "artifacts", "characters", "materials"]
+    categories = ["weapons", "artifacts", "characters", "materials", "Food"]
     if args.category:
         categories = [args.category]
 
@@ -582,7 +628,10 @@ def cmd_update_db(args: argparse.Namespace) -> int:
     cli_args = ["--update-db"]
     if args.force:
         cli_args.append("--force")
+    up_to_date, stale_reason = _is_exe_up_to_date()
     code, payload = _run_scanner_cli(cli_args)
+    if not up_to_date and stale_reason:
+        payload["build_warning"] = stale_reason
     if code == 0 and getattr(args, "sync_ref", False):
         sync_proc = subprocess.run(
             ["node", str(REPO_ROOT / "scripts" / "sync_ref.mjs")],
@@ -626,6 +675,64 @@ def cmd_gui(_args: argparse.Namespace) -> int:
     return 0
 
 
+def resolve_scan_toggles(args: argparse.Namespace) -> dict[str, Any]:
+    """Resolve effective scan section toggles and merge behavior from CLI flags."""
+    targeted = bool(args.only_characters) or bool(args.party)
+    with_gear = bool(getattr(args, "with_gear", False))
+    recipes = args.recipes
+    mat_only_requested = bool(args.materials or args.dev_items) and not targeted
+
+    if args.characters is not None:
+        characters = args.characters
+    elif targeted:
+        characters = True
+    elif recipes is True or mat_only_requested:
+        characters = False
+    elif args.sync_db:
+        characters = True
+    else:
+        characters = None
+
+    if args.weapons is not None:
+        weapons = args.weapons
+    elif with_gear:
+        weapons = True
+    elif targeted or recipes is True or mat_only_requested:
+        weapons = False
+    elif args.sync_db:
+        weapons = True
+    else:
+        weapons = None
+
+    if args.artifacts is not None:
+        artifacts = args.artifacts
+    elif with_gear:
+        artifacts = True
+    elif targeted or recipes is True or mat_only_requested:
+        artifacts = False
+    elif args.sync_db:
+        artifacts = True
+    else:
+        artifacts = None
+
+    has_good_scan = any(
+        v is True for v in (weapons, artifacts, characters, args.materials, args.dev_items)
+    )
+    partial_scan = targeted or (
+        args.sync_db and has_good_scan and (weapons is False or artifacts is False or characters is False)
+    )
+    merge_output = partial_scan if args.merge is None else args.merge
+    return {
+        "characters": characters,
+        "weapons": weapons,
+        "artifacts": artifacts,
+        "recipes": recipes,
+        "has_good_scan": has_good_scan,
+        "partial_scan": partial_scan,
+        "merge_output": merge_output,
+    }
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
     game = _find_game_window()
     if not game.get("running") or not game.get("window_visible") or not game.get("supported_resolution"):
@@ -642,15 +749,13 @@ def cmd_scan(args: argparse.Namespace) -> int:
         return 2
 
     cli_args = ["--scan"]
-    characters = True if ((args.only_characters or args.party) and args.characters is None) else (
-        True if (args.sync_db and args.characters is None) else args.characters
-    )
-    weapons = True if (args.sync_db and args.weapons is None) else args.weapons
-    artifacts = True if (args.sync_db and args.artifacts is None) else args.artifacts
-    partial_scan = bool(args.only_characters) or bool(args.party) or (
-        args.sync_db and (weapons is False or artifacts is False or characters is False)
-    )
-    merge_output = partial_scan if args.merge is None else args.merge
+    toggles = resolve_scan_toggles(args)
+    recipes = toggles["recipes"]
+    characters = toggles["characters"]
+    weapons = toggles["weapons"]
+    artifacts = toggles["artifacts"]
+    has_good_scan = toggles["has_good_scan"]
+    merge_output = toggles["merge_output"]
 
     toggle_map = [
         (weapons, "--weapons", "--no-weapons"),
@@ -658,6 +763,7 @@ def cmd_scan(args: argparse.Namespace) -> int:
         (characters, "--characters", "--no-characters"),
         (args.materials, "--materials", "--no-materials"),
         (args.dev_items, "--dev-items", "--no-dev-items"),
+        (recipes, "--recipes", "--no-recipes"),
         (args.equip_weapons, "--equip-weapons", "--no-equip-weapons"),
         (args.equip_artifacts, "--equip-artifacts", "--no-equip-artifacts"),
     ]
@@ -705,12 +811,19 @@ def cmd_scan(args: argparse.Namespace) -> int:
         cli_args.extend(["--out", str(Path(args.out_dir).resolve())])
     if args.out_file:
         cli_args.extend(["--out-file", str(Path(args.out_file).resolve())])
-    elif args.sync_db or merge_output:
+    elif has_good_scan and (args.sync_db or merge_output):
         cli_args.extend(["--out-file", str(GOOD_EXPORT_PATH)])
+    if args.recipes_out_file:
+        cli_args.extend(["--recipes-out-file", str(Path(args.recipes_out_file).resolve())])
+    elif recipes is True and args.sync_db:
+        cli_args.extend(["--recipes-out-file", str(RECIPES_EXPORT_PATH)])
     if args.log_screenshots:
         cli_args.append("--log-screenshots")
 
+    up_to_date, stale_reason = _is_exe_up_to_date()
     code, payload = _run_scanner_cli(cli_args)
+    if not up_to_date and stale_reason:
+        payload["build_warning"] = stale_reason
 
     if code == 0 and args.sync_db:
         val_proc = subprocess.run(
@@ -754,7 +867,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_cu.set_defaults(func=cmd_check_updates)
 
     p_ss = sub.add_parser("screenshots", help="List saved debug PNG crops under logging/")
-    p_ss.add_argument("--category", choices=["weapons", "artifacts", "characters", "materials"])
+    p_ss.add_argument("--category", choices=["weapons", "artifacts", "characters", "materials", "Food"])
     p_ss.add_argument("--limit", type=int, default=100)
     p_ss.set_defaults(func=cmd_screenshots)
 
@@ -781,6 +894,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_scan.add_argument("--characters", action=argparse.BooleanOptionalAction, default=None)
     p_scan.add_argument("--materials", action=argparse.BooleanOptionalAction, default=None)
     p_scan.add_argument("--dev-items", action=argparse.BooleanOptionalAction, default=None)
+    p_scan.add_argument("--recipes", action=argparse.BooleanOptionalAction, default=None, help="Scan unlocked cooking recipes from Cook menu (stove)")
+    p_scan.add_argument("--recipes-out-file", help="Exact path for recipe export JSON (e.g. data/raw/recipes-export.json)")
     p_scan.add_argument("--equip-weapons", action=argparse.BooleanOptionalAction, default=None)
     p_scan.add_argument("--equip-artifacts", action=argparse.BooleanOptionalAction, default=None)
     p_scan.add_argument("--min-weapon-rarity", type=int)
@@ -790,6 +905,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_scan.add_argument("--min-character-level", type=int)
     p_scan.add_argument("--only-characters", help="Comma-separated character names to scan selectively (e.g. Varesa,Mavuika)")
     p_scan.add_argument("--party", action="store_true", help="Scan only the top 4 active party character slots")
+    p_scan.add_argument("--with-gear", action="store_true", help="Also scan weapons and artifacts during --party or --only-characters")
     p_scan.add_argument("--merge", action=argparse.BooleanOptionalAction, default=None, help="Merge scanned sections/characters into existing GOOD export JSON")
     p_scan.add_argument("--delay", type=int, choices=[0, 1, 2])
     p_scan.add_argument("--traveler-name")

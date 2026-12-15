@@ -34,6 +34,7 @@ namespace GenshinScanner
         private const string ArtifactsJson = "artifacts.json";
         private const string CharactersJson = "characters.json";
         private const string MaterialsJson = "materials.json";
+        private const string FoodsJson = "foods.json";
 
         private readonly string NewVersion = "version.txt";
 
@@ -97,23 +98,40 @@ namespace GenshinScanner
                 : RemoteVersion.CompareTo(LocalVersion) > 0;
         }
 
-        private Version CheckRemoteVersion()
-        { 
-            using (var response = new HttpClient().GetAsync(commitsAPIURL))
+        private static readonly HttpClient SharedHttpClient = CreateHttpClient();
+
+        private static HttpClient CreateHttpClient()
+        {
+            var client = new HttpClient
             {
+                Timeout = TimeSpan.FromSeconds(45)
+            };
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("GenshinScanner/1.0");
+            return client;
+        }
+
+        private Version CheckRemoteVersion()
+        {
+            using (var response = SharedHttpClient.GetAsync(commitsAPIURL).GetAwaiter().GetResult())
+            {
+                response.EnsureSuccessStatusCode();
                 string pattern = @"(\d+\.\d+\.\d+)";
 
-                string body = response.Result.Content.ReadAsStringAsync().Result;
+                string body = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
                 var commits = JsonConvert.DeserializeObject<List<JObject>>(body);
+                if (commits == null) return null;
                 foreach (var commit in commits)
                 {
                     var c = commit.ToObject<Dictionary<string, object>>();
-                    var match = Regex.Match(c["title"].ToString(), pattern);
-                    if (match.Success)
+                    if (c != null && c.TryGetValue("title", out var titleObj) && titleObj != null)
                     {
-                        var v = match.Groups[1].Value;
-                        Debug.WriteLine("Latest version found {0}", v);
-                        return new Version(v);
+                        var match = Regex.Match(titleObj.ToString(), pattern);
+                        if (match.Success)
+                        {
+                            var v = match.Groups[1].Value;
+                            Debug.WriteLine("Latest version found {0}", v);
+                            return new Version(v);
+                        }
                     }
                 }
             }
@@ -143,6 +161,20 @@ namespace GenshinScanner
         public Dictionary<string, string> LoadDevItems()
         {
             return GetList(ListType.CharacterDevelopmentItems).ToObject<Dictionary<string, string>>();
+        }
+
+        public Dictionary<string, string> LoadFoods()
+        {
+            string path = Path.Combine(ListsDir, FoodsJson);
+            if (!File.Exists(path))
+            {
+                Logger.Warn("Foods lookup file not found at {0}; recipe matching will be empty.", path);
+                return new Dictionary<string, string>();
+            }
+            string json = LoadJsonFromFile(FoodsJson);
+            return string.IsNullOrWhiteSpace(json) || json == "{}"
+                ? new Dictionary<string, string>()
+                : JToken.Parse(json).ToObject<Dictionary<string, string>>() ?? new Dictionary<string, string>();
         }
 
         private JToken GetList(ListType list)
@@ -266,23 +298,7 @@ namespace GenshinScanner
 
         private string LoadJsonFromURLAsync(string url)
         {
-            string json = "";
-
-            try
-            {
-                using (WebClient client = new WebClient())
-                {
-                    client.Encoding = System.Text.Encoding.UTF8;
-                    json = client.DownloadString(url);
-                }
-            }
-            catch (Exception)
-            {
-
-                throw;
-            }
-            
-            return json;
+            return SharedHttpClient.GetStringAsync(url).GetAwaiter().GetResult();
         }
 
         private UpdateStatus UpdateList(ListType list, bool force = false)
@@ -387,22 +403,23 @@ namespace GenshinScanner
                                     { "Grass", "dendro" },
                                     { "Rock", "geo"},
                                     { "Water", "hydro"},
-                                    { "Wind", "anemo"}
+                                    { "Wind", "anemo"},
+                                    { "Ice", "cryo"}
                                 };
 
                                 value.Add("Element", new JArray(playerElements.Values));
 
                                 foreach (var element in playerElements)
                                 {
-                                    var elementSkill = skills.FirstOrDefault(entry => entry["skillIcon"].ToString().Contains($"Player{element.Key}") && !entry.ContainsKey("costElemType"));
+                                    var elementSkill = skills.FirstOrDefault(entry => entry["skillIcon"] != null && entry["skillIcon"].ToString().Contains($"Player{element.Key}") && !entry.ContainsKey("costElemType"));
                                     
 
                                     if (elementSkill == null) continue;
 
-                                    skill = Mappings[elementSkill["nameTextMapHash"].ToString()].ToString();
+                                    if (!Mappings.TryGetValue(elementSkill["nameTextMapHash"]?.ToString() ?? "", out skill)) continue;
 
-                                    const3Description = talents.Where(entry => entry["openConfig"].ToString().Contains($"Player_{element.Key}")).ElementAt(2)["descTextMapHash"].ToString();
-                                    const3Description = Mappings[const3Description].ToString();
+                                    var travelerTalent = talents.Where(entry => entry["openConfig"] != null && entry["openConfig"].ToString().Contains($"Player_{element.Key}")).ElementAtOrDefault(2);
+                                    if (travelerTalent == null || !Mappings.TryGetValue(travelerTalent["descTextMapHash"]?.ToString() ?? "", out const3Description)) continue;
 
                                     if (const3Description.Contains(skill))
                                     {
@@ -417,16 +434,18 @@ namespace GenshinScanner
                             }
                             else // Any other character that isn't traveler
                             {
-                                var autoEntry = skills.FirstOrDefault(entry => entry["skillIcon"].ToString().Contains($"Skill_A_{name}"));
-                                string autoSkill = autoEntry != null && Mappings.TryGetValue(autoEntry["nameTextMapHash"].ToString(), out var mappedAuto)
+                                var autoEntry = skills.FirstOrDefault(entry => entry["skillIcon"] != null && entry["skillIcon"].ToString().Contains($"Skill_A_{name}"));
+                                string autoSkill = autoEntry != null && Mappings.TryGetValue(autoEntry["nameTextMapHash"]?.ToString() ?? "", out var mappedAuto)
                                     ? mappedAuto.Replace("Normal Attack: ", "").Trim()
                                     : "";
 
-                                skill = skills.First(entry => entry["skillIcon"].ToString().Contains($"Skill_S_{name}"))["nameTextMapHash"].ToString();
-                                skill = Mappings[skill].ToString();
+                                var skillEntry = skills.FirstOrDefault(entry => entry["skillIcon"] != null && entry["skillIcon"].ToString().Contains($"Skill_S_{name}"));
+                                skill = skillEntry != null && Mappings.TryGetValue(skillEntry["nameTextMapHash"]?.ToString() ?? "", out var mappedSkill)
+                                    ? mappedSkill
+                                    : "";
 
-                                var burstEntry = skills.FirstOrDefault(entry => entry["skillIcon"].ToString().Contains($"Skill_E_{name}"));
-                                string burst = burstEntry != null && Mappings.TryGetValue(burstEntry["nameTextMapHash"].ToString(), out var mappedBurst)
+                                var burstEntry = skills.FirstOrDefault(entry => entry["skillIcon"] != null && entry["skillIcon"].ToString().Contains($"Skill_E_{name}"));
+                                string burst = burstEntry != null && Mappings.TryGetValue(burstEntry["nameTextMapHash"]?.ToString() ?? "", out var mappedBurst)
                                     ? mappedBurst
                                     : "";
 
@@ -437,14 +456,17 @@ namespace GenshinScanner
 
                                 var constellationOrder = new JArray();
 
-                                var charTalents = talents.Where(entry => entry["icon"].ToString().Contains(name)).ToList();
-                                const3Description = Mappings[charTalents.ElementAt(2)["descTextMapHash"].ToString()].ToString();
-                                string const5Description = Mappings[charTalents.ElementAt(4)["descTextMapHash"].ToString()].ToString();
+                                var charTalents = talents.Where(entry => entry["icon"] != null && entry["icon"].ToString().Contains(name)).ToList();
+                                var c3Entry = charTalents.ElementAtOrDefault(2);
+                                var c5Entry = charTalents.ElementAtOrDefault(4);
+                                const3Description = c3Entry != null && Mappings.TryGetValue(c3Entry["descTextMapHash"]?.ToString() ?? "", out var c3Desc) ? c3Desc : "";
+                                string const5Description = c5Entry != null && Mappings.TryGetValue(c5Entry["descTextMapHash"]?.ToString() ?? "", out var c5Desc) ? c5Desc : "";
 
                                 string DetectTalentFromDesc(string desc, string fallback)
                                 {
+                                    if (string.IsNullOrEmpty(desc)) return fallback;
                                     if (!string.IsNullOrEmpty(autoSkill) && desc.Contains(autoSkill)) return "auto";
-                                    if (desc.Contains(skill)) return "skill";
+                                    if (!string.IsNullOrEmpty(skill) && desc.Contains(skill)) return "skill";
                                     if (!string.IsNullOrEmpty(burst) && desc.Contains(burst)) return "burst";
                                     if (desc.IndexOf("Normal Attack", StringComparison.OrdinalIgnoreCase) >= 0) return "auto";
                                     return fallback;
@@ -625,7 +647,7 @@ namespace GenshinScanner
                             string nameGOOD = Regex.Replace(PascalCase, @"[\W]", string.Empty);              // DullBlade
                             string nameKey = nameGOOD.ToLower();                                             // dullblade
 
-                            if (!data.TryAdd(nameKey, nameGOOD)) status = UpdateStatus.Success;
+                            if (data.TryAdd(nameKey, nameGOOD)) status = UpdateStatus.Success;
                         }
                         else Logger.Warn("Weapon hash {0} not found in Mappings. It's likely unreleased.", weapon["nameTextMapHash"].ToString());
                     }
@@ -694,16 +716,7 @@ namespace GenshinScanner
 
         private string FetchHTML(string url)
         {
-            try
-            {
-                using (WebClient client = new WebClient())
-                {
-                    client.Encoding = System.Text.Encoding.UTF8;
-                    return client.DownloadString(url);
-                }
-            }
-            catch { throw; }
-
+            return SharedHttpClient.GetStringAsync(url).GetAwaiter().GetResult();
         }
 
         private string LoadJsonFromFile(string fileName)

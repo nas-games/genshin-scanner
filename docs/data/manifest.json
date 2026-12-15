@@ -3,11 +3,17 @@
   "good_format": "GOOD",
   "good_version": 3,
   "good_source": "GenshinScanner",
-  "built_at": "2026-12-15T07:41:51.986576+00:00",
+  "recipes_scanned_at": "2026-12-15T08:45:53.8691052Z",
+  "materials_scanned": true,
+  "built_at": "2026-12-15T10:13:21.000986+00:00",
   "counts": {
     "characters": 35,
     "weapons": 78,
     "artifacts": 288,
-    "teams": 2
+    "teams": 2,
+    "recipes": 288,
+    "unlocked_recipes": 201,
+    "materials": 906,
+    "materials_owned_types": 631
   }
 }

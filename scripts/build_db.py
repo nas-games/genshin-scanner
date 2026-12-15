@@ -16,10 +16,12 @@ from jsonschema import Draft202012Validator
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 RAW_EXPORT_PATH = ROOT_DIR / "data" / "raw" / "good-export.json"
+RECIPES_EXPORT_PATH = ROOT_DIR / "data" / "raw" / "recipes-export.json"
 REF_DIR = ROOT_DIR / "data" / "ref"
 OVERRIDES_DIR = ROOT_DIR / "data" / "overrides"
 SCHEMAS_DIR = ROOT_DIR / "schemas"
 OUT_DIR = ROOT_DIR / "docs" / "data"
+ICONS_DIR = ROOT_DIR / "docs" / "assets" / "icons"
 
 SCHEMA_VERSION = "1.0.0"
 
@@ -123,6 +125,64 @@ def compile_weapons(
     return compiled
 
 
+def compile_materials(
+    raw_materials: dict[str, int],
+    materials_ref: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> list[dict[str, Any]]:
+    """Compile material catalog merged with scanned GOOD bag counts."""
+    counts_by_key: dict[str, int] = {}
+    for k, v in (raw_materials or {}).items():
+        if not isinstance(k, str) or not k:
+            continue
+        try:
+            count_val = max(0, int(v))
+        except (TypeError, ValueError):
+            errors.append(f"Invalid material count '{v}' for '{k}'.")
+            continue
+        counts_by_key[k] = count_val
+
+    compiled: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for key, ref in materials_ref.items():
+        seen.add(key)
+        compiled.append(
+            {
+                "key": key,
+                "id": int(ref.get("id", 0)),
+                "name": ref["name"],
+                "category": ref.get("category"),
+                "type_text": ref.get("type_text"),
+                "rarity": max(1, min(5, int(ref.get("rarity", 1)))),
+                "icon_url": ref.get("icon_url"),
+                "days_of_week": list(ref.get("days_of_week") or []),
+                "domain_name": ref.get("domain_name"),
+                "count": counts_by_key.get(key, 0),
+            }
+        )
+
+    for key, count_val in counts_by_key.items():
+        if key in seen:
+            continue
+        compiled.append(
+            {
+                "key": key,
+                "id": 0,
+                "name": key,
+                "category": None,
+                "type_text": "Scanned Material",
+                "rarity": 1,
+                "icon_url": None,
+                "days_of_week": [],
+                "domain_name": None,
+                "count": count_val,
+            }
+        )
+
+    compiled.sort(key=lambda m: (-m["count"], -m["rarity"], m["name"]))
+    return compiled
+
+
 def compute_artifact_cv(
     level: int,
     main_stat_key: str,
@@ -145,6 +205,30 @@ def compute_artifact_cv(
 
     total_cv = round(substat_cv + main_cv, 2)
     return substat_cv, total_cv
+
+
+def compute_artifact_fodder(
+    level: int,
+    rarity: int,
+    main_stat_key: str,
+    equipped_char_key: str | None,
+    astral_mark: bool,
+    elixir_crafted: bool,
+    substats: list[dict[str, Any]],
+) -> tuple[bool, str | None]:
+    """Identify low-value unequipped 5-star Lv.0-4 pieces suitable for Strongbox/salvage."""
+    if equipped_char_key is not None or astral_mark or elixir_crafted:
+        return False, None
+    if rarity < 5 or level > 4:
+        return False, None
+    if main_stat_key in ("critRate_", "critDMG_", "eleMas", "enerRech_", "heal_") or main_stat_key.endswith("_dmg_"):
+        return False, None
+
+    crit_subs = sum(1 for s in substats if s["key"] in ("critRate_", "critDMG_"))
+    util_subs = sum(1 for s in substats if s["key"] in ("critRate_", "critDMG_", "enerRech_", "eleMas"))
+    if crit_subs == 0 and util_subs <= 1:
+        return True, f"Lv.{level} unequipped 5★: 0 Crit & {util_subs} utility stat"
+    return False, None
 
 
 def compile_artifacts(
@@ -203,26 +287,102 @@ def compile_artifacts(
         level = int(a["level"])
         substat_cv, total_cv = compute_artifact_cv(level, a["mainStatKey"], norm_subs)
         location = a.get("location") or None
+        astral_mark = bool(a.get("astralMark", False))
+        elixir_crafted = bool(a.get("elixirCrafted", False))
+        fodder_candidate, fodder_reason = compute_artifact_fodder(
+            level=level,
+            rarity=int(a["rarity"]),
+            main_stat_key=a["mainStatKey"],
+            equipped_char_key=location,
+            astral_mark=astral_mark,
+            elixir_crafted=elixir_crafted,
+            substats=norm_subs,
+        )
+
+        slot_key = a["slotKey"]
+        slot_icons = ref.get("slot_icons") or {}
+        icon_url = slot_icons.get(slot_key) or ref.get("icon_url")
 
         compiled.append(
             {
                 "id": art_id,
                 "set_key": set_key,
                 "set_name": ref["name"],
-                "slot_key": a["slotKey"],
+                "slot_key": slot_key,
                 "rarity": int(a["rarity"]),
+                "icon_url": icon_url,
                 "level": level,
                 "main_stat_key": a["mainStatKey"],
                 "locked": bool(a.get("lock", False)),
-                "astral_mark": bool(a.get("astralMark", False)),
-                "elixir_crafted": bool(a.get("elixirCrafted", False)),
+                "astral_mark": astral_mark,
+                "elixir_crafted": elixir_crafted,
                 "equipped_char_key": location,
                 "substats": norm_subs,
                 "substat_cv": substat_cv,
                 "total_cv": total_cv,
+                "fodder_candidate": fodder_candidate,
+                "fodder_reason": fodder_reason,
             }
         )
 
+    return compiled
+
+
+def compile_materials(
+    raw_materials: dict[str, int],
+    materials_ref: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> list[dict[str, Any]]:
+    """Compile material catalog merged with scanned GOOD bag counts."""
+    counts_by_key: dict[str, int] = {}
+    for k, v in (raw_materials or {}).items():
+        if not isinstance(k, str) or not k:
+            continue
+        try:
+            count_val = max(0, int(v))
+        except (TypeError, ValueError):
+            errors.append(f"Invalid material count '{v}' for '{k}'.")
+            continue
+        counts_by_key[k] = count_val
+
+    compiled: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for key, ref in materials_ref.items():
+        seen.add(key)
+        compiled.append(
+            {
+                "key": key,
+                "id": int(ref.get("id", 0)),
+                "name": ref["name"],
+                "category": ref.get("category"),
+                "type_text": ref.get("type_text"),
+                "rarity": max(1, min(5, int(ref.get("rarity", 1)))),
+                "icon_url": ref.get("icon_url"),
+                "days_of_week": list(ref.get("days_of_week") or []),
+                "domain_name": ref.get("domain_name"),
+                "count": counts_by_key.get(key, 0),
+            }
+        )
+
+    for key, count_val in counts_by_key.items():
+        if key in seen:
+            continue
+        compiled.append(
+            {
+                "key": key,
+                "id": 0,
+                "name": key,
+                "category": None,
+                "type_text": "Scanned Material",
+                "rarity": 1,
+                "icon_url": None,
+                "days_of_week": [],
+                "domain_name": None,
+                "count": count_val,
+            }
+        )
+
+    compiled.sort(key=lambda m: (-m["count"], -m["rarity"], m["name"]))
     return compiled
 
 
@@ -289,10 +449,69 @@ def compile_characters(
                 },
                 "build_status": meta.get("build_status", default_status),
                 "equipped_weapon_id": wpn_ids[0] if wpn_ids else None,
+                "talent_upgrade": ref.get("talent_upgrade"),
                 "team_meta": team_meta,
             }
         )
 
+    return compiled
+
+
+def compile_materials(
+    raw_materials: dict[str, int],
+    materials_ref: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> list[dict[str, Any]]:
+    """Compile material catalog merged with scanned GOOD bag counts."""
+    counts_by_key: dict[str, int] = {}
+    for k, v in (raw_materials or {}).items():
+        if not isinstance(k, str) or not k:
+            continue
+        try:
+            count_val = max(0, int(v))
+        except (TypeError, ValueError):
+            errors.append(f"Invalid material count '{v}' for '{k}'.")
+            continue
+        counts_by_key[k] = count_val
+
+    compiled: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for key, ref in materials_ref.items():
+        seen.add(key)
+        compiled.append(
+            {
+                "key": key,
+                "id": int(ref.get("id", 0)),
+                "name": ref["name"],
+                "category": ref.get("category"),
+                "type_text": ref.get("type_text"),
+                "rarity": max(1, min(5, int(ref.get("rarity", 1)))),
+                "icon_url": ref.get("icon_url"),
+                "days_of_week": list(ref.get("days_of_week") or []),
+                "domain_name": ref.get("domain_name"),
+                "count": counts_by_key.get(key, 0),
+            }
+        )
+
+    for key, count_val in counts_by_key.items():
+        if key in seen:
+            continue
+        compiled.append(
+            {
+                "key": key,
+                "id": 0,
+                "name": key,
+                "category": None,
+                "type_text": "Scanned Material",
+                "rarity": 1,
+                "icon_url": None,
+                "days_of_week": [],
+                "domain_name": None,
+                "count": count_val,
+            }
+        )
+
+    compiled.sort(key=lambda m: (-m["count"], -m["rarity"], m["name"]))
     return compiled
 
 
@@ -537,6 +756,184 @@ def compile_teams(
     return compiled
 
 
+def compile_materials(
+    raw_materials: dict[str, int],
+    materials_ref: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> list[dict[str, Any]]:
+    """Compile material catalog merged with scanned GOOD bag counts."""
+    counts_by_key: dict[str, int] = {}
+    for k, v in (raw_materials or {}).items():
+        if not isinstance(k, str) or not k:
+            continue
+        try:
+            count_val = max(0, int(v))
+        except (TypeError, ValueError):
+            errors.append(f"Invalid material count '{v}' for '{k}'.")
+            continue
+        counts_by_key[k] = count_val
+
+    compiled: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for key, ref in materials_ref.items():
+        seen.add(key)
+        compiled.append(
+            {
+                "key": key,
+                "id": int(ref.get("id", 0)),
+                "name": ref["name"],
+                "category": ref.get("category"),
+                "type_text": ref.get("type_text"),
+                "rarity": max(1, min(5, int(ref.get("rarity", 1)))),
+                "icon_url": ref.get("icon_url"),
+                "days_of_week": list(ref.get("days_of_week") or []),
+                "domain_name": ref.get("domain_name"),
+                "count": counts_by_key.get(key, 0),
+            }
+        )
+
+    for key, count_val in counts_by_key.items():
+        if key in seen:
+            continue
+        compiled.append(
+            {
+                "key": key,
+                "id": 0,
+                "name": key,
+                "category": None,
+                "type_text": "Scanned Material",
+                "rarity": 1,
+                "icon_url": None,
+                "days_of_week": [],
+                "domain_name": None,
+                "count": count_val,
+            }
+        )
+
+    compiled.sort(key=lambda m: (-m["count"], -m["rarity"], m["name"]))
+    return compiled
+
+
+def compile_recipes(
+    raw_recipes_export: dict[str, Any],
+    foods_ref: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> list[dict[str, Any]]:
+    """Compile all canonical cooking recipes merged with scanned unlock and proficiency state."""
+    scanned_by_key: dict[str, dict[str, Any]] = {}
+    for entry in raw_recipes_export.get("recipes", []):
+        key = entry.get("key")
+        if not key:
+            errors.append("Scanned recipe entry is missing 'key'.")
+            continue
+        if key not in foods_ref:
+            errors.append(f"Unknown scanned recipe key '{key}' missing from foods.ref.json.")
+            continue
+        scanned_by_key[key] = entry
+
+    compiled: list[dict[str, Any]] = []
+    for key, ref in sorted(foods_ref.items(), key=lambda item: item[1]["name"]):
+        scanned = scanned_by_key.get(key)
+        unlocked = scanned is not None
+        proficiency = scanned.get("proficiency") if scanned else None
+        max_proficiency = scanned.get("max_proficiency") if scanned else None
+        if proficiency is not None and max_proficiency is not None and proficiency > max_proficiency:
+            errors.append(
+                f"Recipe '{key}' has proficiency {proficiency} exceeding max_proficiency {max_proficiency}."
+            )
+        mastered = bool(
+            scanned
+            and (
+                scanned.get("mastered") is True
+                or (
+                    proficiency is not None
+                    and max_proficiency is not None
+                    and proficiency >= max_proficiency
+                )
+            )
+        )
+        compiled.append(
+            {
+                "key": key,
+                "id": int(ref["id"]),
+                "name": ref["name"],
+                "rarity": int(ref["rarity"]),
+                "filter_type": ref.get("filter_type"),
+                "filter_text": ref.get("filter_text"),
+                "buff_tags": list(ref.get("buff_tags") or []),
+                "effect": ref.get("effect"),
+                "description": ref.get("description"),
+                "ingredients": list(ref.get("ingredients") or []),
+                "icon_url": ref.get("icon_url"),
+                "version": ref.get("version"),
+                "specialties": list(ref.get("specialties") or []),
+                "unlocked": unlocked,
+                "proficiency": proficiency,
+                "max_proficiency": max_proficiency,
+                "mastered": mastered,
+            }
+        )
+    return compiled
+
+
+def compile_materials(
+    raw_materials: dict[str, int],
+    materials_ref: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> list[dict[str, Any]]:
+    """Compile material catalog merged with scanned GOOD bag counts."""
+    counts_by_key: dict[str, int] = {}
+    for k, v in (raw_materials or {}).items():
+        if not isinstance(k, str) or not k:
+            continue
+        try:
+            count_val = max(0, int(v))
+        except (TypeError, ValueError):
+            errors.append(f"Invalid material count '{v}' for '{k}'.")
+            continue
+        counts_by_key[k] = count_val
+
+    compiled: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for key, ref in materials_ref.items():
+        seen.add(key)
+        compiled.append(
+            {
+                "key": key,
+                "id": int(ref.get("id", 0)),
+                "name": ref["name"],
+                "category": ref.get("category"),
+                "type_text": ref.get("type_text"),
+                "rarity": max(1, min(5, int(ref.get("rarity", 1)))),
+                "icon_url": ref.get("icon_url"),
+                "days_of_week": list(ref.get("days_of_week") or []),
+                "domain_name": ref.get("domain_name"),
+                "count": counts_by_key.get(key, 0),
+            }
+        )
+
+    for key, count_val in counts_by_key.items():
+        if key in seen:
+            continue
+        compiled.append(
+            {
+                "key": key,
+                "id": 0,
+                "name": key,
+                "category": None,
+                "type_text": "Scanned Material",
+                "rarity": 1,
+                "icon_url": None,
+                "days_of_week": [],
+                "domain_name": None,
+                "count": count_val,
+            }
+        )
+
+    compiled.sort(key=lambda m: (-m["count"], -m["rarity"], m["name"]))
+    return compiled
+
+
 def check_global_integrity(
     characters: list[dict[str, Any]],
     weapons: list[dict[str, Any]],
@@ -571,6 +968,30 @@ def check_global_integrity(
             art_slots_by_char[owner].add(a["slot_key"])
 
 
+def resolve_local_icon(url: str | None) -> str | None:
+    """Resolve an upstream icon URL to a cached ./assets/icons/<file>.png path if present."""
+    if not url or not isinstance(url, str):
+        return None
+    fname = url.split("?")[0].rstrip("/").rsplit("/", 1)[-1]
+    if fname and (ICONS_DIR / fname).is_file():
+        return f"./assets/icons/{fname}"
+    return None
+
+
+def localize_dataset_icons(*datasets: list[dict[str, Any]]) -> None:
+    """Rewrite all compiled icon_url fields to local ./assets/icons/ paths (or None if uncached)."""
+    for rows in datasets:
+        for row in rows:
+            row["icon_url"] = resolve_local_icon(row.get("icon_url"))
+            if "specialties" in row and isinstance(row["specialties"], list):
+                localized_specs = []
+                for sp in row["specialties"]:
+                    sp_copy = dict(sp)
+                    sp_copy["icon_url"] = resolve_local_icon(sp_copy.get("icon_url"))
+                    localized_specs.append(sp_copy)
+                row["specialties"] = localized_specs
+
+
 def validate_against_schema(name: str, data: Any, errors: list[str]) -> None:
     """Validate compiled dataset against its Draft 2020-12 JSON Schema."""
     schema_path = SCHEMAS_DIR / f"{name}.schema.json"
@@ -592,6 +1013,15 @@ def build(validate_only: bool = False) -> int:
     chars_ref = load_json(REF_DIR / "characters.ref.json")
     weapons_ref = load_json(REF_DIR / "weapons.ref.json")
     sets_ref = load_json(REF_DIR / "artifact-sets.ref.json")
+    foods_ref_path = REF_DIR / "foods.ref.json"
+    foods_ref = load_json(foods_ref_path) if foods_ref_path.exists() else {}
+    materials_ref_path = REF_DIR / "materials.ref.json"
+    materials_ref = load_json(materials_ref_path) if materials_ref_path.exists() else {}
+    raw_recipes_export = (
+        load_json(RECIPES_EXPORT_PATH)
+        if RECIPES_EXPORT_PATH.exists()
+        else {"source": "GenshinScanner", "scanned_at": None, "recipes": []}
+    )
     char_meta = load_json(OVERRIDES_DIR / "character-meta.json")
     raw_teams = load_json(OVERRIDES_DIR / "teams.source.json")
 
@@ -604,6 +1034,10 @@ def build(validate_only: bool = False) -> int:
         weapons,
         errors,
     )
+    recipes = compile_recipes(raw_recipes_export, foods_ref, errors)
+    raw_materials = raw_export.get("materials") or {}
+    materials = compile_materials(raw_materials, materials_ref, errors)
+    localize_dataset_icons(characters, weapons, artifacts, recipes, materials)
 
     check_global_integrity(characters, weapons, artifacts, errors)
 
@@ -625,6 +1059,8 @@ def build(validate_only: bool = False) -> int:
     validate_against_schema("weapons", weapons, errors)
     validate_against_schema("artifacts", artifacts, errors)
     validate_against_schema("teams", teams, errors)
+    validate_against_schema("recipes", recipes, errors)
+    validate_against_schema("materials", materials, errors)
 
     if errors:
         print("Build validation FAILED:", file=sys.stderr)
@@ -637,12 +1073,18 @@ def build(validate_only: bool = False) -> int:
         "good_format": raw_export.get("format"),
         "good_version": raw_export.get("version"),
         "good_source": raw_export.get("source"),
+        "recipes_scanned_at": raw_recipes_export.get("scanned_at"),
+        "materials_scanned": bool(raw_materials),
         "built_at": datetime.now(timezone.utc).isoformat(),
         "counts": {
             "characters": len(characters),
             "weapons": len(weapons),
             "artifacts": len(artifacts),
             "teams": len(teams),
+            "recipes": len(recipes),
+            "unlocked_recipes": sum(1 for r in recipes if r["unlocked"]),
+            "materials": len(materials),
+            "materials_owned_types": sum(1 for m in materials if m["count"] > 0),
         },
     }
 
@@ -651,12 +1093,16 @@ def build(validate_only: bool = False) -> int:
         write_json(OUT_DIR / "weapons.json", weapons)
         write_json(OUT_DIR / "artifacts.json", artifacts)
         write_json(OUT_DIR / "teams.json", teams)
+        write_json(OUT_DIR / "recipes.json", recipes)
+        write_json(OUT_DIR / "materials.json", materials)
         write_json(OUT_DIR / "manifest.json", manifest)
 
     mode_label = "Validation" if validate_only else "Build"
     print(
         f"{mode_label} SUCCEEDED: {len(characters)} characters, {len(weapons)} weapons, "
-        f"{len(artifacts)} artifacts, {len(teams)} teams."
+        f"{len(artifacts)} artifacts, {len(teams)} teams, "
+        f"{manifest['counts']['unlocked_recipes']}/{len(recipes)} unlocked recipes, "
+        f"{manifest['counts']['materials_owned_types']}/{len(materials)} owned materials."
     )
     for t in teams:
         if t["warnings"]:

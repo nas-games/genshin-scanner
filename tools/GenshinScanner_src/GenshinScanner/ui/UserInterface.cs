@@ -42,11 +42,36 @@ namespace GenshinScanner
 		// Current Images
 		private static PictureBox navigation_PictureBox;
 
+		public class FailedItemRecord
+		{
+			public string type { get; set; }
+			public string id { get; set; }
+			public string reason { get; set; }
+			public string cropDir { get; set; }
+		}
+
 		private static readonly ConcurrentQueue<string> recordedErrors = new ConcurrentQueue<string>();
+		private static readonly ConcurrentQueue<FailedItemRecord> recordedFailedItems = new ConcurrentQueue<FailedItemRecord>();
 
 		public static List<string> GetRecordedErrors()
 		{
 			return new List<string>(recordedErrors);
+		}
+
+		public static List<FailedItemRecord> GetFailedItems()
+		{
+			return new List<FailedItemRecord>(recordedFailedItems);
+		}
+
+		public static void AddFailedItem(string type, string id, string reason, string cropDir)
+		{
+			recordedFailedItems.Enqueue(new FailedItemRecord
+			{
+				type = type,
+				id = id,
+				reason = reason,
+				cropDir = cropDir
+			});
 		}
 
 		public static void Init(PictureBox _gear_PictureBox, TextBox _a_textbox, PictureBox _c_name, PictureBox _c_level, PictureBox[] _c_talent, TextBox _c_textbox, Label _weaponCount, Label _weaponMax, Label _artifactCount, Label _artifactMax, Label _characterCount, Label _programStatus, TextBox _error_textBox, PictureBox _navigation_Image)
@@ -326,6 +351,7 @@ namespace GenshinScanner
 		public static void ResetErrors()
 		{
 			while (recordedErrors.TryDequeue(out _)) { }
+			while (recordedFailedItems.TryDequeue(out _)) { }
 			if (error_TextBox == null || error_TextBox.IsDisposed || !error_TextBox.IsHandleCreated) return;
 			MethodInvoker textAction = delegate { error_TextBox.Clear(); };
 

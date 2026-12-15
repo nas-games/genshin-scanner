@@ -114,6 +114,7 @@
     <Compile Include="ui\UserInterface.cs" />
     <Compile Include="game\Weapon.cs" />
     <Compile Include="scraping\WeaponScraper.cs" />
+    <Compile Include="scraping\RecipeScraper.cs" />
     <EmbeddedResource Include="ui\ExecutablesForm.resx">
       <DependentUpon>ExecutablesForm.cs</DependentUpon>
     </EmbeddedResource>

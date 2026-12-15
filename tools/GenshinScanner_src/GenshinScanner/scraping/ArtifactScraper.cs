@@ -13,6 +13,7 @@ namespace GenshinScanner
     internal class ArtifactScraper : InventoryScraper
 	{
 		private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
+		private string activeSortMethod;
 
 		public ArtifactScraper() 
 		{
@@ -43,6 +44,8 @@ namespace GenshinScanner
 			Logger.Info("Found {0} for artifact count.", artifactCount);
 
 			ClearFilters();
+			activeSortMethod = CurrentSortingMethod();
+			Logger.Info("Detected artifact sorting method: {0}", activeSortMethod ?? "unknown");
 
 			//if (SortByLevel)
 			//{
@@ -104,9 +107,7 @@ namespace GenshinScanner
 				for (int i = cardsRemaining < fullPage ? ( rows - ( totalRows - rowsQueued ) ) * cols : 0; i < rectangles.Count; i++)
 				{
 					Rectangle item = rectangles[i];
-					Navigation.SetCursor(item.Center().X, item.Center().Y);
-					Navigation.Click();
-					Navigation.SystemWait(Navigation.Speed.SelectNextInventoryItem);
+					ClickItemAndWaitForCard(item);
 
 					// Queue card for scanning
 					QueueScan(cardsQueued);
@@ -286,9 +287,11 @@ namespace GenshinScanner
 				card
 			};
 
+            bool canStopByLevel = string.Equals(activeSortMethod, "level", StringComparison.OrdinalIgnoreCase);
+            bool canStopByQuality = string.Equals(activeSortMethod, "quality", StringComparison.OrdinalIgnoreCase);
             bool belowRarity = GetRarity(name) < Properties.Settings.Default.MinimumArtifactRarity;
             bool belowLevel = ScanArtifactLevel(level) < Properties.Settings.Default.MinimumArtifactLevel;
-            StopScanning = (SortByLevel && belowLevel) || (!SortByLevel && belowRarity);
+            StopScanning = (SortByLevel && canStopByLevel && belowLevel) || (!SortByLevel && canStopByQuality && belowRarity);
 
 			if (StopScanning || belowRarity || belowLevel)
             {
@@ -422,27 +425,28 @@ namespace GenshinScanner
 		public static bool IsEnhancementMaterial(Bitmap card)
 		{
 			RECT reference = new RECT(new Rectangle(862, 80, 328, 640));
-			Bitmap nameBitmap = card.Clone(new RECT(
+			using (Bitmap nameBitmap = card.Clone(new RECT(
 				Left: 0,
 				Top: 0,
 				Right: card.Width,
-				Bottom: (int)( 38.0 / reference.Height * card.Height )), card.PixelFormat);
-			string material = ScanEnhancementMaterialName(nameBitmap);
-			return !string.IsNullOrWhiteSpace(material) && GenshinProcesor.enhancementMaterials.Contains(material.ToLower());
+				Bottom: (int)( 38.0 / reference.Height * card.Height )), card.PixelFormat))
+			{
+				string material = ScanEnhancementMaterialName(nameBitmap);
+				return !string.IsNullOrWhiteSpace(material) && GenshinProcesor.enhancementMaterials.Contains(material.ToLower());
+			}
 		}
 
 		private static string ScanEnhancementMaterialName(Bitmap bm)
 		{
-			GenshinProcesor.SetGamma(0.2, 0.2, 0.2, ref bm);
-			Bitmap n = GenshinProcesor.ConvertToGrayscale(bm);
-			GenshinProcesor.SetInvert(ref n);
+			using (Bitmap gamma = GenshinProcesor.WithGamma(bm, 0.2, 0.2, 0.2))
+			using (Bitmap n = GenshinProcesor.ConvertToGrayscale(gamma))
+			{
+				GenshinProcesor.SetInvert(n);
 
-			// Analyze
-			string name = Regex.Replace(GenshinProcesor.AnalyzeText(n).ToLower(), @"[\W]", string.Empty);
-			name = GenshinProcesor.FindClosestMaterialName(name);
-			n.Dispose();
-
-			return name;
+				// Analyze
+				string name = Regex.Replace(GenshinProcesor.AnalyzeText(n).ToLower(), @"[\W]", string.Empty);
+				return GenshinProcesor.FindClosestMaterialName(name);
+			}
 		}
 
 		#region Task Methods
@@ -574,16 +578,17 @@ namespace GenshinScanner
 
 		private static (List<SubStat> substats, bool elixirFromText) ScanArtifactSubStats(Bitmap artifactImage, int artifactLevel)
         {
-            Bitmap bm = (Bitmap)artifactImage.Clone();
-			List<string> lines = new List<string>();
-			List<SubStat> substats = new List<SubStat>();
-			string text;
-            GenshinProcesor.SetBrightness(-30, ref bm);
-            GenshinProcesor.SetContrast(85, ref bm);
-			using (var n = GenshinProcesor.ConvertToGrayscale(bm))
-			{
-				text = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.Auto).ToLower();
-			}
+            List<string> lines;
+            List<SubStat> substats = new List<SubStat>();
+            string text;
+            using (Bitmap bm = GenshinProcesor.WithBrightness(artifactImage, -30))
+            {
+                GenshinProcesor.SetContrast(85, bm);
+                using (var n = GenshinProcesor.ConvertToGrayscale(bm))
+                {
+                    text = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.Auto).ToLower();
+                }
+            }
 
 			bool elixirFromText = text.Contains("elixir");
 
@@ -607,7 +612,6 @@ namespace GenshinScanner
                 lines.RemoveRange(index, lines.Count - index);
             }
 
-            bm.Dispose();
             for (int i = 0; i < lines.Count; i++)
             {
                 bool isUnactivated = lines[i].Contains("unactiv");
@@ -624,9 +628,14 @@ namespace GenshinScanner
 					var stat = Regex.Replace(result.Groups[1].Value, @"[^\w]", string.Empty);
 					var value = result.Groups[2].Value;
 
-					string name = line.Contains("%") ? stat + "%" : stat;
+					bool isPercent = line.Contains("%");
+					string name = (isPercent && (stat == "hp" || stat == "atk" || stat == "def")) ? stat + "%" : stat;
 
 					substat.stat = GenshinProcesor.FindClosestStat(name, 80) ?? "";
+					if (isPercent && (substat.stat == "hp" || substat.stat == "atk" || substat.stat == "def"))
+					{
+						substat.stat += "_";
+					}
 
 					// Remove any non digits.
 					value = Regex.Replace(value, @"[^0-9]", string.Empty);
@@ -701,26 +710,14 @@ namespace GenshinScanner
 
 		private static string ScanArtifactSet(Bitmap itemName)
         {
-            GenshinProcesor.SetGamma(0.2, 0.2, 0.2, ref itemName);
-            Bitmap grayscale = GenshinProcesor.ConvertToGrayscale(itemName);
-            GenshinProcesor.SetInvert(ref grayscale);
-
-            // Analyze
-            using (Bitmap padded = new Bitmap((int)(grayscale.Width + grayscale.Width * .1), grayscale.Height + (int)(grayscale.Height * .5)))
+            using (Bitmap gamma = GenshinProcesor.WithGamma(itemName, 0.2, 0.2, 0.2))
+            using (Bitmap grayscale = GenshinProcesor.ConvertToGrayscale(gamma))
             {
-                using (Graphics g = Graphics.FromImage(padded))
-                {
-                    g.Clear(Color.White);
-                    g.DrawImage(grayscale, (padded.Width - grayscale.Width) / 2, (padded.Height - grayscale.Height) / 2);
+                GenshinProcesor.SetInvert(grayscale);
 
-                    var scannedText = GenshinProcesor.AnalyzeText(grayscale, Tesseract.PageSegMode.Auto).ToLower().Replace("\n", " ");
-                    string text = Regex.Replace(scannedText, @"[\W]", string.Empty);
-                    text = GenshinProcesor.FindClosestArtifactSetFromArtifactName(text);
-
-					grayscale.Dispose();
-
-					return text;
-                }
+                var scannedText = GenshinProcesor.AnalyzeText(grayscale, Tesseract.PageSegMode.Auto).ToLower().Replace("\n", " ");
+                string text = Regex.Replace(scannedText, @"[\W]", string.Empty);
+                return GenshinProcesor.FindClosestArtifactSetFromArtifactName(text);
             }
         }
 

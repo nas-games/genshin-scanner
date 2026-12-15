@@ -61,6 +61,7 @@ namespace GenshinScanner
 			HashSet<string> matchedTargets = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 			string first = null;
 			HashSet<string> scanned = new HashSet<string>();
+			var slotIndices = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
 			if (PartyOnly)
 			{
@@ -75,7 +76,7 @@ namespace GenshinScanner
 
 			while (true)
 			{
-				var character = ScanCharacter(first, minCharLevel, targetKeys, out bool skipped, out bool belowMinLevel, out bool notTargeted);
+				var character = ScanCharacter(first, minCharLevel, targetKeys, viewed, out bool skipped, out bool belowMinLevel, out bool notTargeted);
 				if (skipped)
 				{
 					++partySlotsVisited;
@@ -131,6 +132,8 @@ namespace GenshinScanner
 				{
                     if (!scanned.Contains(character.NameGOOD))
 					{
+						scanned.Add(character.NameGOOD);
+						slotIndices[character.NameGOOD] = viewed;
 						Characters.Add(character);
 						UserInterface.IncrementCharacterCount();
 						Logger.Info("Scanned {0} successfully", character.NameGOOD);
@@ -160,6 +163,8 @@ namespace GenshinScanner
 					if (!character.HasValidElement()) error += "Invalid element\n";
 					if (!character.HasValidConstellation()) error += "Invalid constellation\n";
 					if (!character.HasValidTalents()) error += "Invalid talents\n";
+					UserInterface.AddError($"Failed to scan character {character.NameGOOD ?? "unknown"}: {error.Trim()}");
+					UserInterface.AddFailedItem("character", character.NameGOOD ?? "unknown", error.Trim(), Path.GetFullPath("./logging/characters/"));
 					Logger.Error("Failed to scan character\n" + error + character);
 				}
 
@@ -176,33 +181,31 @@ namespace GenshinScanner
 				if (++viewed > 3 && Characters.Count < 1) break;
 			}
 
-			// Childe passive buff fix
-			for (int i = 0; i < Characters.Count; i++)
+			// Childe passive buff fix (safe for partial / targeted scans with fewer than 4 characters)
+			Character tartaglia = Characters.FirstOrDefault(c => string.Equals(c.NameGOOD, "Tartaglia", StringComparison.OrdinalIgnoreCase));
+			if (tartaglia != null && tartaglia.Ascension >= 4 && slotIndices.TryGetValue(tartaglia.NameGOOD, out int childeSlot))
 			{
-				if (Characters[i].NameGOOD.ToLower() == "tartaglia" && Characters[i].Ascension >= 4)
+				Logger.Info("Ascension 4+ Tartaglia found at slot {0}.", childeSlot);
+				if (childeSlot < 4)
 				{
-					Logger.Info("Ascension 4+ Tartaglia found at position {0}.", i);
-					if (i < 4)
+					foreach (Character c in Characters)
 					{
-						for (int j = 0; j < 4; j++)
+						if (slotIndices.TryGetValue(c.NameGOOD, out int slot) && slot < 4 && c.Talents != null && c.Talents.ContainsKey("auto"))
 						{
-							Characters[j].Talents["auto"] -= 1;
-							Logger.Info("Applied Tartaglia auto attack fix to {0} at position {1}.", Characters[j].NameGOOD, j);
+							c.Talents["auto"] = Math.Max(1, c.Talents["auto"] - 1);
+							Logger.Info("Applied Tartaglia auto attack fix to {0} at slot {1}.", c.NameGOOD, slot);
 						}
-						break;
-					}
-					else
-					{
-						Characters[i].Talents["auto"] -= 1;
-						Logger.Info("Applied Tartaglia auto attack fix to self only.");
-						break;
 					}
 				}
-				else if (Characters[i].NameGOOD.ToLower() == "tartaglia") break;
-            }
+				else if (tartaglia.Talents != null && tartaglia.Talents.ContainsKey("auto"))
+				{
+					tartaglia.Talents["auto"] = Math.Max(1, tartaglia.Talents["auto"] - 1);
+					Logger.Info("Applied Tartaglia auto attack fix to self only.");
+				}
+			}
 		}
 
-		private static Character ScanCharacter(string firstCharacter, int minCharacterLevel, HashSet<string> targetKeys, out bool skipped, out bool belowMinLevel, out bool notTargeted)
+		private static Character ScanCharacter(string firstCharacter, int minCharacterLevel, HashSet<string> targetKeys, int viewedSlot, out bool skipped, out bool belowMinLevel, out bool notTargeted)
 		{
 			skipped = false;
 			belowMinLevel = false;
@@ -235,6 +238,13 @@ namespace GenshinScanner
 			{
 				bool hasTargets = targetKeys != null && targetKeys.Count > 0;
 				bool isTarget = !hasTargets || IsTargetedCharacter(character.NameGOOD, targetKeys);
+
+				// In active party slots (< 4), belowMinLevel does not stop the scan, so skip level OCR for non-targeted characters
+				if (!isTarget && viewedSlot < 4)
+				{
+					notTargeted = true;
+					return character;
+				}
 
 				bool ascended = false;
 				// Scan Level and ascension
@@ -325,32 +335,31 @@ namespace GenshinScanner
 				Right:  (int)(460 / xReference * Navigation.GetWidth()),
 				Bottom: (int)(60  / yReference * Navigation.GetHeight()));
 
-			Bitmap nameBitmap = Navigation.CaptureRegion(region);
-
-			//Image Operations
-			GenshinProcesor.SetGamma(0.2, 0.2, 0.2, ref nameBitmap);
-			GenshinProcesor.SetInvert(ref nameBitmap);
-			Bitmap n = GenshinProcesor.ConvertToGrayscale(nameBitmap);
-
-			UserInterface.SetNavigation_Image(nameBitmap);
-
-			string text = GenshinProcesor.AnalyzeText(n).Trim();
-			if (text != "")
+			using (Bitmap rawName = Navigation.CaptureRegion(region))
+			using (Bitmap nameBitmap = GenshinProcesor.WithGamma(rawName, 0.2, 0.2, 0.2))
+			using (Bitmap inverted = (Bitmap)nameBitmap.Clone())
 			{
-				// Only keep a-Z and 0-9
-				text = Regex.Replace(text, @"[\W_]", string.Empty).ToLower();
+				GenshinProcesor.SetInvert(inverted);
+				using (Bitmap n = GenshinProcesor.ConvertToGrayscale(inverted))
+				{
+					UserInterface.SetNavigation_Image(nameBitmap);
 
-				// Only keep text up until first space
-				text = Regex.Replace(text, @"\s+\w*", string.Empty);
+					string text = GenshinProcesor.AnalyzeText(n).Trim();
+					if (text != "")
+					{
+						// Only keep a-Z and 0-9
+						text = Regex.Replace(text, @"[\W_]", string.Empty).ToLower();
 
+						// Only keep text up until first space
+						text = Regex.Replace(text, @"\s+\w*", string.Empty);
+					}
+					else
+					{
+						UserInterface.AddError(text);
+					}
+					return text;
+				}
 			}
-			else
-			{
-				UserInterface.AddError(text);
-			}
-			n.Dispose();
-			nameBitmap.Dispose();
-			return text;
 		}
 
 		private static void ScanNameAndElement(ref string name, ref string element, out bool skipped)
@@ -370,12 +379,11 @@ namespace GenshinScanner
 			{
 				Navigation.SystemWait(Navigation.Speed.Fast);
 				using (Bitmap bm = Navigation.CaptureRegion(region))
+				using (Bitmap preprocessed = (attempts % 2 == 0)
+					? ExtractGoldTextMask(bm)
+					: ConvertThresholdInverted(bm, 110))
+				using (Bitmap n = GenshinProcesor.ResizeImage(preprocessed, preprocessed.Width * 2, preprocessed.Height * 2))
 				{
-					Bitmap n = (attempts % 2 == 0)
-						? ExtractGoldTextMask(bm)
-						: ConvertThresholdInverted(bm, 110);
-
-					n = GenshinProcesor.ResizeImage(n, n.Width * 2, n.Height * 2);
 					string block = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.Auto).ToLower().Trim();
 					string line = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.SingleLine).ToLower().Trim();
 
@@ -404,7 +412,6 @@ namespace GenshinScanner
 							if (unmappedReads >= 8)
 							{
 								Logger.Info("Skipping unrecognized character '{0}' ({1})", split[1].Trim(), element);
-								n.Dispose();
 								name = null;
 								element = null;
 								skipped = true;
@@ -418,7 +425,6 @@ namespace GenshinScanner
 
 						if (!GenshinProcesor.CharacterMatchesElement(name, element)) { name = ""; element = ""; }
                     }
-					n.Dispose();
 
 					if (!string.IsNullOrWhiteSpace(name) && !string.IsNullOrWhiteSpace(element))
 					{
@@ -480,69 +486,63 @@ namespace GenshinScanner
 
 			do
 			{
-				Bitmap bm = Navigation.CaptureRegion(region);
+				using (Bitmap rawBm = Navigation.CaptureRegion(region))
+				using (Bitmap bm = GenshinProcesor.ResizeImage(rawBm, rawBm.Width * 2, rawBm.Height * 2))
+				using (Bitmap n = GenshinProcesor.ConvertToGrayscale(bm))
+				{
+					GenshinProcesor.SetInvert(n);
+					if (attempt % 2 == 1)
+					{
+						GenshinProcesor.SetContrast(50.0, n);
+					}
+					else if (attempt % 3 == 2)
+					{
+						GenshinProcesor.SetThreshold(140, n);
+					}
 
-				bm = GenshinProcesor.ResizeImage(bm, bm.Width * 2, bm.Height * 2);
-				Bitmap n = GenshinProcesor.ConvertToGrayscale(bm);
-				GenshinProcesor.SetInvert(ref n);
-				if (attempt % 2 == 1)
-				{
-					GenshinProcesor.SetContrast(50.0, ref n);
-				}
-				else if (attempt % 3 == 2)
-				{
-					GenshinProcesor.SetThreshold(140, ref n);
-				}
+					string rawText = GenshinProcesor.AnalyzeText(n).Trim();
+					Logger.Debug("Scanned character level as {0}", rawText);
 
-				string rawText = GenshinProcesor.AnalyzeText(n).Trim();
-				Logger.Debug("Scanned character level as {0}", rawText);
-
-				int lvlIdx = rawText.IndexOf("level", StringComparison.OrdinalIgnoreCase);
-				string text = lvlIdx >= 0 ? rawText.Substring(lvlIdx) : rawText;
-				text = Regex.Replace(text, @"(?![0-9/]).", string.Empty);
-				Logger.Debug("Filtered scanned text to {0}", text);
-				if (text.Contains("/"))
-				{
-					var values = text.Split('/');
-                    if (int.TryParse(values[0], out int level) && int.TryParse(values[1], out int maxLevel))
-                    {
-                        if (maxLevel < 20 && attempt < 15)
-                        {
-                            Logger.Debug("Parsed truncated maxLevel {0} from {1}, retrying", maxLevel, text);
-                        }
-                        else if (level < 1 || level > 100 || (maxLevel >= 20 && level > maxLevel))
-                        {
-                            Logger.Debug("Parsed out-of-range level {0}/{1} from {2}, retrying", level, maxLevel, text);
-                        }
-                        else
-                        {
-                            if (maxLevel < 20) maxLevel *= 10;
-                            maxLevel = (int)Math.Round(maxLevel / 10.0, MidpointRounding.AwayFromZero) * 10;
-                            ascended = 20 <= level && level < maxLevel;
-                            UserInterface.SetCharacter_Level(bm, level, maxLevel);
-                            n.Dispose();
-                            bm.Dispose();
-                            Logger.Debug("Parsed character level as {0}", level);
-                            return level;
-                        }
-                    }
+					int lvlIdx = rawText.IndexOf("level", StringComparison.OrdinalIgnoreCase);
+					string text = lvlIdx >= 0 ? rawText.Substring(lvlIdx) : rawText;
+					text = Regex.Replace(text, @"(?![0-9/]).", string.Empty);
+					Logger.Debug("Filtered scanned text to {0}", text);
+					if (text.Contains("/"))
+					{
+						var values = text.Split('/');
+						if (int.TryParse(values[0], out int level) && int.TryParse(values[1], out int maxLevel))
+						{
+							if (maxLevel < 20 && attempt < 15)
+							{
+								Logger.Debug("Parsed truncated maxLevel {0} from {1}, retrying", maxLevel, text);
+							}
+							else if (level < 1 || level > 100 || (maxLevel >= 20 && level > maxLevel))
+							{
+								Logger.Debug("Parsed out-of-range level {0}/{1} from {2}, retrying", level, maxLevel, text);
+							}
+							else
+							{
+								if (maxLevel < 20) maxLevel *= 10;
+								maxLevel = (int)Math.Round(maxLevel / 10.0, MidpointRounding.AwayFromZero) * 10;
+								ascended = 20 <= level && level < maxLevel;
+								UserInterface.SetCharacter_Level(bm, level, maxLevel);
+								Logger.Debug("Parsed character level as {0}", level);
+								return level;
+							}
+						}
+					}
+					if (attempt >= 10 && lvlIdx >= 0 && (text == "90" || text == "90/"))
+					{
+						ascended = false;
+						UserInterface.SetCharacter_Level(bm, 90, 90);
+						Logger.Debug("Parsed level 90 fallback from {0}", text);
+						return 90;
+					}
+					Logger.Debug("Failed to parse character level and ascension from {0} (text), retrying", text);
 				}
-				if (attempt >= 10 && lvlIdx >= 0 && (text == "90" || text == "90/"))
-				{
-					ascended = false;
-					UserInterface.SetCharacter_Level(bm, 90, 90);
-					n.Dispose();
-					bm.Dispose();
-					Logger.Debug("Parsed level 90 fallback from {0}", text);
-					return 90;
-				}
-				Logger.Debug("Failed to parse character level and ascension from {0} (text), retrying", text);
 
 				attempt++;
-
-                n.Dispose();
-                bm.Dispose();
-                Navigation.SystemWait(Navigation.Speed.Fast);
+				Navigation.SystemWait(Navigation.Speed.Fast);
 			} while (attempt < 50);
 
 			return -1;
@@ -608,9 +608,11 @@ namespace GenshinScanner
 
 				if (Properties.Settings.Default.LogScreenshots)
 				{
-					var screenshot = Navigation.CaptureWindow();
-					Directory.CreateDirectory($"./logging/characters/{character.NameGOOD}");
-					screenshot.Save($"./logging/characters/{character.NameGOOD}/constellation_{constellation + 1}.png");
+					using (var screenshot = Navigation.CaptureWindow())
+					{
+						Directory.CreateDirectory($"./logging/characters/{character.NameGOOD}");
+						screenshot.Save($"./logging/characters/{character.NameGOOD}/constellation_{constellation + 1}.png");
+					}
 				}
 
 				// Grab Color
@@ -677,29 +679,30 @@ namespace GenshinScanner
 						break;
                 }
 
-                while (talents[talent] < 1 || talents[talent] > 15)
+                int talentAttempts = 0;
+                while ((talents[talent] < 1 || talents[talent] > 15) && talentAttempts < 40)
 				{
-					Bitmap talentLevel = Navigation.CaptureRegion(region);
-
-					talentLevel = GenshinProcesor.ResizeImage(talentLevel, talentLevel.Width * 2, talentLevel.Height * 2);
-
-					Bitmap n = GenshinProcesor.ConvertToGrayscale(talentLevel);
-					GenshinProcesor.SetContrast(60, ref n);
-					GenshinProcesor.SetInvert(ref n);
-
-					var text = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.SingleBlock).Trim().Split('\n').ToList();
-
-					if (int.TryParse(Regex.Replace(text.Last(), @"\D", string.Empty), out int level))
+					using (Bitmap rawTalent = Navigation.CaptureRegion(region))
+					using (Bitmap talentLevel = GenshinProcesor.ResizeImage(rawTalent, rawTalent.Width * 2, rawTalent.Height * 2))
+					using (Bitmap n = GenshinProcesor.ConvertToGrayscale(talentLevel))
 					{
-						if (level >= 1 && level <= 15)
+						GenshinProcesor.SetContrast(60, n);
+						GenshinProcesor.SetInvert(n);
+
+						var text = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.SingleBlock).Trim().Split('\n').ToList();
+
+						if (int.TryParse(Regex.Replace(text.Last(), @"\D", string.Empty), out int level))
 						{
-							talents[talent] = level;
-							UserInterface.SetCharacter_Talent(talentLevel, level.ToString(), i);
+							if (level >= 1 && level <= 15)
+							{
+								talents[talent] = level;
+								UserInterface.SetCharacter_Talent(talentLevel, level.ToString(), i);
+								break;
+							}
 						}
 					}
-
-					n.Dispose();
-					talentLevel.Dispose();
+					talentAttempts++;
+					Navigation.SystemWait(Navigation.Speed.Fast);
 				}
 			}
 
