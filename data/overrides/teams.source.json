@@ -1,7 +1,7 @@
 [
   {
     "id": "team_stellar_swirl_peak",
-    "name": "Stellar Swirl Hypercarry: Vesna + Odette Double Resonance",
+    "name": "Stellar Swirl Hypercarry: Vesna + Odette + Jahoda (Breezeborne R3)",
     "mode": "boss",
     "abyss_pair_id": null,
     "archetype": "Stellar Swirl",
@@ -11,7 +11,7 @@
         "char_key": "Vesna",
         "role": "on_field_dps",
         "target_er": 115,
-        "assigned_weapon_id": "wpn_578ddc22",
+        "assigned_weapon_id": "wpn_436de9c7",
         "artifact_set_goal": [
           "ScarletProof"
         ],
@@ -22,7 +22,7 @@
           "art_2e7e0ef8",
           "art_9df43e75"
         ],
-        "slot_notes": "R5 Silver Light (+41.3% ATK, +208 EM) + 4pc Scarlet Proof (+16% CR, +40% Stellar Swirl DMG) + 75.4 CV off-piece CD circlet; reaches ~88.2% effective CR with Cryo Resonance."
+        "slot_notes": "Re-equipped R1 New Bough (assumed Lv.90: +55.1% CD, +18% ATK, +24% Stellar Glimmer DMG) + 4pc Scarlet Proof (+16% CR, +40% Stellar Swirl DMG) -> ~88.2% CR / ~196.8% CD with Cryo Resonance."
       },
       {
         "slot_index": 2,
@@ -62,30 +62,30 @@
       },
       {
         "slot_index": 4,
-        "char_key": "Jean",
+        "char_key": "Jahoda",
         "role": "healer",
-        "target_er": 160,
-        "assigned_weapon_id": "wpn_0786a342",
+        "target_er": 150,
+        "assigned_weapon_id": "wpn_6a562c5a",
         "artifact_set_goal": [
           "ViridescentVenerer"
         ],
         "assigned_artifact_ids": [
-          "art_e7c398b6",
-          "art_3505554a",
-          "art_c3dad0ef",
+          "art_11dcb5e2",
+          "art_d8a11a77",
+          "art_3efbbea0",
           "art_ccbf198d",
-          "art_a5b1d8b0"
+          "art_d26002e7"
         ],
-        "slot_notes": "Re-equipped R5 Favonius Sword (from Bennett) + 4pc Viridescent Venerer (-40% Cryo RES shred for Stellar Vortex & Cryo sub-DPS, +20% Stellar Swirl DMG) + 77.0 CV CR circlet for reliable Favonius procs & instant burst heal."
+        "slot_notes": "Re-equipped R3 Breezeborne Refrain (assumed Lv.90: +36% team Stellar Glimmer DMG, +30% ER passive, 27.6% CR) + 4pc VV (-40% Cryo RES shred, +20% Stellar Swirl DMG) + Silken ER% Sands (assumed Lv.20) -> 215.5% effective ER & continuous ATK-scaling healing + Cryo flask."
       }
     ],
     "rotation": [
       "Odette E -> Q (deploy Solo Dance Double & Heart of the Furnace)",
       "Traveler (Cryo) E -> Q (summon Frostpierce Star, Tenacity +20% ATK & C6 +40% Stellar DMG)",
-      "Jean E -> Q (trigger 4pc VV -40% Cryo RES shred, Favonius particles & burst heal)",
+      "Jahoda E (absorb Cryo) -> Q (4pc VV -40% Cryo RES shred, Breezeborne R3 +36% Stellar DMG & heal)",
       "Vesna E -> N3C combo -> Windborne Sword x3 -> Q -> weave NAs during Radiance: Stellar Swirl"
     ],
-    "notes": "Peak Stellar Swirl team from owned roster with Double Resonance (Anemo + Cryo), zero overlapping 4pc sets, 345.3 total team sub-CV, and full weapon/artifact optimization."
+    "notes": "Absolute ceiling Stellar Swirl team assuming Lv.90 weapons & Lv.20 artifacts: R1 New Bough Vesna + R4 Emberwell Odette + C6 Exaiphanes Traveler (Cryo) + R3 Breezeborne Refrain Jahoda (4pc VV, Double Resonance)."
   },
   {
     "id": "team_abyss_12_1",
@@ -275,19 +275,19 @@
         "slot_index": 1,
         "char_key": "Columbina",
         "role": "on_field_dps",
-        "target_er": 130,
+        "target_er": 115,
         "assigned_weapon_id": "wpn_8ead7ad3",
         "artifact_set_goal": [
-          "AubadeOfMorningstarAndMoon"
+          "NightOfTheSkysUnveiling"
         ],
         "assigned_artifact_ids": [
-          "art_9f731e1d",
-          "art_fa63c3a0",
+          "art_61c171bf",
+          "art_937d51bc",
           "art_e1577774",
-          "art_6c294006",
+          "art_0e318540",
           "art_ded2ba41"
         ],
-        "slot_notes": "R4 Sacrificial Jade + 4pc Aubade of Morningstar and Moon upgraded with Linnea's 36.5 CV Plume & 21.0 CV/16.2% ER Flower."
+        "slot_notes": "R4 Sacrificial Jade + 4pc Night of the Sky's Unveiling (+80 EM, +30% CR, +10% Lunar DMG; Flower & Plume assumed Lv.20) + HP% Aubade Sands off-piece for peak on-field Lunar-Bloom DPS."
       },
       {
         "slot_index": 2,
@@ -311,8 +311,8 @@
         "slot_index": 3,
         "char_key": "Aino",
         "role": "off_field_dps",
-        "target_er": 150,
-        "assigned_weapon_id": "wpn_6b4079af",
+        "target_er": 140,
+        "assigned_weapon_id": "wpn_852e171e",
         "artifact_set_goal": [
           "SilkenMoonsSerenade",
           "WanderersTroupe"
@@ -320,11 +320,11 @@
         "assigned_artifact_ids": [
           "art_7245f704",
           "art_e1a6d45b",
-          "art_a79a3806",
+          "art_c582d199",
           "art_c5c5d915",
           "art_f58f5034"
         ],
-        "slot_notes": "C6 Lunar-Bloom DMG% buffer + R5 Flame-Forged Insight + 2pc Silken (+20% ER) / 2pc Wanderer (+80 EM) + ER% Sands (171.8% ER) & 82.4 CV CR Circlet."
+        "slot_notes": "C6 Lunar-Bloom DMG% buffer + re-equipped R3 Favonius Greatsword (assumed Lv.90: 61.3% ER + team particles) + EM Sands + 82.4 CV CR Circlet (187.8% effective ER)."
       },
       {
         "slot_index": 4,
@@ -364,7 +364,7 @@
         "slot_index": 1,
         "char_key": "Mitya",
         "role": "on_field_dps",
-        "target_er": 115,
+        "target_er": 105,
         "assigned_weapon_id": "wpn_e585ed25",
         "artifact_set_goal": [
           "DisenchantmentInDeepShadow"
@@ -372,11 +372,11 @@
         "assigned_artifact_ids": [
           "art_75237c89",
           "art_036269e5",
-          "art_5ba4a136",
-          "art_b200dc89",
-          "art_b14fdc0c"
+          "art_37f5b2a7",
+          "art_9ffba971",
+          "art_19b9db58"
         ],
-        "slot_notes": "Winter's Heavy Heart (4/4 Cryo+Electro stacks!) + 4pc Disenchantment in Deep Shadow (+16% CR, +40% Stellar-Conduct DMG) upgraded with Mizuki's EM Circlet & 19.4 CV/16.2% ER ATK% Goblet (127.8% ER)."
+        "slot_notes": "Winter's Heavy Heart (4/4 Cryo+Electro stacks) + 4pc Disenchantment in Deep Shadow with EM Gladiator Sands (art_37f5b2a7, 9.7% ER), ATK% Goblet (art_9ffba971, assumed Lv.20), and CR Circlet (art_19b9db58, assumed Lv.20)."
       },
       {
         "slot_index": 2,
@@ -453,7 +453,7 @@
         "char_key": "Vesna",
         "role": "on_field_dps",
         "target_er": 115,
-        "assigned_weapon_id": "wpn_578ddc22",
+        "assigned_weapon_id": "wpn_436de9c7",
         "artifact_set_goal": [
           "ScarletProof"
         ],
@@ -464,7 +464,7 @@
           "art_2e7e0ef8",
           "art_9df43e75"
         ],
-        "slot_notes": "R5 Silver Light + 4pc Scarlet Proof; protected from interruption by Diona's shield."
+        "slot_notes": "R1 New Bough (assumed Lv.90) + 4pc Scarlet Proof; protected from interruption by Diona's shield."
       },
       {
         "slot_index": 2,
@@ -506,8 +506,8 @@
         "slot_index": 4,
         "char_key": "Diona",
         "role": "shielder",
-        "target_er": 150,
-        "assigned_weapon_id": "wpn_a202b27d",
+        "target_er": 125,
+        "assigned_weapon_id": "wpn_6a562c5a",
         "artifact_set_goal": [
           "NoblesseOblige"
         ],
@@ -518,7 +518,7 @@
           "art_ffc18351",
           "art_77ce86d1"
         ],
-        "slot_notes": "C6 (+200 EM inside Burst) + R5 Sacrificial Bow (double Hold-E Cryo battery) + 4pc Noblesse (+20% ATK) + Shield interruption resistance."
+        "slot_notes": "C6 (+200 EM inside Burst) + re-equipped R3 Breezeborne Refrain (assumed Lv.90: +36% team Stellar Glimmer DMG, +30% ER passive -> 157.8% effective ER) + 4pc Noblesse (+20% ATK) + Shield."
       }
     ],
     "rotation": [

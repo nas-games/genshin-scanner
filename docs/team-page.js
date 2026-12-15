@@ -158,8 +158,10 @@ function estimateSlotEr(slot, ctx) {
   }
   const wpn = slot.assigned_weapon_id ? ctx.weaponsById.get(slot.assigned_weapon_id) : null;
   if (wpn && wpn.substat_key === 'enerRech_' && WEAPON_ER_MAX[wpn.key]) {
-    const maxLv = wpn.rarity <= 2 ? 70 : 90;
-    er += WEAPON_ER_MAX[wpn.key] * Math.min((wpn.level || 1) / maxLv, 1.0);
+    er += WEAPON_ER_MAX[wpn.key];
+  }
+  if (wpn && wpn.key === 'BreezeborneRefrain') {
+    er += 20.0 + 5.0 * Math.max(0, (wpn.refinement || 1) - 1);
   }
   const setCounts = new Map();
   for (const aid of slot.assigned_artifact_ids || []) {
@@ -167,7 +169,7 @@ function estimateSlotEr(slot, ctx) {
     if (!art) continue;
     setCounts.set(art.set_key, (setCounts.get(art.set_key) || 0) + 1);
     if (art.main_stat_key === 'enerRech_') {
-      er += art.rarity >= 5 ? 51.8 * (Math.min(art.level, 20) / 20.0) : 38.7 * (Math.min(art.level, 16) / 16.0);
+      er += art.rarity >= 5 ? 51.8 : 38.7;
     }
     for (const sub of art.substats || []) {
       if (!sub.unactivated && sub.key === 'enerRech_') {
@@ -304,7 +306,7 @@ function renderSlotCard(slot, ctx) {
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <strong>${escapeHtml(wpn.name)}</strong>
                   <span class="pill pill-gold">${wpn.rarity}★ R${wpn.refinement}</span>
-                  <span class="pill pill-muted">Lv.${wpn.level}</span>
+                  <span class="pill ${wpn.level < 90 ? 'pill-accent' : 'pill-muted'}">${wpn.level < 90 ? `Lv.${wpn.level} → Assumed Lv.90` : `Lv.${wpn.level}`}</span>
                 </div>
                 <div class="notes-text">
                   ${weaponTypeIcon(wpn.weapon_type)} ${escapeHtml(wpn.weapon_type)} · Substat: ${escapeHtml(formatStatKey(wpn.substat_key || '—'))}
@@ -328,7 +330,7 @@ function renderSlotCard(slot, ctx) {
                   ${a.icon_url ? `<img class="rarity-bg-${a.rarity}" src="${escapeHtml(a.icon_url)}" alt="${escapeHtml(a.set_name)}" loading="lazy" />` : ''}
                   <div style="min-width:0;flex:1;">
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-                      <strong style="font-size:0.81rem;">${artifactSlotIcon(a.slot_key)} ${escapeHtml(a.set_name)} (+${a.level})</strong>
+                      <strong style="font-size:0.81rem;">${artifactSlotIcon(a.slot_key)} ${escapeHtml(a.set_name)} ${a.level < 20 ? `(+${a.level} → +20)` : `(+${a.level})`}</strong>
                       <span class="pill ${getCvTierClass(a.substat_cv)}">CV ${a.substat_cv.toFixed(1)}</span>
                     </div>
                     <div class="notes-text">

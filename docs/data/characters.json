@@ -200,7 +200,7 @@
         "Swirl"
       ],
       "default_er_target": 115.0,
-      "notes": "Anemo Sword Stellar Swirl hypercarry with 4pc Scarlet Proof and R5 Silver Light."
+      "notes": "Anemo Sword Stellar Swirl hypercarry with 4pc Scarlet Proof and New Bough (or R5 Silver Light)."
     }
   },
   {
@@ -1362,12 +1362,13 @@
       "burst_cost": 70,
       "off_field_app": true,
       "archetypes": [
+        "Stellar Swirl",
         "Lunar-Bloom",
         "Lunar-Charged",
         "Swirl"
       ],
-      "default_er_target": 160.0,
-      "notes": "C1 Nod-Krai Anemo Bow healer with elemental absorption and 4pc Viridescent Venerer."
+      "default_er_target": 180.0,
+      "notes": "C1 Anemo Bow ATK-scaling healer and elemental absorber; BiS VV + Breezeborne Refrain support for Stellar Swirl."
     }
   },
   {
