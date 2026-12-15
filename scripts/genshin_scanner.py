@@ -583,6 +583,29 @@ def cmd_update_db(args: argparse.Namespace) -> int:
     if args.force:
         cli_args.append("--force")
     code, payload = _run_scanner_cli(cli_args)
+    if code == 0 and getattr(args, "sync_ref", False):
+        sync_proc = subprocess.run(
+            ["node", str(REPO_ROOT / "scripts" / "sync_ref.mjs")],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+        )
+        build_proc = None
+        if sync_proc.returncode == 0:
+            build_proc = subprocess.run(
+                [sys.executable, str(BUILD_DB_SCRIPT)],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+            )
+        payload["sync_ref"] = {
+            "sync_ref_exit_code": sync_proc.returncode,
+            "build_exit_code": build_proc.returncode if build_proc else None,
+            "stdout": (build_proc.stdout if build_proc else sync_proc.stdout).strip(),
+            "stderr": (build_proc.stderr if build_proc else sync_proc.stderr).strip(),
+        }
+        if sync_proc.returncode != 0 or (build_proc and build_proc.returncode != 0):
+            code = 1
     print(json.dumps(payload, indent=2))
     return code
 
@@ -619,12 +642,12 @@ def cmd_scan(args: argparse.Namespace) -> int:
         return 2
 
     cli_args = ["--scan"]
-    characters = True if (args.only_characters and args.characters is None) else (
+    characters = True if ((args.only_characters or args.party) and args.characters is None) else (
         True if (args.sync_db and args.characters is None) else args.characters
     )
     weapons = True if (args.sync_db and args.weapons is None) else args.weapons
     artifacts = True if (args.sync_db and args.artifacts is None) else args.artifacts
-    partial_scan = bool(args.only_characters) or (
+    partial_scan = bool(args.only_characters) or bool(args.party) or (
         args.sync_db and (weapons is False or artifacts is False or characters is False)
     )
     merge_output = partial_scan if args.merge is None else args.merge
@@ -656,6 +679,8 @@ def cmd_scan(args: argparse.Namespace) -> int:
         cli_args.extend(["--min-character-level", str(args.min_character_level)])
     if args.only_characters:
         cli_args.extend(["--only-characters", args.only_characters])
+    if args.party:
+        cli_args.append("--party")
     if merge_output:
         cli_args.append("--merge")
     elif args.merge is False:
@@ -744,6 +769,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_upd = sub.add_parser("update-db", help="Update scanner inventorylists via AnimeGameData")
     p_upd.add_argument("--force", action="store_true", help="Force re-download of lookup lists")
+    p_upd.add_argument("--sync-ref", action="store_true", help="Also run scripts/sync_ref.mjs and rebuild docs/data/")
     p_upd.set_defaults(func=cmd_update_db)
 
     p_gui = sub.add_parser("gui", help="Launch GenshinScanner WinForms GUI elevated")
@@ -763,6 +789,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_scan.add_argument("--min-artifact-level", type=int)
     p_scan.add_argument("--min-character-level", type=int)
     p_scan.add_argument("--only-characters", help="Comma-separated character names to scan selectively (e.g. Varesa,Mavuika)")
+    p_scan.add_argument("--party", action="store_true", help="Scan only the top 4 active party character slots")
     p_scan.add_argument("--merge", action=argparse.BooleanOptionalAction, default=None, help="Merge scanned sections/characters into existing GOOD export JSON")
     p_scan.add_argument("--delay", type=int, choices=[0, 1, 2])
     p_scan.add_argument("--traveler-name")

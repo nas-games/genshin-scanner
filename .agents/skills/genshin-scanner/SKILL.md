@@ -45,11 +45,17 @@ Verify in `check` JSON before scanning:
 # Full scan -> data/raw/good-export.json -> validate & compile docs/data/
 python scripts/genshin_scanner.py scan --sync-db
 
-# Fast update after leveling/upgrading 1-2 characters only (merges into good-export.json & rebuilds DB)
+# Fast update after leveling/upgrading active 4-character party only (~25s, auto-merges)
+python scripts/genshin_scanner.py scan --party --no-weapons --no-artifacts --sync-db
+
+# Fast update after leveling/upgrading 1-2 named characters only (~15s, merges into good-export.json & rebuilds DB)
 python scripts/genshin_scanner.py scan --only-characters Varesa,Mavuika --no-weapons --no-artifacts --sync-db
 
 # Fast update for 1-2 newly built characters including weapon/artifact swaps (~75s)
 python scripts/genshin_scanner.py scan --only-characters Varesa,Mavuika --sync-db
+
+# Full patch update (scanner inventorylists + genshin-db ref JSON + DB rebuild)
+python scripts/genshin_scanner.py update-db --force --sync-ref
 
 # Custom scan filters, keybinds, or custom character names
 python scripts/genshin_scanner.py scan `
@@ -70,7 +76,7 @@ python scripts/genshin_scanner.py gui
 
 All `scan` flags:
 - Toggles: `--weapons/--no-weapons`, `--artifacts/--no-artifacts`, `--characters/--no-characters`, `--materials/--no-materials`, `--dev-items/--no-dev-items`, `--equip-weapons/--no-equip-weapons`, `--equip-artifacts/--no-equip-artifacts`
-- Targeting & merge: `--only-characters <n1,n2>`, `--merge/--no-merge` (auto-enabled with `--only-characters`)
+- Targeting & merge: `--party`, `--only-characters <n1,n2>`, `--merge/--no-merge` (auto-enabled with `--party` or `--only-characters`)
 - Thresholds & speed: `--min-weapon-rarity`, `--min-weapon-level`, `--min-artifact-rarity`, `--min-artifact-level`, `--min-character-level`, `--delay <0|1|2>`
 - Identity & bindings: `--traveler-name`, `--wanderer-name`, `--inventory-key`, `--character-key`, `--slot1-key`, `--executables`, `--save-settings`
 - Output & debug: `--out-dir`, `--out-file`, `--sync-db`, `--log-screenshots`

@@ -15,7 +15,9 @@ namespace GenshinScanner
 
 		internal static List<string> RawTargetCharacters { get; set; }
 
-		internal static bool HasTargetFilter => RawTargetCharacters != null && RawTargetCharacters.Count > 0;
+		internal static bool PartyOnly { get; set; }
+
+		internal static bool HasTargetFilter => (RawTargetCharacters != null && RawTargetCharacters.Count > 0) || PartyOnly;
 
 		private static HashSet<string> ResolveTargetCharacterKeys()
 		{
@@ -52,6 +54,7 @@ namespace GenshinScanner
 		public static void ScanCharacters(ref List<Character> Characters)
 		{
 			int viewed = 0;
+			int partySlotsVisited = 0;
 			int minCharLevel = (int)Properties.Settings.Default.MinimumCharacterLevel;
 			HashSet<string> targetKeys = ResolveTargetCharacterKeys();
 			bool hasTargets = targetKeys.Count > 0;
@@ -59,6 +62,10 @@ namespace GenshinScanner
 			string first = null;
 			HashSet<string> scanned = new HashSet<string>();
 
+			if (PartyOnly)
+			{
+				Logger.Info("Party-only character scan active (top 4 slots)");
+			}
 			if (hasTargets)
 			{
 				Logger.Info("Targeted character scan active for: {0}", string.Join(", ", targetKeys));
@@ -71,6 +78,12 @@ namespace GenshinScanner
 				var character = ScanCharacter(first, minCharLevel, targetKeys, out bool skipped, out bool belowMinLevel, out bool notTargeted);
 				if (skipped)
 				{
+					++partySlotsVisited;
+					if (PartyOnly && partySlotsVisited >= 4)
+					{
+						Logger.Info("Checked top 4 active party slots; stopping early.");
+						break;
+					}
 					Navigation.SelectNextCharacter();
 					UserInterface.ResetCharacterDisplay();
 					if (++viewed > 3 && Characters.Count < 1 && first == null) break;
@@ -90,6 +103,12 @@ namespace GenshinScanner
 						break;
 					}
 					Logger.Info("Skipping {0} (level {1} < minimum {2})", character.NameGOOD, character.Level, minCharLevel);
+					++partySlotsVisited;
+					if (PartyOnly && partySlotsVisited >= 4)
+					{
+						Logger.Info("Checked top 4 active party slots; stopping early.");
+						break;
+					}
 					Navigation.SelectNextCharacter();
 					UserInterface.ResetCharacterDisplay();
 					++viewed;
@@ -97,6 +116,12 @@ namespace GenshinScanner
 				}
 				if (notTargeted)
 				{
+					++partySlotsVisited;
+					if (PartyOnly && partySlotsVisited >= 4)
+					{
+						Logger.Info("Checked top 4 active party slots; stopping early.");
+						break;
+					}
 					Navigation.SelectNextCharacter();
 					UserInterface.ResetCharacterDisplay();
 					++viewed;
@@ -136,6 +161,13 @@ namespace GenshinScanner
 					if (!character.HasValidConstellation()) error += "Invalid constellation\n";
 					if (!character.HasValidTalents()) error += "Invalid talents\n";
 					Logger.Error("Failed to scan character\n" + error + character);
+				}
+
+				++partySlotsVisited;
+				if (PartyOnly && partySlotsVisited >= 4)
+				{
+					Logger.Info("Checked top 4 active party slots; stopping early.");
+					break;
 				}
 
 				Navigation.SelectNextCharacter();

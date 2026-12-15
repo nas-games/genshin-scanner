@@ -36,6 +36,7 @@ namespace GenshinScanner
             bool jsonOutput = false;
             bool saveSettings = false;
             bool mergeExisting = false;
+            bool partyOnly = false;
             List<string> onlyCharactersOverride = null;
 
             var settings = Properties.Settings.Default;
@@ -169,6 +170,9 @@ namespace GenshinScanner
                                 .Where(s => !string.IsNullOrWhiteSpace(s))
                                 .ToList();
                             break;
+                        case "--party":
+                            partyOnly = true;
+                            break;
                         case "--merge":
                             mergeExisting = true;
                             break;
@@ -280,6 +284,7 @@ namespace GenshinScanner
                         Navigation.characterKey = (VirtualKeyCode)characterKey;
                         Navigation.slotOneKey = (VirtualKeyCode)slot1Key;
                         CharacterScraper.RawTargetCharacters = onlyCharactersOverride;
+                        CharacterScraper.PartyOnly = partyOnly;
 
                         if (saveSettings)
                         {
@@ -592,6 +597,7 @@ namespace GenshinScanner
             finally
             {
                 CharacterScraper.RawTargetCharacters = null;
+                CharacterScraper.PartyOnly = false;
                 Navigation.Reset();
             }
         }
@@ -730,6 +736,7 @@ Scan Options:
   --min-artifact-level <0-20>            Minimum artifact level
   --min-character-level <1-100>          Minimum character level
   --only-characters <n1,n2,...>          Scan only named characters (supports comma list)
+  --party                                Scan only the top 4 active party character slots
   --merge                                Merge partial scan results into existing --out-file json
   --delay <0|1|2>                        Scanner speed (0=fast, 1=normal, 2=slow)
   --traveler-name <name>                 Custom Traveler in-game name
