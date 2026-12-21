@@ -853,9 +853,12 @@ function renderRoster() {
   });
 }
 
+let lastFocusedModalTrigger = null;
+
 function openCharModal(charKey) {
   const c = state.charsByKey.get(charKey);
   if (!c) return;
+  lastFocusedModalTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const wpn = c.equipped_weapon_id ? state.weaponsById.get(c.equipped_weapon_id) : null;
   const arts = [...(state.artifactsByCharKey.get(c.key) || [])].sort(
     (a, b) => SLOT_ORDER.indexOf(a.slot_key) - SLOT_ORDER.indexOf(b.slot_key)
@@ -976,6 +979,7 @@ function openCharModal(charKey) {
   `;
 
   document.getElementById('char-modal').classList.remove('hidden');
+  document.getElementById('char-modal-close')?.focus();
   document.getElementById('btn-export-char-card')?.addEventListener('click', () => {
     exportCharacterBuildCardPng(c.key);
   });
@@ -1102,6 +1106,14 @@ function exportCharacterBuildCardPng(charKey) {
 
 function closeCharModal() {
   document.getElementById('char-modal').classList.add('hidden');
+  if (
+    lastFocusedModalTrigger &&
+    typeof lastFocusedModalTrigger.focus === 'function' &&
+    document.contains(lastFocusedModalTrigger)
+  ) {
+    lastFocusedModalTrigger.focus();
+  }
+  lastFocusedModalTrigger = null;
 }
 
 /* ---------------- WEAPONS VIEW ---------------- */
@@ -1266,10 +1278,15 @@ function renderArtifacts() {
   const fodderOnly = document.getElementById('artifacts-fodder')?.checked || false;
   const rvChar = rvCharKey ? state.charsByKey.get(rvCharKey) : null;
 
+  const rvById = new Map();
   const equippedRvBySlot = new Map();
   if (rvChar) {
+    const useful = getCharRvUsefulStats(rvChar);
+    for (const a of state.artifacts) {
+      rvById.set(a.id, computeArtifactRv(a, rvChar, useful));
+    }
     for (const eq of state.artifactsByCharKey.get(rvChar.key) || []) {
-      equippedRvBySlot.set(eq.slot_key, computeArtifactRv(eq, rvChar));
+      equippedRvBySlot.set(eq.slot_key, rvById.get(eq.id) ?? computeArtifactRv(eq, rvChar, useful));
     }
   }
 
@@ -1297,7 +1314,7 @@ function renderArtifacts() {
 
   filtered.sort((a, b) => {
     if (sortMode === 'rv_desc' && rvChar) {
-      return computeArtifactRv(b, rvChar) - computeArtifactRv(a, rvChar) || b.substat_cv - a.substat_cv;
+      return (rvById.get(b.id) ?? 0) - (rvById.get(a.id) ?? 0) || b.substat_cv - a.substat_cv;
     }
     if (sortMode === 'total_cv_desc') {
       return b.total_cv - a.total_cv || b.substat_cv - a.substat_cv;
@@ -1323,7 +1340,7 @@ function renderArtifacts() {
   grid.innerHTML = filtered
     .map((a) => {
       const owner = a.equipped_char_key ? state.charsByKey.get(a.equipped_char_key) : null;
-      const rvPct = rvChar ? computeArtifactRv(a, rvChar) : null;
+      const rvPct = rvChar ? (rvById.get(a.id) ?? 0) : null;
       const eqSlotRv = rvChar ? equippedRvBySlot.get(a.slot_key) : null;
       const rvDelta =
         rvChar && rvPct != null && eqSlotRv != null && a.equipped_char_key !== rvChar.key
@@ -2493,12 +2510,18 @@ function exportTeamsSourceJson() {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = 'teams.source.json';
+  const slug = state.accountSlug || 'main';
+  const filename = state.accountsRegistry ? `teams.source.${slug}.json` : 'teams.source.json';
+  anchor.download = filename;
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
   URL.revokeObjectURL(url);
-  showToast('Exported teams.source.json');
+  showToast(
+    state.accountsRegistry
+      ? `Exported ${filename} -> data/accounts/${slug}/overrides/teams.source.json`
+      : 'Exported teams.source.json'
+  );
 }
 
 /* ---------------- PITY SYSTEM ---------------- */
@@ -2592,11 +2615,11 @@ function normalizePityState(raw) {
 }
 
 function hasPityDraftEdits() {
-  return localStorage.getItem(PITY_DRAFT_STORAGE_KEY) !== null;
+  return localStorage.getItem(getDraftKeys(state.accountSlug).pityKey) !== null;
 }
 
 function saveDraftPity() {
-  localStorage.setItem(PITY_DRAFT_STORAGE_KEY, JSON.stringify(state.draftPity));
+  localStorage.setItem(getDraftKeys(state.accountSlug).pityKey, JSON.stringify(state.draftPity));
   updatePityDraftBadge();
   updateNavCounts();
 }
@@ -3515,15 +3538,110 @@ function exportPitySourceJson() {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = 'pity.source.json';
+  const slug = state.accountSlug || 'main';
+  const filename = state.accountsRegistry ? `pity.source.${slug}.json` : 'pity.source.json';
+  anchor.download = filename;
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
   URL.revokeObjectURL(url);
-  showToast('Exported pity.source.json');
+  showToast(
+    state.accountsRegistry
+      ? `Exported ${filename} -> data/accounts/${slug}/overrides/pity.source.json`
+      : 'Exported pity.source.json'
+  );
 }
 
 /* ---------------- NAVIGATION & BOOT ---------------- */
+function buildUrlWithAccount(rawHref, slug) {
+  if (!rawHref) return rawHref;
+  try {
+    const u = new URL(rawHref, location.href);
+    if (slug) {
+      u.searchParams.set('account', slug);
+    } else {
+      u.searchParams.delete('account');
+    }
+    const pathname = rawHref.split(/[?#]/)[0];
+    return `${pathname}${u.search}${u.hash}`;
+  } catch {
+    return rawHref;
+  }
+}
+
+function syncAccountUrl(slug) {
+  const url = new URL(location.href);
+  if (slug) {
+    url.searchParams.set('account', slug);
+  } else {
+    url.searchParams.delete('account');
+  }
+  history.replaceState(null, '', `${url.pathname}${url.search}${location.hash}`);
+}
+
+function resolveInitialAccountSlug(registry) {
+  const accounts = Array.isArray(registry?.accounts) ? registry.accounts : [];
+  const validSlugs = new Set(accounts.map((a) => a.slug));
+  const paramSlug = new URLSearchParams(location.search).get('account')?.trim() || '';
+  if (paramSlug && (!validSlugs.size || validSlugs.has(paramSlug))) {
+    return paramSlug;
+  }
+  const storedSlug = localStorage.getItem(ACTIVE_ACCOUNT_STORAGE_KEY)?.trim() || '';
+  if (storedSlug && (!validSlugs.size || validSlugs.has(storedSlug))) {
+    return storedSlug;
+  }
+  if (registry?.default_account && (!validSlugs.size || validSlugs.has(registry.default_account))) {
+    return registry.default_account;
+  }
+  return accounts[0]?.slug || 'main';
+}
+
+function populateAccountSwitcher(registry, activeSlug) {
+  const switcher = document.getElementById('account-switcher');
+  const accounts = Array.isArray(registry?.accounts) ? registry.accounts : [];
+  if (switcher) {
+    if (!accounts.length) {
+      switcher.innerHTML = `<option value="${escapeHtml(activeSlug)}">${escapeHtml(activeSlug)}</option>`;
+      switcher.disabled = true;
+    } else {
+      switcher.disabled = false;
+      switcher.innerHTML = accounts
+        .map((acc) => {
+          const serverPart = acc.server ? ` (${acc.server})` : '';
+          const emptyPart = acc.has_scan === false ? ' [Empty]' : '';
+          return `<option value="${escapeHtml(acc.slug)}">${escapeHtml(`${acc.label}${serverPart}${emptyPart}`)}</option>`;
+        })
+        .join('');
+      switcher.value = activeSlug;
+    }
+  }
+  document.querySelectorAll('.tab-nav a.tab-btn').forEach((link) => {
+    const baseHref = link.dataset.baseHref || link.getAttribute('href') || '';
+    if (!link.dataset.baseHref) link.dataset.baseHref = baseHref;
+    if (baseHref) {
+      link.setAttribute('href', buildUrlWithAccount(baseHref, activeSlug));
+    }
+  });
+}
+
+function renderEmptyAccountBanner(slug, accountMeta, hasScan) {
+  const banner = document.getElementById('empty-account-banner');
+  if (!banner) return;
+  if (hasScan && state.characters.length > 0) {
+    banner.classList.add('hidden');
+    banner.innerHTML = '';
+    return;
+  }
+  const label = accountMeta?.label || slug;
+  const serverNote = accountMeta?.server ? ` (${accountMeta.server})` : '';
+  banner.innerHTML = `
+    <h2 class="onboarding-banner-title">No Scan Data Yet for ${escapeHtml(label)}${escapeHtml(serverNote)}</h2>
+    <p>This account profile is registered in <code>data/accounts/accounts.json</code>, but no GOOD v3 character/gear export has been scanned yet. Switch accounts in the top bar or run GenshinScanner to populate this profile:</p>
+    <pre>python scripts/genshin_scanner.py scan --account ${escapeHtml(slug)} --sync-db</pre>
+  `;
+  banner.classList.remove('hidden');
+}
+
 function switchView(viewName, updateHash = true) {
   const target = VALID_VIEWS.includes(viewName) ? viewName : 'roster';
   state.activeView = target;
@@ -3534,7 +3652,7 @@ function switchView(viewName, updateHash = true) {
     document.getElementById(`view-${v}`).classList.toggle('hidden', v !== target);
   });
   if (updateHash && location.hash !== `#${target}`) {
-    history.replaceState(null, '', `#${target}`);
+    history.replaceState(null, '', `${location.pathname}${location.search}#${target}`);
   }
 }
 
@@ -3542,6 +3660,15 @@ function bindEvents() {
   document.getElementById('btn-theme-toggle').addEventListener('click', () => {
     const current = document.documentElement.dataset.theme;
     applyTheme(current === 'light' ? 'dark' : 'light');
+  });
+
+  document.getElementById('account-switcher')?.addEventListener('change', async (e) => {
+    const nextSlug = e.target.value;
+    if (!nextSlug || nextSlug === state.accountSlug) return;
+    localStorage.setItem(ACTIVE_ACCOUNT_STORAGE_KEY, nextSlug);
+    syncAccountUrl(nextSlug);
+    populateAccountSwitcher(state.accountsRegistry, nextSlug);
+    await loadAccountData(nextSlug, state.accountsRegistry);
   });
 
   document.querySelectorAll('.tab-btn').forEach((btn) => {
@@ -3587,15 +3714,27 @@ function bindEvents() {
 
   ['roster-search', 'roster-element', 'roster-weapon', 'roster-role', 'roster-status', 'roster-sort'].forEach(
     (id) => {
-      document.getElementById(id).addEventListener('input', renderRoster);
-      document.getElementById(id).addEventListener('change', renderRoster);
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (id.endsWith('-search')) {
+        el.addEventListener('input', debounce(renderRoster, 90));
+      } else {
+        el.addEventListener('input', renderRoster);
+        el.addEventListener('change', renderRoster);
+      }
     }
   );
 
   ['weapons-search', 'weapons-type', 'weapons-rarity', 'weapons-equipped', 'weapons-sort'].forEach(
     (id) => {
-      document.getElementById(id).addEventListener('input', renderWeapons);
-      document.getElementById(id).addEventListener('change', renderWeapons);
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (id.endsWith('-search')) {
+        el.addEventListener('input', debounce(renderWeapons, 90));
+      } else {
+        el.addEventListener('input', renderWeapons);
+        el.addEventListener('change', renderWeapons);
+      }
     }
   );
 
@@ -3614,16 +3753,24 @@ function bindEvents() {
   ].forEach((id) => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.addEventListener('input', renderArtifacts);
-    el.addEventListener('change', renderArtifacts);
+    if (id.endsWith('-search')) {
+      el.addEventListener('input', debounce(renderArtifacts, 90));
+    } else {
+      el.addEventListener('input', renderArtifacts);
+      el.addEventListener('change', renderArtifacts);
+    }
   });
 
   ['recipes-search', 'recipes-category', 'recipes-buff', 'recipes-rarity', 'recipes-status', 'recipes-sort'].forEach(
     (id) => {
       const el = document.getElementById(id);
       if (!el) return;
-      el.addEventListener('input', renderRecipes);
-      el.addEventListener('change', renderRecipes);
+      if (id.endsWith('-search')) {
+        el.addEventListener('input', debounce(renderRecipes, 90));
+      } else {
+        el.addEventListener('input', renderRecipes);
+        el.addEventListener('change', renderRecipes);
+      }
     }
   );
 
@@ -3631,8 +3778,12 @@ function bindEvents() {
     (id) => {
       const el = document.getElementById(id);
       if (!el) return;
-      el.addEventListener('input', renderMaterials);
-      el.addEventListener('change', renderMaterials);
+      if (id.endsWith('-search')) {
+        el.addEventListener('input', debounce(renderMaterials, 90));
+      } else {
+        el.addEventListener('input', renderMaterials);
+        el.addEventListener('change', renderMaterials);
+      }
     }
   );
 
@@ -3761,7 +3912,7 @@ function bindEvents() {
   });
 
   document.getElementById('btn-reset-teams').addEventListener('click', () => {
-    localStorage.removeItem(DRAFT_STORAGE_KEY);
+    localStorage.removeItem(getDraftKeys(state.accountSlug).teamsKey);
     state.draftTeams = deepClone(state.repoTeams);
     state.editingTeamId = null;
     updateNavCounts();
@@ -3774,8 +3925,12 @@ function bindEvents() {
   ['pity-history-search', 'pity-history-banner', 'pity-history-rarity'].forEach((id) => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.addEventListener('input', renderPityHistory);
-    el.addEventListener('change', renderPityHistory);
+    if (id.endsWith('-search')) {
+      el.addEventListener('input', debounce(renderPityHistory, 90));
+    } else {
+      el.addEventListener('input', renderPityHistory);
+      el.addEventListener('change', renderPityHistory);
+    }
   });
 
   document.getElementById('pity-history-clear')?.addEventListener('click', () => {
@@ -3792,7 +3947,7 @@ function bindEvents() {
   });
 
   document.getElementById('btn-pity-reset')?.addEventListener('click', () => {
-    localStorage.removeItem(PITY_DRAFT_STORAGE_KEY);
+    localStorage.removeItem(getDraftKeys(state.accountSlug).pityKey);
     state.draftPity = normalizePityState(state.repoPity);
     state.pityCustomPulls = null;
     updateNavCounts();
@@ -3824,47 +3979,53 @@ function bindEvents() {
   });
 }
 
-async function init() {
-  initTheme();
-  bindEvents();
+async function loadAccountData(slug, registry) {
+  const loadBanner = document.getElementById('load-error');
+  if (loadBanner) loadBanner.classList.add('hidden');
 
-  const initialHash = location.hash.replace('#', '');
-  if (VALID_VIEWS.includes(initialHash)) {
-    switchView(initialHash, false);
-  }
+  const accounts = Array.isArray(registry?.accounts) ? registry.accounts : [];
+  const accountMeta = accounts.find((a) => a.slug === slug) || null;
+  const baseDir = registry ? `./data/${encodeURIComponent(slug)}` : './data';
 
   try {
     const [characters, weapons, artifacts, teams, manifest, recipes, materials, pity] = await Promise.all([
-      fetch('./data/characters.json', { cache: 'no-store' }).then((r) => {
+      fetch(`${baseDir}/characters.json`, { cache: 'no-store' }).then((r) => {
         if (!r.ok) throw new Error(`characters.json HTTP ${r.status}`);
         return r.json();
       }),
-      fetch('./data/weapons.json', { cache: 'no-store' }).then((r) => {
+      fetch(`${baseDir}/weapons.json`, { cache: 'no-store' }).then((r) => {
         if (!r.ok) throw new Error(`weapons.json HTTP ${r.status}`);
         return r.json();
       }),
-      fetch('./data/artifacts.json', { cache: 'no-store' }).then((r) => {
+      fetch(`${baseDir}/artifacts.json`, { cache: 'no-store' }).then((r) => {
         if (!r.ok) throw new Error(`artifacts.json HTTP ${r.status}`);
         return r.json();
       }),
-      fetch('./data/teams.json', { cache: 'no-store' }).then((r) => {
+      fetch(`${baseDir}/teams.json`, { cache: 'no-store' }).then((r) => {
         if (!r.ok) throw new Error(`teams.json HTTP ${r.status}`);
         return r.json();
       }),
-      fetch('./data/manifest.json', { cache: 'no-store' }).then((r) => {
+      fetch(`${baseDir}/manifest.json`, { cache: 'no-store' }).then((r) => {
         if (!r.ok) throw new Error(`manifest.json HTTP ${r.status}`);
         return r.json();
       }),
-      fetch('./data/recipes.json', { cache: 'no-store' })
+      fetch(`${baseDir}/recipes.json`, { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : []))
         .catch(() => []),
-      fetch('./data/materials.json', { cache: 'no-store' })
+      fetch(`${baseDir}/materials.json`, { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : []))
         .catch(() => []),
-      fetch('./data/pity.json', { cache: 'no-store' })
+      fetch(`${baseDir}/pity.json`, { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
     ]);
+
+    state.accountSlug = slug;
+    state.accountsRegistry = registry;
+    state.activeAccountMeta = accountMeta;
+    state.editingTeamId = null;
+    state.pityCustomPulls = null;
+    state.pityLoggerOpen = false;
 
     state.characters = characters;
     state.weapons = weapons;
@@ -3888,7 +4049,8 @@ async function init() {
       state.artifactsByCharKey.get(a.equipped_char_key).push(a);
     }
 
-    const savedDraft = localStorage.getItem(DRAFT_STORAGE_KEY);
+    const { teamsKey, pityKey } = getDraftKeys(slug);
+    const savedDraft = localStorage.getItem(teamsKey);
     if (savedDraft) {
       try {
         const parsed = JSON.parse(savedDraft);
@@ -3900,7 +4062,7 @@ async function init() {
       state.draftTeams = deepClone(teams);
     }
 
-    const savedPityDraft = localStorage.getItem(PITY_DRAFT_STORAGE_KEY);
+    const savedPityDraft = localStorage.getItem(pityKey);
     if (savedPityDraft) {
       try {
         state.draftPity = normalizePityState(JSON.parse(savedPityDraft));
@@ -3913,14 +4075,20 @@ async function init() {
 
     const builtDate = new Date(manifest.built_at).toLocaleString();
     const unlockedRecipes = manifest.counts?.unlocked_recipes ?? state.recipes.filter((r) => r.unlocked).length;
+    const acctPrefix = accountMeta
+      ? `${accountMeta.label}${accountMeta.server ? ` (${accountMeta.server})` : ''}${accountMeta.uid_public && accountMeta.uid ? ` · UID ${accountMeta.uid}` : ''} · `
+      : '';
     document.getElementById('manifest-summary').textContent =
-      `${manifest.counts.characters} Characters · ${manifest.counts.weapons} Weapons · ` +
+      `${acctPrefix}${manifest.counts.characters} Characters · ${manifest.counts.weapons} Weapons · ` +
       `${manifest.counts.artifacts} Artifacts · ${unlockedRecipes}/${state.recipes.length} Recipes · Built ${builtDate}`;
 
     const footerMeta = document.getElementById('footer-meta');
     if (footerMeta) {
-      footerMeta.textContent = `Schema v${manifest.schema_version || '1.0.0'} · ${manifest.good_format || 'GOOD'} v${manifest.good_version || 3} · ${manifest.good_source || 'GenshinScanner'}`;
+      footerMeta.textContent = `Account: ${slug} · Schema v${manifest.schema_version || '1.0.0'} · ${manifest.good_format || 'GOOD'} v${manifest.good_version || 3} · ${manifest.good_source || 'GenshinScanner'}`;
     }
+
+    const hasScan = accountMeta ? accountMeta.has_scan !== false : characters.length > 0;
+    renderEmptyAccountBanner(slug, accountMeta, hasScan);
 
     updateNavCounts();
     populateArtifactFilterOptions();
@@ -3940,10 +4108,40 @@ async function init() {
     renderTeamBuilder();
     renderPityView();
   } catch (err) {
-    const banner = document.getElementById('load-error');
-    banner.textContent = `Failed to load compiled data: ${err.message}. Run 'python scripts/build_db.py' and serve docs/ over HTTP.`;
-    banner.classList.remove('hidden');
+    if (loadBanner) {
+      loadBanner.textContent = `Failed to load compiled data for '${slug}': ${err.message}. Run 'python scripts/build_db.py' and serve docs/ over HTTP.`;
+      loadBanner.classList.remove('hidden');
+    }
   }
+}
+
+async function init() {
+  initTheme();
+  bindEvents();
+
+  const initialHash = location.hash.replace('#', '');
+  if (VALID_VIEWS.includes(initialHash)) {
+    switchView(initialHash, false);
+  }
+
+  const [constants, registry] = await Promise.all([
+    fetch('./data/constants.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+    fetch('./data/accounts.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+  ]);
+
+  if (constants) applyConstants(constants);
+  migrateLegacyStorage(localStorage, registry?.default_account || 'main');
+
+  const initialSlug = resolveInitialAccountSlug(registry);
+  localStorage.setItem(ACTIVE_ACCOUNT_STORAGE_KEY, initialSlug);
+  if (registry) syncAccountUrl(initialSlug);
+  populateAccountSwitcher(registry, initialSlug);
+
+  await loadAccountData(initialSlug, registry);
 }
 
 init();

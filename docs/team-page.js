@@ -1,9 +1,10 @@
 import { uiIcon, elementIcon, weaponTypeIcon, artifactSlotIcon } from './icons.js';
 
 const THEME_STORAGE_KEY = 'teyvat_archive_theme_v1';
+const ACTIVE_ACCOUNT_STORAGE_KEY = 'teyvat_archive_active_account_v1';
 const SLOT_ORDER = ['flower', 'plume', 'sands', 'goblet', 'circlet'];
 
-const STAT_LABELS = {
+const DEFAULT_STAT_LABELS = {
   hp: 'Flat HP',
   hp_: 'HP%',
   atk: 'Flat ATK',
@@ -25,7 +26,7 @@ const STAT_LABELS = {
   pyro_dmg_: 'Pyro DMG%',
 };
 
-const ROLE_LABELS = {
+const DEFAULT_ROLE_LABELS = {
   on_field_dps: 'On-Field DPS',
   off_field_dps: 'Off-Field DPS',
   driver: 'Driver',
@@ -34,9 +35,11 @@ const ROLE_LABELS = {
   shielder: 'Shielder',
   hybrid: 'Hybrid',
   flex: 'Flex',
+  battery: 'Battery',
+  grouping: 'Grouping',
 };
 
-const WEAPON_ER_MAX = {
+const DEFAULT_WEAPON_ER_MAX = {
   FavoniusSword: 61.3,
   SacrificialSword: 61.3,
   FavoniusWarbow: 61.3,
@@ -46,12 +49,17 @@ const WEAPON_ER_MAX = {
   FavoniusLance: 30.6,
   FavoniusGreatsword: 61.3,
   FavoniusCodex: 45.9,
+  EngulfingLightning: 55.1,
   SkywardBlade: 55.1,
+  SkywardPride: 36.8,
   SkywardSpine: 36.8,
+  ElegyForTheEnd: 55.1,
+  FesteringDesire: 45.9,
+  FleuveCendreFerryman: 45.9,
   TamayurateiNoOhanashi: 30.6,
 };
 
-const CHAR_ER_ASCENSION_MAX = {
+const DEFAULT_CHAR_ER_ASCENSION_MAX = {
   Bennett: 26.7,
   RaidenShogun: 32.0,
   Venti: 32.0,
@@ -60,12 +68,37 @@ const CHAR_ER_ASCENSION_MAX = {
   Alyosha: 26.7,
 };
 
-const ER_2PC_SETS = new Set([
+const DEFAULT_ER_2PC_SETS = [
   'EmblemOfSeveredFate',
   'SilkenMoonsSerenade',
   'TheExile',
   'Scholar',
-]);
+];
+
+let STAT_LABELS = { ...DEFAULT_STAT_LABELS };
+let ROLE_LABELS = { ...DEFAULT_ROLE_LABELS };
+let WEAPON_ER_MAX = { ...DEFAULT_WEAPON_ER_MAX };
+let CHAR_ER_ASCENSION_MAX = { ...DEFAULT_CHAR_ER_ASCENSION_MAX };
+let ER_2PC_SETS = new Set(DEFAULT_ER_2PC_SETS);
+
+function applyConstants(raw) {
+  if (!raw || typeof raw !== 'object') return;
+  if (Array.isArray(raw.ER_2PC_SETS)) {
+    ER_2PC_SETS = new Set(raw.ER_2PC_SETS);
+  }
+  if (raw.STAT_LABELS && typeof raw.STAT_LABELS === 'object') {
+    STAT_LABELS = { ...DEFAULT_STAT_LABELS, ...raw.STAT_LABELS };
+  }
+  if (raw.ROLE_LABELS && typeof raw.ROLE_LABELS === 'object') {
+    ROLE_LABELS = { ...DEFAULT_ROLE_LABELS, ...raw.ROLE_LABELS };
+  }
+  if (raw.WEAPON_ER_MAX && typeof raw.WEAPON_ER_MAX === 'object') {
+    WEAPON_ER_MAX = { ...DEFAULT_WEAPON_ER_MAX, ...raw.WEAPON_ER_MAX };
+  }
+  if (raw.CHAR_ER_ASCENSION_MAX && typeof raw.CHAR_ER_ASCENSION_MAX === 'object') {
+    CHAR_ER_ASCENSION_MAX = { ...DEFAULT_CHAR_ER_ASCENSION_MAX, ...raw.CHAR_ER_ASCENSION_MAX };
+  }
+}
 
 const TEAM_PAGE_LINKS = {
   team_stellar_swirl_peak: './stellar-swirl.html',
@@ -390,12 +423,114 @@ function renderSlotCard(slot, ctx) {
   `;
 }
 
+function buildUrlWithAccount(rawHref, slug) {
+  if (!rawHref) return rawHref;
+  try {
+    const u = new URL(rawHref, location.href);
+    if (slug) {
+      u.searchParams.set('account', slug);
+    } else {
+      u.searchParams.delete('account');
+    }
+    const pathname = rawHref.split(/[?#]/)[0];
+    return `${pathname}${u.search}${u.hash}`;
+  } catch {
+    return rawHref;
+  }
+}
+
+function syncAccountUrl(slug) {
+  const url = new URL(location.href);
+  if (slug) {
+    url.searchParams.set('account', slug);
+  } else {
+    url.searchParams.delete('account');
+  }
+  history.replaceState(null, '', `${url.pathname}${url.search}${location.hash}`);
+}
+
+function resolveInitialAccountSlug(registry) {
+  const accounts = Array.isArray(registry?.accounts) ? registry.accounts : [];
+  const validSlugs = new Set(accounts.map((a) => a.slug));
+  const paramSlug = new URLSearchParams(location.search).get('account')?.trim() || '';
+  if (paramSlug && (!validSlugs.size || validSlugs.has(paramSlug))) {
+    return paramSlug;
+  }
+  const storedSlug = localStorage.getItem(ACTIVE_ACCOUNT_STORAGE_KEY)?.trim() || '';
+  if (storedSlug && (!validSlugs.size || validSlugs.has(storedSlug))) {
+    return storedSlug;
+  }
+  if (registry?.default_account && (!validSlugs.size || validSlugs.has(registry.default_account))) {
+    return registry.default_account;
+  }
+  return accounts[0]?.slug || 'main';
+}
+
+function populateAccountSwitcher(registry, activeSlug) {
+  const switcher = document.getElementById('account-switcher');
+  const accounts = Array.isArray(registry?.accounts) ? registry.accounts : [];
+  if (switcher) {
+    if (!accounts.length) {
+      switcher.innerHTML = `<option value="${escapeHtml(activeSlug)}">${escapeHtml(activeSlug)}</option>`;
+      switcher.disabled = true;
+    } else {
+      switcher.disabled = false;
+      switcher.innerHTML = accounts
+        .map((acc) => {
+          const serverPart = acc.server ? ` (${acc.server})` : '';
+          const emptyPart = acc.has_scan === false ? ' [Empty]' : '';
+          return `<option value="${escapeHtml(acc.slug)}">${escapeHtml(`${acc.label}${serverPart}${emptyPart}`)}</option>`;
+        })
+        .join('');
+      switcher.value = activeSlug;
+    }
+  }
+  document.querySelectorAll('.tab-nav a.tab-btn').forEach((link) => {
+    const baseHref = link.dataset.baseHref || link.getAttribute('href') || '';
+    if (!link.dataset.baseHref) link.dataset.baseHref = baseHref;
+    if (baseHref) {
+      link.setAttribute('href', buildUrlWithAccount(baseHref, activeSlug));
+    }
+  });
+}
+
+function renderEmptyAccountOnboarding(mainEl, ctx) {
+  const label = ctx.accountMeta?.label || ctx.accountSlug;
+  const serverNote = ctx.accountMeta?.server ? ` (${ctx.accountMeta.server})` : '';
+  const archiveHref = buildUrlWithAccount('./index.html', ctx.accountSlug);
+  mainEl.innerHTML = `
+    <div class="onboarding-banner" role="status">
+      <h2 class="onboarding-banner-title">No Scan Data or Saved Teams Yet for ${escapeHtml(label)}${escapeHtml(serverNote)}</h2>
+      <p>This account profile has no scanned characters or saved team compositions yet. Switch accounts in the header or scan this account to populate showcase builds:</p>
+      <pre>python scripts/genshin_scanner.py scan --account ${escapeHtml(ctx.accountSlug)} --sync-db</pre>
+      <div class="pill-row" style="margin-top:4px;">
+        <a class="btn btn-sm btn-secondary" href="${escapeHtml(archiveHref)}">Open Archive View</a>
+      </div>
+    </div>
+  `;
+}
+
 function renderSingleTeamPage(mainEl, ctx) {
+  if (ctx.characters.length === 0 || ctx.teams.length === 0) {
+    renderEmptyAccountOnboarding(mainEl, ctx);
+    return;
+  }
   const teamId = mainEl.dataset.teamId;
   const variantId = mainEl.dataset.variantId || null;
   const team = ctx.teamsById.get(teamId);
   if (!team) {
-    mainEl.innerHTML = `<div class="error-banner">Team <code>${escapeHtml(teamId)}</code> was not found in compiled teams.json.</div>`;
+    const hubHref = buildUrlWithAccount('./recommended-teams.html', ctx.accountSlug);
+    const builderHref = buildUrlWithAccount('./index.html#teams', ctx.accountSlug);
+    mainEl.innerHTML = `
+      <div class="onboarding-banner" role="status">
+        <h2 class="onboarding-banner-title">Team <code>${escapeHtml(teamId)}</code> Not Configured on ${escapeHtml(ctx.accountMeta?.label || ctx.accountSlug)}</h2>
+        <p>This showcase team ID is not present in <code>data/accounts/${escapeHtml(ctx.accountSlug)}/overrides/teams.source.json</code>. You can build custom teams in the Team Builder or browse available teams for this account.</p>
+        <div class="pill-row" style="margin-top:4px;">
+          <a class="btn btn-sm btn-secondary" href="${escapeHtml(hubHref)}">All Best Teams</a>
+          <a class="btn btn-sm btn-primary" href="${escapeHtml(builderHref)}">Open in Team Builder</a>
+        </div>
+      </div>
+    `;
     return;
   }
 
@@ -429,8 +564,8 @@ function renderSingleTeamPage(mainEl, ctx) {
           <p class="showcase-subtitle">${escapeHtml(pageMeta.subtitle || team.notes)}</p>
         </div>
         <div class="pill-row">
-          <a class="btn btn-sm btn-secondary" href="./recommended-teams.html">All Best Teams</a>
-          <a class="btn btn-sm btn-primary" href="./index.html#teams">Open in Team Builder</a>
+          <a class="btn btn-sm btn-secondary" href="${escapeHtml(buildUrlWithAccount('./recommended-teams.html', ctx.accountSlug))}">All Best Teams</a>
+          <a class="btn btn-sm btn-primary" href="${escapeHtml(buildUrlWithAccount('./index.html#teams', ctx.accountSlug))}">Open in Team Builder</a>
         </div>
       </div>
 
@@ -534,6 +669,10 @@ function renderSingleTeamPage(mainEl, ctx) {
 }
 
 function renderRecommendedHub(mainEl, ctx) {
+  if (ctx.characters.length === 0 || ctx.teams.length === 0) {
+    renderEmptyAccountOnboarding(mainEl, ctx);
+    return;
+  }
   const order = [
     'team_stellar_swirl_peak',
     'team_varesa_peak',
@@ -543,7 +682,9 @@ function renderRecommendedHub(mainEl, ctx) {
     'team_peak_stellar_conduct',
     'team_stellar_swirl_shield',
   ];
-  const teams = order.map((id) => ctx.teamsById.get(id)).filter(Boolean);
+  const ordered = order.map((id) => ctx.teamsById.get(id)).filter(Boolean);
+  const orderedIds = new Set(ordered.map((t) => t.id));
+  const teams = [...ordered, ...ctx.teams.filter((t) => !orderedIds.has(t.id))];
   const totalWarnings = teams.reduce((acc, t) => acc + (t.warnings?.length || 0), 0);
 
   const html = `
@@ -561,8 +702,8 @@ function renderRecommendedHub(mainEl, ctx) {
           </p>
         </div>
         <div class="pill-row">
-          <a class="btn btn-sm btn-primary" href="./stellar-swirl.html">Featured: Stellar Swirl</a>
-          <a class="btn btn-sm btn-secondary" href="./index.html#teams">Edit in Team Builder</a>
+          <a class="btn btn-sm btn-primary" href="${escapeHtml(buildUrlWithAccount('./stellar-swirl.html', ctx.accountSlug))}">Featured: Stellar Swirl</a>
+          <a class="btn btn-sm btn-secondary" href="${escapeHtml(buildUrlWithAccount('./index.html#teams', ctx.accountSlug))}">Edit in Team Builder</a>
         </div>
       </div>
     </section>
@@ -571,7 +712,7 @@ function renderRecommendedHub(mainEl, ctx) {
       ${teams
         .map((team) => {
           const stats = computeTeamStats(team, ctx);
-          const href = TEAM_PAGE_LINKS[team.id] || './index.html#teams';
+          const href = buildUrlWithAccount(TEAM_PAGE_LINKS[team.id] || './index.html#teams', ctx.accountSlug);
           const isFeatured = team.id === 'team_stellar_swirl_peak';
           return `
             <article class="hub-card ${isFeatured ? 'is-featured' : ''}">
@@ -626,27 +767,38 @@ function renderRecommendedHub(mainEl, ctx) {
   mainEl.innerHTML = html;
 }
 
-async function boot() {
-  initTheme();
-  document.getElementById('btn-theme-toggle')?.addEventListener('click', () => {
-    const current = document.documentElement.dataset.theme;
-    applyTheme(current === 'light' ? 'dark' : 'light');
-  });
-
-  const mainEl = document.getElementById('team-showcase-main');
-  const summaryEl = document.getElementById('manifest-summary');
-  if (!mainEl) return;
+async function loadTeamPageAccount(slug, registry, mainEl, summaryEl) {
+  const accounts = Array.isArray(registry?.accounts) ? registry.accounts : [];
+  const accountMeta = accounts.find((a) => a.slug === slug) || null;
+  const baseDir = registry ? `./data/${encodeURIComponent(slug)}` : './data';
 
   try {
     const [characters, weapons, artifacts, teams, manifest] = await Promise.all([
-      fetch('./data/characters.json', { cache: 'no-store' }).then((r) => r.json()),
-      fetch('./data/weapons.json', { cache: 'no-store' }).then((r) => r.json()),
-      fetch('./data/artifacts.json', { cache: 'no-store' }).then((r) => r.json()),
-      fetch('./data/teams.json', { cache: 'no-store' }).then((r) => r.json()),
-      fetch('./data/manifest.json', { cache: 'no-store' }).then((r) => r.json()),
+      fetch(`${baseDir}/characters.json`, { cache: 'no-store' }).then((r) => {
+        if (!r.ok) throw new Error(`characters.json HTTP ${r.status}`);
+        return r.json();
+      }),
+      fetch(`${baseDir}/weapons.json`, { cache: 'no-store' }).then((r) => {
+        if (!r.ok) throw new Error(`weapons.json HTTP ${r.status}`);
+        return r.json();
+      }),
+      fetch(`${baseDir}/artifacts.json`, { cache: 'no-store' }).then((r) => {
+        if (!r.ok) throw new Error(`artifacts.json HTTP ${r.status}`);
+        return r.json();
+      }),
+      fetch(`${baseDir}/teams.json`, { cache: 'no-store' }).then((r) => {
+        if (!r.ok) throw new Error(`teams.json HTTP ${r.status}`);
+        return r.json();
+      }),
+      fetch(`${baseDir}/manifest.json`, { cache: 'no-store' }).then((r) => {
+        if (!r.ok) throw new Error(`manifest.json HTTP ${r.status}`);
+        return r.json();
+      }),
     ]);
 
     const ctx = {
+      accountSlug: slug,
+      accountMeta,
       characters,
       weapons,
       artifacts,
@@ -660,7 +812,11 @@ async function boot() {
 
     if (summaryEl && manifest?.counts) {
       const c = manifest.counts;
-      summaryEl.textContent = `${c.characters} Characters · ${c.weapons} Weapons · ${c.artifacts} Artifacts · ${c.teams} Teams`;
+      const acctPrefix = accountMeta
+        ? `${accountMeta.label}${accountMeta.server ? ` (${accountMeta.server})` : ''}${accountMeta.uid_public && accountMeta.uid ? ` · UID ${accountMeta.uid}` : ''} · `
+        : '';
+      const builtPart = manifest.built_at ? ` · Built ${new Date(manifest.built_at).toLocaleString()}` : '';
+      summaryEl.textContent = `${acctPrefix}${c.characters} Characters · ${c.weapons} Weapons · ${c.artifacts} Artifacts · ${c.teams} Teams${builtPart}`;
     }
 
     if (mainEl.dataset.pageMode === 'hub') {
@@ -669,8 +825,48 @@ async function boot() {
       renderSingleTeamPage(mainEl, ctx);
     }
   } catch (err) {
-    mainEl.innerHTML = `<div class="error-banner" role="alert">Failed to load compiled data: ${escapeHtml(err.message)}</div>`;
+    mainEl.innerHTML = `<div class="error-banner" role="alert">Failed to load compiled data for '${escapeHtml(slug)}': ${escapeHtml(err.message)}</div>`;
   }
+}
+
+async function boot() {
+  initTheme();
+  document.getElementById('btn-theme-toggle')?.addEventListener('click', () => {
+    const current = document.documentElement.dataset.theme;
+    applyTheme(current === 'light' ? 'dark' : 'light');
+  });
+
+  const mainEl = document.getElementById('team-showcase-main');
+  const summaryEl = document.getElementById('manifest-summary');
+  if (!mainEl) return;
+
+  const [constants, registry] = await Promise.all([
+    fetch('./data/constants.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+    fetch('./data/accounts.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+  ]);
+
+  if (constants) applyConstants(constants);
+
+  let activeSlug = resolveInitialAccountSlug(registry);
+  localStorage.setItem(ACTIVE_ACCOUNT_STORAGE_KEY, activeSlug);
+  if (registry) syncAccountUrl(activeSlug);
+  populateAccountSwitcher(registry, activeSlug);
+
+  document.getElementById('account-switcher')?.addEventListener('change', async (e) => {
+    const nextSlug = e.target.value;
+    if (!nextSlug || nextSlug === activeSlug) return;
+    activeSlug = nextSlug;
+    localStorage.setItem(ACTIVE_ACCOUNT_STORAGE_KEY, nextSlug);
+    syncAccountUrl(nextSlug);
+    populateAccountSwitcher(registry, nextSlug);
+    await loadTeamPageAccount(nextSlug, registry, mainEl, summaryEl);
+  });
+
+  await loadTeamPageAccount(activeSlug, registry, mainEl, summaryEl);
 }
 
 boot();
