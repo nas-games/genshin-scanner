@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -17,6 +18,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import build_db  # noqa: E402
 import genshin_scanner  # noqa: E402
+import sync_icons  # noqa: E402
 
 
 class TestWrapperToggles(unittest.TestCase):
@@ -584,6 +586,168 @@ class TestCrossAccountIsolationAndMetrics(unittest.TestCase):
         self.assertEqual(store["genshin_pity_draft_v1:main"], '{"banners":{}}')
         self.assertNotIn("genshin_roster_teams_draft_v1:alt", store)
         self.assertEqual(store["teyvat_archive_theme_v1"], "dark")
+
+
+class TestScannerMultiAccountAndSyncIcons(unittest.TestCase):
+    """Verify multi-account scanner CLI routing, .env filtering, guard, and sync_icons."""
+
+    def test_parse_env_file_filters_sensitive_credentials(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            env_path = Path(tmp) / ".env.local"
+            env_path.write_text(
+                "\n".join(
+                    [
+                        "# Sample fixture only",
+                        "GENSHIN_DEFAULT_ACCOUNT=alt",
+                        "ACCOUNT_ALT_GENSHIN_SERVER=Asia",
+                        'ACCOUNT_ALT_GENSHIN_NICKNAME="TravelerTwo"',
+                        "ACCOUNT_ALT_GENSHIN_UID=800000002",
+                        "ACCOUNT_ALT_HOYOVERSE_EMAIL=user@example.com",
+                        "ACCOUNT_ALT_HOYOVERSE_PASSWORD=example-secret",
+                        "ACCOUNT_ALT_HOYOVERSE_MOBILE=+15550100",
+                        "ACCOUNT_ALT_HOYOVERSE_ACCOUNT_ID=999999",
+                        "ACCOUNT_ALT_HOYOVERSE_USERNAME=exampleuser",
+                        "ACCOUNT_ALT_HOYOVERSE_TWITTER=exampletw",
+                        "ACCOUNT_ALT_HOYOVERSE_FACEBOOK=examplefb",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            parsed = genshin_scanner._parse_env_file(env_path)
+        self.assertEqual(parsed.get("GENSHIN_DEFAULT_ACCOUNT"), "alt")
+        self.assertEqual(parsed.get("ACCOUNT_ALT_GENSHIN_SERVER"), "Asia")
+        self.assertEqual(parsed.get("ACCOUNT_ALT_GENSHIN_NICKNAME"), "TravelerTwo")
+        self.assertEqual(parsed.get("ACCOUNT_ALT_GENSHIN_UID"), "800000002")
+        for key in parsed:
+            self.assertNotIn("EMAIL", key)
+            self.assertNotIn("PASSWORD", key)
+            self.assertNotIn("MOBILE", key)
+            self.assertNotIn("ACCOUNT_ID", key)
+            self.assertNotIn("USERNAME", key)
+            self.assertNotIn("TWITTER", key)
+            self.assertNotIn("FACEBOOK", key)
+
+    def test_resolve_account_precedence_and_paths(self) -> None:
+        parser = genshin_scanner.build_parser()
+        reg = {
+            "version": 1,
+            "default_account": "main",
+            "accounts": [
+                {"slug": "main", "label": "Main", "default": True},
+                {"slug": "alt", "label": "Alt", "default": False},
+            ],
+        }
+        # 1. Explicit subcommand --account wins over .env.local and registry default
+        args = parser.parse_args(["scan", "--account", "main"])
+        slug, _, _, _ = genshin_scanner.resolve_account(
+            args,
+            env_vars={"GENSHIN_DEFAULT_ACCOUNT": "alt"},
+            registry=reg,
+        )
+        self.assertEqual(slug, "main")
+
+        # 2. .env.local GENSHIN_DEFAULT_ACCOUNT wins over registry default
+        args_none = parser.parse_args(["check"])
+        slug2, _, _, _ = genshin_scanner.resolve_account(
+            args_none,
+            env_vars={"GENSHIN_DEFAULT_ACCOUNT": "alt"},
+            registry=reg,
+        )
+        self.assertEqual(slug2, "alt")
+
+        # 3. Path mapping points inside data/accounts/<slug> and docs/data/<slug>
+        paths = genshin_scanner.resolve_account_paths("alt")
+        self.assertTrue(str(paths["good_export_path"]).endswith(str(Path("data") / "accounts" / "alt" / "raw" / "good-export.json")))
+        self.assertTrue(str(paths["recipes_export_path"]).endswith(str(Path("data") / "accounts" / "alt" / "raw" / "recipes-export.json")))
+        self.assertTrue(str(paths["teams_source_path"]).endswith(str(Path("data") / "accounts" / "alt" / "overrides" / "teams.source.json")))
+        self.assertTrue(str(paths["pity_source_path"]).endswith(str(Path("data") / "accounts" / "alt" / "overrides" / "pity.source.json")))
+        self.assertTrue(str(paths["docs_data_dir"]).endswith(str(Path("docs") / "data" / "alt")))
+
+    def test_accounts_cli_lifecycle_in_temp_dir(self) -> None:
+        parser = genshin_scanner.build_parser()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            acc_dir = root / "data" / "accounts"
+            reg_path = acc_dir / "accounts.json"
+            reg_path.parent.mkdir(parents=True, exist_ok=True)
+            reg_path.write_text(
+                json.dumps(
+                    {
+                        "version": 1,
+                        "default_account": "main",
+                        "accounts": [
+                            {"slug": "main", "label": "Main", "server": "Asia", "default": True}
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with (
+                mock.patch.object(genshin_scanner, "REPO_ROOT", root),
+                mock.patch.object(genshin_scanner, "ACCOUNTS_DIR", acc_dir),
+                mock.patch.object(genshin_scanner, "ACCOUNTS_REGISTRY_PATH", reg_path),
+                mock.patch.object(genshin_scanner, "ENV_LOCAL_PATH", root / ".env.local"),
+                mock.patch("sys.stdout", new_callable=io.StringIO),
+            ):
+                rc_add = genshin_scanner.cmd_accounts_add(
+                    parser.parse_args(["accounts", "add", "alt2", "--label", "Alt Two", "--server", "Europe"])
+                )
+                self.assertEqual(rc_add, 0)
+                self.assertTrue((acc_dir / "alt2" / "raw" / "good-export.json").exists())
+                self.assertTrue((acc_dir / "alt2" / "raw" / "recipes-export.json").exists())
+                self.assertTrue((acc_dir / "alt2" / "overrides" / "teams.source.json").exists())
+                self.assertTrue((acc_dir / "alt2" / "overrides" / "pity.source.json").exists())
+
+                rc_list = genshin_scanner.cmd_accounts_list(parser.parse_args(["accounts", "list"]))
+                self.assertEqual(rc_list, 0)
+
+                rc_def = genshin_scanner.cmd_accounts_set_default(parser.parse_args(["accounts", "set-default", "alt2"]))
+                self.assertEqual(rc_def, 0)
+                reg_after_def = json.loads(reg_path.read_text(encoding="utf-8"))
+                self.assertEqual(reg_after_def["default_account"], "alt2")
+
+                # Cannot remove current default account
+                rc_rm_def = genshin_scanner.cmd_accounts_remove(parser.parse_args(["accounts", "remove", "alt2"]))
+                self.assertEqual(rc_rm_def, 1)
+
+                # Switch default back and remove + purge alt2
+                self.assertEqual(
+                    genshin_scanner.cmd_accounts_set_default(parser.parse_args(["accounts", "set-default", "main"])),
+                    0,
+                )
+                rc_rm = genshin_scanner.cmd_accounts_remove(
+                    parser.parse_args(["accounts", "remove", "alt2", "--purge"])
+                )
+                self.assertEqual(rc_rm, 0)
+                self.assertFalse((acc_dir / "alt2").exists())
+
+    def test_detect_account_contamination_guard(self) -> None:
+        prev = {
+            "characters": [{"key": k} for k in ["Amber", "Kaeya", "Lisa", "Varesa", "Mavuika", "Xilonen", "Iansan"]]
+        }
+        same_acc = {
+            "characters": [{"key": k} for k in ["Amber", "Kaeya", "Lisa", "Varesa", "Mavuika", "Xilonen", "Furina"]]
+        }
+        diff_acc = {
+            "characters": [{"key": k} for k in ["Jean", "Diluc", "Venti", "Klee", "Mona", "Qiqi", "TravelerPyro"]]
+        }
+        blocked_same, _ = genshin_scanner.detect_account_contamination(prev, same_acc, force=False)
+        self.assertFalse(blocked_same)
+
+        blocked_diff, reason = genshin_scanner.detect_account_contamination(prev, diff_acc, force=False)
+        self.assertTrue(blocked_diff)
+        self.assertIn("--force-account", reason or "")
+
+        forced_diff, _ = genshin_scanner.detect_account_contamination(prev, diff_acc, force=True)
+        self.assertFalse(forced_diff)
+
+    def test_sync_icons_multi_account_and_anastasya_asset(self) -> None:
+        targets = sync_icons.collect_target_urls(include_all_ref=False, account="main")
+        self.assertGreater(len(targets), 100)
+        anastasya_icon = REPO_ROOT / "docs" / "assets" / "icons" / "UI_AvatarIcon_Anastasya.png"
+        self.assertTrue(anastasya_icon.exists(), msg="Missing custom Anastasya icon asset")
+        targets_all = sync_icons.collect_target_urls(include_all_ref=False, account=None)
+        self.assertGreaterEqual(len(targets_all), len(targets))
 
 
 def main() -> int:

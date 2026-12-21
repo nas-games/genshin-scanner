@@ -1238,7 +1238,7 @@ def cmd_scan(args: argparse.Namespace) -> int:
     force_account = bool(getattr(args, "force_account", False))
     prev_good_data: dict[str, Any] | None = None
     prev_good_raw: str | None = None
-    if target_good_file is not None and characters is True:
+    if target_good_file is not None and characters is not False:
         prev_good_data, prev_good_raw = _backup_good_file(target_good_file)
 
     up_to_date, stale_reason = _is_exe_up_to_date()
