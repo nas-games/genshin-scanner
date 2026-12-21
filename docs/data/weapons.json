@@ -171,7 +171,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Jean",
+    "equipped_char_key": "Bennett",
     "substat_key": "atk_",
     "passive_tags": [
       "burst_dmg",
@@ -278,7 +278,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Bennett",
+    "equipped_char_key": "Jean",
     "substat_key": "enerRech_",
     "passive_tags": [
       "energy_support",

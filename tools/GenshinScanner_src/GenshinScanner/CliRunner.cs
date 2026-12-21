@@ -762,6 +762,29 @@ namespace GenshinScanner
                     travelerLocationsRemapped += RemapLocationKey(merged["artifacts"] as JArray, oldTravelerKey, newTravelerKey);
             }
 
+            // When weapons/artifacts are scanned without characters, GOOD.cs leaves location as "Traveler".
+            // Map "Traveler" to the existing Traveler element key before pruning orphaned locations.
+            string activeTravelerKey = null;
+            if (merged["characters"] is JArray mergedCharArr)
+            {
+                foreach (var c in mergedCharArr)
+                {
+                    string ck = (string)c["key"];
+                    if (!string.IsNullOrEmpty(ck) && ck.StartsWith("Traveler", StringComparison.OrdinalIgnoreCase))
+                    {
+                        activeTravelerKey = ck;
+                        break;
+                    }
+                }
+            }
+            if (!string.IsNullOrEmpty(activeTravelerKey))
+            {
+                if (weaponsReplaced)
+                    travelerLocationsRemapped += RemapLocationKey(merged["weapons"] as JArray, "Traveler", activeTravelerKey);
+                if (artifactsReplaced)
+                    travelerLocationsRemapped += RemapLocationKey(merged["artifacts"] as JArray, "Traveler", activeTravelerKey);
+            }
+
             PruneOrphanedLocations(merged);
 
             mergeSummary = new Dictionary<string, object>

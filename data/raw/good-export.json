@@ -369,7 +369,7 @@
       "level": 90,
       "ascension": 6,
       "refinement": 5,
-      "location": "Jean",
+      "location": "Bennett",
       "lock": false,
       "id": 40
     },
@@ -405,7 +405,7 @@
       "level": 90,
       "ascension": 6,
       "refinement": 5,
-      "location": "Bennett",
+      "location": "Jean",
       "lock": false,
       "id": 44
     },
@@ -778,40 +778,6 @@
     },
     {
       "setKey": "HeartOfTheFurnace",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 20,
-      "substats": [
-        {
-          "key": "def",
-          "value": 90.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 538.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 14.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.7,
-          "unactivated": false
-        }
-      ],
-      "location": "Odette",
-      "lock": true,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 2
-    },
-    {
-      "setKey": "HeartOfTheFurnace",
       "slotKey": "goblet",
       "rarity": 5,
       "mainStatKey": "atk_",
@@ -914,63 +880,29 @@
     },
     {
       "setKey": "ScarletProof",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 20,
-      "substats": [
-        {
-          "key": "def_",
-          "value": 7.3,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 6.6,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 11.7,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 1016.0,
-          "unactivated": false
-        }
-      ],
-      "location": "Vesna",
-      "lock": true,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 6
-    },
-    {
-      "setKey": "ScarletProof",
       "slotKey": "goblet",
       "rarity": 5,
-      "mainStatKey": "atk_",
+      "mainStatKey": "anemo_dmg_",
       "level": 20,
       "substats": [
         {
-          "key": "def",
-          "value": 37.0,
+          "key": "critDMG_",
+          "value": 12.4,
           "unactivated": false
         },
         {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 78.0,
+          "key": "atk_",
+          "value": 15.2,
           "unactivated": false
         },
         {
           "key": "eleMas",
-          "value": 16.0,
+          "value": 42.0,
+          "unactivated": false
+        },
+        {
+          "key": "critRate_",
+          "value": 3.1,
           "unactivated": false
         }
       ],
@@ -2169,40 +2101,6 @@
       "astralMark": false,
       "elixirCrafted": false,
       "id": 42
-    },
-    {
-      "setKey": "LongNightsOath",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 20,
-      "substats": [
-        {
-          "key": "critRate_",
-          "value": 10.5,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 65.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 21.0,
-          "unactivated": false
-        }
-      ],
-      "location": "Varesa",
-      "lock": true,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 43
     },
     {
       "setKey": "LongNightsOath",
@@ -3491,7 +3389,7 @@
         }
       ],
       "location": "Escoffier",
-      "lock": true,
+      "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
       "id": 81
@@ -3908,34 +3806,34 @@
       "setKey": "TenacityOfTheMillelith",
       "slotKey": "circlet",
       "rarity": 5,
-      "mainStatKey": "hp_",
+      "mainStatKey": "critDMG_",
       "level": 20,
       "substats": [
         {
-          "key": "critDMG_",
-          "value": 13.2,
+          "key": "atk_",
+          "value": 15.7,
           "unactivated": false
         },
         {
-          "key": "def",
-          "value": 37.0,
+          "key": "critRate_",
+          "value": 2.7,
           "unactivated": false
         },
         {
           "key": "atk",
-          "value": 35.0,
+          "value": 47.0,
           "unactivated": false
         },
         {
           "key": "hp",
-          "value": 508.0,
+          "value": 239.0,
           "unactivated": false
         }
       ],
-      "location": "TravelerCryo",
+      "location": "",
       "lock": true,
-      "astralMark": false,
-      "elixirCrafted": false,
+      "astralMark": true,
+      "elixirCrafted": true,
       "id": 94
     },
     {
@@ -4306,7 +4204,7 @@
           "unactivated": false
         }
       ],
-      "location": "Jean",
+      "location": "",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -4408,7 +4306,7 @@
           "unactivated": false
         }
       ],
-      "location": "Xiangling",
+      "location": "Odette",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -4476,7 +4374,7 @@
           "unactivated": false
         }
       ],
-      "location": "",
+      "location": "Jean",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -4612,7 +4510,7 @@
           "unactivated": false
         }
       ],
-      "location": "Jean",
+      "location": "",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -4714,7 +4612,7 @@
           "unactivated": false
         }
       ],
-      "location": "YumemizukiMizuki",
+      "location": "Jean",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -4748,7 +4646,7 @@
           "unactivated": false
         }
       ],
-      "location": "YumemizukiMizuki",
+      "location": "Jean",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -4952,7 +4850,7 @@
           "unactivated": false
         }
       ],
-      "location": "Jean",
+      "location": "",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -5768,7 +5666,7 @@
           "unactivated": false
         }
       ],
-      "location": "Odette",
+      "location": "Xiangling",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -6177,7 +6075,7 @@
         }
       ],
       "location": "Clorinde",
-      "lock": true,
+      "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
       "id": 160
@@ -6347,7 +6245,7 @@
         }
       ],
       "location": "",
-      "lock": true,
+      "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
       "id": 165
@@ -6517,7 +6415,7 @@
         }
       ],
       "location": "",
-      "lock": true,
+      "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
       "id": 170
@@ -7027,7 +6925,7 @@
         }
       ],
       "location": "",
-      "lock": true,
+      "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
       "id": 185
@@ -7231,7 +7129,7 @@
         }
       ],
       "location": "",
-      "lock": true,
+      "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
       "id": 191
@@ -7306,40 +7204,6 @@
     },
     {
       "setKey": "ScarletProof",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "anemo_dmg_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critDMG_",
-          "value": 5.4,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 4.7,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.1,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": true,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 194
-    },
-    {
-      "setKey": "ScarletProof",
       "slotKey": "circlet",
       "rarity": 5,
       "mainStatKey": "critDMG_",
@@ -7370,7 +7234,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 195
+      "id": 194
     },
     {
       "setKey": "ScarletProof",
@@ -7404,41 +7268,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 196
-    },
-    {
-      "setKey": "DisenchantmentInDeepShadow",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp",
-          "value": 299.0,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 2.7,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 197
+      "id": 195
     },
     {
       "setKey": "DisenchantmentInDeepShadow",
@@ -7472,41 +7302,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 198
-    },
-    {
-      "setKey": "DisenchantmentInDeepShadow",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 14.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 209.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 199
+      "id": 196
     },
     {
       "setKey": "DisenchantmentInDeepShadow",
@@ -7540,7 +7336,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 200
+      "id": 197
     },
     {
       "setKey": "DisenchantmentInDeepShadow",
@@ -7574,7 +7370,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 201
+      "id": 198
     },
     {
       "setKey": "CelestialGift",
@@ -7608,7 +7404,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 202
+      "id": 199
     },
     {
       "setKey": "CelestialGift",
@@ -7642,41 +7438,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 203
-    },
-    {
-      "setKey": "CelestialGift",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 5.2,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 299.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 19.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 204
+      "id": 200
     },
     {
       "setKey": "CelestialGift",
@@ -7710,75 +7472,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 205
-    },
-    {
-      "setKey": "CelestialGift",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "hp_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def_",
-          "value": 7.3,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 5.3,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 19.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 206
-    },
-    {
-      "setKey": "CelestialGift",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "atk_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 5.2,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 5.3,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 14.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 207
+      "id": 201
     },
     {
       "setKey": "CelestialGift",
@@ -7812,7 +7506,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 208
+      "id": 202
     },
     {
       "setKey": "CelestialGift",
@@ -7846,143 +7540,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 209
-    },
-    {
-      "setKey": "CelestialGift",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critDMG_",
-          "value": 7.8,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.7,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 209.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 210
-    },
-    {
-      "setKey": "CelestialGift",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "atk_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 6.5,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 211
-    },
-    {
-      "setKey": "CelestialGift",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "hp_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.1,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 5.4,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 212
-    },
-    {
-      "setKey": "CelestialGift",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "enerRech_",
-          "value": 6.5,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.1,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 21.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 213
+      "id": 203
     },
     {
       "setKey": "ADayCarvedFromRisingWinds",
@@ -8016,7 +7574,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 214
+      "id": 204
     },
     {
       "setKey": "ADayCarvedFromRisingWinds",
@@ -8050,7 +7608,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 215
+      "id": 205
     },
     {
       "setKey": "ADayCarvedFromRisingWinds",
@@ -8084,7 +7642,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 216
+      "id": 206
     },
     {
       "setKey": "AubadeOfMorningstarAndMoon",
@@ -8118,7 +7676,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 217
+      "id": 207
     },
     {
       "setKey": "AubadeOfMorningstarAndMoon",
@@ -8152,7 +7710,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 218
+      "id": 208
     },
     {
       "setKey": "AubadeOfMorningstarAndMoon",
@@ -8186,7 +7744,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 219
+      "id": 209
     },
     {
       "setKey": "AubadeOfMorningstarAndMoon",
@@ -8220,7 +7778,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 220
+      "id": 210
     },
     {
       "setKey": "AubadeOfMorningstarAndMoon",
@@ -8254,7 +7812,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 221
+      "id": 211
     },
     {
       "setKey": "AubadeOfMorningstarAndMoon",
@@ -8288,7 +7846,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 222
+      "id": 212
     },
     {
       "setKey": "SilkenMoonsSerenade",
@@ -8322,7 +7880,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 223
+      "id": 213
     },
     {
       "setKey": "SilkenMoonsSerenade",
@@ -8356,7 +7914,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 224
+      "id": 214
     },
     {
       "setKey": "SilkenMoonsSerenade",
@@ -8390,7 +7948,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 225
+      "id": 215
     },
     {
       "setKey": "NightOfTheSkysUnveiling",
@@ -8424,7 +7982,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 226
+      "id": 216
     },
     {
       "setKey": "NightOfTheSkysUnveiling",
@@ -8458,7 +8016,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 227
+      "id": 217
     },
     {
       "setKey": "NightOfTheSkysUnveiling",
@@ -8492,7 +8050,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 228
+      "id": 218
     },
     {
       "setKey": "NightOfTheSkysUnveiling",
@@ -8526,7 +8084,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 229
+      "id": 219
     },
     {
       "setKey": "NightOfTheSkysUnveiling",
@@ -8560,7 +8118,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 230
+      "id": 220
     },
     {
       "setKey": "FinaleOfTheDeepGalleries",
@@ -8594,7 +8152,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 231
+      "id": 221
     },
     {
       "setKey": "FinaleOfTheDeepGalleries",
@@ -8628,7 +8186,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 232
+      "id": 222
     },
     {
       "setKey": "FinaleOfTheDeepGalleries",
@@ -8662,7 +8220,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 233
+      "id": 223
     },
     {
       "setKey": "FinaleOfTheDeepGalleries",
@@ -8696,7 +8254,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 234
+      "id": 224
     },
     {
       "setKey": "FinaleOfTheDeepGalleries",
@@ -8730,7 +8288,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 235
+      "id": 225
     },
     {
       "setKey": "ObsidianCodex",
@@ -8764,7 +8322,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 236
+      "id": 227
     },
     {
       "setKey": "ScrollOfTheHeroOfCinderCity",
@@ -8798,7 +8356,7 @@
       "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 237
+      "id": 228
     },
     {
       "setKey": "UnfinishedReverie",
@@ -8829,10 +8387,10 @@
         }
       ],
       "location": "",
-      "lock": true,
+      "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 238
+      "id": 229
     },
     {
       "setKey": "GoldenTroupe",
@@ -8866,7 +8424,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 239
+      "id": 230
     },
     {
       "setKey": "GoldenTroupe",
@@ -8900,7 +8458,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 240
+      "id": 231
     },
     {
       "setKey": "GoldenTroupe",
@@ -8934,7 +8492,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 241
+      "id": 232
     },
     {
       "setKey": "GoldenTroupe",
@@ -8968,7 +8526,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 242
+      "id": 233
     },
     {
       "setKey": "MarechausseeHunter",
@@ -9002,7 +8560,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 243
+      "id": 234
     },
     {
       "setKey": "MarechausseeHunter",
@@ -9036,7 +8594,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 244
+      "id": 235
     },
     {
       "setKey": "MarechausseeHunter",
@@ -9070,7 +8628,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 245
+      "id": 236
     },
     {
       "setKey": "MarechausseeHunter",
@@ -9104,7 +8662,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 246
+      "id": 237
     },
     {
       "setKey": "MarechausseeHunter",
@@ -9138,7 +8696,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 247
+      "id": 238
     },
     {
       "setKey": "MarechausseeHunter",
@@ -9172,7 +8730,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 248
+      "id": 239
     },
     {
       "setKey": "DesertPavilionChronicle",
@@ -9206,7 +8764,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 249
+      "id": 240
     },
     {
       "setKey": "DesertPavilionChronicle",
@@ -9240,7 +8798,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 250
+      "id": 241
     },
     {
       "setKey": "OceanHuedClam",
@@ -9274,7 +8832,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 251
+      "id": 242
     },
     {
       "setKey": "HuskOfOpulentDreams",
@@ -9308,7 +8866,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 252
+      "id": 243
     },
     {
       "setKey": "EmblemOfSeveredFate",
@@ -9342,7 +8900,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 253
+      "id": 244
     },
     {
       "setKey": "PaleFlame",
@@ -9376,7 +8934,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 254
+      "id": 245
     },
     {
       "setKey": "TenacityOfTheMillelith",
@@ -9410,7 +8968,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 255
+      "id": 246
     },
     {
       "setKey": "TenacityOfTheMillelith",
@@ -9444,7 +9002,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 256
+      "id": 247
     },
     {
       "setKey": "RetracingBolide",
@@ -9478,7 +9036,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 257
+      "id": 248
     },
     {
       "setKey": "RetracingBolide",
@@ -9512,7 +9070,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 258
+      "id": 249
     },
     {
       "setKey": "ArchaicPetra",
@@ -9546,7 +9104,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 259
+      "id": 250
     },
     {
       "setKey": "BloodstainedChivalry",
@@ -9580,7 +9138,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 260
+      "id": 251
     },
     {
       "setKey": "BloodstainedChivalry",
@@ -9614,7 +9172,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 261
+      "id": 252
     },
     {
       "setKey": "BloodstainedChivalry",
@@ -9648,7 +9206,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 262
+      "id": 253
     },
     {
       "setKey": "CrimsonWitchOfFlames",
@@ -9682,7 +9240,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 263
+      "id": 254
     },
     {
       "setKey": "ThunderingFury",
@@ -9716,7 +9274,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 264
+      "id": 255
     },
     {
       "setKey": "ThunderingFury",
@@ -9750,7 +9308,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 265
+      "id": 256
     },
     {
       "setKey": "ThunderingFury",
@@ -9784,7 +9342,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 266
+      "id": 257
     },
     {
       "setKey": "WanderersTroupe",
@@ -9818,7 +9376,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 267
+      "id": 258
     },
     {
       "setKey": "WanderersTroupe",
@@ -9852,7 +9410,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 268
+      "id": 259
     },
     {
       "setKey": "WanderersTroupe",
@@ -9886,7 +9444,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 269
+      "id": 260
     },
     {
       "setKey": "WanderersTroupe",
@@ -9920,7 +9478,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 270
+      "id": 261
     },
     {
       "setKey": "WanderersTroupe",
@@ -9954,7 +9512,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 271
+      "id": 262
     },
     {
       "setKey": "WanderersTroupe",
@@ -9988,41 +9546,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 272
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.9,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 7.3,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 209.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": true,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 273
+      "id": 263
     },
     {
       "setKey": "WanderersTroupe",
@@ -10056,7 +9580,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 274
+      "id": 264
     },
     {
       "setKey": "WanderersTroupe",
@@ -10090,7 +9614,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 275
+      "id": 265
     },
     {
       "setKey": "WanderersTroupe",
@@ -10124,7 +9648,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 276
+      "id": 266
     },
     {
       "setKey": "GladiatorsFinale",
@@ -10158,7 +9682,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 277
+      "id": 267
     },
     {
       "setKey": "GladiatorsFinale",
@@ -10192,7 +9716,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 278
+      "id": 268
     },
     {
       "setKey": "GladiatorsFinale",
@@ -10226,7 +9750,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 279
+      "id": 269
     },
     {
       "setKey": "GladiatorsFinale",
@@ -10260,7 +9784,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 280
+      "id": 270
     },
     {
       "setKey": "GladiatorsFinale",
@@ -10294,7 +9818,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 281
+      "id": 271
     },
     {
       "setKey": "GladiatorsFinale",
@@ -10328,7 +9852,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 282
+      "id": 272
     },
     {
       "setKey": "Lavawalker",
@@ -10362,7 +9886,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 283
+      "id": 274
     },
     {
       "setKey": "Lavawalker",
@@ -10396,7 +9920,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 284
+      "id": 275
     },
     {
       "setKey": "Lavawalker",
@@ -10430,7 +9954,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 285
+      "id": 276
     },
     {
       "setKey": "Thundersoother",
@@ -10464,7 +9988,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 286
+      "id": 277
     },
     {
       "setKey": "Thundersoother",
@@ -10498,7 +10022,143 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 287
+      "id": 278
+    },
+    {
+      "setKey": "ScarletProof",
+      "slotKey": "sands",
+      "rarity": 5,
+      "mainStatKey": "atk_",
+      "level": 20,
+      "substats": [
+        {
+          "key": "critRate_",
+          "value": 10.5,
+          "unactivated": false
+        },
+        {
+          "key": "critDMG_",
+          "value": 7.8,
+          "unactivated": false
+        },
+        {
+          "key": "eleMas",
+          "value": 65.0,
+          "unactivated": false
+        },
+        {
+          "key": "def_",
+          "value": 5.1,
+          "unactivated": false
+        }
+      ],
+      "location": "Vesna",
+      "lock": true,
+      "astralMark": true,
+      "elixirCrafted": true,
+      "id": 279
+    },
+    {
+      "setKey": "HeartOfTheFurnace",
+      "slotKey": "sands",
+      "rarity": 5,
+      "mainStatKey": "atk_",
+      "level": 20,
+      "substats": [
+        {
+          "key": "critRate_",
+          "value": 7.0,
+          "unactivated": false
+        },
+        {
+          "key": "critDMG_",
+          "value": 10.9,
+          "unactivated": false
+        },
+        {
+          "key": "atk",
+          "value": 14.0,
+          "unactivated": false
+        },
+        {
+          "key": "hp",
+          "value": 717.0,
+          "unactivated": false
+        }
+      ],
+      "location": "Odette",
+      "lock": true,
+      "astralMark": true,
+      "elixirCrafted": true,
+      "id": 280
+    },
+    {
+      "setKey": "LongNightsOath",
+      "slotKey": "goblet",
+      "rarity": 5,
+      "mainStatKey": "electro_dmg_",
+      "level": 20,
+      "substats": [
+        {
+          "key": "critRate_",
+          "value": 12.1,
+          "unactivated": false
+        },
+        {
+          "key": "critDMG_",
+          "value": 14.8,
+          "unactivated": false
+        },
+        {
+          "key": "atk_",
+          "value": 4.7,
+          "unactivated": false
+        },
+        {
+          "key": "eleMas",
+          "value": 44.0,
+          "unactivated": false
+        }
+      ],
+      "location": "Varesa",
+      "lock": true,
+      "astralMark": true,
+      "elixirCrafted": true,
+      "id": 281
+    },
+    {
+      "setKey": "GladiatorsFinale",
+      "slotKey": "circlet",
+      "rarity": 5,
+      "mainStatKey": "critRate_",
+      "level": 0,
+      "substats": [
+        {
+          "key": "atk",
+          "value": 14.0,
+          "unactivated": false
+        },
+        {
+          "key": "critDMG_",
+          "value": 7.0,
+          "unactivated": false
+        },
+        {
+          "key": "def_",
+          "value": 5.8,
+          "unactivated": false
+        },
+        {
+          "key": "hp_",
+          "value": 5.3,
+          "unactivated": true
+        }
+      ],
+      "location": "",
+      "lock": true,
+      "astralMark": true,
+      "elixirCrafted": true,
+      "id": 282
     }
   ],
   "characters": [
@@ -10886,18 +10546,29 @@
         "skill": 7,
         "burst": 7
       }
+    },
+    {
+      "key": "Anastasya",
+      "level": 68,
+      "constellation": 0,
+      "ascension": 4,
+      "talent": {
+        "auto": 1,
+        "skill": 1,
+        "burst": 1
+      }
     }
   ],
   "materials": {
-    "Mora": 1160839,
+    "Mora": 1673121,
     "AkosSakeVessel": 2,
-    "HerosWit": 46,
-    "AdventurersExperience": 39,
+    "HerosWit": 1111,
+    "AdventurersExperience": 101,
     "BlackCrystalHorn": 19,
     "BlackBronzeHorn": 238,
-    "HeavyHorn": 82,
+    "HeavyHorn": 882,
     "LeyLineSprout": 28,
-    "DeadLeyLineLeaves": 159,
+    "DeadLeyLineLeaves": 189,
     "DeadLeyLineBranch": 545,
     "ChaosCore": 13,
     "ChaosCircuit": 49,
@@ -10909,27 +10580,27 @@
     "HuntersSacrificialKnife": 239,
     "FossilizedBoneShard": 1,
     "SturdyBoneShard": 103,
-    "FragileBoneShard": 569,
+    "FragileBoneShard": 1,
     "ChaosOculus": 44,
     "ChaosAxis": 230,
     "ChaosGear": 766,
     "PolarizingPrism": 26,
     "CrystalPrism": 101,
-    "DismalPrism": 113,
+    "DismalPrism": 385,
     "ConcealedTalon": 29,
     "ConcealedUnguis": 14,
     "ConcealedClaw": 421,
-    "DeathlyStatuette": 1,
+    "DeathlyStatuette": 111,
     "DarkStatuette": 31,
-    "GloomyStatuette": 105,
-    "RobustFungalNucleus": 2,
-    "DormantFungalNucleus": 21,
-    "InactivatedFungalNucleus": 1,
+    "GloomyStatuette": 1,
+    "RobustFungalNucleus": 12,
+    "DormantFungalNucleus": 428,
+    "InactivatedFungalNucleus": 1537,
     "ChaosBolt": 17,
     "ChaosModule": 69,
     "ChaosStorage": 253,
     "RadiantPrism": 29,
-    "TurbidPrism": 128,
+    "TurbidPrism": 123,
     "DamagedPrism": 435,
     "MarkedShell": 12,
     "SturdyShell": 54,
@@ -10938,67 +10609,67 @@
     "TreasuredFlower": 133,
     "AFlowerYetToBloom": 528,
     "NewbornTaintedHydroPhantasm": 9,
-    "ScoopOfTaintedWater": 110,
+    "ScoopOfTaintedWater": 1111,
     "DropOfTaintedWater": 124,
     "AlienLifeCore": 4,
-    "ForeignSynapse": 11,
+    "ForeignSynapse": 1,
     "RiftCore": 26,
-    "OperativesConstancy": 7,
-    "OperativesStandardPocketWatch": 100,
+    "OperativesConstancy": 22,
+    "OperativesStandardPocketWatch": 111,
     "OldOperativesPocketWatch": 356,
     "ChasmlightFin": 5,
     "LunarFin": 5,
     "FeatheryFin": 20,
     "StillSmolderingHilt": 2,
     "SplinteredHilt": 8,
-    "RuinedHilt": 31,
+    "RuinedHilt": 1,
     "SigilOfAStridingWill": 23,
-    "LocusOfAClearWill": 14,
+    "LocusOfAClearWill": 114,
     "ShardOfAShatteredWill": 487,
-    "IgnitedSeeingEye": 10,
+    "IgnitedSeeingEye": 11,
     "IgnitedSeedOfLife": 105,
     "IgnitedStone": 408,
-    "HeartOfTheSecretSource": 11,
-    "SheathOfTheSecretSource": 2,
+    "HeartOfTheSecretSource": 1,
+    "SheathOfTheSecretSource": 39,
     "AxisOfTheSecretSource": 140,
     "IllusoryLeafcoil": 2,
-    "BewilderingBroadleaf": 1,
+    "BewilderingBroadleaf": 23,
     "RefractiveBud": 8,
     "WarmBackShell": 15,
     "ColdCrackedShellshard": 19,
     "FrostnightsGlory": 81,
-    "FrostnightsGlow": 1,
+    "FrostnightsGlow": 11,
     "FrostnightsGlimmer": 807,
     "RadiantExoskeleton": 39,
     "GlowingRemains": 122,
     "LightlessBone": 445,
     "MistshroudHelmet": 44,
     "MistshroudPlate": 239,
-    "MistshroudManifestation": 2,
+    "MistshroudManifestation": 999,
     "HookedBeakOfTheDeepShadow": 7,
-    "AberrantCoreOfTheDeepShadow": 38,
+    "AberrantCoreOfTheDeepShadow": 11,
     "FracturedEyeOfTheDeepShadow": 140,
-    "JeweledFlamingHilt": 18,
-    "FracturedFlamingHilt": 718,
-    "FadedFlamingHilt": 285,
-    "UnblemishedLunarIron": 18,
-    "DepletedLunarIron": 46,
-    "FracturedLunarIron": 158,
-    "AccretedGrowth": 85,
-    "AccretedMass": 401,
-    "AccretedFragment": 1613,
+    "JeweledFlamingHilt": 1,
+    "FracturedFlamingHilt": 18,
+    "FadedFlamingHilt": 8,
+    "UnblemishedLunarIron": 1,
+    "DepletedLunarIron": 40,
+    "FracturedLunarIron": 18,
+    "AccretedGrowth": 90,
+    "AccretedMass": 40,
+    "AccretedFragment": 1638,
     "CoiledCoreOfLife": 7,
     "SproutNodeOfLife": 191,
     "HollowRootOfLife": 71,
     "SlimeConcentrate": 15,
-    "SlimeSecretions": 2,
+    "SlimeSecretions": 258,
     "SlimeCondensate": 2169,
     "OminousMask": 53,
     "StainedMask": 403,
     "DamagedMask": 1384,
     "ForbiddenCurseScroll": 1,
     "SealedScroll": 20,
-    "DiviningScroll": 8,
+    "DiviningScroll": 121,
     "WeatheredArrowhead": 44,
     "SharpArrowhead": 2,
     "FirmArrowhead": 8,
@@ -11006,29 +10677,29 @@
     "SergeantsInsignia": 420,
     "RecruitsInsignia": 176,
     "GoldenRavenInsignia": 29,
-    "SilverRavenInsignia": 12,
-    "TreasureHoarderInsignia": 939,
+    "SilverRavenInsignia": 172,
+    "TreasureHoarderInsignia": 2,
     "EnergyNectar": 111,
     "ShimmeringNectar": 188,
-    "WhopperflowerNectar": 688,
+    "WhopperflowerNectar": 691,
     "FamedHandguard": 1,
     "KageuchiHandguard": 206,
     "OldHandguard": 163,
-    "SpectralNucleus": 2,
-    "SpectralHeart": 108,
+    "SpectralNucleus": 34,
+    "SpectralHeart": 103,
     "SpectralHusk": 422,
     "CrystallineCystDust": 2,
     "LuminescentPollen": 182,
     "FungalSpores": 435,
-    "RichRedBrocade": 72,
+    "RichRedBrocade": 712,
     "TrimmedRedSilk": 217,
     "FadedRedSatin": 996,
     "XenochromaticCrystal": 2,
-    "TransoceanicChunk": 11,
+    "TransoceanicChunk": 1,
     "TransoceanicPearl": 136,
     "ArtificedDynamicGear": 24,
     "MechanicalSpurGear": 202,
-    "MeshingGear": 2,
+    "MeshingGear": 211,
     "TyrantsFang": 21,
     "SeasonedFang": 14,
     "JuvenileFang": 400,
@@ -11039,24 +10710,24 @@
     "BrokenDriveShaft": 693,
     "FrostEtchedWarrant": 15,
     "ImmaculateWarrant": 59,
-    "TatteredWarrant": 162,
+    "TatteredWarrant": 102,
     "EtherealCrystalscaleStone": 5,
-    "EtherealCrystal": 121,
-    "EtherealGlimmershard": 74,
+    "EtherealCrystal": 128,
+    "EtherealGlimmershard": 86,
     "PrimeChimericNexus": 2,
-    "SymbioticChimericNucleus": 11,
-    "ChimericCore": 11,
+    "SymbioticChimericNucleus": 1,
+    "ChimericCore": 36,
     "DvalinsPlume": 1,
     "DvalinsClaw": 18,
     "DvalinsSigh": 17,
-    "TailOfBoreas": 35,
+    "TailOfBoreas": 5,
     "RingOfBoreas": 21,
     "SpiritLocketOfBoreas": 4,
     "TuskOfMonocerosCaeli": 14,
     "ShardOfAFoulLegacy": 1,
     "ShadowOfTheWarrior": 10,
     "DragonLordsCrown": 4,
-    "BloodjadeBranch": 11,
+    "BloodjadeBranch": 1,
     "GildedScale": 9,
     "MoltenMoment": 6,
     "HellfireButterfly": 5,
@@ -11078,21 +10749,21 @@
     "DenialAndJudgment": 2,
     "TheCornerstoneOfStarsAndFlames": 3,
     "ErodedHorn": 13,
-    "ErodedSunfire": 2,
+    "ErodedSunfire": 34,
     "ErodedScaleFeather": 8,
     "AscendedSampleKnight": 3,
     "AscendedSampleRook": 5,
     "AscendedSampleQueen": 1,
     "MaskOfTheVirtuousDoctor": 1,
-    "MadmansRestraint": 10,
-    "ElixirOfTheHeretic": 10,
+    "MadmansRestraint": 14,
+    "ElixirOfTheHeretic": 11,
     "CounterfeitResin": 4,
     "ProfanedSprout": 1,
     "HurricaneSeed": 1,
     "BasaltPillar": 1,
-    "HoarfrostCore": 2,
+    "HoarfrostCore": 1,
     "CrystallineBloom": 2,
-    "PerpetualHeart": 2,
+    "PerpetualHeart": 1,
     "SmolderingPearl": 1,
     "StormBeads": 2,
     "DragonheirsFalseFin": 5,
@@ -11117,29 +10788,29 @@
     "PrismaticSeveredTail": 12,
     "PlumeOfTheFallenWatcher": 8,
     "UnscorchedBlossomBranch": 8,
-    "SeveredTailOfTheSkyRoamer": 15,
+    "SeveredTailOfTheSkyRoamer": 154,
     "AgnidusAgateChunk": 25,
     "AgnidusAgateFragment": 68,
-    "AgnidusAgateSliver": 238,
+    "AgnidusAgateSliver": 38,
     "VarunadaLazuriteGemstone": 2,
     "VarunadaLazuriteChunk": 17,
     "VarunadaLazuriteFragment": 146,
     "VarunadaLazuriteSliver": 237,
     "NagadusEmeraldChunk": 5,
     "NagadusEmeraldFragment": 66,
-    "NagadusEmeraldSliver": 2,
+    "NagadusEmeraldSliver": 124,
     "VajradaAmethystGemstone": 6,
     "VajradaAmethystChunk": 9,
-    "VajradaAmethystFragment": 93,
+    "VajradaAmethystFragment": 3,
     "VajradaAmethystSliver": 3,
     "VayudaTurquoiseChunk": 2,
     "VayudaTurquoiseFragment": 11,
-    "VayudaTurquoiseSliver": 22,
-    "ShivadaJadeChunk": 1,
-    "ShivadaJadeFragment": 1,
-    "ShivadaJadeSliver": 127,
+    "VayudaTurquoiseSliver": 3,
+    "ShivadaJadeChunk": 33,
+    "ShivadaJadeFragment": 78,
+    "ShivadaJadeSliver": 128,
     "PrithivaTopazChunk": 1,
-    "PrithivaTopazFragment": 11,
+    "PrithivaTopazFragment": 30,
     "PrithivaTopazSliver": 66,
     "PhilosophiesOfFreedom": 1,
     "GuideToFreedom": 2,
@@ -11147,7 +10818,7 @@
     "GuideToResistance": 4,
     "TeachingsOfResistance": 1,
     "PhilosophiesOfBallad": 4,
-    "GuideToBallad": 14,
+    "GuideToBallad": 7,
     "TeachingsOfBallad": 11,
     "PhilosophiesOfProsperity": 9,
     "GuideToProsperity": 17,
@@ -11156,28 +10827,28 @@
     "GuideToDiligence": 2,
     "TeachingsOfDiligence": 2,
     "PhilosophiesOfGold": 26,
-    "GuideToGold": 31,
+    "GuideToGold": 1,
     "TeachingsOfGold": 41,
     "GuideToTransience": 4,
     "TeachingsOfTransience": 1,
     "PhilosophiesOfElegance": 24,
     "GuideToElegance": 16,
     "TeachingsOfElegance": 27,
-    "PhilosophiesOfLight": 23,
+    "PhilosophiesOfLight": 3,
     "GuideToLight": 47,
-    "TeachingsOfLight": 19,
+    "TeachingsOfLight": 11,
     "PhilosophiesOfAdmonition": 9,
     "GuideToAdmonition": 14,
-    "TeachingsOfAdmonition": 34,
-    "PhilosophiesOfIngenuity": 23,
-    "GuideToIngenuity": 4,
-    "TeachingsOfIngenuity": 82,
-    "PhilosophiesOfPraxis": 18,
-    "GuideToPraxis": 27,
-    "TeachingsOfPraxis": 7,
+    "TeachingsOfAdmonition": 94,
+    "PhilosophiesOfIngenuity": 3,
+    "GuideToIngenuity": 74,
+    "TeachingsOfIngenuity": 74,
+    "PhilosophiesOfPraxis": 1,
+    "GuideToPraxis": 7,
+    "TeachingsOfPraxis": 71,
     "PhilosophiesOfEquity": 22,
     "GuideToEquity": 62,
-    "TeachingsOfEquity": 2,
+    "TeachingsOfEquity": 34,
     "PhilosophiesOfJustice": 10,
     "GuideToJustice": 23,
     "TeachingsOfJustice": 1,
@@ -11185,7 +10856,7 @@
     "GuideToOrder": 47,
     "TeachingsOfOrder": 35,
     "PhilosophiesOfContention": 1,
-    "GuideToContention": 18,
+    "GuideToContention": 15,
     "TeachingsOfContention": 1,
     "GuideToKindling": 13,
     "TeachingsOfKindling": 1,
@@ -11193,18 +10864,18 @@
     "GuideToConflict": 35,
     "TeachingsOfConflict": 6,
     "PhilosophiesOfMoonlight": 5,
-    "GuideToMoonlight": 34,
+    "GuideToMoonlight": 71,
     "TeachingsOfMoonlight": 33,
     "PhilosophiesOfElysium": 1,
     "GuideToElysium": 10,
     "TeachingsOfElysium": 22,
     "PhilosophiesOfVagrancy": 3,
-    "GuideToVagrancy": 25,
-    "TeachingsOfVagrancy": 27,
+    "GuideToVagrancy": 2,
+    "TeachingsOfVagrancy": 2,
     "TeachingsOfCharity": 1,
-    "PhilosophiesOfFortitude": 38,
-    "GuideToFortitude": 1,
-    "TeachingsOfFortitude": 21,
+    "PhilosophiesOfFortitude": 1,
+    "GuideToFortitude": 3,
+    "TeachingsOfFortitude": 1,
     "PhilosophiesOfGlory": 4,
     "GuideToGlory": 29,
     "TeachingsOfGlory": 12,
@@ -11227,7 +10898,7 @@
     "NarukamisAffection": 3,
     "NarukamisJoy": 13,
     "NarukamisWisdom": 11,
-    "MaskOfTheOneHorned": 3,
+    "MaskOfTheOneHorned": 1,
     "MaskOfTheWickedLieutenant": 1,
     "SilverTalismanOfTheForestDew": 2,
     "IronTalismanOfTheForestDew": 2,
@@ -11272,50 +10943,50 @@
     "ChapterOfAnAncientChord": 34,
     "NorthlanderSwordBillet": 4,
     "NorthlanderBowBillet": 1,
-    "NorthlanderClaymoreBillet": 4,
+    "NorthlanderClaymoreBillet": 2,
     "NorthlanderCatalystBillet": 1,
     "NorthlanderPolearmBillet": 4,
     "MidlanderBowBillet": 2,
     "MidlanderPolearmBillet": 3,
-    "BorderlandClaymoreBillet": 4,
-    "IronChunk": 2200,
-    "WhiteIronChunk": 1412,
-    "CrystalChunk": 1694,
-    "MagicalCrystalChunk": 1818,
+    "BorderlandClaymoreBillet": 2,
+    "IronChunk": 61,
+    "WhiteIronChunk": 1439,
+    "CrystalChunk": 1740,
+    "MagicalCrystalChunk": 1815,
     "Starsilver": 29,
     "AmethystLump": 41,
     "CondessenceCrystal": 8,
-    "RainbowdropCrystal": 726,
+    "RainbowdropCrystal": 7,
     "Wolfhook": 152,
     "Valberry": 52,
-    "Cecilia": 42,
-    "WindwheelAster": 45,
-    "PhilanemoMushroom": 28,
+    "Cecilia": 4,
+    "WindwheelAster": 8,
+    "PhilanemoMushroom": 1,
     "SmallLampGrass": 32,
     "CallaLily": 29,
-    "DandelionSeed": 7,
-    "EtherwingMoth": 53,
+    "DandelionSeed": 71,
+    "EtherwingMoth": 3,
     "JueyunChili": 64,
     "NoctilucousJade": 162,
-    "SilkFlower": 126,
+    "SilkFlower": 1,
     "GlazeLily": 106,
     "Qingxin": 29,
     "Starconch": 101,
     "Violetgrass": 61,
     "CorLapis": 120,
-    "ClearwaterJade": 21,
-    "Onikabuto": 22,
-    "SakuraBloom": 3,
+    "ClearwaterJade": 27,
+    "Onikabuto": 29,
+    "SakuraBloom": 15,
     "CrystalMarrow": 12,
     "Dendrobium": 39,
     "NakuWeed": 24,
-    "SeaGanoderma": 108,
+    "SeaGanoderma": 1111,
     "AmakumoFruit": 120,
-    "FluorescentFungus": 18,
-    "Padisarah": 41,
-    "NilotpalaLotus": 23,
+    "FluorescentFungus": 1131,
+    "Padisarah": 1,
+    "NilotpalaLotus": 26,
     "KalpalataLotus": 29,
-    "HennaBerry": 1,
+    "HennaBerry": 11,
     "SandGreasePupa": 49,
     "MourningFlower": 27,
     "Trishiraite": 58,
@@ -11323,81 +10994,81 @@
     "BerylConch": 52,
     "RomaritimeFlower": 45,
     "LumidouceBell": 129,
-    "RainbowRose": 14,
-    "Lumitoile": 14,
-    "LakelightLily": 37,
+    "RainbowRose": 56,
+    "Lumitoile": 56,
+    "LakelightLily": 11,
     "SubdetectionUnit": 82,
-    "SpringOfTheFirstDewdrop": 771,
-    "SprayfeatherGill": 2,
+    "SpringOfTheFirstDewdrop": 77,
+    "SprayfeatherGill": 24,
     "BrilliantChrysanthemum": 12,
-    "QuenepaBerry": 35,
-    "SaurianClawSucculent": 39,
+    "QuenepaBerry": 131,
+    "SaurianClawSucculent": 1,
     "GlowingHornshroom": 99,
-    "WitheringPurpurbloom": 37,
+    "WitheringPurpurbloom": 1,
     "SkysplitGembloom": 155,
-    "PortableBearing": 32,
+    "PortableBearing": 39,
     "FrostlampFlower": 163,
-    "MoonfallSilver": 2,
+    "MoonfallSilver": 112,
     "WinterIcelea": 5,
-    "PineAmber": 3,
+    "PineAmber": 1,
     "TeardropOfTheMoon": 41,
-    "FrostfairyFlower": 719,
-    "Flockingweed": 43,
+    "FrostfairyFlower": 81,
+    "Flockingweed": 49,
     "GoldenFern": 7,
-    "Horsetail": 539,
-    "MistFlowerCorolla": 214,
-    "FlamingFlowerStamen": 1,
-    "ElectroCrystal": 180,
+    "Horsetail": 530,
+    "MistFlowerCorolla": 14,
+    "FlamingFlowerStamen": 38,
+    "ElectroCrystal": 1111,
     "ButterflyWings": 135,
     "Frog": 128,
     "LuminescentSpine": 1,
     "LizardTail": 244,
-    "CrystalCore": 776,
-    "Viparyas": 2,
-    "PluieLotus": 113,
+    "CrystalCore": 770,
+    "Viparyas": 39,
+    "PluieLotus": 3,
     "Cacahuatl": 21,
     "EmbercoreFlower": 18,
-    "IcyPebble": 1,
-    "NocturnalBlossom": 92,
+    "IcyPebble": 11,
+    "NocturnalBlossom": 9,
     "Lumifluorite": 73,
     "Mushroom": 1502,
-    "SweetFlower": 219,
-    "Carrot": 394,
-    "Radish": 2572,
+    "SweetFlower": 301,
+    "Carrot": 304,
+    "Radish": 573,
     "Snapdragon": 505,
     "Mint": 1338,
-    "Wheat": 415,
-    "Cabbage": 882,
+    "Wheat": 416,
+    "Cabbage": 883,
     "Pinecone": 623,
     "LotusHead": 10,
     "Berry": 786,
     "RawMeat": 705,
-    "BirdEgg": 2,
+    "BirdEgg": 494,
     "Matsutake": 1140,
     "Fowl": 519,
-    "Crab": 1,
+    "Crab": 27,
     "Salt": 253,
-    "Onion": 721,
+    "Onion": 228,
     "Pepper": 400,
     "Milk": 212,
-    "Tomato": 508,
+    "Tomato": 509,
     "Potato": 109,
-    "Fish": 1,
-    "Tofu": 22,
+    "Fish": 303,
+    "Tofu": 350,
     "Almond": 400,
     "BambooShoot": 33,
     "Rice": 2,
     "ShrimpMeat": 101,
     "EelMeat": 34,
-    "GlabrousBeans": 3,
+    "GlabrousBeans": 1,
     "MysteriousMeat": 40,
     "CoffeeBeans": 40,
-    "FermentedJuice": 1,
+    "FermentedJuice": 80,
     "Rye": 198,
     "Seagrass": 293,
     "LavenderMelon": 1686,
     "HarraFruit": 362,
-    "ZaytunPeach": 1,
+    "ZaytunPeach": 362,
     "SumeruRose": 376,
     "AjilenakhNut": 39,
     "Marcotte": 73,
@@ -11406,20 +11077,20 @@
     "Grainfruit": 198,
     "SpinelFruit": 64,
     "RedBerryshroom": 9,
-    "Lakkaberry": 2,
-    "MidsommarBerry": 37,
+    "Lakkaberry": 244,
+    "MidsommarBerry": 1,
     "WindrestFlower": 46,
     "RedBeet": 64,
     "Glaciafruit": 180,
     "SnowballFlower": 145,
-    "Rimecurrant": 10,
+    "Rimecurrant": 170,
     "Honey": 2,
     "CrabRoe": 10,
     "Flour": 213,
-    "Cream": 319,
+    "Cream": 11,
     "SmokedFowl": 508,
-    "Butter": 185,
-    "Ham": 306,
+    "Butter": 155,
+    "Ham": 1113,
     "Sugar": 188,
     "Cheese": 100,
     "Bacon": 180,
@@ -11431,44 +11102,44 @@
     "CuihuaWood": 624,
     "PineWood": 1,
     "SandbearerWood": 46,
-    "BambooSegment": 11,
-    "FragrantCedarWood": 250,
-    "FirWood": 4,
+    "BambooSegment": 210,
+    "FragrantCedarWood": 259,
+    "FirWood": 54,
     "YumemiruWood": 40,
-    "MapleWood": 11,
-    "AraliaWood": 31,
-    "OtogiWood": 123,
+    "MapleWood": 50,
+    "AraliaWood": 1,
+    "OtogiWood": 128,
     "Brightwood": 6,
     "KarmaphalaWood": 144,
     "AdhigamaWood": 18,
-    "MountainDateWood": 2,
+    "MountainDateWood": 28,
     "AthelWood": 32,
     "MallowWood": 185,
-    "LindenWood": 15,
-    "AshWood": 11,
+    "LindenWood": 18,
+    "AshWood": 1,
     "CypressWood": 235,
     "TorchWood": 4,
     "WhiteChestnutOakWood": 107,
     "AshenAratikuWood": 93,
-    "FlammabombWood": 11,
+    "FlammabombWood": 10,
     "PeachPalmWood": 21,
     "SilverFirWood": 68,
     "HazelnutWood": 21,
     "PedunculateOakWood": 82,
-    "AlderWood": 7,
+    "AlderWood": 14,
     "LarchWood": 43,
     "Fabric": 216,
     "RedDye": 86,
     "YellowDye": 94,
     "BlueDye": 174,
-    "FruitPasteBait": 194,
+    "FruitPasteBait": 2,
     "RedrotBait": 188,
     "FalseWormBait": 444,
     "FakeFlyBait": 409,
     "SugardewBait": 5,
     "SourBait": 466,
     "FlashingMaintenanceMekBait": 464,
-    "SpinelgrainBait": 127,
+    "SpinelgrainBait": 121,
     "EmberglowBait": 347,
     "BerryBait": 192,
     "RefreshingLakkaBait": 28,
@@ -11499,7 +11170,7 @@
     "CommonAxeheadFish": 11,
     "PseudosharkUnihornfish": 12,
     "PhonyPhlogistonUnihornfish": 6,
-    "DuskSunfish": 1,
+    "DuskSunfish": 11,
     "GreenwaveSunfish": 7,
     "MagmaRapidfightingFish": 6,
     "DivingRapidfightingFish": 7,
@@ -11510,7 +11181,7 @@
     "MaintenanceMekInitialConfiguration": 7,
     "JadeHeartfeatherBass": 3,
     "BlazingHeartfeatherBass": 12,
-    "RipplingHeartfeatherBass": 15,
+    "RipplingHeartfeatherBass": 158,
     "StreamingAxeMarlin": 19,
     "HalcyonJadeAxeMarlin": 8,
     "LazuriteAxeMarlin": 13,

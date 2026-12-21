@@ -1,0 +1,64 @@
+{
+  "banners": {
+    "character": {
+      "pity_5": 0,
+      "pity_4": 0,
+      "hard_pity_5": 90,
+      "soft_pity_5": 74,
+      "guaranteed_featured_5": false,
+      "guaranteed_featured_4": false,
+      "radiance_counter": 0,
+      "next_5_rate": 0.006,
+      "next_5_status": "50/50"
+    },
+    "weapon": {
+      "pity_5": 0,
+      "pity_4": 0,
+      "hard_pity_5": 80,
+      "soft_pity_5": 63,
+      "guaranteed_featured_5": false,
+      "guaranteed_featured_4": false,
+      "fate_points": 0,
+      "fate_target_key": null,
+      "next_5_rate": 0.007,
+      "next_5_status": "75/25 Featured"
+    },
+    "chronicled": {
+      "pity_5": 0,
+      "pity_4": 0,
+      "hard_pity_5": 90,
+      "soft_pity_5": 74,
+      "fate_points": 0,
+      "fate_target_key": null,
+      "next_5_rate": 0.006,
+      "next_5_status": "50/50 Path Target"
+    },
+    "standard": {
+      "pity_5": 0,
+      "pity_4": 0,
+      "hard_pity_5": 90,
+      "soft_pity_5": 74,
+      "next_5_rate": 0.006,
+      "next_5_status": "Standard Pool"
+    }
+  },
+  "resources": {
+    "primogems": 0,
+    "intertwined_fate": 0,
+    "acquaint_fate": 0,
+    "starglitter": 0
+  },
+  "history": [],
+  "summary": {
+    "total_intertwined_pulls": 0,
+    "total_starglitter_pulls": 0,
+    "total_acquaint_pulls": 0,
+    "total_logged": 0,
+    "five_star_count": 0,
+    "four_star_count": 0,
+    "avg_5_pity": null,
+    "fifty_fifty_wins": 0,
+    "fifty_fifty_losses": 0,
+    "fifty_fifty_win_rate": null
+  }
+}

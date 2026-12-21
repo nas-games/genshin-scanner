@@ -1,8 +1,55 @@
 import { uiIcon, elementIcon, weaponTypeIcon, artifactSlotIcon } from './icons.js';
 
 const DRAFT_STORAGE_KEY = 'genshin_roster_teams_draft_v1';
+const PITY_DRAFT_STORAGE_KEY = 'genshin_pity_draft_v1';
 const THEME_STORAGE_KEY = 'teyvat_archive_theme_v1';
-const VALID_VIEWS = ['roster', 'weapons', 'artifacts', 'recipes', 'materials', 'teams'];
+const VALID_VIEWS = ['roster', 'weapons', 'artifacts', 'recipes', 'materials', 'teams', 'pity'];
+
+const PITY_BANNER_META = {
+  character: {
+    label: 'Character Event Wish',
+    short: 'Character Event',
+    subtitle: 'Shared with Character Event Wish-2 · 50/50 + Capturing Radiance',
+    hard5: 90,
+    soft5: 74,
+    hard4: 10,
+  },
+  weapon: {
+    label: 'Epitome Invocation',
+    short: 'Weapon Event',
+    subtitle: '75/25 Featured · Epitomized Path (Max 1 Fate Point)',
+    hard5: 80,
+    soft5: 63,
+    hard4: 10,
+  },
+  chronicled: {
+    label: 'Chronicled Wish',
+    short: 'Chronicled Wish',
+    subtitle: '50/50 Path Target · Chronicled Path (Max 1 Fate Point)',
+    hard5: 90,
+    soft5: 74,
+    hard4: 10,
+  },
+  standard: {
+    label: 'Wanderlust Invocation',
+    short: 'Standard Wish',
+    subtitle: 'Permanent Standard Pool · Acquaint Fate',
+    hard5: 90,
+    soft5: 74,
+    hard4: 10,
+  },
+};
+
+const PITY_OUTCOME_LABELS = {
+  featured: 'Featured / Target',
+  won_50_50: 'Won 50/50',
+  lost_50_50: 'Lost 50/50',
+  capturing_radiance: 'Capturing Radiance',
+  guaranteed: 'Guaranteed',
+  fate_path: 'Fate Point Target',
+  standard: 'Standard Pool',
+  off_banner: 'Off-Banner',
+};
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -124,6 +171,8 @@ const state = {
   materials: [],
   repoTeams: [],
   draftTeams: [],
+  repoPity: null,
+  draftPity: null,
   manifest: null,
   charsByKey: new Map(),
   weaponsById: new Map(),
@@ -135,6 +184,11 @@ const state = {
   editingTeamId: null,
   recipesPlannerExpanded: false,
   theaterElements: ['Pyro', 'Hydro', 'Electro'],
+  pityPlannerBanner: 'character',
+  pityCustomPulls: null,
+  pityLoggerOpen: false,
+  pityLoggerBanner: 'character',
+  pityLoggerRarity: 5,
 };
 
 function escapeHtml(value) {
@@ -305,6 +359,7 @@ function updateNavCounts() {
     'nav-count-recipes': state.recipes.length,
     'nav-count-materials': ownedMats || state.materials.length,
     'nav-count-teams': state.draftTeams.length,
+    'nav-count-pity': state.draftPity?.banners?.character?.pity_5 ?? 0,
   };
   for (const [id, count] of Object.entries(map)) {
     const el = document.getElementById(id);
@@ -2361,6 +2416,1028 @@ function exportTeamsSourceJson() {
   showToast('Exported teams.source.json');
 }
 
+/* ---------------- PITY SYSTEM ---------------- */
+function defaultPityState() {
+  return {
+    banners: {
+      character: {
+        pity_5: 0,
+        pity_4: 0,
+        guaranteed_featured_5: false,
+        guaranteed_featured_4: false,
+        radiance_counter: 0,
+      },
+      weapon: {
+        pity_5: 0,
+        pity_4: 0,
+        guaranteed_featured_5: false,
+        guaranteed_featured_4: false,
+        fate_points: 0,
+        fate_target_key: null,
+      },
+      chronicled: {
+        pity_5: 0,
+        pity_4: 0,
+        fate_points: 0,
+        fate_target_key: null,
+      },
+      standard: {
+        pity_5: 0,
+        pity_4: 0,
+      },
+    },
+    resources: {
+      primogems: 0,
+      intertwined_fate: 0,
+      acquaint_fate: 0,
+      starglitter: 0,
+    },
+    history: [],
+  };
+}
+
+function clampNum(val, min, max) {
+  const n = Math.floor(Number(val) || 0);
+  return Math.max(min, Math.min(max, n));
+}
+
+function normalizePityState(raw) {
+  const def = defaultPityState();
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const bIn = src.banners || {};
+  const rIn = src.resources || {};
+
+  const out = {
+    banners: {
+      character: {
+        pity_5: clampNum(bIn.character?.pity_5 ?? def.banners.character.pity_5, 0, 89),
+        pity_4: clampNum(bIn.character?.pity_4 ?? def.banners.character.pity_4, 0, 9),
+        guaranteed_featured_5: Boolean(bIn.character?.guaranteed_featured_5),
+        guaranteed_featured_4: Boolean(bIn.character?.guaranteed_featured_4),
+        radiance_counter: clampNum(bIn.character?.radiance_counter ?? 0, 0, 3),
+      },
+      weapon: {
+        pity_5: clampNum(bIn.weapon?.pity_5 ?? def.banners.weapon.pity_5, 0, 79),
+        pity_4: clampNum(bIn.weapon?.pity_4 ?? def.banners.weapon.pity_4, 0, 9),
+        guaranteed_featured_5: Boolean(bIn.weapon?.guaranteed_featured_5),
+        guaranteed_featured_4: Boolean(bIn.weapon?.guaranteed_featured_4),
+        fate_points: clampNum(bIn.weapon?.fate_points ?? 0, 0, 1),
+        fate_target_key: bIn.weapon?.fate_target_key || null,
+      },
+      chronicled: {
+        pity_5: clampNum(bIn.chronicled?.pity_5 ?? def.banners.chronicled.pity_5, 0, 89),
+        pity_4: clampNum(bIn.chronicled?.pity_4 ?? def.banners.chronicled.pity_4, 0, 9),
+        fate_points: clampNum(bIn.chronicled?.fate_points ?? 0, 0, 1),
+        fate_target_key: bIn.chronicled?.fate_target_key || null,
+      },
+      standard: {
+        pity_5: clampNum(bIn.standard?.pity_5 ?? def.banners.standard.pity_5, 0, 89),
+        pity_4: clampNum(bIn.standard?.pity_4 ?? def.banners.standard.pity_4, 0, 9),
+      },
+    },
+    resources: {
+      primogems: Math.max(0, Math.floor(Number(rIn.primogems) || 0)),
+      intertwined_fate: Math.max(0, Math.floor(Number(rIn.intertwined_fate) || 0)),
+      acquaint_fate: Math.max(0, Math.floor(Number(rIn.acquaint_fate) || 0)),
+      starglitter: Math.max(0, Math.floor(Number(rIn.starglitter) || 0)),
+    },
+    history: Array.isArray(src.history) ? deepClone(src.history) : [],
+  };
+  return out;
+}
+
+function hasPityDraftEdits() {
+  return localStorage.getItem(PITY_DRAFT_STORAGE_KEY) !== null;
+}
+
+function saveDraftPity() {
+  localStorage.setItem(PITY_DRAFT_STORAGE_KEY, JSON.stringify(state.draftPity));
+  updatePityDraftBadge();
+  updateNavCounts();
+}
+
+function updatePityDraftBadge() {
+  const badge = document.getElementById('pity-draft-badge');
+  if (!badge) return;
+  if (hasPityDraftEdits()) {
+    badge.textContent = 'Unsaved Browser Draft';
+    badge.className = 'pill pill-warn';
+  } else {
+    badge.textContent = 'Synced with Repo';
+    badge.className = 'pill pill-success';
+  }
+}
+
+function singlePullFiveRate(bannerKey, currentPity) {
+  const nextPull = currentPity + 1;
+  if (bannerKey === 'weapon') {
+    if (nextPull >= 80) return 1.0;
+    if (nextPull < 63) return 0.007;
+    return Math.min(1.0, 0.007 + (nextPull - 62) * 0.07);
+  }
+  if (nextPull >= 90) return 1.0;
+  if (nextPull < 74) return 0.006;
+  return Math.min(1.0, 0.006 + (nextPull - 73) * 0.06);
+}
+
+function cumulativeAnyFiveChance(bannerKey, currentPity, pulls) {
+  if (pulls <= 0) return 0;
+  let survival = 1.0;
+  const hard = PITY_BANNER_META[bannerKey].hard5;
+  for (let i = 0; i < pulls; i += 1) {
+    const p = singlePullFiveRate(bannerKey, Math.min(hard - 1, currentPity + i));
+    survival *= 1 - p;
+    if (survival <= 1e-9) return 1.0;
+  }
+  return Math.max(0, Math.min(1, 1 - survival));
+}
+
+function computeTargetFiveChance(bannerKey, bState, pulls) {
+  if (pulls <= 0) return 0;
+  if (bannerKey === 'standard') {
+    return cumulativeAnyFiveChance('standard', bState.pity_5, pulls);
+  }
+
+  let dp = new Map();
+  if (bannerKey === 'character') {
+    const k0 = `${bState.pity_5}|${bState.guaranteed_featured_5 ? 1 : 0}|${bState.radiance_counter || 0}`;
+    dp.set(k0, 1.0);
+  } else if (bannerKey === 'weapon') {
+    const k0 = `${bState.pity_5}|${bState.guaranteed_featured_5 ? 1 : 0}|${bState.fate_points || 0}`;
+    dp.set(k0, 1.0);
+  } else {
+    const k0 = `${bState.pity_5}|0|${bState.fate_points || 0}`;
+    dp.set(k0, 1.0);
+  }
+
+  let winProb = 0;
+  const addProb = (nextMap, key, val) => {
+    if (val <= 1e-12) return;
+    nextMap.set(key, (nextMap.get(key) || 0) + val);
+  };
+
+  for (let step = 0; step < pulls; step += 1) {
+    const nextDp = new Map();
+    for (const [key, prob] of dp.entries()) {
+      const [pStr, gStr, fStr] = key.split('|');
+      const pity = Number(pStr);
+      const guar = gStr === '1';
+      const extra = Number(fStr);
+      const p5 = singlePullFiveRate(bannerKey, pity);
+
+      if (p5 < 1) {
+        addProb(nextDp, `${pity + 1}|${guar ? 1 : 0}|${extra}`, prob * (1 - p5));
+      }
+
+      if (bannerKey === 'character') {
+        if (guar || extra >= 3) {
+          winProb += prob * p5;
+        } else {
+          const pWin = extra === 2 ? 0.75 : extra === 1 ? 0.55 : 0.5;
+          winProb += prob * p5 * pWin;
+          addProb(nextDp, `0|1|${Math.min(3, extra + 1)}`, prob * p5 * (1 - pWin));
+        }
+      } else if (bannerKey === 'weapon') {
+        if (extra >= 1) {
+          winProb += prob * p5;
+        } else if (guar) {
+          winProb += prob * p5 * 0.5;
+          addProb(nextDp, `0|0|1`, prob * p5 * 0.5);
+        } else {
+          winProb += prob * p5 * 0.375;
+          addProb(nextDp, `0|0|1`, prob * p5 * 0.375);
+          addProb(nextDp, `0|1|1`, prob * p5 * 0.25);
+        }
+      } else {
+        if (extra >= 1) {
+          winProb += prob * p5;
+        } else {
+          winProb += prob * p5 * 0.5;
+          addProb(nextDp, `0|0|1`, prob * p5 * 0.5);
+        }
+      }
+    }
+    dp = nextDp;
+    if (dp.size === 0) break;
+  }
+
+  return Math.max(0, Math.min(1, winProb));
+}
+
+function getBannerStatusInfo(bannerKey, bState) {
+  if (bannerKey === 'character') {
+    if (bState.guaranteed_featured_5) {
+      return { text: 'Guaranteed Featured', cls: 'pill-gold' };
+    }
+    if ((bState.radiance_counter || 0) >= 3) {
+      return { text: 'Capturing Radiance 100%', cls: 'pill-gold' };
+    }
+    const radPct = bState.radiance_counter === 2 ? '75%' : bState.radiance_counter === 1 ? '55%' : '50%';
+    return { text: `50/50 · Radiance ${bState.radiance_counter || 0}/3 (~${radPct})`, cls: 'pill-accent' };
+  }
+  if (bannerKey === 'weapon') {
+    if ((bState.fate_points || 0) >= 1) {
+      return { text: 'Fate Point 1/1 · Target Guaranteed', cls: 'pill-gold' };
+    }
+    if (bState.guaranteed_featured_5) {
+      return { text: 'Featured Guaranteed (50% Target)', cls: 'pill-purple' };
+    }
+    return { text: '75/25 Featured · Fate 0/1', cls: 'pill-accent' };
+  }
+  if (bannerKey === 'chronicled') {
+    if ((bState.fate_points || 0) >= 1) {
+      return { text: 'Fate Point 1/1 · Target Guaranteed', cls: 'pill-gold' };
+    }
+    return { text: '50/50 Path Target · Fate 0/1', cls: 'pill-accent' };
+  }
+  return { text: 'Permanent Standard Pool', cls: 'pill-muted' };
+}
+
+function resolveWishIcon(itemType, itemKey) {
+  if (!itemKey) return null;
+  if (itemType === 'character') {
+    return state.charsByKey.get(itemKey)?.icon_url || null;
+  }
+  if (itemType === 'weapon') {
+    const match = state.weapons.find((w) => w.key === itemKey || w.name === itemKey);
+    return match?.icon_url || null;
+  }
+  return null;
+}
+
+function applyPullToBanner(bannerKey, rarity, outcome) {
+  const b = state.draftPity.banners[bannerKey];
+  const meta = PITY_BANNER_META[bannerKey];
+  if (!b || !meta) return;
+
+  if (rarity === 5) {
+    b.pity_5 = 0;
+    if (bannerKey === 'character') {
+      if (outcome === 'lost_50_50') {
+        b.guaranteed_featured_5 = true;
+        b.radiance_counter = Math.min(3, (b.radiance_counter || 0) + 1);
+      } else if (outcome === 'capturing_radiance') {
+        b.guaranteed_featured_5 = false;
+        b.radiance_counter = 0;
+      } else if (outcome === 'won_50_50') {
+        b.guaranteed_featured_5 = false;
+        b.radiance_counter = Math.max(0, (b.radiance_counter || 0) - 1);
+      } else {
+        b.guaranteed_featured_5 = false;
+      }
+    } else if (bannerKey === 'weapon') {
+      if (outcome === 'fate_path' || outcome === 'featured' || outcome === 'won_50_50' || outcome === 'guaranteed') {
+        b.guaranteed_featured_5 = false;
+        b.fate_points = 0;
+      } else if (outcome === 'off_banner') {
+        b.guaranteed_featured_5 = false;
+        b.fate_points = 1;
+      } else if (outcome === 'lost_50_50' || outcome === 'standard') {
+        b.guaranteed_featured_5 = true;
+        b.fate_points = 1;
+      }
+    } else if (bannerKey === 'chronicled') {
+      if (outcome === 'fate_path' || outcome === 'featured' || outcome === 'won_50_50' || outcome === 'guaranteed') {
+        b.fate_points = 0;
+      } else if (outcome === 'lost_50_50' || outcome === 'off_banner') {
+        b.fate_points = 1;
+      }
+    }
+  } else if (rarity === 4) {
+    b.pity_4 = 0;
+    b.pity_5 = Math.min(meta.hard5 - 1, (b.pity_5 || 0) + 1);
+    if (bannerKey === 'character' || bannerKey === 'weapon') {
+      b.guaranteed_featured_4 = outcome === 'off_banner' || outcome === 'standard';
+    }
+  } else {
+    b.pity_4 = Math.min(meta.hard4 - 1, (b.pity_4 || 0) + 1);
+    b.pity_5 = Math.min(meta.hard5 - 1, (b.pity_5 || 0) + 1);
+  }
+}
+
+function renderPityStats() {
+  const p = state.draftPity;
+  if (!p) return;
+  const res = p.resources;
+  const intertwinedPulls = res.intertwined_fate + Math.floor(res.primogems / 160);
+  const starglitterPulls = Math.floor(res.starglitter / 5);
+  const charB = p.banners.character;
+  const wpnB = p.banners.weapon;
+  const fiveStars = p.history.filter((h) => h.rarity === 5);
+  const char5s = fiveStars.filter((h) => h.banner === 'character');
+  const wins = char5s.filter((h) => h.outcome === 'won_50_50' || h.outcome === 'capturing_radiance').length;
+  const losses = char5s.filter((h) => h.outcome === 'lost_50_50').length;
+  const winRate = wins + losses > 0 ? `${Math.round((wins / (wins + losses)) * 100)}%` : '—';
+  const avg5 = fiveStars.length
+    ? (fiveStars.reduce((acc, h) => acc + Number(h.pity || 0), 0) / fiveStars.length).toFixed(1)
+    : '—';
+
+  const charStatus = getBannerStatusInfo('character', charB);
+
+  renderKpiStrip('pity-stats', [
+    {
+      label: 'Saved Intertwined Pulls',
+      value: String(intertwinedPulls),
+      sub: `${res.primogems.toLocaleString()} Primos + ${res.intertwined_fate} Fates (+${starglitterPulls} Starglitter)`,
+      icon: uiIcon('wish'),
+    },
+    {
+      label: 'Character 5★ Pity',
+      value: `${charB.pity_5} / 90`,
+      sub: `${charStatus.text} · ${Math.max(0, 74 - charB.pity_5)} to soft`,
+      icon: uiIcon('star'),
+    },
+    {
+      label: 'Weapon / Standard Pity',
+      value: `${wpnB.pity_5}/80 · ${p.banners.standard.pity_5}/90`,
+      sub: `Weapon Fate ${wpnB.fate_points}/1 · ${res.acquaint_fate} Acquaint`,
+      icon: uiIcon('weapons'),
+    },
+    {
+      label: '5★ Avg & 50/50 Rate',
+      value: `${avg5} · ${winRate}`,
+      sub: `${fiveStars.length} logged 5★ (${wins}W / ${losses}L)`,
+      icon: uiIcon('astral'),
+    },
+  ]);
+}
+
+function renderPityBanners() {
+  const container = document.getElementById('pity-banners');
+  if (!container || !state.draftPity) return;
+
+  const bannerOrder = ['character', 'weapon', 'chronicled', 'standard'];
+  container.innerHTML = bannerOrder
+    .map((key) => {
+      const meta = PITY_BANNER_META[key];
+      const b = state.draftPity.banners[key];
+      const pct5 = Math.min(100, (b.pity_5 / meta.hard5) * 100);
+      const pct4 = Math.min(100, (b.pity_4 / meta.hard4) * 100);
+      const softMarkPct = (meta.soft5 / meta.hard5) * 100;
+      const inSoft = b.pity_5 >= meta.soft5 - 1;
+      const nextRatePct = (singlePullFiveRate(key, b.pity_5) * 100).toFixed(1);
+      const status = getBannerStatusInfo(key, b);
+
+      return `
+        <article class="pity-banner-card ${inSoft ? 'is-soft-pity' : ''}">
+          <div class="pity-banner-head">
+            <div>
+              <h3 class="pity-banner-title">${escapeHtml(meta.label)}</h3>
+              <div class="pity-banner-sub">${escapeHtml(meta.subtitle)}</div>
+            </div>
+            <span class="pill ${status.cls}">${escapeHtml(status.text)}</span>
+          </div>
+
+          <div class="pity-meter-row">
+            <div class="pity-meter-label">
+              <span>5★ Pity ${inSoft ? '<span class="pill pill-gold" style="margin-left:4px">Soft Pity!</span>' : ''}</span>
+              <span class="pity-meter-num">${b.pity_5} / ${meta.hard5}</span>
+            </div>
+            <div class="pity-progress-wrap" title="Soft pity starts at pull ${meta.soft5}">
+              <div class="pity-progress-fill ${inSoft ? 'is-soft' : ''}" style="width:${pct5.toFixed(1)}%"></div>
+              <div class="pity-soft-marker" style="left:${softMarkPct.toFixed(1)}%"></div>
+            </div>
+            <div class="pity-meter-label">
+              <span>Next pull rate: <strong>${nextRatePct}%</strong></span>
+              <span>${Math.max(0, meta.soft5 - 1 - b.pity_5)} to soft · ${meta.hard5 - b.pity_5} max</span>
+            </div>
+          </div>
+
+          <div class="pity-meter-row">
+            <div class="pity-meter-label">
+              <span>4★ Pity</span>
+              <span class="pity-meter-num">${b.pity_4} / ${meta.hard4}</span>
+            </div>
+            <div class="pity-progress-wrap">
+              <div class="pity-progress-fill is-four" style="width:${pct4.toFixed(1)}%"></div>
+            </div>
+          </div>
+
+          <div class="pity-controls-row">
+            <button class="btn btn-sm btn-primary js-pity-step" data-banner="${key}" data-delta="1" type="button">+1 Pull</button>
+            <button class="btn btn-sm btn-secondary js-pity-step" data-banner="${key}" data-delta="10" type="button">+10 Pulls</button>
+            <button class="btn btn-sm btn-secondary js-pity-step" data-banner="${key}" data-delta="-1" type="button">-1</button>
+            <button class="btn btn-sm btn-accent js-pity-open-log" data-banner="${key}" data-rarity="5" type="button">Log 5★</button>
+            <button class="btn btn-sm btn-secondary js-pity-open-log" data-banner="${key}" data-rarity="4" type="button">Log 4★</button>
+            <button class="btn btn-sm btn-danger js-pity-reset-5" data-banner="${key}" type="button">Reset 5★</button>
+          </div>
+
+          <div class="pity-options-grid">
+            <div class="pity-controls-row">
+              <label class="inline-field">
+                <span>5★ Pity</span>
+                <input class="input input-sm js-pity-input" data-banner="${key}" data-field="pity_5" type="number" min="0" max="${meta.hard5 - 1}" value="${b.pity_5}" />
+              </label>
+              <label class="inline-field">
+                <span>4★ Pity</span>
+                <input class="input input-sm js-pity-input" data-banner="${key}" data-field="pity_4" type="number" min="0" max="${meta.hard4 - 1}" value="${b.pity_4}" />
+              </label>
+            </div>
+
+            ${
+              key === 'character'
+                ? `<div class="pity-controls-row">
+                    <label class="checkbox-pill">
+                      <input type="checkbox" class="js-pity-check" data-banner="character" data-field="guaranteed_featured_5" ${b.guaranteed_featured_5 ? 'checked' : ''} />
+                      <span>5★ Guaranteed</span>
+                    </label>
+                    <label class="checkbox-pill">
+                      <input type="checkbox" class="js-pity-check" data-banner="character" data-field="guaranteed_featured_4" ${b.guaranteed_featured_4 ? 'checked' : ''} />
+                      <span>4★ Guaranteed</span>
+                    </label>
+                    <label class="inline-field">
+                      <span>Radiance</span>
+                      <select class="select js-pity-select" data-banner="character" data-field="radiance_counter">
+                        <option value="0" ${b.radiance_counter === 0 ? 'selected' : ''}>0 / 3</option>
+                        <option value="1" ${b.radiance_counter === 1 ? 'selected' : ''}>1 / 3</option>
+                        <option value="2" ${b.radiance_counter === 2 ? 'selected' : ''}>2 / 3</option>
+                        <option value="3" ${b.radiance_counter === 3 ? 'selected' : ''}>3 / 3 (Guar.)</option>
+                      </select>
+                    </label>
+                  </div>`
+                : ''
+            }
+
+            ${
+              key === 'weapon'
+                ? `<div class="pity-controls-row">
+                    <label class="checkbox-pill">
+                      <input type="checkbox" class="js-pity-check" data-banner="weapon" data-field="guaranteed_featured_5" ${b.guaranteed_featured_5 ? 'checked' : ''} />
+                      <span>Featured 5★ Guar.</span>
+                    </label>
+                    <label class="checkbox-pill">
+                      <input type="checkbox" class="js-pity-check" data-banner="weapon" data-field="guaranteed_featured_4" ${b.guaranteed_featured_4 ? 'checked' : ''} />
+                      <span>4★ Guaranteed</span>
+                    </label>
+                    <label class="inline-field">
+                      <span>Fate Point</span>
+                      <select class="select js-pity-select" data-banner="weapon" data-field="fate_points">
+                        <option value="0" ${b.fate_points === 0 ? 'selected' : ''}>0 / 1</option>
+                        <option value="1" ${b.fate_points === 1 ? 'selected' : ''}>1 / 1 (Target)</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label class="inline-field">
+                    <span>Path Target</span>
+                    <input class="input js-pity-text" data-banner="weapon" data-field="fate_target_key" type="text" placeholder="Optional weapon name…" value="${escapeHtml(b.fate_target_key || '')}" />
+                  </label>`
+                : ''
+            }
+
+            ${
+              key === 'chronicled'
+                ? `<div class="pity-controls-row">
+                    <label class="inline-field">
+                      <span>Fate Point</span>
+                      <select class="select js-pity-select" data-banner="chronicled" data-field="fate_points">
+                        <option value="0" ${b.fate_points === 0 ? 'selected' : ''}>0 / 1</option>
+                        <option value="1" ${b.fate_points === 1 ? 'selected' : ''}>1 / 1 (Target)</option>
+                      </select>
+                    </label>
+                    <label class="inline-field" style="flex:1">
+                      <span>Path Target</span>
+                      <input class="input js-pity-text" data-banner="chronicled" data-field="fate_target_key" type="text" placeholder="Optional target…" value="${escapeHtml(b.fate_target_key || '')}" />
+                    </label>
+                  </div>`
+                : ''
+            }
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  container.querySelectorAll('.js-pity-step').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const bKey = btn.dataset.banner;
+      const delta = Number(btn.dataset.delta);
+      const b = state.draftPity.banners[bKey];
+      const meta = PITY_BANNER_META[bKey];
+      b.pity_5 = clampNum(b.pity_5 + delta, 0, meta.hard5 - 1);
+      b.pity_4 = clampNum(b.pity_4 + delta, 0, meta.hard4 - 1);
+      saveDraftPity();
+      renderPityView();
+    });
+  });
+
+  container.querySelectorAll('.js-pity-reset-5').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const bKey = btn.dataset.banner;
+      state.draftPity.banners[bKey].pity_5 = 0;
+      saveDraftPity();
+      renderPityView();
+      showToast(`Reset ${PITY_BANNER_META[bKey].short} 5★ pity to 0`);
+    });
+  });
+
+  container.querySelectorAll('.js-pity-open-log').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.pityLoggerOpen = true;
+      state.pityLoggerBanner = btn.dataset.banner;
+      state.pityLoggerRarity = Number(btn.dataset.rarity);
+      renderPityLogger();
+      document.getElementById('pity-logger-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+
+  container.querySelectorAll('.js-pity-input').forEach((input) => {
+    input.addEventListener('change', () => {
+      const bKey = input.dataset.banner;
+      const field = input.dataset.field;
+      const meta = PITY_BANNER_META[bKey];
+      const maxVal = field === 'pity_5' ? meta.hard5 - 1 : meta.hard4 - 1;
+      state.draftPity.banners[bKey][field] = clampNum(input.value, 0, maxVal);
+      saveDraftPity();
+      renderPityView();
+    });
+  });
+
+  container.querySelectorAll('.js-pity-check').forEach((chk) => {
+    chk.addEventListener('change', () => {
+      const bKey = chk.dataset.banner;
+      const field = chk.dataset.field;
+      state.draftPity.banners[bKey][field] = chk.checked;
+      saveDraftPity();
+      renderPityView();
+    });
+  });
+
+  container.querySelectorAll('.js-pity-select').forEach((sel) => {
+    sel.addEventListener('change', () => {
+      const bKey = sel.dataset.banner;
+      const field = sel.dataset.field;
+      state.draftPity.banners[bKey][field] = Number(sel.value) || 0;
+      saveDraftPity();
+      renderPityView();
+    });
+  });
+
+  container.querySelectorAll('.js-pity-text').forEach((input) => {
+    input.addEventListener('change', () => {
+      const bKey = input.dataset.banner;
+      const field = input.dataset.field;
+      state.draftPity.banners[bKey][field] = input.value.trim() || null;
+      saveDraftPity();
+      renderPityStats();
+    });
+  });
+}
+
+function renderPityPlanner() {
+  const container = document.getElementById('pity-planner');
+  if (!container || !state.draftPity) return;
+
+  const res = state.draftPity.resources;
+  const basePulls =
+    state.pityPlannerBanner === 'standard'
+      ? res.acquaint_fate
+      : res.intertwined_fate + Math.floor(res.primogems / 160);
+  const glitterBonus = state.pityPlannerBanner === 'standard' ? 0 : Math.floor(res.starglitter / 5);
+  const simPulls = state.pityCustomPulls != null ? state.pityCustomPulls : basePulls;
+
+  const bKey = state.pityPlannerBanner;
+  const bState = state.draftPity.banners[bKey];
+  const any5Saved = cumulativeAnyFiveChance(bKey, bState.pity_5, basePulls) * 100;
+  const target5Saved = computeTargetFiveChance(bKey, bState, basePulls) * 100;
+  const target5WithGlitter = computeTargetFiveChance(bKey, bState, basePulls + glitterBonus) * 100;
+  const target5Sim = computeTargetFiveChance(bKey, bState, simPulls) * 100;
+
+  container.innerHTML = `
+    <div class="planner-header">
+      <div>
+        <h3 style="margin:0;font-family:var(--font-display);font-size:1.03rem">Wish Resources &amp; Pull Odds Calculator</h3>
+        <span class="notes-text">Exact Genshin soft/hard pity + 50/50, Capturing Radiance &amp; Epitomized Path odds</span>
+      </div>
+      <div class="pity-controls-row">
+        <label class="inline-field">
+          <span>Target Banner</span>
+          <select id="pity-planner-banner" class="select">
+            <option value="character" ${bKey === 'character' ? 'selected' : ''}>Character Event (90)</option>
+            <option value="weapon" ${bKey === 'weapon' ? 'selected' : ''}>Weapon Event (80)</option>
+            <option value="chronicled" ${bKey === 'chronicled' ? 'selected' : ''}>Chronicled Wish (90)</option>
+            <option value="standard" ${bKey === 'standard' ? 'selected' : ''}>Standard Wish (90)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="pity-planner-grid">
+      <div class="form-grid">
+        <label class="form-field">
+          <span>Primogems</span>
+          <input id="pity-res-primos" class="input" type="number" min="0" step="160" value="${res.primogems}" />
+        </label>
+        <label class="form-field">
+          <span>Intertwined Fates</span>
+          <input id="pity-res-intertwined" class="input" type="number" min="0" value="${res.intertwined_fate}" />
+        </label>
+        <label class="form-field">
+          <span>Acquaint Fates</span>
+          <input id="pity-res-acquaint" class="input" type="number" min="0" value="${res.acquaint_fate}" />
+        </label>
+        <label class="form-field">
+          <span>Masterless Starglitter</span>
+          <input id="pity-res-starglitter" class="input" type="number" min="0" value="${res.starglitter}" />
+        </label>
+      </div>
+
+      <div style="display:grid;gap:10px">
+        <div class="pity-odds-grid">
+          <div class="pity-odds-tile">
+            <span class="label">Any 5★ (Saved ${basePulls})</span>
+            <strong>${any5Saved.toFixed(1)}%</strong>
+            <span class="sub">From pity ${bState.pity_5}</span>
+          </div>
+          <div class="pity-odds-tile">
+            <span class="label">Target 5★ (Saved ${basePulls})</span>
+            <strong>${target5Saved.toFixed(1)}%</strong>
+            <span class="sub">${escapeHtml(getBannerStatusInfo(bKey, bState).text)}</span>
+          </div>
+          <div class="pity-odds-tile">
+            <span class="label">With Starglitter (${basePulls + glitterBonus})</span>
+            <strong>${target5WithGlitter.toFixed(1)}%</strong>
+            <span class="sub">+${glitterBonus} extra fates</span>
+          </div>
+          <div class="pity-odds-tile">
+            <span class="label">What-If (${simPulls} Pulls)</span>
+            <strong>${target5Sim.toFixed(1)}%</strong>
+            <span class="sub">Target 5★ chance</span>
+          </div>
+        </div>
+        <div class="pity-controls-row">
+          <label class="inline-field" style="flex:1">
+            <span>Simulate Pull Budget</span>
+            <input id="pity-sim-pulls" class="input input-sm" type="number" min="0" max="500" value="${simPulls}" />
+          </label>
+          <input id="pity-sim-range" type="range" min="0" max="240" value="${Math.min(240, simPulls)}" style="flex:2" />
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('pity-planner-banner')?.addEventListener('change', (e) => {
+    state.pityPlannerBanner = e.target.value;
+    state.pityCustomPulls = null;
+    renderPityPlanner();
+  });
+
+  const bindRes = (id, field) => {
+    document.getElementById(id)?.addEventListener('change', (e) => {
+      state.draftPity.resources[field] = Math.max(0, Math.floor(Number(e.target.value) || 0));
+      saveDraftPity();
+      renderPityStats();
+      renderPityPlanner();
+    });
+  };
+  bindRes('pity-res-primos', 'primogems');
+  bindRes('pity-res-intertwined', 'intertwined_fate');
+  bindRes('pity-res-acquaint', 'acquaint_fate');
+  bindRes('pity-res-starglitter', 'starglitter');
+
+  const syncSim = (val) => {
+    state.pityCustomPulls = Math.max(0, Math.floor(Number(val) || 0));
+    renderPityPlanner();
+  };
+  document.getElementById('pity-sim-pulls')?.addEventListener('change', (e) => syncSim(e.target.value));
+  document.getElementById('pity-sim-range')?.addEventListener('input', (e) => syncSim(e.target.value));
+}
+
+function getLoggerOutcomeOptions(bannerKey, rarity) {
+  if (rarity === 4) {
+    if (bannerKey === 'standard') {
+      return [{ value: 'standard', label: 'Standard 4★' }];
+    }
+    return [
+      { value: 'featured', label: 'Featured 4★' },
+      { value: 'guaranteed', label: 'Guaranteed Featured 4★' },
+      { value: 'off_banner', label: 'Off-Banner 4★ (Sets Guarantee)' },
+    ];
+  }
+  if (bannerKey === 'character') {
+    return [
+      { value: 'won_50_50', label: 'Won 50/50 (Featured)' },
+      { value: 'lost_50_50', label: 'Lost 50/50 (Standard · Sets Guarantee)' },
+      { value: 'guaranteed', label: 'Guaranteed Featured' },
+      { value: 'capturing_radiance', label: 'Capturing Radiance (Featured)' },
+    ];
+  }
+  if (bannerKey === 'weapon') {
+    return [
+      { value: 'fate_path', label: 'Path Target Weapon (Resets Fate Points)' },
+      { value: 'off_banner', label: 'Other Featured Weapon (+1 Fate Point)' },
+      { value: 'lost_50_50', label: 'Standard 5★ Weapon (+1 Fate Point & Guar.)' },
+    ];
+  }
+  if (bannerKey === 'chronicled') {
+    return [
+      { value: 'fate_path', label: 'Path Target (Resets Fate Points)' },
+      { value: 'lost_50_50', label: 'Lost 50/50 (+1 Fate Point)' },
+    ];
+  }
+  return [{ value: 'standard', label: 'Standard 5★' }];
+}
+
+function renderPityLogger() {
+  const panel = document.getElementById('pity-logger-panel');
+  if (!panel || !state.draftPity) return;
+  if (!state.pityLoggerOpen) {
+    panel.classList.add('hidden');
+    panel.innerHTML = '';
+    return;
+  }
+
+  panel.classList.remove('hidden');
+  const bKey = state.pityLoggerBanner || 'character';
+  const rarity = Number(state.pityLoggerRarity || 5);
+  const bState = state.draftPity.banners[bKey];
+  const defaultPity = rarity === 5 ? (bState.pity_5 || 0) + 1 : rarity === 4 ? (bState.pity_4 || 0) + 1 : 1;
+  const defaultType = bKey === 'weapon' ? 'weapon' : 'character';
+  const outcomes = getLoggerOutcomeOptions(bKey, rarity);
+  const todayStr = new Date().toISOString().slice(0, 10);
+
+  const datalistItems = [
+    ...state.characters.map((c) => c.name),
+    'Diluc',
+    'Jean',
+    'Mona',
+    'Qiqi',
+    'Keqing',
+    'Tighnari',
+    'Dehya',
+    'Yumemizuki Mizuki',
+    ...[...new Set(state.weapons.map((w) => w.name))],
+  ];
+  const uniqueNames = [...new Set(datalistItems)].sort((a, b) => a.localeCompare(b));
+
+  panel.innerHTML = `
+    <div class="editor-header">
+      <h2>Log Wish Pull</h2>
+      <button id="btn-pity-close-logger" class="btn btn-sm btn-secondary" type="button">${uiIcon('close')}<span>Close</span></button>
+    </div>
+
+    <datalist id="pity-item-datalist">
+      ${uniqueNames.map((n) => `<option value="${escapeHtml(n)}"></option>`).join('')}
+    </datalist>
+
+    <div class="form-grid">
+      <label class="form-field">
+        <span>Banner</span>
+        <select id="log-wish-banner" class="select">
+          <option value="character" ${bKey === 'character' ? 'selected' : ''}>Character Event</option>
+          <option value="weapon" ${bKey === 'weapon' ? 'selected' : ''}>Weapon Event</option>
+          <option value="chronicled" ${bKey === 'chronicled' ? 'selected' : ''}>Chronicled Wish</option>
+          <option value="standard" ${bKey === 'standard' ? 'selected' : ''}>Standard Wish</option>
+        </select>
+      </label>
+      <label class="form-field">
+        <span>Rarity</span>
+        <select id="log-wish-rarity" class="select">
+          <option value="5" ${rarity === 5 ? 'selected' : ''}>5★</option>
+          <option value="4" ${rarity === 4 ? 'selected' : ''}>4★</option>
+        </select>
+      </label>
+      <label class="form-field">
+        <span>Type</span>
+        <select id="log-wish-type" class="select">
+          <option value="character" ${defaultType === 'character' ? 'selected' : ''}>Character</option>
+          <option value="weapon" ${defaultType === 'weapon' ? 'selected' : ''}>Weapon</option>
+        </select>
+      </label>
+      <label class="form-field">
+        <span>Item Name</span>
+        <input id="log-wish-name" class="input" type="text" list="pity-item-datalist" placeholder="e.g. Varesa, Qiqi, Wolf's Gravestone" />
+      </label>
+      <label class="form-field">
+        <span>Pity Count</span>
+        <input id="log-wish-pity" class="input" type="number" min="1" max="${PITY_BANNER_META[bKey].hard5}" value="${defaultPity}" />
+      </label>
+      <label class="form-field">
+        <span>Outcome</span>
+        <select id="log-wish-outcome" class="select">
+          ${outcomes.map((o) => `<option value="${o.value}">${escapeHtml(o.label)}</option>`).join('')}
+        </select>
+      </label>
+      <label class="form-field">
+        <span>Date</span>
+        <input id="log-wish-date" class="input" type="date" value="${todayStr}" />
+      </label>
+      <label class="form-field">
+        <span>Notes (Optional)</span>
+        <input id="log-wish-notes" class="input" type="text" placeholder="e.g. Early soft pity!" />
+      </label>
+    </div>
+
+    <div class="pity-controls-row" style="justify-content:space-between">
+      <label class="checkbox-pill">
+        <input id="log-wish-auto-update" type="checkbox" checked />
+        <span>Auto-update banner pity, guarantee &amp; Fate/Radiance counters</span>
+      </label>
+      <button id="btn-pity-save-pull" class="btn btn-primary" type="button">${uiIcon('check')}<span>Save Pull</span></button>
+    </div>
+  `;
+
+  document.getElementById('btn-pity-close-logger')?.addEventListener('click', () => {
+    state.pityLoggerOpen = false;
+    renderPityLogger();
+  });
+
+  document.getElementById('log-wish-banner')?.addEventListener('change', (e) => {
+    state.pityLoggerBanner = e.target.value;
+    renderPityLogger();
+  });
+
+  document.getElementById('log-wish-rarity')?.addEventListener('change', (e) => {
+    state.pityLoggerRarity = Number(e.target.value);
+    renderPityLogger();
+  });
+
+  document.getElementById('btn-pity-save-pull')?.addEventListener('click', () => {
+    const banner = document.getElementById('log-wish-banner').value;
+    const rar = Number(document.getElementById('log-wish-rarity').value);
+    const itemType = document.getElementById('log-wish-type').value;
+    const itemName = document.getElementById('log-wish-name').value.trim();
+    if (!itemName) {
+      showToast('Enter an item name before saving');
+      return;
+    }
+    const maxP = rar === 5 ? PITY_BANNER_META[banner].hard5 : PITY_BANNER_META[banner].hard4;
+    const pityVal = clampNum(document.getElementById('log-wish-pity').value, 1, maxP);
+    const outcome = document.getElementById('log-wish-outcome').value;
+    const dateVal = document.getElementById('log-wish-date').value || null;
+    const notesVal = document.getElementById('log-wish-notes').value.trim();
+    const autoUpdate = document.getElementById('log-wish-auto-update').checked;
+
+    const matchedChar = state.characters.find(
+      (c) => c.name.toLowerCase() === itemName.toLowerCase() || c.key.toLowerCase() === itemName.toLowerCase()
+    );
+    const matchedWpn = state.weapons.find(
+      (w) => w.name.toLowerCase() === itemName.toLowerCase() || w.key.toLowerCase() === itemName.toLowerCase()
+    );
+    const itemKey =
+      itemType === 'character' && matchedChar
+        ? matchedChar.key
+        : itemType === 'weapon' && matchedWpn
+        ? matchedWpn.key
+        : itemName.replace(/[^a-zA-Z0-9]+/g, '');
+
+    const entry = {
+      id: `wish_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+      banner,
+      item_key: itemKey || itemName,
+      item_name: itemName,
+      item_type: itemType,
+      rarity: rar,
+      pity: pityVal,
+      outcome,
+      icon_url: resolveWishIcon(itemType, itemKey),
+      date: dateVal,
+    };
+    if (notesVal) entry.notes = notesVal;
+
+    state.draftPity.history.unshift(entry);
+    if (autoUpdate) {
+      applyPullToBanner(banner, rar, outcome);
+    }
+
+    state.pityLoggerOpen = false;
+    saveDraftPity();
+    renderPityView();
+    showToast(`Logged ${rar}★ ${itemName} at ${pityVal} pity`);
+  });
+}
+
+function renderPityHistory() {
+  const list = document.getElementById('pity-history-list');
+  const countEl = document.getElementById('pity-history-count');
+  if (!list || !state.draftPity) return;
+
+  const search = document.getElementById('pity-history-search')?.value.trim().toLowerCase() || '';
+  const bannerFilter = document.getElementById('pity-history-banner')?.value || '';
+  const rarityFilter = document.getElementById('pity-history-rarity')?.value || '';
+
+  const filtered = state.draftPity.history.filter((h) => {
+    if (bannerFilter && h.banner !== bannerFilter) return false;
+    if (rarityFilter && String(h.rarity) !== rarityFilter) return false;
+    if (search) {
+      const hay = [
+        h.item_name,
+        h.item_key,
+        PITY_BANNER_META[h.banner]?.label || h.banner,
+        PITY_OUTCOME_LABELS[h.outcome] || h.outcome,
+        h.notes || '',
+        h.date || '',
+      ]
+        .join(' ')
+        .toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    return true;
+  });
+
+  if (countEl) {
+    countEl.textContent = `Showing ${filtered.length} of ${state.draftPity.history.length} logged pulls`;
+  }
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty-state">No logged pulls yet. Click <strong>Log Pull</strong> above (or <strong>Log 5★ / 4★</strong> on any banner card) to record your wish history.</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered
+    .map((h) => {
+      const iconUrl = h.icon_url || resolveWishIcon(h.item_type, h.item_key);
+      const softStart = PITY_BANNER_META[h.banner]?.soft5 || 74;
+      const pityCls =
+        h.rarity === 5
+          ? h.pity <= 40
+            ? 'pill-success'
+            : h.pity >= softStart
+            ? 'pill-warn'
+            : 'pill-accent'
+          : 'pill-muted';
+      const outcomeCls =
+        h.outcome === 'lost_50_50' || h.outcome === 'off_banner'
+          ? 'pill-danger'
+          : h.outcome === 'capturing_radiance' || h.outcome === 'won_50_50' || h.outcome === 'fate_path'
+          ? 'pill-gold'
+          : 'pill-accent';
+
+      return `
+        <div class="pity-history-row rarity-${h.rarity}">
+          <div class="pity-history-main">
+            ${makeAvatar(iconUrl, h.item_name, h.rarity)}
+            <div>
+              <strong>${escapeHtml(h.item_name)}</strong>
+              <div class="notes-text">
+                ${'★'.repeat(h.rarity)} · ${escapeHtml(PITY_BANNER_META[h.banner]?.short || h.banner)}${
+        h.date ? ` · ${escapeHtml(h.date)}` : ''
+      }
+              </div>
+              ${h.notes ? `<div class="notes-text">${escapeHtml(h.notes)}</div>` : ''}
+            </div>
+          </div>
+          <div class="pity-history-meta">
+            <span class="pill ${pityCls}">${h.pity} Pity</span>
+            <span class="pill ${outcomeCls}">${escapeHtml(PITY_OUTCOME_LABELS[h.outcome] || h.outcome)}</span>
+            <button class="btn btn-sm btn-danger js-delete-wish" data-wish-id="${escapeHtml(h.id)}" type="button" title="Delete entry">${uiIcon('trash')}</button>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  list.querySelectorAll('.js-delete-wish').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.wishId;
+      state.draftPity.history = state.draftPity.history.filter((h) => h.id !== id);
+      saveDraftPity();
+      renderPityView();
+      showToast('Removed wish history entry');
+    });
+  });
+}
+
+function renderPityView() {
+  updatePityDraftBadge();
+  renderPityStats();
+  renderPityBanners();
+  renderPityPlanner();
+  renderPityLogger();
+  renderPityHistory();
+}
+
+function exportPitySourceJson() {
+  const clean = normalizePityState(state.draftPity);
+  clean.history = clean.history.map((h) => {
+    const out = {
+      id: h.id,
+      banner: h.banner,
+      item_key: h.item_key,
+      item_name: h.item_name,
+      item_type: h.item_type,
+      rarity: h.rarity,
+      pity: h.pity,
+      outcome: h.outcome,
+      date: h.date || null,
+    };
+    if (h.notes) out.notes = h.notes;
+    return out;
+  });
+
+  const blob = new Blob([`${JSON.stringify(clean, null, 2)}\n`], {
+    type: 'application/json',
+  });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = 'pity.source.json';
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(url);
+  showToast('Exported pity.source.json');
+}
+
 /* ---------------- NAVIGATION & BOOT ---------------- */
 function switchView(viewName, updateHash = true) {
   const target = VALID_VIEWS.includes(viewName) ? viewName : 'roster';
@@ -2413,6 +3490,7 @@ function bindEvents() {
         artifacts: 'artifacts-search',
         recipes: 'recipes-search',
         materials: 'materials-search',
+        pity: 'pity-history-search',
       }[state.activeView];
       const searchEl = searchId ? document.getElementById(searchId) : null;
       if (searchEl) {
@@ -2607,6 +3685,58 @@ function bindEvents() {
   });
 
   document.getElementById('btn-export-teams').addEventListener('click', exportTeamsSourceJson);
+
+  ['pity-history-search', 'pity-history-banner', 'pity-history-rarity'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', renderPityHistory);
+    el.addEventListener('change', renderPityHistory);
+  });
+
+  document.getElementById('pity-history-clear')?.addEventListener('click', () => {
+    ['pity-history-search', 'pity-history-banner', 'pity-history-rarity'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    renderPityHistory();
+  });
+
+  document.getElementById('btn-pity-log-pull')?.addEventListener('click', () => {
+    state.pityLoggerOpen = !state.pityLoggerOpen;
+    renderPityLogger();
+  });
+
+  document.getElementById('btn-pity-reset')?.addEventListener('click', () => {
+    localStorage.removeItem(PITY_DRAFT_STORAGE_KEY);
+    state.draftPity = normalizePityState(state.repoPity);
+    state.pityCustomPulls = null;
+    updateNavCounts();
+    renderPityView();
+    showToast('Reset pity tracker to repository baseline');
+  });
+
+  document.getElementById('btn-pity-export')?.addEventListener('click', exportPitySourceJson);
+
+  document.getElementById('btn-pity-import')?.addEventListener('click', () => {
+    document.getElementById('pity-import-file')?.click();
+  });
+
+  document.getElementById('pity-import-file')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      state.draftPity = normalizePityState(parsed);
+      saveDraftPity();
+      renderPityView();
+      showToast(`Imported ${file.name}`);
+    } catch (err) {
+      showToast(`Import failed: ${err.message}`);
+    } finally {
+      e.target.value = '';
+    }
+  });
 }
 
 async function init() {
@@ -2619,7 +3749,7 @@ async function init() {
   }
 
   try {
-    const [characters, weapons, artifacts, teams, manifest, recipes, materials] = await Promise.all([
+    const [characters, weapons, artifacts, teams, manifest, recipes, materials, pity] = await Promise.all([
       fetch('./data/characters.json', { cache: 'no-store' }).then((r) => {
         if (!r.ok) throw new Error(`characters.json HTTP ${r.status}`);
         return r.json();
@@ -2646,6 +3776,9 @@ async function init() {
       fetch('./data/materials.json', { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : []))
         .catch(() => []),
+      fetch('./data/pity.json', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
     ]);
 
     state.characters = characters;
@@ -2654,6 +3787,7 @@ async function init() {
     state.recipes = Array.isArray(recipes) ? recipes : [];
     state.materials = Array.isArray(materials) ? materials : [];
     state.repoTeams = teams;
+    state.repoPity = normalizePityState(pity);
     state.manifest = manifest;
 
     state.charsByKey = new Map(characters.map((c) => [c.key, c]));
@@ -2679,6 +3813,17 @@ async function init() {
       }
     } else {
       state.draftTeams = deepClone(teams);
+    }
+
+    const savedPityDraft = localStorage.getItem(PITY_DRAFT_STORAGE_KEY);
+    if (savedPityDraft) {
+      try {
+        state.draftPity = normalizePityState(JSON.parse(savedPityDraft));
+      } catch {
+        state.draftPity = normalizePityState(state.repoPity);
+      }
+    } else {
+      state.draftPity = normalizePityState(state.repoPity);
     }
 
     const builtDate = new Date(manifest.built_at).toLocaleString();
@@ -2708,6 +3853,7 @@ async function init() {
     renderRecipes();
     renderMaterials();
     renderTeamBuilder();
+    renderPityView();
   } catch (err) {
     const banner = document.getElementById('load-error');
     banner.textContent = `Failed to load compiled data: ${err.message}. Run 'python scripts/build_db.py' and serve docs/ over HTTP.`;

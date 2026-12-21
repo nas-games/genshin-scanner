@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pity.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["banners", "resources", "history", "summary"],
+  "properties": {
+    "banners": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["character", "weapon", "chronicled", "standard"],
+      "properties": {
+        "character": { "$ref": "#/$defs/characterBanner" },
+        "weapon": { "$ref": "#/$defs/weaponBanner" },
+        "chronicled": { "$ref": "#/$defs/chronicledBanner" },
+        "standard": { "$ref": "#/$defs/standardBanner" }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primogems", "intertwined_fate", "acquaint_fate", "starglitter"],
+      "properties": {
+        "primogems": { "type": "integer", "minimum": 0 },
+        "intertwined_fate": { "type": "integer", "minimum": 0 },
+        "acquaint_fate": { "type": "integer", "minimum": 0 },
+        "starglitter": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "banner", "item_key", "item_name", "item_type", "rarity", "pity", "outcome"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "banner": { "type": "string", "enum": ["character", "weapon", "chronicled", "standard"] },
+          "item_key": { "type": "string", "minLength": 1 },
+          "item_name": { "type": "string", "minLength": 1 },
+          "item_type": { "type": "string", "enum": ["character", "weapon"] },
+          "rarity": { "type": "integer", "enum": [3, 4, 5] },
+          "pity": { "type": "integer", "minimum": 1, "maximum": 90 },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "featured",
+              "won_50_50",
+              "lost_50_50",
+              "capturing_radiance",
+              "guaranteed",
+              "fate_path",
+              "standard",
+              "off_banner"
+            ]
+          },
+          "icon_url": { "type": ["string", "null"] },
+          "date": { "type": ["string", "null"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_intertwined_pulls",
+        "total_starglitter_pulls",
+        "total_acquaint_pulls",
+        "total_logged",
+        "five_star_count",
+        "four_star_count",
+        "avg_5_pity",
+        "fifty_fifty_wins",
+        "fifty_fifty_losses",
+        "fifty_fifty_win_rate"
+      ],
+      "properties": {
+        "total_intertwined_pulls": { "type": "integer", "minimum": 0 },
+        "total_starglitter_pulls": { "type": "integer", "minimum": 0 },
+        "total_acquaint_pulls": { "type": "integer", "minimum": 0 },
+        "total_logged": { "type": "integer", "minimum": 0 },
+        "five_star_count": { "type": "integer", "minimum": 0 },
+        "four_star_count": { "type": "integer", "minimum": 0 },
+        "avg_5_pity": { "type": ["number", "null"] },
+        "fifty_fifty_wins": { "type": "integer", "minimum": 0 },
+        "fifty_fifty_losses": { "type": "integer", "minimum": 0 },
+        "fifty_fifty_win_rate": { "type": ["number", "null"] }
+      }
+    }
+  },
+  "$defs": {
+    "characterBanner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pity_5",
+        "pity_4",
+        "hard_pity_5",
+        "soft_pity_5",
+        "guaranteed_featured_5",
+        "guaranteed_featured_4",
+        "radiance_counter",
+        "next_5_rate",
+        "next_5_status"
+      ],
+      "properties": {
+        "pity_5": { "type": "integer", "minimum": 0, "maximum": 89 },
+        "pity_4": { "type": "integer", "minimum": 0, "maximum": 9 },
+        "hard_pity_5": { "type": "integer", "const": 90 },
+        "soft_pity_5": { "type": "integer", "const": 74 },
+        "guaranteed_featured_5": { "type": "boolean" },
+        "guaranteed_featured_4": { "type": "boolean" },
+        "radiance_counter": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "next_5_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "next_5_status": { "type": "string", "minLength": 1 }
+      }
+    },
+    "weaponBanner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pity_5",
+        "pity_4",
+        "hard_pity_5",
+        "soft_pity_5",
+        "guaranteed_featured_5",
+        "guaranteed_featured_4",
+        "fate_points",
+        "fate_target_key",
+        "next_5_rate",
+        "next_5_status"
+      ],
+      "properties": {
+        "pity_5": { "type": "integer", "minimum": 0, "maximum": 79 },
+        "pity_4": { "type": "integer", "minimum": 0, "maximum": 9 },
+        "hard_pity_5": { "type": "integer", "const": 80 },
+        "soft_pity_5": { "type": "integer", "const": 63 },
+        "guaranteed_featured_5": { "type": "boolean" },
+        "guaranteed_featured_4": { "type": "boolean" },
+        "fate_points": { "type": "integer", "minimum": 0, "maximum": 1 },
+        "fate_target_key": { "type": ["string", "null"] },
+        "next_5_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "next_5_status": { "type": "string", "minLength": 1 }
+      }
+    },
+    "chronicledBanner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pity_5",
+        "pity_4",
+        "hard_pity_5",
+        "soft_pity_5",
+        "fate_points",
+        "fate_target_key",
+        "next_5_rate",
+        "next_5_status"
+      ],
+      "properties": {
+        "pity_5": { "type": "integer", "minimum": 0, "maximum": 89 },
+        "pity_4": { "type": "integer", "minimum": 0, "maximum": 9 },
+        "hard_pity_5": { "type": "integer", "const": 90 },
+        "soft_pity_5": { "type": "integer", "const": 74 },
+        "fate_points": { "type": "integer", "minimum": 0, "maximum": 1 },
+        "fate_target_key": { "type": ["string", "null"] },
+        "next_5_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "next_5_status": { "type": "string", "minLength": 1 }
+      }
+    },
+    "standardBanner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pity_5",
+        "pity_4",
+        "hard_pity_5",
+        "soft_pity_5",
+        "next_5_rate",
+        "next_5_status"
+      ],
+      "properties": {
+        "pity_5": { "type": "integer", "minimum": 0, "maximum": 89 },
+        "pity_4": { "type": "integer", "minimum": 0, "maximum": 9 },
+        "hard_pity_5": { "type": "integer", "const": 90 },
+        "soft_pity_5": { "type": "integer", "const": 74 },
+        "next_5_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "next_5_status": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

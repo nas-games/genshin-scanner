@@ -127,6 +127,54 @@ class TestInventoryListsAndGoodData(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, msg=proc.stdout + "\n" + proc.stderr)
 
+    def test_pity_compilation_and_rates(self) -> None:
+        import build_db  # noqa: E402
+
+        self.assertAlmostEqual(build_db.single_pull_five_star_rate("character", 0), 0.006)
+        self.assertAlmostEqual(build_db.single_pull_five_star_rate("character", 73), 0.066)
+        self.assertEqual(build_db.single_pull_five_star_rate("character", 89), 1.0)
+        self.assertAlmostEqual(build_db.single_pull_five_star_rate("weapon", 0), 0.007)
+        self.assertAlmostEqual(build_db.single_pull_five_star_rate("weapon", 62), 0.077)
+        self.assertEqual(build_db.single_pull_five_star_rate("weapon", 79), 1.0)
+
+        chars_ref = json.loads((REPO_ROOT / "data" / "ref" / "characters.ref.json").read_text(encoding="utf-8"))
+        weapons_ref = json.loads((REPO_ROOT / "data" / "ref" / "weapons.ref.json").read_text(encoding="utf-8"))
+        errors: list[str] = []
+        compiled = build_db.compile_pity(
+            {
+                "banners": {
+                    "character": {"pity_5": 75, "pity_4": 4, "guaranteed_featured_5": True, "radiance_counter": 2},
+                    "weapon": {"pity_5": 12, "pity_4": 1, "fate_points": 1, "fate_target_key": "AmosBow"},
+                    "chronicled": {"pity_5": 5, "pity_4": 2, "fate_points": 0},
+                    "standard": {"pity_5": 30, "pity_4": 7},
+                },
+                "resources": {"primogems": 3200, "intertwined_fate": 5, "acquaint_fate": 2, "starglitter": 15},
+                "history": [
+                    {
+                        "id": "wish_test_1",
+                        "banner": "character",
+                        "item_key": "Varesa",
+                        "item_name": "Varesa",
+                        "item_type": "character",
+                        "rarity": 5,
+                        "pity": 77,
+                        "outcome": "won_50_50",
+                        "date": "2026-12-17",
+                    }
+                ],
+            },
+            chars_ref,
+            weapons_ref,
+            errors,
+        )
+        build_db.validate_against_schema("pity", compiled, errors)
+        self.assertEqual(errors, [])
+        self.assertEqual(compiled["summary"]["total_intertwined_pulls"], 25)
+        self.assertEqual(compiled["summary"]["total_starglitter_pulls"], 3)
+        self.assertEqual(compiled["summary"]["fifty_fifty_win_rate"], 100.0)
+        self.assertEqual(compiled["banners"]["character"]["next_5_status"], "Guaranteed Featured")
+        self.assertEqual(compiled["banners"]["weapon"]["next_5_status"], "Fate Point Guaranteed")
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run offline GenshinScanner regression tests.")

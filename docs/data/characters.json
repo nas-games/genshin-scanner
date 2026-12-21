@@ -496,7 +496,7 @@
       "burst": 10
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_33c33097",
+    "equipped_weapon_id": "wpn_0786a342",
     "talent_upgrade": {
       "book_series": "Resistance",
       "book_keys": [
@@ -1720,7 +1720,7 @@
       "burst": 9
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_0786a342",
+    "equipped_weapon_id": "wpn_33c33097",
     "talent_upgrade": {
       "book_series": "Resistance",
       "book_keys": [
@@ -1928,6 +1928,63 @@
       ],
       "default_er_target": 160.0,
       "notes": "C3 Electro Polearm Stellar-Conduct healer and buffer with Song of the Vigil."
+    }
+  },
+  {
+    "key": "Anastasya",
+    "name": "Anastasya",
+    "element": "Cryo",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Anastasya.png",
+    "level": 68,
+    "ascension": 4,
+    "constellation": 0,
+    "talents": {
+      "auto": 1,
+      "skill": 1,
+      "burst": 1
+    },
+    "build_status": "in_progress",
+    "equipped_weapon_id": null,
+    "talent_upgrade": {
+      "book_series": "Charity",
+      "book_keys": [
+        "TeachingsOfCharity",
+        "GuideToCharity",
+        "PhilosophiesOfCharity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Contemplation",
+      "boss_drop": {
+        "key": "MaskOfTheVirtuousDoctor",
+        "name": "Mask of the Virtuous Doctor"
+      }
+    },
+    "team_meta": {
+      "primary_role": "hybrid",
+      "roles": [
+        "off_field_dps",
+        "buffer",
+        "on_field_dps"
+      ],
+      "scaling_stats": [
+        "ATK",
+        "EM"
+      ],
+      "burst_cost": 50,
+      "off_field_app": true,
+      "archetypes": [
+        "Stellar Swirl",
+        "Stellar-Conduct",
+        "Freeze"
+      ],
+      "default_er_target": 120.0,
+      "notes": "Cryo Bow Archon (Tsaritsa): off-field Stellar Glimmer buffer/sub-DPS (Tap E) or on-field spear DPS (Hold E)."
     }
   }
 ]

@@ -61,6 +61,11 @@
             <span>Team Builder</span>
             <span id="nav-count-teams" class="tab-count">—</span>
           </button>
+          <button class="tab-btn" data-view="pity" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14.8 9.2 22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2Zm0 4.8L10.4 10.4 6.8 12l3.6 1.6L12 17.2l1.6-3.6L17.2 12l-3.6-1.6L12 6.8Z" fill="currentColor"/></svg>
+            <span>Pity</span>
+            <span id="nav-count-pity" class="tab-count">0</span>
+          </button>
           <a class="tab-btn" href="./stellar-swirl.html">
             <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L14.9 9.1L22 12L14.9 14.9L12 22L9.1 14.9L2 12L9.1 9.1L12 2Z" fill="currentColor"/></svg>
             <span>Stellar Swirl</span>
@@ -355,6 +360,63 @@
 
       <div id="team-editor-panel" class="editor-panel hidden"></div>
       <div id="teams-list" class="teams-stack"></div>
+    </section>
+
+    <!-- PITY SYSTEM VIEW -->
+    <section id="view-pity" class="view-section hidden">
+      <div id="pity-stats" class="kpi-strip"></div>
+
+      <div class="team-actions-bar">
+        <div class="team-actions-left">
+          <button id="btn-pity-log-pull" class="btn btn-primary" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4Z" fill="currentColor"/></svg>
+            <span>Log Pull</span>
+          </button>
+          <span id="pity-draft-badge" class="pill pill-success">Synced with Repo</span>
+        </div>
+        <div class="team-actions-right">
+          <button id="btn-pity-import" class="btn btn-secondary" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 16V5.8L7.4 9.4 6 8l6-6 6 6-1.4 1.4L13 5.8V16h-2ZM4 19h16v2H4v-2Z" fill="currentColor"/></svg>
+            <span>Import JSON</span>
+          </button>
+          <input id="pity-import-file" type="file" accept="application/json,.json" class="hidden" />
+          <button id="btn-pity-reset" class="btn btn-secondary" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 4v6h-6l2.3-2.3A6 6 0 1 0 18 13h2a8 8 0 0 1-16-1Z" fill="currentColor"/></svg>
+            <span>Reset to Repo</span>
+          </button>
+          <button id="btn-pity-export" class="btn btn-accent" type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3ZM4 19h16v2H4v-2Z" fill="currentColor"/></svg>
+            <span>Export pity.source.json</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="pity-logger-panel" class="editor-panel hidden"></div>
+      <div id="pity-banners" class="pity-banners-grid"></div>
+      <div id="pity-planner" class="planner-panel"></div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+          <input id="pity-history-search" class="input" type="search" placeholder="Search logged pulls, notes, outcome… ( / )" />
+        </div>
+        <select id="pity-history-banner" class="select" aria-label="Filter wish history by banner">
+          <option value="">All Banners</option>
+          <option value="character">Character Event</option>
+          <option value="weapon">Weapon Event</option>
+          <option value="chronicled">Chronicled Wish</option>
+          <option value="standard">Standard Wish</option>
+        </select>
+        <select id="pity-history-rarity" class="select" aria-label="Filter wish history by rarity">
+          <option value="">All Rarities</option>
+          <option value="5">5★</option>
+          <option value="4">4★</option>
+          <option value="3">3★</option>
+        </select>
+        <button id="pity-history-clear" class="btn btn-sm btn-secondary" type="button">Reset</button>
+      </div>
+      <div id="pity-history-count" class="results-count"></div>
+      <div id="pity-history-list" class="pity-history-list"></div>
     </section>
   </main>
 

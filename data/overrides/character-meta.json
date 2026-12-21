@@ -383,5 +383,15 @@
     "default_er_target": 150,
     "archetypes": ["Lunar-Crystallize", "Mono Geo"],
     "notes": "C3 Geo Polearm off-field Turbo Twirly Scroll holder."
+  },
+  "Anastasya": {
+    "primary_role": "hybrid",
+    "roles": ["off_field_dps", "buffer", "on_field_dps"],
+    "scaling_stats": ["ATK", "EM"],
+    "burst_cost": 50,
+    "off_field_app": true,
+    "default_er_target": 120,
+    "archetypes": ["Stellar Swirl", "Stellar-Conduct", "Freeze"],
+    "notes": "Cryo Bow Archon (Tsaritsa): off-field Stellar Glimmer buffer/sub-DPS (Tap E) or on-field spear DPS (Hold E)."
   }
 }

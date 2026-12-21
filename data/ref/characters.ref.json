@@ -185,6 +185,35 @@
       }
     }
   },
+  "Anastasya": {
+    "key": "Anastasya",
+    "name": "Anastasya",
+    "element": "Cryo",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_AvatarIcon_Anastasya.png",
+    "region": "Snezhnaya",
+    "burst_cost": 50,
+    "ascension_er_max": 0,
+    "talent_upgrade": {
+      "book_series": "Charity",
+      "book_keys": [
+        "TeachingsOfCharity",
+        "GuideToCharity",
+        "PhilosophiesOfCharity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Contemplation",
+      "boss_drop": {
+        "key": "MaskOfTheVirtuousDoctor",
+        "name": "Mask of the Virtuous Doctor"
+      }
+    }
+  },
   "AratakiItto": {
     "key": "AratakiItto",
     "name": "Arataki Itto",

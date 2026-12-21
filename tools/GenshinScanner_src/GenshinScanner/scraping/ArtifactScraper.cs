@@ -257,14 +257,15 @@ namespace GenshinScanner
 		{
 			var card = GetItemCard();
             Bitmap name, gearSlot, mainStat, subStats, level, equipped, locked;
+			bool hasElixirBanner = DetectElixirBanner(card, out int yOffset);
 
 			name = GetItemNameBitmap(card);
-			locked = GetLockedBitmap(card);
+			locked = yOffset > 0 ? GetShiftedLockedBitmap(card, yOffset) : GetLockedBitmap(card);
 			equipped = GetEquippedBitmap(card);
 			gearSlot = GetGearSlotBitmap(card);
 			mainStat = GetMainStatBitmap(card);
-			level = GetLevelBitmap(card);
-			subStats = GetSubstatsBitmap(card);
+			level = GetLevelBitmap(card, yOffset);
+			subStats = GetSubstatsBitmap(card, yOffset);
 
 
 			//Navigation.DisplayBitmap(name);
@@ -289,12 +290,17 @@ namespace GenshinScanner
 
             bool canStopByLevel = string.Equals(activeSortMethod, "level", StringComparison.OrdinalIgnoreCase);
             bool canStopByQuality = string.Equals(activeSortMethod, "quality", StringComparison.OrdinalIgnoreCase);
-            bool belowRarity = GetRarity(name) < Properties.Settings.Default.MinimumArtifactRarity;
-            bool belowLevel = ScanArtifactLevel(level) < Properties.Settings.Default.MinimumArtifactLevel;
+            int scannedRarity = GetRarity(name);
+            int scannedLevel = ScanArtifactLevel(level);
+            bool belowRarity = scannedRarity < Properties.Settings.Default.MinimumArtifactRarity;
+            bool belowLevel = scannedLevel < Properties.Settings.Default.MinimumArtifactLevel;
             StopScanning = (SortByLevel && canStopByLevel && belowLevel) || (!SortByLevel && canStopByQuality && belowRarity);
 
 			if (StopScanning || belowRarity || belowLevel)
             {
+				Logger.Debug("Skipping artifact {0}: rarity={1} (min={2}), level={3} (min={4}), elixirBanner={5}, stop={6}",
+					id, scannedRarity, Properties.Settings.Default.MinimumArtifactRarity,
+					scannedLevel, Properties.Settings.Default.MinimumArtifactLevel, hasElixirBanner, StopScanning);
 				artifactImages.ForEach(i => i.Dispose());
 				return;
             }
@@ -302,13 +308,26 @@ namespace GenshinScanner
             ScannerEngine.workerQueue.Enqueue(new OCRImageCollection(artifactImages, "artifact", id));
         }
 
-        private Bitmap GetSubstatsBitmap(Bitmap card)
+        private static Bitmap GetShiftedLockedBitmap(Bitmap card, int yOffset)
         {
-            return GenshinProcesor.CopyBitmap(card,new Rectangle(
+            int y = Math.Min(Math.Max(0, (int)(card.Height * 0.309) + yOffset), card.Height - 1);
+            int h = Math.Min((int)(card.Height * 0.0495), card.Height - y);
+            return GenshinProcesor.CopyBitmap(card, new Rectangle(
+                x: (int)(card.Width * 0.75),
+                y: y,
+                width: (int)(card.Width * 0.0955),
+                height: h));
+        }
+
+        private Bitmap GetSubstatsBitmap(Bitmap card, int yOffset = 0)
+        {
+            int y = Math.Min(Math.Max(0, (int)(card.Height * 0.3682) + yOffset), card.Height - 1);
+            int h = Math.Min((int)(card.Height * 0.1573), card.Height - y);
+            return GenshinProcesor.CopyBitmap(card, new Rectangle(
 				x:(int)(card.Width * 0.0911),
-				y:(int)(card.Height * 0.3682),
+				y:y,
 				width:(int)(card.Width * 0.8097),
-				height:(int)(card.Height * 0.1573)));
+				height:h));
         }
 
         private Bitmap GetMainStatBitmap(Bitmap card)
@@ -320,13 +339,15 @@ namespace GenshinScanner
 				height: (int)(card.Height * 0.0416)));
         }
 
-        private Bitmap GetLevelBitmap(Bitmap card)
+        private Bitmap GetLevelBitmap(Bitmap card, int yOffset = 0)
         {
+            int y = Math.Min(Math.Max(0, (int)(card.Height * 0.3197) + yOffset), card.Height - 1);
+            int h = Math.Min((int)(card.Height * 0.0347), card.Height - y);
             return GenshinProcesor.CopyBitmap(card, new Rectangle(
                 x: (int)(card.Width * 0.0506),
-                y: (int)(card.Height * 0.3197),
+                y: y,
                 width: (int)(card.Width * 0.1417),
-                height: (int)(card.Height * 0.0347)));
+                height: h));
         }
 
         private Bitmap GetGearSlotBitmap(Bitmap card)
@@ -366,11 +387,12 @@ namespace GenshinScanner
 				Color lockStatus = bm[a_lock].GetPixel(10, 10);
 				_lock = GenshinProcesor.CompareColors(lockedColor, lockStatus);
 
-				// Check GOOD v3 card badges (Astral Mark star & Sanctifying Elixir icon)
+				// Check GOOD v3 card badges (Astral Mark star & Sanctifying Elixir banner/icon)
 				if (bm.Count > a_card && bm[a_card] != null)
 				{
-					astralMark = ScanAstralMark(bm[a_card]);
-					elixirCrafted = ScanElixirCrafted(bm[a_card]);
+					bool hasElixirBanner = DetectElixirBanner(bm[a_card], out int yOffset);
+					astralMark = ScanAstralMark(bm[a_card], yOffset);
+					elixirCrafted = hasElixirBanner || ScanElixirCrafted(bm[a_card]);
 				}
 
 				// Improved Scanning using multi threading
@@ -522,12 +544,53 @@ namespace GenshinScanner
 			return int.TryParse(text, out int level) ? level : -1;
 		}
 
-		private static bool ScanAstralMark(Bitmap card)
+		private static bool DetectElixirBanner(Bitmap card, out int yOffset)
 		{
-			// Star icon sits immediately to the left of the Lock button on the artifact card
-			int startX = (int)(card.Width * 0.63);
-			int endX = Math.Min(card.Width, (int)(card.Width * 0.74));
-			int startY = (int)(card.Height * 0.309);
+			// Elixir-crafted cards render a lavender "Sanctifying Elixir Definition" banner below the header,
+			// shifting the level badge, lock/star icons, and substats block down by ~3.6% of card height.
+			yOffset = 0;
+			int startY = (int)(card.Height * 0.28);
+			int endY = Math.Min(card.Height, (int)(card.Height * 0.36));
+			int[] probeXs = { (int)(card.Width * 0.35), (int)(card.Width * 0.50), (int)(card.Width * 0.65) };
+
+			int bannerRows = 0;
+			int lastBannerY = -1;
+			lock (card)
+			{
+				for (int y = startY; y < endY; y++)
+				{
+					int hits = 0;
+					foreach (int x in probeXs)
+					{
+						Color c = card.GetPixel(x, y);
+						if (c.B >= 220 && c.R >= 185 && c.G <= 215 && (c.B - c.G) >= 35)
+							hits++;
+					}
+					if (hits >= 2)
+					{
+						bannerRows++;
+						lastBannerY = y;
+					}
+				}
+			}
+
+			if (bannerRows >= Math.Max(8, (int)(card.Height * 0.025)))
+			{
+				int rawOffset = lastBannerY - (int)(card.Height * 0.299);
+				int minOffset = (int)(card.Height * 0.030);
+				int maxOffset = (int)(card.Height * 0.044);
+				yOffset = Math.Max(minOffset, Math.Min(maxOffset, rawOffset));
+				return true;
+			}
+			return false;
+		}
+
+		private static bool ScanAstralMark(Bitmap card, int yOffset = 0)
+		{
+			// Star icon sits immediately to the right of the Lock button on the artifact card
+			int startX = (int)(card.Width * 0.84);
+			int endX = Math.Min(card.Width, (int)(card.Width * 0.96));
+			int startY = Math.Min(Math.Max(0, (int)(card.Height * 0.309) + yOffset), card.Height - 1);
 			int endY = Math.Min(card.Height, startY + (int)(card.Height * 0.0495));
 
 			int goldPixels = 0;

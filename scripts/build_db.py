@@ -183,6 +183,208 @@ def compile_materials(
     return compiled
 
 
+def single_pull_five_star_rate(banner: str, current_pity: int) -> float:
+    """Return the 5-star probability (0..1) for the next pull at `current_pity`."""
+    next_pull = current_pity + 1
+    if banner == "weapon":
+        if next_pull >= 80:
+            return 1.0
+        if next_pull < 63:
+            return 0.007
+        return min(1.0, round(0.007 + (next_pull - 62) * 0.07, 4))
+
+    if next_pull >= 90:
+        return 1.0
+    if next_pull < 74:
+        return 0.006
+    return min(1.0, round(0.006 + (next_pull - 73) * 0.06, 4))
+
+
+def compile_pity(
+    raw_pity: dict[str, Any],
+    chars_ref: dict[str, dict[str, Any]],
+    weapons_ref: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> dict[str, Any]:
+    """Compile wish pity state, resource totals, and enriched pull history."""
+    banners_in = raw_pity.get("banners") or {}
+    char_in = banners_in.get("character") or {}
+    wpn_in = banners_in.get("weapon") or {}
+    chron_in = banners_in.get("chronicled") or {}
+    std_in = banners_in.get("standard") or {}
+
+    def clamp_int(val: Any, lo: int, hi: int, label: str) -> int:
+        try:
+            num = int(val)
+        except (TypeError, ValueError):
+            errors.append(f"Invalid integer for {label}: {val!r}")
+            return lo
+        if num < lo or num > hi:
+            errors.append(f"{label} value {num} out of range [{lo}, {hi}].")
+            return max(lo, min(hi, num))
+        return num
+
+    char_pity_5 = clamp_int(char_in.get("pity_5", 0), 0, 89, "banners.character.pity_5")
+    char_pity_4 = clamp_int(char_in.get("pity_4", 0), 0, 9, "banners.character.pity_4")
+    char_guar_5 = bool(char_in.get("guaranteed_featured_5", False))
+    char_guar_4 = bool(char_in.get("guaranteed_featured_4", False))
+    radiance = clamp_int(
+        char_in.get("radiance_counter", 0), 0, 3, "banners.character.radiance_counter"
+    )
+    if char_guar_5:
+        char_status = "Guaranteed Featured"
+    elif radiance >= 3:
+        char_status = "Capturing Radiance Guaranteed"
+    else:
+        char_status = "50/50"
+
+    wpn_pity_5 = clamp_int(wpn_in.get("pity_5", 0), 0, 79, "banners.weapon.pity_5")
+    wpn_pity_4 = clamp_int(wpn_in.get("pity_4", 0), 0, 9, "banners.weapon.pity_4")
+    wpn_guar_5 = bool(wpn_in.get("guaranteed_featured_5", False))
+    wpn_guar_4 = bool(wpn_in.get("guaranteed_featured_4", False))
+    wpn_fate = clamp_int(wpn_in.get("fate_points", 0), 0, 1, "banners.weapon.fate_points")
+    wpn_target = wpn_in.get("fate_target_key") or None
+    if wpn_fate >= 1:
+        wpn_status = "Fate Point Guaranteed"
+    elif wpn_guar_5:
+        wpn_status = "Guaranteed Featured (50/50)"
+    else:
+        wpn_status = "75/25 Featured"
+
+    chron_pity_5 = clamp_int(chron_in.get("pity_5", 0), 0, 89, "banners.chronicled.pity_5")
+    chron_pity_4 = clamp_int(chron_in.get("pity_4", 0), 0, 9, "banners.chronicled.pity_4")
+    chron_fate = clamp_int(
+        chron_in.get("fate_points", 0), 0, 1, "banners.chronicled.fate_points"
+    )
+    chron_target = chron_in.get("fate_target_key") or None
+    chron_status = "Fate Point Guaranteed" if chron_fate >= 1 else "50/50 Path Target"
+
+    std_pity_5 = clamp_int(std_in.get("pity_5", 0), 0, 89, "banners.standard.pity_5")
+    std_pity_4 = clamp_int(std_in.get("pity_4", 0), 0, 9, "banners.standard.pity_4")
+
+    res_in = raw_pity.get("resources") or {}
+    primogems = max(0, int(res_in.get("primogems", 0)))
+    intertwined = max(0, int(res_in.get("intertwined_fate", 0)))
+    acquaint = max(0, int(res_in.get("acquaint_fate", 0)))
+    starglitter = max(0, int(res_in.get("starglitter", 0)))
+
+    history_out: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for idx, entry in enumerate(raw_pity.get("history") or []):
+        eid = str(entry.get("id") or f"wish_{idx + 1}")
+        if eid in seen_ids:
+            errors.append(f"Duplicate wish history id '{eid}'.")
+            continue
+        seen_ids.add(eid)
+
+        banner = entry.get("banner", "character")
+        item_key = str(entry.get("item_key") or "").strip()
+        item_name = str(entry.get("item_name") or item_key or "Unknown").strip()
+        item_type = entry.get("item_type", "character")
+        rarity = int(entry.get("rarity", 5))
+        pity_val = clamp_int(entry.get("pity", 1), 1, 90, f"history[{eid}].pity")
+        outcome = str(entry.get("outcome") or "featured")
+
+        icon_url = None
+        if item_type == "character" and item_key in chars_ref:
+            icon_url = resolve_local_icon(chars_ref[item_key].get("icon_url"))
+            item_name = entry.get("item_name") or chars_ref[item_key]["name"]
+        elif item_type == "weapon" and item_key in weapons_ref:
+            icon_url = resolve_local_icon(weapons_ref[item_key].get("icon_url"))
+            item_name = entry.get("item_name") or weapons_ref[item_key]["name"]
+
+        row: dict[str, Any] = {
+            "id": eid,
+            "banner": banner,
+            "item_key": item_key or item_name,
+            "item_name": item_name,
+            "item_type": item_type,
+            "rarity": rarity,
+            "pity": pity_val,
+            "outcome": outcome,
+            "icon_url": icon_url,
+            "date": entry.get("date") or None,
+        }
+        if entry.get("notes"):
+            row["notes"] = str(entry["notes"])
+        history_out.append(row)
+
+    five_stars = [h for h in history_out if h["rarity"] == 5]
+    four_stars = [h for h in history_out if h["rarity"] == 4]
+    char_5s = [h for h in five_stars if h["banner"] == "character"]
+    wins = sum(1 for h in char_5s if h["outcome"] in {"won_50_50", "capturing_radiance"})
+    losses = sum(1 for h in char_5s if h["outcome"] == "lost_50_50")
+    win_rate = round((wins / (wins + losses)) * 100.0, 1) if (wins + losses) > 0 else None
+    avg_5 = (
+        round(sum(h["pity"] for h in five_stars) / len(five_stars), 1) if five_stars else None
+    )
+
+    return {
+        "banners": {
+            "character": {
+                "pity_5": char_pity_5,
+                "pity_4": char_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "guaranteed_featured_5": char_guar_5,
+                "guaranteed_featured_4": char_guar_4,
+                "radiance_counter": radiance,
+                "next_5_rate": single_pull_five_star_rate("character", char_pity_5),
+                "next_5_status": char_status,
+            },
+            "weapon": {
+                "pity_5": wpn_pity_5,
+                "pity_4": wpn_pity_4,
+                "hard_pity_5": 80,
+                "soft_pity_5": 63,
+                "guaranteed_featured_5": wpn_guar_5,
+                "guaranteed_featured_4": wpn_guar_4,
+                "fate_points": wpn_fate,
+                "fate_target_key": wpn_target,
+                "next_5_rate": single_pull_five_star_rate("weapon", wpn_pity_5),
+                "next_5_status": wpn_status,
+            },
+            "chronicled": {
+                "pity_5": chron_pity_5,
+                "pity_4": chron_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "fate_points": chron_fate,
+                "fate_target_key": chron_target,
+                "next_5_rate": single_pull_five_star_rate("chronicled", chron_pity_5),
+                "next_5_status": chron_status,
+            },
+            "standard": {
+                "pity_5": std_pity_5,
+                "pity_4": std_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "next_5_rate": single_pull_five_star_rate("standard", std_pity_5),
+                "next_5_status": "Standard Pool",
+            },
+        },
+        "resources": {
+            "primogems": primogems,
+            "intertwined_fate": intertwined,
+            "acquaint_fate": acquaint,
+            "starglitter": starglitter,
+        },
+        "history": history_out,
+        "summary": {
+            "total_intertwined_pulls": intertwined + (primogems // 160),
+            "total_starglitter_pulls": starglitter // 5,
+            "total_acquaint_pulls": acquaint,
+            "total_logged": len(history_out),
+            "five_star_count": len(five_stars),
+            "four_star_count": len(four_stars),
+            "avg_5_pity": avg_5,
+            "fifty_fifty_wins": wins,
+            "fifty_fifty_losses": losses,
+            "fifty_fifty_win_rate": win_rate,
+        },
+    }
+
+
 def compute_artifact_cv(
     level: int,
     main_stat_key: str,
@@ -386,6 +588,208 @@ def compile_materials(
     return compiled
 
 
+def single_pull_five_star_rate(banner: str, current_pity: int) -> float:
+    """Return the 5-star probability (0..1) for the next pull at `current_pity`."""
+    next_pull = current_pity + 1
+    if banner == "weapon":
+        if next_pull >= 80:
+            return 1.0
+        if next_pull < 63:
+            return 0.007
+        return min(1.0, round(0.007 + (next_pull - 62) * 0.07, 4))
+
+    if next_pull >= 90:
+        return 1.0
+    if next_pull < 74:
+        return 0.006
+    return min(1.0, round(0.006 + (next_pull - 73) * 0.06, 4))
+
+
+def compile_pity(
+    raw_pity: dict[str, Any],
+    chars_ref: dict[str, dict[str, Any]],
+    weapons_ref: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> dict[str, Any]:
+    """Compile wish pity state, resource totals, and enriched pull history."""
+    banners_in = raw_pity.get("banners") or {}
+    char_in = banners_in.get("character") or {}
+    wpn_in = banners_in.get("weapon") or {}
+    chron_in = banners_in.get("chronicled") or {}
+    std_in = banners_in.get("standard") or {}
+
+    def clamp_int(val: Any, lo: int, hi: int, label: str) -> int:
+        try:
+            num = int(val)
+        except (TypeError, ValueError):
+            errors.append(f"Invalid integer for {label}: {val!r}")
+            return lo
+        if num < lo or num > hi:
+            errors.append(f"{label} value {num} out of range [{lo}, {hi}].")
+            return max(lo, min(hi, num))
+        return num
+
+    char_pity_5 = clamp_int(char_in.get("pity_5", 0), 0, 89, "banners.character.pity_5")
+    char_pity_4 = clamp_int(char_in.get("pity_4", 0), 0, 9, "banners.character.pity_4")
+    char_guar_5 = bool(char_in.get("guaranteed_featured_5", False))
+    char_guar_4 = bool(char_in.get("guaranteed_featured_4", False))
+    radiance = clamp_int(
+        char_in.get("radiance_counter", 0), 0, 3, "banners.character.radiance_counter"
+    )
+    if char_guar_5:
+        char_status = "Guaranteed Featured"
+    elif radiance >= 3:
+        char_status = "Capturing Radiance Guaranteed"
+    else:
+        char_status = "50/50"
+
+    wpn_pity_5 = clamp_int(wpn_in.get("pity_5", 0), 0, 79, "banners.weapon.pity_5")
+    wpn_pity_4 = clamp_int(wpn_in.get("pity_4", 0), 0, 9, "banners.weapon.pity_4")
+    wpn_guar_5 = bool(wpn_in.get("guaranteed_featured_5", False))
+    wpn_guar_4 = bool(wpn_in.get("guaranteed_featured_4", False))
+    wpn_fate = clamp_int(wpn_in.get("fate_points", 0), 0, 1, "banners.weapon.fate_points")
+    wpn_target = wpn_in.get("fate_target_key") or None
+    if wpn_fate >= 1:
+        wpn_status = "Fate Point Guaranteed"
+    elif wpn_guar_5:
+        wpn_status = "Guaranteed Featured (50/50)"
+    else:
+        wpn_status = "75/25 Featured"
+
+    chron_pity_5 = clamp_int(chron_in.get("pity_5", 0), 0, 89, "banners.chronicled.pity_5")
+    chron_pity_4 = clamp_int(chron_in.get("pity_4", 0), 0, 9, "banners.chronicled.pity_4")
+    chron_fate = clamp_int(
+        chron_in.get("fate_points", 0), 0, 1, "banners.chronicled.fate_points"
+    )
+    chron_target = chron_in.get("fate_target_key") or None
+    chron_status = "Fate Point Guaranteed" if chron_fate >= 1 else "50/50 Path Target"
+
+    std_pity_5 = clamp_int(std_in.get("pity_5", 0), 0, 89, "banners.standard.pity_5")
+    std_pity_4 = clamp_int(std_in.get("pity_4", 0), 0, 9, "banners.standard.pity_4")
+
+    res_in = raw_pity.get("resources") or {}
+    primogems = max(0, int(res_in.get("primogems", 0)))
+    intertwined = max(0, int(res_in.get("intertwined_fate", 0)))
+    acquaint = max(0, int(res_in.get("acquaint_fate", 0)))
+    starglitter = max(0, int(res_in.get("starglitter", 0)))
+
+    history_out: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for idx, entry in enumerate(raw_pity.get("history") or []):
+        eid = str(entry.get("id") or f"wish_{idx + 1}")
+        if eid in seen_ids:
+            errors.append(f"Duplicate wish history id '{eid}'.")
+            continue
+        seen_ids.add(eid)
+
+        banner = entry.get("banner", "character")
+        item_key = str(entry.get("item_key") or "").strip()
+        item_name = str(entry.get("item_name") or item_key or "Unknown").strip()
+        item_type = entry.get("item_type", "character")
+        rarity = int(entry.get("rarity", 5))
+        pity_val = clamp_int(entry.get("pity", 1), 1, 90, f"history[{eid}].pity")
+        outcome = str(entry.get("outcome") or "featured")
+
+        icon_url = None
+        if item_type == "character" and item_key in chars_ref:
+            icon_url = resolve_local_icon(chars_ref[item_key].get("icon_url"))
+            item_name = entry.get("item_name") or chars_ref[item_key]["name"]
+        elif item_type == "weapon" and item_key in weapons_ref:
+            icon_url = resolve_local_icon(weapons_ref[item_key].get("icon_url"))
+            item_name = entry.get("item_name") or weapons_ref[item_key]["name"]
+
+        row: dict[str, Any] = {
+            "id": eid,
+            "banner": banner,
+            "item_key": item_key or item_name,
+            "item_name": item_name,
+            "item_type": item_type,
+            "rarity": rarity,
+            "pity": pity_val,
+            "outcome": outcome,
+            "icon_url": icon_url,
+            "date": entry.get("date") or None,
+        }
+        if entry.get("notes"):
+            row["notes"] = str(entry["notes"])
+        history_out.append(row)
+
+    five_stars = [h for h in history_out if h["rarity"] == 5]
+    four_stars = [h for h in history_out if h["rarity"] == 4]
+    char_5s = [h for h in five_stars if h["banner"] == "character"]
+    wins = sum(1 for h in char_5s if h["outcome"] in {"won_50_50", "capturing_radiance"})
+    losses = sum(1 for h in char_5s if h["outcome"] == "lost_50_50")
+    win_rate = round((wins / (wins + losses)) * 100.0, 1) if (wins + losses) > 0 else None
+    avg_5 = (
+        round(sum(h["pity"] for h in five_stars) / len(five_stars), 1) if five_stars else None
+    )
+
+    return {
+        "banners": {
+            "character": {
+                "pity_5": char_pity_5,
+                "pity_4": char_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "guaranteed_featured_5": char_guar_5,
+                "guaranteed_featured_4": char_guar_4,
+                "radiance_counter": radiance,
+                "next_5_rate": single_pull_five_star_rate("character", char_pity_5),
+                "next_5_status": char_status,
+            },
+            "weapon": {
+                "pity_5": wpn_pity_5,
+                "pity_4": wpn_pity_4,
+                "hard_pity_5": 80,
+                "soft_pity_5": 63,
+                "guaranteed_featured_5": wpn_guar_5,
+                "guaranteed_featured_4": wpn_guar_4,
+                "fate_points": wpn_fate,
+                "fate_target_key": wpn_target,
+                "next_5_rate": single_pull_five_star_rate("weapon", wpn_pity_5),
+                "next_5_status": wpn_status,
+            },
+            "chronicled": {
+                "pity_5": chron_pity_5,
+                "pity_4": chron_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "fate_points": chron_fate,
+                "fate_target_key": chron_target,
+                "next_5_rate": single_pull_five_star_rate("chronicled", chron_pity_5),
+                "next_5_status": chron_status,
+            },
+            "standard": {
+                "pity_5": std_pity_5,
+                "pity_4": std_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "next_5_rate": single_pull_five_star_rate("standard", std_pity_5),
+                "next_5_status": "Standard Pool",
+            },
+        },
+        "resources": {
+            "primogems": primogems,
+            "intertwined_fate": intertwined,
+            "acquaint_fate": acquaint,
+            "starglitter": starglitter,
+        },
+        "history": history_out,
+        "summary": {
+            "total_intertwined_pulls": intertwined + (primogems // 160),
+            "total_starglitter_pulls": starglitter // 5,
+            "total_acquaint_pulls": acquaint,
+            "total_logged": len(history_out),
+            "five_star_count": len(five_stars),
+            "four_star_count": len(four_stars),
+            "avg_5_pity": avg_5,
+            "fifty_fifty_wins": wins,
+            "fifty_fifty_losses": losses,
+            "fifty_fifty_win_rate": win_rate,
+        },
+    }
+
+
 def compile_characters(
     raw_chars: list[dict[str, Any]],
     chars_ref: dict[str, dict[str, Any]],
@@ -513,6 +917,208 @@ def compile_materials(
 
     compiled.sort(key=lambda m: (-m["count"], -m["rarity"], m["name"]))
     return compiled
+
+
+def single_pull_five_star_rate(banner: str, current_pity: int) -> float:
+    """Return the 5-star probability (0..1) for the next pull at `current_pity`."""
+    next_pull = current_pity + 1
+    if banner == "weapon":
+        if next_pull >= 80:
+            return 1.0
+        if next_pull < 63:
+            return 0.007
+        return min(1.0, round(0.007 + (next_pull - 62) * 0.07, 4))
+
+    if next_pull >= 90:
+        return 1.0
+    if next_pull < 74:
+        return 0.006
+    return min(1.0, round(0.006 + (next_pull - 73) * 0.06, 4))
+
+
+def compile_pity(
+    raw_pity: dict[str, Any],
+    chars_ref: dict[str, dict[str, Any]],
+    weapons_ref: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> dict[str, Any]:
+    """Compile wish pity state, resource totals, and enriched pull history."""
+    banners_in = raw_pity.get("banners") or {}
+    char_in = banners_in.get("character") or {}
+    wpn_in = banners_in.get("weapon") or {}
+    chron_in = banners_in.get("chronicled") or {}
+    std_in = banners_in.get("standard") or {}
+
+    def clamp_int(val: Any, lo: int, hi: int, label: str) -> int:
+        try:
+            num = int(val)
+        except (TypeError, ValueError):
+            errors.append(f"Invalid integer for {label}: {val!r}")
+            return lo
+        if num < lo or num > hi:
+            errors.append(f"{label} value {num} out of range [{lo}, {hi}].")
+            return max(lo, min(hi, num))
+        return num
+
+    char_pity_5 = clamp_int(char_in.get("pity_5", 0), 0, 89, "banners.character.pity_5")
+    char_pity_4 = clamp_int(char_in.get("pity_4", 0), 0, 9, "banners.character.pity_4")
+    char_guar_5 = bool(char_in.get("guaranteed_featured_5", False))
+    char_guar_4 = bool(char_in.get("guaranteed_featured_4", False))
+    radiance = clamp_int(
+        char_in.get("radiance_counter", 0), 0, 3, "banners.character.radiance_counter"
+    )
+    if char_guar_5:
+        char_status = "Guaranteed Featured"
+    elif radiance >= 3:
+        char_status = "Capturing Radiance Guaranteed"
+    else:
+        char_status = "50/50"
+
+    wpn_pity_5 = clamp_int(wpn_in.get("pity_5", 0), 0, 79, "banners.weapon.pity_5")
+    wpn_pity_4 = clamp_int(wpn_in.get("pity_4", 0), 0, 9, "banners.weapon.pity_4")
+    wpn_guar_5 = bool(wpn_in.get("guaranteed_featured_5", False))
+    wpn_guar_4 = bool(wpn_in.get("guaranteed_featured_4", False))
+    wpn_fate = clamp_int(wpn_in.get("fate_points", 0), 0, 1, "banners.weapon.fate_points")
+    wpn_target = wpn_in.get("fate_target_key") or None
+    if wpn_fate >= 1:
+        wpn_status = "Fate Point Guaranteed"
+    elif wpn_guar_5:
+        wpn_status = "Guaranteed Featured (50/50)"
+    else:
+        wpn_status = "75/25 Featured"
+
+    chron_pity_5 = clamp_int(chron_in.get("pity_5", 0), 0, 89, "banners.chronicled.pity_5")
+    chron_pity_4 = clamp_int(chron_in.get("pity_4", 0), 0, 9, "banners.chronicled.pity_4")
+    chron_fate = clamp_int(
+        chron_in.get("fate_points", 0), 0, 1, "banners.chronicled.fate_points"
+    )
+    chron_target = chron_in.get("fate_target_key") or None
+    chron_status = "Fate Point Guaranteed" if chron_fate >= 1 else "50/50 Path Target"
+
+    std_pity_5 = clamp_int(std_in.get("pity_5", 0), 0, 89, "banners.standard.pity_5")
+    std_pity_4 = clamp_int(std_in.get("pity_4", 0), 0, 9, "banners.standard.pity_4")
+
+    res_in = raw_pity.get("resources") or {}
+    primogems = max(0, int(res_in.get("primogems", 0)))
+    intertwined = max(0, int(res_in.get("intertwined_fate", 0)))
+    acquaint = max(0, int(res_in.get("acquaint_fate", 0)))
+    starglitter = max(0, int(res_in.get("starglitter", 0)))
+
+    history_out: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for idx, entry in enumerate(raw_pity.get("history") or []):
+        eid = str(entry.get("id") or f"wish_{idx + 1}")
+        if eid in seen_ids:
+            errors.append(f"Duplicate wish history id '{eid}'.")
+            continue
+        seen_ids.add(eid)
+
+        banner = entry.get("banner", "character")
+        item_key = str(entry.get("item_key") or "").strip()
+        item_name = str(entry.get("item_name") or item_key or "Unknown").strip()
+        item_type = entry.get("item_type", "character")
+        rarity = int(entry.get("rarity", 5))
+        pity_val = clamp_int(entry.get("pity", 1), 1, 90, f"history[{eid}].pity")
+        outcome = str(entry.get("outcome") or "featured")
+
+        icon_url = None
+        if item_type == "character" and item_key in chars_ref:
+            icon_url = resolve_local_icon(chars_ref[item_key].get("icon_url"))
+            item_name = entry.get("item_name") or chars_ref[item_key]["name"]
+        elif item_type == "weapon" and item_key in weapons_ref:
+            icon_url = resolve_local_icon(weapons_ref[item_key].get("icon_url"))
+            item_name = entry.get("item_name") or weapons_ref[item_key]["name"]
+
+        row: dict[str, Any] = {
+            "id": eid,
+            "banner": banner,
+            "item_key": item_key or item_name,
+            "item_name": item_name,
+            "item_type": item_type,
+            "rarity": rarity,
+            "pity": pity_val,
+            "outcome": outcome,
+            "icon_url": icon_url,
+            "date": entry.get("date") or None,
+        }
+        if entry.get("notes"):
+            row["notes"] = str(entry["notes"])
+        history_out.append(row)
+
+    five_stars = [h for h in history_out if h["rarity"] == 5]
+    four_stars = [h for h in history_out if h["rarity"] == 4]
+    char_5s = [h for h in five_stars if h["banner"] == "character"]
+    wins = sum(1 for h in char_5s if h["outcome"] in {"won_50_50", "capturing_radiance"})
+    losses = sum(1 for h in char_5s if h["outcome"] == "lost_50_50")
+    win_rate = round((wins / (wins + losses)) * 100.0, 1) if (wins + losses) > 0 else None
+    avg_5 = (
+        round(sum(h["pity"] for h in five_stars) / len(five_stars), 1) if five_stars else None
+    )
+
+    return {
+        "banners": {
+            "character": {
+                "pity_5": char_pity_5,
+                "pity_4": char_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "guaranteed_featured_5": char_guar_5,
+                "guaranteed_featured_4": char_guar_4,
+                "radiance_counter": radiance,
+                "next_5_rate": single_pull_five_star_rate("character", char_pity_5),
+                "next_5_status": char_status,
+            },
+            "weapon": {
+                "pity_5": wpn_pity_5,
+                "pity_4": wpn_pity_4,
+                "hard_pity_5": 80,
+                "soft_pity_5": 63,
+                "guaranteed_featured_5": wpn_guar_5,
+                "guaranteed_featured_4": wpn_guar_4,
+                "fate_points": wpn_fate,
+                "fate_target_key": wpn_target,
+                "next_5_rate": single_pull_five_star_rate("weapon", wpn_pity_5),
+                "next_5_status": wpn_status,
+            },
+            "chronicled": {
+                "pity_5": chron_pity_5,
+                "pity_4": chron_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "fate_points": chron_fate,
+                "fate_target_key": chron_target,
+                "next_5_rate": single_pull_five_star_rate("chronicled", chron_pity_5),
+                "next_5_status": chron_status,
+            },
+            "standard": {
+                "pity_5": std_pity_5,
+                "pity_4": std_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "next_5_rate": single_pull_five_star_rate("standard", std_pity_5),
+                "next_5_status": "Standard Pool",
+            },
+        },
+        "resources": {
+            "primogems": primogems,
+            "intertwined_fate": intertwined,
+            "acquaint_fate": acquaint,
+            "starglitter": starglitter,
+        },
+        "history": history_out,
+        "summary": {
+            "total_intertwined_pulls": intertwined + (primogems // 160),
+            "total_starglitter_pulls": starglitter // 5,
+            "total_acquaint_pulls": acquaint,
+            "total_logged": len(history_out),
+            "five_star_count": len(five_stars),
+            "four_star_count": len(four_stars),
+            "avg_5_pity": avg_5,
+            "fifty_fifty_wins": wins,
+            "fifty_fifty_losses": losses,
+            "fifty_fifty_win_rate": win_rate,
+        },
+    }
 
 
 def compute_resonances(
@@ -814,6 +1420,208 @@ def compile_materials(
     return compiled
 
 
+def single_pull_five_star_rate(banner: str, current_pity: int) -> float:
+    """Return the 5-star probability (0..1) for the next pull at `current_pity`."""
+    next_pull = current_pity + 1
+    if banner == "weapon":
+        if next_pull >= 80:
+            return 1.0
+        if next_pull < 63:
+            return 0.007
+        return min(1.0, round(0.007 + (next_pull - 62) * 0.07, 4))
+
+    if next_pull >= 90:
+        return 1.0
+    if next_pull < 74:
+        return 0.006
+    return min(1.0, round(0.006 + (next_pull - 73) * 0.06, 4))
+
+
+def compile_pity(
+    raw_pity: dict[str, Any],
+    chars_ref: dict[str, dict[str, Any]],
+    weapons_ref: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> dict[str, Any]:
+    """Compile wish pity state, resource totals, and enriched pull history."""
+    banners_in = raw_pity.get("banners") or {}
+    char_in = banners_in.get("character") or {}
+    wpn_in = banners_in.get("weapon") or {}
+    chron_in = banners_in.get("chronicled") or {}
+    std_in = banners_in.get("standard") or {}
+
+    def clamp_int(val: Any, lo: int, hi: int, label: str) -> int:
+        try:
+            num = int(val)
+        except (TypeError, ValueError):
+            errors.append(f"Invalid integer for {label}: {val!r}")
+            return lo
+        if num < lo or num > hi:
+            errors.append(f"{label} value {num} out of range [{lo}, {hi}].")
+            return max(lo, min(hi, num))
+        return num
+
+    char_pity_5 = clamp_int(char_in.get("pity_5", 0), 0, 89, "banners.character.pity_5")
+    char_pity_4 = clamp_int(char_in.get("pity_4", 0), 0, 9, "banners.character.pity_4")
+    char_guar_5 = bool(char_in.get("guaranteed_featured_5", False))
+    char_guar_4 = bool(char_in.get("guaranteed_featured_4", False))
+    radiance = clamp_int(
+        char_in.get("radiance_counter", 0), 0, 3, "banners.character.radiance_counter"
+    )
+    if char_guar_5:
+        char_status = "Guaranteed Featured"
+    elif radiance >= 3:
+        char_status = "Capturing Radiance Guaranteed"
+    else:
+        char_status = "50/50"
+
+    wpn_pity_5 = clamp_int(wpn_in.get("pity_5", 0), 0, 79, "banners.weapon.pity_5")
+    wpn_pity_4 = clamp_int(wpn_in.get("pity_4", 0), 0, 9, "banners.weapon.pity_4")
+    wpn_guar_5 = bool(wpn_in.get("guaranteed_featured_5", False))
+    wpn_guar_4 = bool(wpn_in.get("guaranteed_featured_4", False))
+    wpn_fate = clamp_int(wpn_in.get("fate_points", 0), 0, 1, "banners.weapon.fate_points")
+    wpn_target = wpn_in.get("fate_target_key") or None
+    if wpn_fate >= 1:
+        wpn_status = "Fate Point Guaranteed"
+    elif wpn_guar_5:
+        wpn_status = "Guaranteed Featured (50/50)"
+    else:
+        wpn_status = "75/25 Featured"
+
+    chron_pity_5 = clamp_int(chron_in.get("pity_5", 0), 0, 89, "banners.chronicled.pity_5")
+    chron_pity_4 = clamp_int(chron_in.get("pity_4", 0), 0, 9, "banners.chronicled.pity_4")
+    chron_fate = clamp_int(
+        chron_in.get("fate_points", 0), 0, 1, "banners.chronicled.fate_points"
+    )
+    chron_target = chron_in.get("fate_target_key") or None
+    chron_status = "Fate Point Guaranteed" if chron_fate >= 1 else "50/50 Path Target"
+
+    std_pity_5 = clamp_int(std_in.get("pity_5", 0), 0, 89, "banners.standard.pity_5")
+    std_pity_4 = clamp_int(std_in.get("pity_4", 0), 0, 9, "banners.standard.pity_4")
+
+    res_in = raw_pity.get("resources") or {}
+    primogems = max(0, int(res_in.get("primogems", 0)))
+    intertwined = max(0, int(res_in.get("intertwined_fate", 0)))
+    acquaint = max(0, int(res_in.get("acquaint_fate", 0)))
+    starglitter = max(0, int(res_in.get("starglitter", 0)))
+
+    history_out: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for idx, entry in enumerate(raw_pity.get("history") or []):
+        eid = str(entry.get("id") or f"wish_{idx + 1}")
+        if eid in seen_ids:
+            errors.append(f"Duplicate wish history id '{eid}'.")
+            continue
+        seen_ids.add(eid)
+
+        banner = entry.get("banner", "character")
+        item_key = str(entry.get("item_key") or "").strip()
+        item_name = str(entry.get("item_name") or item_key or "Unknown").strip()
+        item_type = entry.get("item_type", "character")
+        rarity = int(entry.get("rarity", 5))
+        pity_val = clamp_int(entry.get("pity", 1), 1, 90, f"history[{eid}].pity")
+        outcome = str(entry.get("outcome") or "featured")
+
+        icon_url = None
+        if item_type == "character" and item_key in chars_ref:
+            icon_url = resolve_local_icon(chars_ref[item_key].get("icon_url"))
+            item_name = entry.get("item_name") or chars_ref[item_key]["name"]
+        elif item_type == "weapon" and item_key in weapons_ref:
+            icon_url = resolve_local_icon(weapons_ref[item_key].get("icon_url"))
+            item_name = entry.get("item_name") or weapons_ref[item_key]["name"]
+
+        row: dict[str, Any] = {
+            "id": eid,
+            "banner": banner,
+            "item_key": item_key or item_name,
+            "item_name": item_name,
+            "item_type": item_type,
+            "rarity": rarity,
+            "pity": pity_val,
+            "outcome": outcome,
+            "icon_url": icon_url,
+            "date": entry.get("date") or None,
+        }
+        if entry.get("notes"):
+            row["notes"] = str(entry["notes"])
+        history_out.append(row)
+
+    five_stars = [h for h in history_out if h["rarity"] == 5]
+    four_stars = [h for h in history_out if h["rarity"] == 4]
+    char_5s = [h for h in five_stars if h["banner"] == "character"]
+    wins = sum(1 for h in char_5s if h["outcome"] in {"won_50_50", "capturing_radiance"})
+    losses = sum(1 for h in char_5s if h["outcome"] == "lost_50_50")
+    win_rate = round((wins / (wins + losses)) * 100.0, 1) if (wins + losses) > 0 else None
+    avg_5 = (
+        round(sum(h["pity"] for h in five_stars) / len(five_stars), 1) if five_stars else None
+    )
+
+    return {
+        "banners": {
+            "character": {
+                "pity_5": char_pity_5,
+                "pity_4": char_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "guaranteed_featured_5": char_guar_5,
+                "guaranteed_featured_4": char_guar_4,
+                "radiance_counter": radiance,
+                "next_5_rate": single_pull_five_star_rate("character", char_pity_5),
+                "next_5_status": char_status,
+            },
+            "weapon": {
+                "pity_5": wpn_pity_5,
+                "pity_4": wpn_pity_4,
+                "hard_pity_5": 80,
+                "soft_pity_5": 63,
+                "guaranteed_featured_5": wpn_guar_5,
+                "guaranteed_featured_4": wpn_guar_4,
+                "fate_points": wpn_fate,
+                "fate_target_key": wpn_target,
+                "next_5_rate": single_pull_five_star_rate("weapon", wpn_pity_5),
+                "next_5_status": wpn_status,
+            },
+            "chronicled": {
+                "pity_5": chron_pity_5,
+                "pity_4": chron_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "fate_points": chron_fate,
+                "fate_target_key": chron_target,
+                "next_5_rate": single_pull_five_star_rate("chronicled", chron_pity_5),
+                "next_5_status": chron_status,
+            },
+            "standard": {
+                "pity_5": std_pity_5,
+                "pity_4": std_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "next_5_rate": single_pull_five_star_rate("standard", std_pity_5),
+                "next_5_status": "Standard Pool",
+            },
+        },
+        "resources": {
+            "primogems": primogems,
+            "intertwined_fate": intertwined,
+            "acquaint_fate": acquaint,
+            "starglitter": starglitter,
+        },
+        "history": history_out,
+        "summary": {
+            "total_intertwined_pulls": intertwined + (primogems // 160),
+            "total_starglitter_pulls": starglitter // 5,
+            "total_acquaint_pulls": acquaint,
+            "total_logged": len(history_out),
+            "five_star_count": len(five_stars),
+            "four_star_count": len(four_stars),
+            "avg_5_pity": avg_5,
+            "fifty_fifty_wins": wins,
+            "fifty_fifty_losses": losses,
+            "fifty_fifty_win_rate": win_rate,
+        },
+    }
+
+
 def compile_recipes(
     raw_recipes_export: dict[str, Any],
     foods_ref: dict[str, dict[str, Any]],
@@ -934,6 +1742,208 @@ def compile_materials(
     return compiled
 
 
+def single_pull_five_star_rate(banner: str, current_pity: int) -> float:
+    """Return the 5-star probability (0..1) for the next pull at `current_pity`."""
+    next_pull = current_pity + 1
+    if banner == "weapon":
+        if next_pull >= 80:
+            return 1.0
+        if next_pull < 63:
+            return 0.007
+        return min(1.0, round(0.007 + (next_pull - 62) * 0.07, 4))
+
+    if next_pull >= 90:
+        return 1.0
+    if next_pull < 74:
+        return 0.006
+    return min(1.0, round(0.006 + (next_pull - 73) * 0.06, 4))
+
+
+def compile_pity(
+    raw_pity: dict[str, Any],
+    chars_ref: dict[str, dict[str, Any]],
+    weapons_ref: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> dict[str, Any]:
+    """Compile wish pity state, resource totals, and enriched pull history."""
+    banners_in = raw_pity.get("banners") or {}
+    char_in = banners_in.get("character") or {}
+    wpn_in = banners_in.get("weapon") or {}
+    chron_in = banners_in.get("chronicled") or {}
+    std_in = banners_in.get("standard") or {}
+
+    def clamp_int(val: Any, lo: int, hi: int, label: str) -> int:
+        try:
+            num = int(val)
+        except (TypeError, ValueError):
+            errors.append(f"Invalid integer for {label}: {val!r}")
+            return lo
+        if num < lo or num > hi:
+            errors.append(f"{label} value {num} out of range [{lo}, {hi}].")
+            return max(lo, min(hi, num))
+        return num
+
+    char_pity_5 = clamp_int(char_in.get("pity_5", 0), 0, 89, "banners.character.pity_5")
+    char_pity_4 = clamp_int(char_in.get("pity_4", 0), 0, 9, "banners.character.pity_4")
+    char_guar_5 = bool(char_in.get("guaranteed_featured_5", False))
+    char_guar_4 = bool(char_in.get("guaranteed_featured_4", False))
+    radiance = clamp_int(
+        char_in.get("radiance_counter", 0), 0, 3, "banners.character.radiance_counter"
+    )
+    if char_guar_5:
+        char_status = "Guaranteed Featured"
+    elif radiance >= 3:
+        char_status = "Capturing Radiance Guaranteed"
+    else:
+        char_status = "50/50"
+
+    wpn_pity_5 = clamp_int(wpn_in.get("pity_5", 0), 0, 79, "banners.weapon.pity_5")
+    wpn_pity_4 = clamp_int(wpn_in.get("pity_4", 0), 0, 9, "banners.weapon.pity_4")
+    wpn_guar_5 = bool(wpn_in.get("guaranteed_featured_5", False))
+    wpn_guar_4 = bool(wpn_in.get("guaranteed_featured_4", False))
+    wpn_fate = clamp_int(wpn_in.get("fate_points", 0), 0, 1, "banners.weapon.fate_points")
+    wpn_target = wpn_in.get("fate_target_key") or None
+    if wpn_fate >= 1:
+        wpn_status = "Fate Point Guaranteed"
+    elif wpn_guar_5:
+        wpn_status = "Guaranteed Featured (50/50)"
+    else:
+        wpn_status = "75/25 Featured"
+
+    chron_pity_5 = clamp_int(chron_in.get("pity_5", 0), 0, 89, "banners.chronicled.pity_5")
+    chron_pity_4 = clamp_int(chron_in.get("pity_4", 0), 0, 9, "banners.chronicled.pity_4")
+    chron_fate = clamp_int(
+        chron_in.get("fate_points", 0), 0, 1, "banners.chronicled.fate_points"
+    )
+    chron_target = chron_in.get("fate_target_key") or None
+    chron_status = "Fate Point Guaranteed" if chron_fate >= 1 else "50/50 Path Target"
+
+    std_pity_5 = clamp_int(std_in.get("pity_5", 0), 0, 89, "banners.standard.pity_5")
+    std_pity_4 = clamp_int(std_in.get("pity_4", 0), 0, 9, "banners.standard.pity_4")
+
+    res_in = raw_pity.get("resources") or {}
+    primogems = max(0, int(res_in.get("primogems", 0)))
+    intertwined = max(0, int(res_in.get("intertwined_fate", 0)))
+    acquaint = max(0, int(res_in.get("acquaint_fate", 0)))
+    starglitter = max(0, int(res_in.get("starglitter", 0)))
+
+    history_out: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for idx, entry in enumerate(raw_pity.get("history") or []):
+        eid = str(entry.get("id") or f"wish_{idx + 1}")
+        if eid in seen_ids:
+            errors.append(f"Duplicate wish history id '{eid}'.")
+            continue
+        seen_ids.add(eid)
+
+        banner = entry.get("banner", "character")
+        item_key = str(entry.get("item_key") or "").strip()
+        item_name = str(entry.get("item_name") or item_key or "Unknown").strip()
+        item_type = entry.get("item_type", "character")
+        rarity = int(entry.get("rarity", 5))
+        pity_val = clamp_int(entry.get("pity", 1), 1, 90, f"history[{eid}].pity")
+        outcome = str(entry.get("outcome") or "featured")
+
+        icon_url = None
+        if item_type == "character" and item_key in chars_ref:
+            icon_url = resolve_local_icon(chars_ref[item_key].get("icon_url"))
+            item_name = entry.get("item_name") or chars_ref[item_key]["name"]
+        elif item_type == "weapon" and item_key in weapons_ref:
+            icon_url = resolve_local_icon(weapons_ref[item_key].get("icon_url"))
+            item_name = entry.get("item_name") or weapons_ref[item_key]["name"]
+
+        row: dict[str, Any] = {
+            "id": eid,
+            "banner": banner,
+            "item_key": item_key or item_name,
+            "item_name": item_name,
+            "item_type": item_type,
+            "rarity": rarity,
+            "pity": pity_val,
+            "outcome": outcome,
+            "icon_url": icon_url,
+            "date": entry.get("date") or None,
+        }
+        if entry.get("notes"):
+            row["notes"] = str(entry["notes"])
+        history_out.append(row)
+
+    five_stars = [h for h in history_out if h["rarity"] == 5]
+    four_stars = [h for h in history_out if h["rarity"] == 4]
+    char_5s = [h for h in five_stars if h["banner"] == "character"]
+    wins = sum(1 for h in char_5s if h["outcome"] in {"won_50_50", "capturing_radiance"})
+    losses = sum(1 for h in char_5s if h["outcome"] == "lost_50_50")
+    win_rate = round((wins / (wins + losses)) * 100.0, 1) if (wins + losses) > 0 else None
+    avg_5 = (
+        round(sum(h["pity"] for h in five_stars) / len(five_stars), 1) if five_stars else None
+    )
+
+    return {
+        "banners": {
+            "character": {
+                "pity_5": char_pity_5,
+                "pity_4": char_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "guaranteed_featured_5": char_guar_5,
+                "guaranteed_featured_4": char_guar_4,
+                "radiance_counter": radiance,
+                "next_5_rate": single_pull_five_star_rate("character", char_pity_5),
+                "next_5_status": char_status,
+            },
+            "weapon": {
+                "pity_5": wpn_pity_5,
+                "pity_4": wpn_pity_4,
+                "hard_pity_5": 80,
+                "soft_pity_5": 63,
+                "guaranteed_featured_5": wpn_guar_5,
+                "guaranteed_featured_4": wpn_guar_4,
+                "fate_points": wpn_fate,
+                "fate_target_key": wpn_target,
+                "next_5_rate": single_pull_five_star_rate("weapon", wpn_pity_5),
+                "next_5_status": wpn_status,
+            },
+            "chronicled": {
+                "pity_5": chron_pity_5,
+                "pity_4": chron_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "fate_points": chron_fate,
+                "fate_target_key": chron_target,
+                "next_5_rate": single_pull_five_star_rate("chronicled", chron_pity_5),
+                "next_5_status": chron_status,
+            },
+            "standard": {
+                "pity_5": std_pity_5,
+                "pity_4": std_pity_4,
+                "hard_pity_5": 90,
+                "soft_pity_5": 74,
+                "next_5_rate": single_pull_five_star_rate("standard", std_pity_5),
+                "next_5_status": "Standard Pool",
+            },
+        },
+        "resources": {
+            "primogems": primogems,
+            "intertwined_fate": intertwined,
+            "acquaint_fate": acquaint,
+            "starglitter": starglitter,
+        },
+        "history": history_out,
+        "summary": {
+            "total_intertwined_pulls": intertwined + (primogems // 160),
+            "total_starglitter_pulls": starglitter // 5,
+            "total_acquaint_pulls": acquaint,
+            "total_logged": len(history_out),
+            "five_star_count": len(five_stars),
+            "four_star_count": len(four_stars),
+            "avg_5_pity": avg_5,
+            "fifty_fifty_wins": wins,
+            "fifty_fifty_losses": losses,
+            "fifty_fifty_win_rate": win_rate,
+        },
+    }
+
+
 def check_global_integrity(
     characters: list[dict[str, Any]],
     weapons: list[dict[str, Any]],
@@ -1024,6 +2034,12 @@ def build(validate_only: bool = False) -> int:
     )
     char_meta = load_json(OVERRIDES_DIR / "character-meta.json")
     raw_teams = load_json(OVERRIDES_DIR / "teams.source.json")
+    pity_source_path = OVERRIDES_DIR / "pity.source.json"
+    raw_pity = (
+        load_json(pity_source_path)
+        if pity_source_path.exists()
+        else {"banners": {}, "resources": {}, "history": []}
+    )
 
     weapons = compile_weapons(raw_export.get("weapons", []), weapons_ref, errors)
     artifacts = compile_artifacts(raw_export.get("artifacts", []), sets_ref, errors)
@@ -1054,6 +2070,7 @@ def build(validate_only: bool = False) -> int:
         artifacts_by_id,
         errors,
     )
+    pity = compile_pity(raw_pity, chars_ref, weapons_ref, errors)
 
     validate_against_schema("characters", characters, errors)
     validate_against_schema("weapons", weapons, errors)
@@ -1061,6 +2078,7 @@ def build(validate_only: bool = False) -> int:
     validate_against_schema("teams", teams, errors)
     validate_against_schema("recipes", recipes, errors)
     validate_against_schema("materials", materials, errors)
+    validate_against_schema("pity", pity, errors)
 
     if errors:
         print("Build validation FAILED:", file=sys.stderr)
@@ -1085,6 +2103,7 @@ def build(validate_only: bool = False) -> int:
             "unlocked_recipes": sum(1 for r in recipes if r["unlocked"]),
             "materials": len(materials),
             "materials_owned_types": sum(1 for m in materials if m["count"] > 0),
+            "pity_history": len(pity["history"]),
         },
     }
 
@@ -1095,6 +2114,7 @@ def build(validate_only: bool = False) -> int:
         write_json(OUT_DIR / "teams.json", teams)
         write_json(OUT_DIR / "recipes.json", recipes)
         write_json(OUT_DIR / "materials.json", materials)
+        write_json(OUT_DIR / "pity.json", pity)
         write_json(OUT_DIR / "manifest.json", manifest)
 
     mode_label = "Validation" if validate_only else "Build"

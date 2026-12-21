@@ -55,6 +55,20 @@
     ],
     "WeaponType": 3
   },
+  "anastasya": {
+    "GOOD": "Anastasya",
+    "ConstellationName": [
+      "Autocratrix Anastasis"
+    ],
+    "ConstellationOrder": [
+      "burst",
+      "skill"
+    ],
+    "Element": [
+      "cryo"
+    ],
+    "WeaponType": 3
+  },
   "aratakiitto": {
     "GOOD": "AratakiItto",
     "ConstellationName": [

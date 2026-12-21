@@ -18,11 +18,11 @@
         "assigned_artifact_ids": [
           "art_d316d084",
           "art_d5bbc10f",
-          "art_a08834e0",
-          "art_2e7e0ef8",
+          "art_8422d70c",
+          "art_1d4b5af1",
           "art_9df43e75"
         ],
-        "slot_notes": "Re-equipped R1 New Bough (assumed Lv.90: +55.1% CD, +18% ATK, +24% Stellar Glimmer DMG) + 4pc Scarlet Proof (+16% CR, +40% Stellar Swirl DMG) -> ~88.2% CR / ~196.8% CD with Cryo Resonance."
+        "slot_notes": "Re-equipped R1 New Bough (assumed Lv.90: +55.1% CD, +18% ATK, +24% Stellar Glimmer DMG) + 4pc Scarlet Proof (+16% CR, +40% Stellar Swirl DMG) -> ~95.2% CR / ~217.0% CD with Cryo Resonance."
       },
       {
         "slot_index": 2,
@@ -36,7 +36,7 @@
         "assigned_artifact_ids": [
           "art_864686bb",
           "art_39ca2bff",
-          "art_88532a47",
+          "art_214f56d3",
           "art_ccc17c64",
           "art_f58f5034"
         ],
@@ -56,7 +56,7 @@
           "art_99ed1463",
           "art_82de486a",
           "art_b200dc89",
-          "art_dab8be4e"
+          "art_bc2720a1"
         ],
         "slot_notes": "C6 (+40% Stellar reaction DMG) + R5 Exaiphanes Blade + 4pc Tenacity of the Millelith (+20% team ATK via Frostpierce Star off-field hits)."
       },
@@ -195,7 +195,7 @@
           "art_b1cdcb9b",
           "art_12dbe336",
           "art_5de74395",
-          "art_f6295607",
+          "art_c6dcda98",
           "art_0607b842"
         ],
         "slot_notes": "C2 with R1 Vivid Notions + 4pc Long Night's Oath + 38.0 CV ATK% Gladiator Sands."
@@ -373,10 +373,10 @@
           "art_75237c89",
           "art_036269e5",
           "art_37f5b2a7",
-          "art_9ffba971",
+          "art_f119553a",
           "art_19b9db58"
         ],
-        "slot_notes": "Winter's Heavy Heart (4/4 Cryo+Electro stacks) + 4pc Disenchantment in Deep Shadow with EM Gladiator Sands (art_37f5b2a7, 9.7% ER), ATK% Goblet (art_9ffba971, assumed Lv.20), and CR Circlet (art_19b9db58, assumed Lv.20)."
+        "slot_notes": "Winter's Heavy Heart (4/4 Cryo+Electro stacks) + 4pc Disenchantment in Deep Shadow with EM Gladiator Sands (art_37f5b2a7, 9.7% ER), Dendro Goblet (art_f119553a, 7.4% CR, 10.5% ATK%, 11.0% ER%), and CR Circlet (art_19b9db58, assumed Lv.20)."
       },
       {
         "slot_index": 2,
@@ -390,7 +390,7 @@
         "assigned_artifact_ids": [
           "art_864686bb",
           "art_39ca2bff",
-          "art_88532a47",
+          "art_214f56d3",
           "art_ccc17c64",
           "art_f58f5034"
         ],
@@ -460,8 +460,8 @@
         "assigned_artifact_ids": [
           "art_d316d084",
           "art_d5bbc10f",
-          "art_a08834e0",
-          "art_2e7e0ef8",
+          "art_8422d70c",
+          "art_1d4b5af1",
           "art_9df43e75"
         ],
         "slot_notes": "R1 New Bough (assumed Lv.90) + 4pc Scarlet Proof; protected from interruption by Diona's shield."
@@ -478,7 +478,7 @@
         "assigned_artifact_ids": [
           "art_864686bb",
           "art_39ca2bff",
-          "art_88532a47",
+          "art_214f56d3",
           "art_ccc17c64",
           "art_f58f5034"
         ],
@@ -498,7 +498,7 @@
           "art_99ed1463",
           "art_82de486a",
           "art_b200dc89",
-          "art_dab8be4e"
+          "art_bc2720a1"
         ],
         "slot_notes": "C6 (+40% Stellar DMG) + R5 Exaiphanes Blade + 4pc Tenacity (+20% ATK)."
       },
@@ -549,10 +549,10 @@
           "art_b1cdcb9b",
           "art_12dbe336",
           "art_5de74395",
-          "art_f6295607",
+          "art_c6dcda98",
           "art_0607b842"
         ],
-        "slot_notes": "C2 + R1 Vivid Notions + 4pc Long Night's Oath + 38.0 CV ATK% Gladiator Sands (~81.7% CR / ~188.5% Plunge CD with passive)."
+        "slot_notes": "C2 + R1 Vivid Notions + 4pc Long Night's Oath + 38.0 CV ATK% Gladiator Sands + 39.0 CV Electro DMG% Goblet (~83.3% CR / ~203.3% Plunge CD with passive)."
       },
       {
         "slot_index": 2,

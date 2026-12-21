@@ -58,6 +58,10 @@ const UI_PATHS = {
     '<path d="M4 11h12.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2Z" fill="currentColor"/>',
   sync:
     '<path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 5.9 7h2A8 8 0 0 0 12 4Zm-5.9 7H4a8 8 0 0 0 8 9v3l4-4-4-4v3a6 6 0 0 1-5.9-7Z" fill="currentColor"/>',
+  wish:
+    '<path d="M12 2 14.8 9.2 22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2Zm0 4.8L10.4 10.4 6.8 12l3.6 1.6L12 17.2l1.6-3.6L17.2 12l-3.6-1.6L12 6.8Z" fill="currentColor"/>',
+  upload:
+    '<path d="M11 16V5.8L7.4 9.4 6 8l6-6 6 6-1.4 1.4L13 5.8V16h-2ZM4 19h16v2H4v-2Z" fill="currentColor"/>',
 };
 
 const ELEMENT_PATHS = {
