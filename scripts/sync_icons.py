@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download icon assets referenced by compiled docs/data/*.json into docs/assets/icons/."""
+"""Download icon assets referenced by compiled docs/data/ account datasets into docs/assets/icons/."""
 
 from __future__ import annotations
 
@@ -9,10 +9,11 @@ import json
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Iterable
+from typing import Any, Iterable
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "docs" / "data"
+ACCOUNTS_MANIFEST_PATH = DATA_DIR / "accounts.json"
 REF_DIR = ROOT_DIR / "data" / "ref"
 ICONS_DIR = ROOT_DIR / "docs" / "assets" / "icons"
 
@@ -27,12 +28,59 @@ def extract_filename(url: str) -> str | None:
     return name if name.endswith(".png") else None
 
 
-def collect_target_urls(include_all_ref: bool = False) -> dict[str, list[str]]:
-    """Collect unique icon filenames and candidate upstream URLs."""
+def _load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def discover_target_data_dirs(account: str | None = None) -> list[Path]:
+    """Discover compiled account data directories from docs/data/accounts.json (with root fallback)."""
+    dirs: list[Path] = []
+    registered_slugs: list[str] = []
+
+    if ACCOUNTS_MANIFEST_PATH.exists():
+        try:
+            accounts_doc = _load_json(ACCOUNTS_MANIFEST_PATH)
+            for acc in accounts_doc.get("accounts") or []:
+                if isinstance(acc, dict) and acc.get("slug"):
+                    registered_slugs.append(str(acc["slug"]))
+        except Exception:
+            registered_slugs = []
+
+    if account:
+        target_slug = account.strip()
+        if registered_slugs and target_slug not in registered_slugs:
+            available = ", ".join(registered_slugs)
+            raise ValueError(
+                f"Unknown account slug '{target_slug}' in {ACCOUNTS_MANIFEST_PATH} (available: {available})."
+            )
+        acc_dir = DATA_DIR / target_slug
+        if acc_dir.is_dir():
+            return [acc_dir]
+        if DATA_DIR.is_dir():
+            return [DATA_DIR]
+        return []
+
+    for slug in registered_slugs:
+        acc_dir = DATA_DIR / slug
+        if acc_dir.is_dir() and acc_dir not in dirs:
+            dirs.append(acc_dir)
+
+    # Always include root docs/data when compiled files exist there (default account mirror or legacy layout)
+    if DATA_DIR.is_dir() and DATA_DIR not in dirs:
+        dirs.append(DATA_DIR)
+
+    return dirs
+
+
+def collect_target_urls(
+    include_all_ref: bool = False,
+    account: str | None = None,
+) -> dict[str, list[str]]:
+    """Collect unique icon filenames and candidate upstream URLs across compiled accounts."""
     by_name: dict[str, list[str]] = {}
 
     def register(url: str | None) -> None:
-        if not url or not url.startswith("http"):
+        if not url or not isinstance(url, str) or not url.startswith("http"):
             return
         fname = extract_filename(url)
         if not fname:
@@ -47,19 +95,31 @@ def collect_target_urls(include_all_ref: bool = False) -> dict[str, list[str]]:
             if c not in existing:
                 existing.append(c)
 
-    # First collect from raw/compiled docs/data + ref lookup
-    for json_name in ("characters.json", "weapons.json", "artifacts.json", "recipes.json", "materials.json"):
-        path = DATA_DIR / json_name
-        if not path.exists():
-            continue
-        rows = json.loads(path.read_text(encoding="utf-8"))
-        for row in rows:
-            register(row.get("icon_url"))
-            for sp in row.get("specialties") or []:
-                register(sp.get("icon_url"))
+    ref_tables: dict[str, dict[str, Any]] = {}
+    for ref_name in (
+        "characters.ref.json",
+        "weapons.ref.json",
+        "artifact-sets.ref.json",
+        "foods.ref.json",
+        "materials.ref.json",
+    ):
+        ref_path = REF_DIR / ref_name
+        ref_tables[ref_name] = _load_json(ref_path) if ref_path.exists() else {}
 
-    # Also resolve any icon URLs from data/ref/*.ref.json for items currently in docs/data
-    # (useful when docs/data already has local ./assets/icons/ paths and new items were added).
+    chars_ref = ref_tables["characters.ref.json"]
+    weapons_ref = ref_tables["weapons.ref.json"]
+
+    if include_all_ref:
+        for ref_data in ref_tables.values():
+            for entry in ref_data.values():
+                register(entry.get("icon_url"))
+                for slot_url in (entry.get("slot_icons") or {}).values():
+                    register(slot_url)
+                for sp in entry.get("specialties") or []:
+                    register(sp.get("icon_url"))
+        return by_name
+
+    data_dirs = discover_target_data_dirs(account=account)
     ref_files = (
         ("characters.ref.json", "characters.json"),
         ("weapons.ref.json", "weapons.json"),
@@ -67,27 +127,28 @@ def collect_target_urls(include_all_ref: bool = False) -> dict[str, list[str]]:
         ("foods.ref.json", "recipes.json"),
         ("materials.ref.json", "materials.json"),
     )
-    for ref_name, data_name in ref_files:
-        ref_path = REF_DIR / ref_name
-        if not ref_path.exists():
-            continue
-        ref_data = json.loads(ref_path.read_text(encoding="utf-8"))
-        if include_all_ref:
-            for entry in ref_data.values():
-                register(entry.get("icon_url"))
-                for slot_url in (entry.get("slot_icons") or {}).values():
-                    register(slot_url)
-                for sp in entry.get("specialties") or []:
-                    register(sp.get("icon_url"))
-        else:
-            data_path = DATA_DIR / data_name
+
+    for data_dir in data_dirs:
+        # 1. Core inventory, character, recipe, and material datasets
+        for ref_name, data_name in ref_files:
+            data_path = data_dir / data_name
             if not data_path.exists():
                 continue
-            rows = json.loads(data_path.read_text(encoding="utf-8"))
+            rows = _load_json(data_path)
+            if not isinstance(rows, list):
+                continue
+            ref_data = ref_tables.get(ref_name, {})
             for row in rows:
+                if not isinstance(row, dict):
+                    continue
+                register(row.get("icon_url"))
+                for sp in row.get("specialties") or []:
+                    if isinstance(sp, dict):
+                        register(sp.get("icon_url"))
+
                 key = row.get("set_key") if data_name == "artifacts.json" else row.get("key")
-                entry = ref_data.get(key)
-                if not entry:
+                entry = ref_data.get(key) if key else None
+                if not isinstance(entry, dict):
                     continue
                 if data_name == "artifacts.json":
                     slot_icons = entry.get("slot_icons") or {}
@@ -95,7 +156,58 @@ def collect_target_urls(include_all_ref: bool = False) -> dict[str, list[str]]:
                 else:
                     register(entry.get("icon_url"))
                     for sp in entry.get("specialties") or []:
-                        register(sp.get("icon_url"))
+                        if isinstance(sp, dict):
+                            register(sp.get("icon_url"))
+
+        # 2. Saved teams (slots[].char_key -> characters.ref.json)
+        teams_path = data_dir / "teams.json"
+        if teams_path.exists():
+            teams = _load_json(teams_path)
+            if isinstance(teams, list):
+                for team in teams:
+                    if not isinstance(team, dict):
+                        continue
+                    for slot in team.get("slots") or []:
+                        if not isinstance(slot, dict):
+                            continue
+                        char_key = slot.get("char_key")
+                        char_entry = chars_ref.get(char_key) if char_key else None
+                        if isinstance(char_entry, dict):
+                            register(char_entry.get("icon_url"))
+
+        # 3. Wish pity tracker (history[].item_key, history[].icon_url, banners.*.fate_target_key)
+        pity_path = data_dir / "pity.json"
+        if pity_path.exists():
+            pity_doc = _load_json(pity_path)
+            if isinstance(pity_doc, dict):
+                for entry in pity_doc.get("history") or []:
+                    if not isinstance(entry, dict):
+                        continue
+                    register(entry.get("icon_url"))
+                    item_key = entry.get("item_key")
+                    item_type = entry.get("item_type")
+                    if item_key:
+                        if item_type == "character" and item_key in chars_ref:
+                            register(chars_ref[item_key].get("icon_url"))
+                        elif item_type == "weapon" and item_key in weapons_ref:
+                            register(weapons_ref[item_key].get("icon_url"))
+                        else:
+                            if item_key in chars_ref:
+                                register(chars_ref[item_key].get("icon_url"))
+                            if item_key in weapons_ref:
+                                register(weapons_ref[item_key].get("icon_url"))
+
+                banners = pity_doc.get("banners") or {}
+                if isinstance(banners, dict):
+                    for banner_cfg in banners.values():
+                        if not isinstance(banner_cfg, dict):
+                            continue
+                        target_key = banner_cfg.get("fate_target_key")
+                        if target_key:
+                            if target_key in chars_ref:
+                                register(chars_ref[target_key].get("icon_url"))
+                            if target_key in weapons_ref:
+                                register(weapons_ref[target_key].get("icon_url"))
 
     return by_name
 
@@ -121,10 +233,15 @@ def download_one(item: tuple[str, list[str]], dest_dir: Path, force: bool) -> tu
     return fname, "missing"
 
 
-def sync_icons(include_all_ref: bool = False, force: bool = False, workers: int = 16) -> int:
+def sync_icons(
+    include_all_ref: bool = False,
+    force: bool = False,
+    workers: int = 16,
+    account: str | None = None,
+) -> int:
     """Download all missing icons locally into docs/assets/icons/."""
     ICONS_DIR.mkdir(parents=True, exist_ok=True)
-    targets = collect_target_urls(include_all_ref=include_all_ref)
+    targets = collect_target_urls(include_all_ref=include_all_ref, account=account)
     if not targets:
         print("No remote icon URLs found to sync.")
         return 0
@@ -157,6 +274,11 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Download all icons from data/ref/*.ref.json instead of only active docs/data/ items.",
     )
+    parser.add_argument(
+        "--account",
+        default=None,
+        help="Sync icons only for the specified account slug (defaults to all accounts in docs/data/accounts.json).",
+    )
     parser.add_argument("--force", action="store_true", help="Re-download existing cached icons.")
     parser.add_argument("--workers", type=int, default=16, help="Concurrent download threads.")
     return parser.parse_args(list(argv) if argv is not None else None)
@@ -164,7 +286,12 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    return sync_icons(include_all_ref=args.all_ref, force=args.force, workers=args.workers)
+    return sync_icons(
+        include_all_ref=args.all_ref,
+        force=args.force,
+        workers=args.workers,
+        account=args.account,
+    )
 
 
 if __name__ == "__main__":

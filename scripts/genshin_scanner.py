@@ -34,10 +34,18 @@ SCANNER_SRC_SLN = REPO_ROOT / "tools" / "GenshinScanner_src" / "GenshinScanner.s
 SCANNER_BIN_RELEASE = (
     REPO_ROOT / "tools" / "GenshinScanner_src" / "GenshinScanner" / "bin" / "x64" / "Release"
 )
-GOOD_EXPORT_PATH = REPO_ROOT / "data" / "raw" / "good-export.json"
-RECIPES_EXPORT_PATH = REPO_ROOT / "data" / "raw" / "recipes-export.json"
+ACCOUNTS_DIR = REPO_ROOT / "data" / "accounts"
+ACCOUNTS_REGISTRY_PATH = ACCOUNTS_DIR / "accounts.json"
+ENV_LOCAL_PATH = REPO_ROOT / ".env.local"
+GOOD_EXPORT_PATH = ACCOUNTS_DIR / "main" / "raw" / "good-export.json"
+RECIPES_EXPORT_PATH = ACCOUNTS_DIR / "main" / "raw" / "recipes-export.json"
 BUILD_DB_SCRIPT = REPO_ROOT / "scripts" / "build_db.py"
 DIMBREATH_COMMITS_URL = "https://gitlab.com/api/v4/projects/53216109/repository/commits"
+
+SLUG_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
+SAFE_ENV_ACCOUNT_KEY_PATTERN = re.compile(
+    r"^ACCOUNT_([A-Z0-9_-]+)_GENSHIN_(SERVER|NICKNAME|UID)$"
+)
 
 MSBUILD_CANDIDATES = [
     r"C:\Program Files\Microsoft Visual Studio\2026\Enterprise\MSBuild\Current\Bin\MSBuild.exe",
@@ -185,17 +193,264 @@ def _read_inventory_lists_info() -> dict[str, Any]:
     return {"exists": inv_dir.exists(), "game_version": version, "counts": counts}
 
 
-def _read_good_export_info() -> dict[str, Any]:
-    if not GOOD_EXPORT_PATH.exists():
-        return {"exists": False, "path": str(GOOD_EXPORT_PATH)}
-    stat = GOOD_EXPORT_PATH.stat()
+def _read_json_tolerant(path: Path) -> Any:
+    """Read UTF-8 JSON tolerantly (handles optional BOM and CRLF/LF newlines)."""
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def _write_json_lf(path: Path, data: Any) -> None:
+    """Write formatted UTF-8 JSON with Unix LF newlines and a trailing newline."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+
+
+def _parse_env_file(env_path: Path = ENV_LOCAL_PATH) -> dict[str, str]:
+    """Parse optional .env.local at runtime, retaining ONLY safe non-credential keys.
+
+    Never reads, returns, logs, or persists email, password, mobile number, or
+    HoYoverse account IDs. Missing files simply yield an empty dict.
+    """
+    if not env_path.exists() or not env_path.is_file():
+        return {}
+    try:
+        raw_text = env_path.read_text(encoding="utf-8-sig")
+    except OSError:
+        return {}
+
+    safe_values: dict[str, str] = {}
+    for raw_line in raw_text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[7:].strip()
+        if "=" not in line:
+            continue
+        key, _, val = line.partition("=")
+        key = key.strip()
+        if key != "GENSHIN_DEFAULT_ACCOUNT" and not SAFE_ENV_ACCOUNT_KEY_PATTERN.match(key):
+            continue
+        val = val.strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in ('"', "'"):
+            val = val[1:-1].strip()
+        if val:
+            safe_values[key] = val
+    return safe_values
+
+
+def _get_account_env_value(env_vars: dict[str, str], slug: str, field: str) -> str | None:
+    """Lookup ACCOUNT_<UPPER_SLUG>_GENSHIN_<FIELD> safely from parsed env vars."""
+    upper_slug = slug.upper()
+    underscore_slug = upper_slug.replace("-", "_")
+    for candidate_slug in (upper_slug, underscore_slug):
+        val = env_vars.get(f"ACCOUNT_{candidate_slug}_GENSHIN_{field}")
+        if val:
+            return val
+    return None
+
+
+def _load_accounts_registry() -> dict[str, Any]:
+    """Load data/accounts/accounts.json with fallback to a default main registry."""
+    if not ACCOUNTS_REGISTRY_PATH.exists():
+        return {
+            "version": 1,
+            "default_account": "main",
+            "accounts": [
+                {
+                    "slug": "main",
+                    "label": "Main",
+                    "server": "",
+                    "uid": None,
+                    "uid_public": False,
+                    "default": True,
+                    "traveler_name": None,
+                    "wanderer_name": None,
+                    "created_at": None,
+                }
+            ],
+        }
+    data = _read_json_tolerant(ACCOUNTS_REGISTRY_PATH)
+    if not isinstance(data, dict) or not isinstance(data.get("accounts"), list):
+        raise ValueError(f"Malformed account registry at {ACCOUNTS_REGISTRY_PATH}.")
+    return data
+
+
+def _save_accounts_registry(registry: dict[str, Any]) -> None:
+    """Persist data/accounts/accounts.json in UTF-8 with LF newlines."""
+    _write_json_lf(ACCOUNTS_REGISTRY_PATH, registry)
+
+
+def resolve_account_paths(slug: str) -> dict[str, Path]:
+    """Return canonical per-account raw, override, and compiled output paths."""
+    acc_dir = ACCOUNTS_DIR / slug
+    return {
+        "account_dir": acc_dir,
+        "good_export_path": acc_dir / "raw" / "good-export.json",
+        "recipes_export_path": acc_dir / "raw" / "recipes-export.json",
+        "teams_source_path": acc_dir / "overrides" / "teams.source.json",
+        "pity_source_path": acc_dir / "overrides" / "pity.source.json",
+        "docs_data_dir": REPO_ROOT / "docs" / "data" / slug,
+    }
+
+
+def _extract_explicit_account_arg(args: argparse.Namespace | None) -> str | None:
+    if args is None:
+        return None
+    sub_acc = getattr(args, "account_sub", None)
+    if sub_acc:
+        return str(sub_acc).strip()
+    top_acc = getattr(args, "account", None)
+    if top_acc:
+        return str(top_acc).strip()
+    return None
+
+
+def resolve_account(
+    args: argparse.Namespace | None = None,
+    *,
+    env_vars: dict[str, str] | None = None,
+    registry: dict[str, Any] | None = None,
+) -> tuple[str, dict[str, Any], dict[str, Any], dict[str, str]]:
+    """Resolve active account slug, registry entry, full registry, and safe env vars.
+
+    Precedence:
+      1. --account <slug>
+      2. GENSHIN_DEFAULT_ACCOUNT from optional .env.local
+      3. default_account from data/accounts/accounts.json
+      4. "main"
+    """
+    parsed_env = _parse_env_file() if env_vars is None else env_vars
+    reg = _load_accounts_registry() if registry is None else registry
+
+    accounts_list: list[dict[str, Any]] = [
+        a for a in reg.get("accounts", []) if isinstance(a, dict) and a.get("slug")
+    ]
+    by_slug = {str(a["slug"]): a for a in accounts_list}
+
+    explicit = _extract_explicit_account_arg(args)
+    env_default = parsed_env.get("GENSHIN_DEFAULT_ACCOUNT")
+    reg_default = reg.get("default_account")
+    if not reg_default:
+        flagged = [str(a["slug"]) for a in accounts_list if a.get("default") is True]
+        reg_default = flagged[0] if flagged else None
+
+    candidate = explicit or env_default or reg_default or "main"
+    slug = candidate.strip()
+    if slug not in by_slug and slug.lower() in by_slug:
+        slug = slug.lower()
+
+    if slug not in by_slug:
+        available = ", ".join(by_slug.keys()) if by_slug else "(none)"
+        raise ValueError(
+            f"Unknown account slug '{candidate}'. Available accounts: {available}."
+        )
+
+    return slug, by_slug[slug], reg, parsed_env
+
+
+def _account_has_export(paths: dict[str, Path]) -> bool:
+    """Return True if the account has non-empty GOOD or recipe export data."""
+    good_path = paths["good_export_path"]
+    if good_path.exists():
+        try:
+            data = _read_json_tolerant(good_path)
+            if (
+                len(data.get("characters") or []) > 0
+                or len(data.get("weapons") or []) > 0
+                or len(data.get("artifacts") or []) > 0
+                or len(data.get("materials") or {}) > 0
+            ):
+                return True
+        except Exception:
+            pass
+    recipes_path = paths["recipes_export_path"]
+    if recipes_path.exists():
+        try:
+            rdata = _read_json_tolerant(recipes_path)
+            if len(rdata.get("recipes") or []) > 0:
+                return True
+        except Exception:
+            pass
+    return False
+
+
+# Design rationale (Cross-Account Contamination Guard):
+# GenshinScanner C# is intentionally kept untouched: OCR of the translucent UID
+# watermark in the bottom-right corner over arbitrary 3D terrain (and hidden
+# during the Cook menu) is brittle without forbidden elevated calibration scans.
+# Instead, this wrapper guards account boundaries deterministically in Python
+# by comparing the pre-scan and post-scan character rosters before committing.
+def detect_account_contamination(
+    previous_good: dict[str, Any] | None,
+    candidate_good: dict[str, Any],
+    force: bool = False,
+) -> tuple[bool, str | None]:
+    """Detect sharp roster mismatch indicating the wrong HoYoverse account was logged in."""
+    if force or not isinstance(previous_good, dict) or not isinstance(candidate_good, dict):
+        return False, None
+
+    prev_chars = [c for c in (previous_good.get("characters") or []) if isinstance(c, dict) and c.get("key")]
+    cand_chars = [c for c in (candidate_good.get("characters") or []) if isinstance(c, dict) and c.get("key")]
+
+    if len(prev_chars) < 5 or len(cand_chars) < 5:
+        return False, None
+
+    prev_non_traveler = {
+        str(c["key"]) for c in prev_chars if not str(c["key"]).startswith("Traveler")
+    }
+    cand_non_traveler = {
+        str(c["key"]) for c in cand_chars if not str(c["key"]).startswith("Traveler")
+    }
+
+    union = prev_non_traveler | cand_non_traveler
+    if not union:
+        return False, None
+
+    intersection = prev_non_traveler & cand_non_traveler
+    jaccard = len(intersection) / len(union)
+
+    prev_travelers = sorted(
+        str(c["key"]).removeprefix("Traveler") or "Adaptive"
+        for c in prev_chars
+        if str(c["key"]).startswith("Traveler")
+    )
+    cand_travelers = sorted(
+        str(c["key"]).removeprefix("Traveler") or "Adaptive"
+        for c in cand_chars
+        if str(c["key"]).startswith("Traveler")
+    )
+
+    if jaccard < 0.35:
+        traveler_note = ""
+        if prev_travelers != cand_travelers:
+            traveler_note = (
+                f"; Traveler element changed ({'/'.join(prev_travelers) or 'none'} -> "
+                f"{'/'.join(cand_travelers) or 'none'})"
+            )
+        reason = (
+            f"Roster mismatch detected (Jaccard similarity {jaccard:.2f} < 0.35: "
+            f"{len(intersection)}/{len(union)} shared non-Traveler characters{traveler_note}). "
+            f"Restored previous GOOD export; verify active game login or re-run with --force-account."
+        )
+        return True, reason
+
+    return False, None
+
+
+def _read_good_export_info(good_path: Path = GOOD_EXPORT_PATH) -> dict[str, Any]:
+    if not good_path.exists():
+        return {"exists": False, "path": str(good_path)}
+    stat = good_path.stat()
     mtime = datetime.fromtimestamp(stat.st_mtime, tz=timezone.utc).isoformat()
     try:
-        data = json.loads(GOOD_EXPORT_PATH.read_text(encoding="utf-8"))
+        data = _read_json_tolerant(good_path)
         counts = {
             "characters": len(data.get("characters", [])),
             "weapons": len(data.get("weapons", [])),
             "artifacts": len(data.get("artifacts", [])),
+            "materials": len(data.get("materials") or {}),
         }
         source = data.get("source")
         version = data.get("version")
@@ -205,11 +460,33 @@ def _read_good_export_info() -> dict[str, Any]:
         version = None
     return {
         "exists": True,
-        "path": str(GOOD_EXPORT_PATH),
+        "path": str(good_path),
         "modified_utc": mtime,
         "good_version": version,
         "source": source,
         "counts": counts,
+    }
+
+
+def _read_recipes_export_info(recipes_path: Path = RECIPES_EXPORT_PATH) -> dict[str, Any]:
+    if not recipes_path.exists():
+        return {"exists": False, "path": str(recipes_path)}
+    stat = recipes_path.stat()
+    mtime = datetime.fromtimestamp(stat.st_mtime, tz=timezone.utc).isoformat()
+    try:
+        data = _read_json_tolerant(recipes_path)
+        recipes_list = data.get("recipes") or []
+        count = len(recipes_list)
+        scanned_at = data.get("scanned_at")
+    except Exception:
+        count = 0
+        scanned_at = None
+    return {
+        "exists": True,
+        "path": str(recipes_path),
+        "modified_utc": mtime,
+        "scanned_at": scanned_at,
+        "count": count,
     }
 
 
@@ -279,23 +556,44 @@ def _parse_json_settings(json_path: Path) -> dict[str, Any]:
     return parsed
 
 
-def _read_docs_db_info() -> dict[str, Any]:
-    manifest_path = REPO_ROOT / "docs" / "data" / "manifest.json"
+def _read_docs_db_info(
+    slug: str = "main",
+    good_path: Path | None = None,
+    recipes_path: Path | None = None,
+) -> dict[str, Any]:
+    paths = resolve_account_paths(slug)
+    target_good = good_path or paths["good_export_path"]
+    target_recipes = recipes_path or paths["recipes_export_path"]
+    manifest_path = paths["docs_data_dir"] / "manifest.json"
     if not manifest_path.exists():
-        return {"exists": False, "path": str(manifest_path)}
+        return {
+            "exists": False,
+            "account": slug,
+            "path": str(manifest_path),
+            "in_sync_with_export": False,
+        }
     st = manifest_path.stat()
-    in_sync = not GOOD_EXPORT_PATH.exists() or st.st_mtime >= GOOD_EXPORT_PATH.stat().st_mtime
+    good_in_sync = not target_good.exists() or st.st_mtime >= target_good.stat().st_mtime
+    recipes_in_sync = not target_recipes.exists() or st.st_mtime >= target_recipes.stat().st_mtime
+    in_sync = good_in_sync and recipes_in_sync
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest = _read_json_tolerant(manifest_path)
         return {
             "exists": True,
+            "account": slug,
             "path": str(manifest_path),
             "built_at": manifest.get("built_at"),
             "counts": manifest.get("counts"),
             "in_sync_with_export": in_sync,
         }
     except Exception as exc:
-        return {"exists": True, "path": str(manifest_path), "error": str(exc), "in_sync_with_export": in_sync}
+        return {
+            "exists": True,
+            "account": slug,
+            "path": str(manifest_path),
+            "error": str(exc),
+            "in_sync_with_export": in_sync,
+        }
 
 
 def _is_exe_up_to_date() -> tuple[bool, str | None]:
@@ -318,15 +616,36 @@ def _is_exe_up_to_date() -> tuple[bool, str | None]:
     return True, None
 
 
-def cmd_check(_args: argparse.Namespace) -> int:
+def cmd_check(args: argparse.Namespace) -> int:
+    try:
+        slug, account_entry, registry, env_vars = resolve_account(args)
+    except ValueError as exc:
+        print(json.dumps({"status": "error", "error": str(exc)}, indent=2))
+        return 1
+
+    paths = resolve_account_paths(slug)
+    available_accounts = [
+        str(a["slug"])
+        for a in registry.get("accounts", [])
+        if isinstance(a, dict) and a.get("slug")
+    ]
+    uid_configured = bool(
+        account_entry.get("uid") or _get_account_env_value(env_vars, slug, "UID")
+    )
+
     tess_dir = SCANNER_DIR / "tessdata"
     tess_files = (
         [p.name for p in tess_dir.glob("*.traineddata")] if tess_dir.exists() else []
     )
     game = _find_game_window()
     inv_lists = _read_inventory_lists_info()
-    good_info = _read_good_export_info()
-    docs_db = _read_docs_db_info()
+    good_info = _read_good_export_info(paths["good_export_path"])
+    recipes_info = _read_recipes_export_info(paths["recipes_export_path"])
+    docs_db = _read_docs_db_info(
+        slug,
+        paths["good_export_path"],
+        paths["recipes_export_path"],
+    )
 
     exe_info: dict[str, Any] = {"exists": SCANNER_EXE.exists(), "path": str(SCANNER_EXE)}
     if SCANNER_EXE.exists():
@@ -351,19 +670,39 @@ def cmd_check(_args: argparse.Namespace) -> int:
     payload = {
         "status": "ready" if ready_to_scan else "not_ready",
         "ready_to_scan": ready_to_scan,
+        "active_account": slug,
+        "account": {
+            "slug": slug,
+            "label": account_entry.get("label"),
+            "server": account_entry.get("server") or "",
+            "default": bool(account_entry.get("default", False)),
+            "uid_public": bool(account_entry.get("uid_public", False)),
+            "uid_configured": uid_configured,
+        },
+        "available_accounts": available_accounts,
+        "good_export_path": str(paths["good_export_path"]),
+        "recipes_export_path": str(paths["recipes_export_path"]),
         "shell_elevated": _is_admin(),
         "scanner_exe": exe_info,
         "tessdata": {"ready": len(tess_files) > 0, "files": tess_files},
         "inventorylists": inv_lists,
         "game_window": game,
         "good_export": good_info,
+        "recipes_export": recipes_info,
         "docs_db": docs_db,
     }
     print(json.dumps(payload, indent=2))
     return 0
 
 
-def cmd_config(_args: argparse.Namespace) -> int:
+def cmd_config(args: argparse.Namespace) -> int:
+    try:
+        slug, _acc, _reg, _env = resolve_account(args)
+    except ValueError as exc:
+        print(json.dumps({"status": "error", "error": str(exc)}, indent=2))
+        return 1
+
+    paths = resolve_account_paths(slug)
     defaults = _parse_dotnet_settings_xml(SCANNER_CONFIG)
     user_configs = _find_user_configs()
     active_user_cfg = user_configs[0] if user_configs else None
@@ -375,7 +714,7 @@ def cmd_config(_args: argparse.Namespace) -> int:
         overrides = {}
     effective = {**defaults, **overrides}
     if not effective.get("OutputPath"):
-        effective["EffectiveOutputPath"] = str(REPO_ROOT / "data" / "raw")
+        effective["EffectiveOutputPath"] = str(paths["good_export_path"].parent)
     else:
         effective["EffectiveOutputPath"] = effective["OutputPath"]
 
@@ -624,12 +963,46 @@ def _run_scanner_cli(scanner_args: list[str]) -> tuple[int, dict[str, Any]]:
             pass
 
 
+def _run_build_db_for_account(slug: str) -> tuple[int, dict[str, Any]]:
+    """Run build_db.py --validate-only followed by build_db.py for `slug`."""
+    val_proc = subprocess.run(
+        [sys.executable, str(BUILD_DB_SCRIPT), "--validate-only", "--account", slug],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+    )
+    build_proc = None
+    if val_proc.returncode == 0:
+        build_proc = subprocess.run(
+            [sys.executable, str(BUILD_DB_SCRIPT), "--account", slug],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+        )
+    ok = val_proc.returncode == 0 and (build_proc is not None and build_proc.returncode == 0)
+    info = {
+        "account": slug,
+        "validate_exit_code": val_proc.returncode,
+        "build_exit_code": build_proc.returncode if build_proc else None,
+        "stdout": (build_proc.stdout if build_proc else val_proc.stdout).strip(),
+        "stderr": (build_proc.stderr if build_proc else val_proc.stderr).strip(),
+    }
+    return (0 if ok else 1), info
+
+
 def cmd_update_db(args: argparse.Namespace) -> int:
+    try:
+        slug, _acc, _reg, _env = resolve_account(args)
+    except ValueError as exc:
+        print(json.dumps({"status": "error", "error": str(exc)}, indent=2))
+        return 1
+
     cli_args = ["--update-db"]
     if args.force:
         cli_args.append("--force")
     up_to_date, stale_reason = _is_exe_up_to_date()
     code, payload = _run_scanner_cli(cli_args)
+    payload["active_account"] = slug
     if not up_to_date and stale_reason:
         payload["build_warning"] = stale_reason
     if code == 0 and getattr(args, "sync_ref", False):
@@ -639,21 +1012,19 @@ def cmd_update_db(args: argparse.Namespace) -> int:
             capture_output=True,
             text=True,
         )
-        build_proc = None
+        build_code = None
+        build_info: dict[str, Any] = {}
         if sync_proc.returncode == 0:
-            build_proc = subprocess.run(
-                [sys.executable, str(BUILD_DB_SCRIPT)],
-                cwd=str(REPO_ROOT),
-                capture_output=True,
-                text=True,
-            )
+            build_code, build_info = _run_build_db_for_account(slug)
         payload["sync_ref"] = {
+            "account": slug,
             "sync_ref_exit_code": sync_proc.returncode,
-            "build_exit_code": build_proc.returncode if build_proc else None,
-            "stdout": (build_proc.stdout if build_proc else sync_proc.stdout).strip(),
-            "stderr": (build_proc.stderr if build_proc else sync_proc.stderr).strip(),
+            "validate_exit_code": build_info.get("validate_exit_code"),
+            "build_exit_code": build_info.get("build_exit_code"),
+            "stdout": (build_info.get("stdout") or sync_proc.stdout).strip(),
+            "stderr": (build_info.get("stderr") or sync_proc.stderr).strip(),
         }
-        if sync_proc.returncode != 0 or (build_proc and build_proc.returncode != 0):
+        if sync_proc.returncode != 0 or (build_code is not None and build_code != 0):
             code = 1
     print(json.dumps(payload, indent=2))
     return code
@@ -733,13 +1104,42 @@ def resolve_scan_toggles(args: argparse.Namespace) -> dict[str, Any]:
     }
 
 
+def _backup_good_file(target_path: Path) -> tuple[dict[str, Any] | None, str | None]:
+    """Load and snapshot an existing GOOD JSON file in memory before overwriting."""
+    if not target_path.exists():
+        return None, None
+    try:
+        raw_text = target_path.read_text(encoding="utf-8-sig")
+        parsed = json.loads(raw_text)
+        if isinstance(parsed, dict) and len(parsed.get("characters") or []) > 0:
+            return parsed, raw_text
+    except Exception:
+        pass
+    return None, None
+
+
+def _restore_good_backup(target_path: Path, raw_text: str) -> None:
+    """Restore a previously backed-up GOOD JSON file atomically."""
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    with target_path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(raw_text.replace("\r\n", "\n"))
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
+    try:
+        slug, account_entry, _registry, env_vars = resolve_account(args)
+    except ValueError as exc:
+        print(json.dumps({"status": "error", "error": str(exc)}, indent=2))
+        return 1
+
+    paths = resolve_account_paths(slug)
     game = _find_game_window()
     if not game.get("running") or not game.get("window_visible") or not game.get("supported_resolution"):
         print(
             json.dumps(
                 {
                     "status": "not_ready",
+                    "active_account": slug,
                     "error": "Genshin Impact window not ready for scanning.",
                     "game_window": game,
                 },
@@ -793,10 +1193,16 @@ def cmd_scan(args: argparse.Namespace) -> int:
         cli_args.append("--no-merge")
     if args.delay is not None:
         cli_args.extend(["--delay", str(args.delay)])
-    if args.traveler_name is not None:
-        cli_args.extend(["--traveler-name", args.traveler_name])
-    if args.wanderer_name is not None:
-        cli_args.extend(["--wanderer-name", args.wanderer_name])
+    effective_traveler_name = (
+        args.traveler_name
+        or account_entry.get("traveler_name")
+        or _get_account_env_value(env_vars, slug, "NICKNAME")
+    )
+    if effective_traveler_name:
+        cli_args.extend(["--traveler-name", str(effective_traveler_name)])
+    effective_wanderer_name = args.wanderer_name or account_entry.get("wanderer_name")
+    if effective_wanderer_name:
+        cli_args.extend(["--wanderer-name", str(effective_wanderer_name)])
     if args.inventory_key is not None:
         cli_args.extend(["--inventory-key", args.inventory_key])
     if args.character_key is not None:
@@ -809,58 +1215,399 @@ def cmd_scan(args: argparse.Namespace) -> int:
         cli_args.append("--save-settings")
     if args.out_dir:
         cli_args.extend(["--out", str(Path(args.out_dir).resolve())])
+
+    target_good_file: Path | None = None
     if args.out_file:
-        cli_args.extend(["--out-file", str(Path(args.out_file).resolve())])
+        target_good_file = Path(args.out_file).resolve()
+        cli_args.extend(["--out-file", str(target_good_file)])
     elif has_good_scan and (args.sync_db or merge_output):
-        cli_args.extend(["--out-file", str(GOOD_EXPORT_PATH)])
+        target_good_file = paths["good_export_path"]
+        target_good_file.parent.mkdir(parents=True, exist_ok=True)
+        cli_args.extend(["--out-file", str(target_good_file)])
+
     if args.recipes_out_file:
-        cli_args.extend(["--recipes-out-file", str(Path(args.recipes_out_file).resolve())])
+        target_recipes_file = Path(args.recipes_out_file).resolve()
+        cli_args.extend(["--recipes-out-file", str(target_recipes_file)])
     elif recipes is True and args.sync_db:
-        cli_args.extend(["--recipes-out-file", str(RECIPES_EXPORT_PATH)])
+        target_recipes_file = paths["recipes_export_path"]
+        target_recipes_file.parent.mkdir(parents=True, exist_ok=True)
+        cli_args.extend(["--recipes-out-file", str(target_recipes_file)])
     if args.log_screenshots:
         cli_args.append("--log-screenshots")
 
+    force_account = bool(getattr(args, "force_account", False))
+    prev_good_data: dict[str, Any] | None = None
+    prev_good_raw: str | None = None
+    if target_good_file is not None and characters is True:
+        prev_good_data, prev_good_raw = _backup_good_file(target_good_file)
+
     up_to_date, stale_reason = _is_exe_up_to_date()
     code, payload = _run_scanner_cli(cli_args)
+    payload["active_account"] = slug
     if not up_to_date and stale_reason:
         payload["build_warning"] = stale_reason
 
-    if code == 0 and args.sync_db:
-        val_proc = subprocess.run(
-            [sys.executable, str(BUILD_DB_SCRIPT), "--validate-only"],
-            cwd=str(REPO_ROOT),
-            capture_output=True,
-            text=True,
-        )
-        build_proc = None
-        if val_proc.returncode == 0:
-            build_proc = subprocess.run(
-                [sys.executable, str(BUILD_DB_SCRIPT)],
-                cwd=str(REPO_ROOT),
-                capture_output=True,
-                text=True,
+    if (
+        code == 0
+        and target_good_file is not None
+        and target_good_file.exists()
+        and prev_good_data is not None
+        and prev_good_raw is not None
+    ):
+        try:
+            candidate_good = _read_json_tolerant(target_good_file)
+        except Exception:
+            candidate_good = None
+        if isinstance(candidate_good, dict):
+            contaminated, reason = detect_account_contamination(
+                prev_good_data,
+                candidate_good,
+                force=force_account,
             )
+            if contaminated:
+                _restore_good_backup(target_good_file, prev_good_raw)
+                payload["status"] = "account_contamination_blocked"
+                payload["contamination_detected"] = True
+                payload["error"] = reason
+                print(json.dumps(payload, indent=2))
+                return 3
+
+    if code == 0 and args.sync_db:
+        build_code, build_info = _run_build_db_for_account(slug)
         payload["build_db"] = {
-            "validate_exit_code": val_proc.returncode,
-            "build_exit_code": build_proc.returncode if build_proc else None,
-            "stdout": (build_proc.stdout if build_proc else val_proc.stdout).strip(),
-            "stderr": (build_proc.stderr if build_proc else val_proc.stderr).strip(),
+            "account": slug,
+            "validate_exit_code": build_info["validate_exit_code"],
+            "build_exit_code": build_info["build_exit_code"],
+            "stdout": build_info["stdout"],
+            "stderr": build_info["stderr"],
         }
-        if val_proc.returncode != 0 or (build_proc and build_proc.returncode != 0):
+        if build_code != 0:
             code = 1
 
     print(json.dumps(payload, indent=2))
     return code
 
 
+def _scaffold_account_files(slug: str) -> list[str]:
+    """Create empty schema-valid raw and override files for a new account."""
+    paths = resolve_account_paths(slug)
+    scaffolds: list[tuple[Path, Any]] = [
+        (
+            paths["good_export_path"],
+            {
+                "format": "GOOD",
+                "version": 3,
+                "source": "GenshinScanner",
+                "characters": [],
+                "weapons": [],
+                "artifacts": [],
+                "materials": {},
+            },
+        ),
+        (
+            paths["recipes_export_path"],
+            {
+                "source": "GenshinScanner",
+                "scanned_at": None,
+                "recipes": [],
+            },
+        ),
+        (paths["teams_source_path"], []),
+        (
+            paths["pity_source_path"],
+            {
+                "banners": {
+                    "character": {
+                        "pity_5": 0,
+                        "pity_4": 0,
+                        "guaranteed_featured_5": False,
+                        "guaranteed_featured_4": False,
+                        "radiance_counter": 0,
+                    },
+                    "weapon": {
+                        "pity_5": 0,
+                        "pity_4": 0,
+                        "guaranteed_featured_5": False,
+                        "guaranteed_featured_4": False,
+                        "fate_points": 0,
+                        "fate_target_key": None,
+                    },
+                    "chronicled": {
+                        "pity_5": 0,
+                        "pity_4": 0,
+                        "fate_points": 0,
+                        "fate_target_key": None,
+                    },
+                    "standard": {
+                        "pity_5": 0,
+                        "pity_4": 0,
+                    },
+                },
+                "resources": {
+                    "primogems": 0,
+                    "intertwined_fate": 0,
+                    "acquaint_fate": 0,
+                    "starglitter": 0,
+                },
+                "history": [],
+            },
+        ),
+    ]
+    created: list[str] = []
+    for file_path, payload in scaffolds:
+        if not file_path.exists():
+            _write_json_lf(file_path, payload)
+            created.append(str(file_path))
+    return created
+
+
+def cmd_accounts_list(args: argparse.Namespace) -> int:
+    registry = _load_accounts_registry()
+    env_vars = _parse_env_file()
+    rows: list[dict[str, Any]] = []
+    for acc in registry.get("accounts", []):
+        if not isinstance(acc, dict) or not acc.get("slug"):
+            continue
+        slug = str(acc["slug"])
+        paths = resolve_account_paths(slug)
+        uid_public = bool(acc.get("uid_public", False))
+        uid_configured = bool(
+            acc.get("uid") or _get_account_env_value(env_vars, slug, "UID")
+        )
+        rows.append(
+            {
+                "slug": slug,
+                "label": acc.get("label") or slug,
+                "server": acc.get("server") or "",
+                "default": bool(acc.get("default", False)),
+                "uid_public": uid_public,
+                "uid": acc.get("uid") if uid_public else None,
+                "uid_configured": uid_configured,
+                "has_export": _account_has_export(paths),
+                "traveler_name": acc.get("traveler_name"),
+                "wanderer_name": acc.get("wanderer_name"),
+            }
+        )
+
+    if getattr(args, "table", False):
+        header = f"{'SLUG':<14} {'LABEL':<18} {'SERVER':<8} {'DEFAULT':<8} {'EXPORT':<7} {'TRAVELER'}"
+        print(header)
+        print("-" * len(header))
+        for r in rows:
+            print(
+                f"{r['slug']:<14} {str(r['label']):<18} {str(r['server']):<8} "
+                f"{('yes' if r['default'] else 'no'):<8} {('yes' if r['has_export'] else 'no'):<7} "
+                f"{r['traveler_name'] or '-'}"
+            )
+        return 0
+
+    print(
+        json.dumps(
+            {
+                "status": "ok",
+                "default_account": registry.get("default_account"),
+                "count": len(rows),
+                "accounts": rows,
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+def cmd_accounts_add(args: argparse.Namespace) -> int:
+    slug = str(args.slug or "").strip()
+    if not SLUG_PATTERN.match(slug):
+        print(
+            json.dumps(
+                {
+                    "status": "error",
+                    "error": f"Invalid account slug '{slug}'. Must match ^[a-z0-9][a-z0-9_-]{{0,31}}$.",
+                },
+                indent=2,
+            )
+        )
+        return 1
+
+    registry = _load_accounts_registry()
+    accounts: list[dict[str, Any]] = registry.setdefault("accounts", [])
+    if any(isinstance(a, dict) and a.get("slug") == slug for a in accounts):
+        print(
+            json.dumps(
+                {"status": "error", "error": f"Account slug '{slug}' already exists."},
+                indent=2,
+            )
+        )
+        return 1
+
+    env_vars = _parse_env_file()
+    server = args.server if args.server is not None else (_get_account_env_value(env_vars, slug, "SERVER") or "")
+    traveler_name = (
+        args.traveler_name
+        if args.traveler_name is not None
+        else _get_account_env_value(env_vars, slug, "NICKNAME")
+    )
+    label = args.label or traveler_name or slug.replace("-", " ").replace("_", " ").title()
+    make_default = bool(args.default) or len(accounts) == 0
+
+    if make_default:
+        for existing in accounts:
+            if isinstance(existing, dict):
+                existing["default"] = False
+        registry["default_account"] = slug
+
+    entry: dict[str, Any] = {
+        "slug": slug,
+        "label": label,
+        "server": server,
+        "uid": None,
+        "uid_public": False,
+        "default": make_default,
+        "traveler_name": traveler_name,
+        "wanderer_name": args.wanderer_name,
+        "created_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+    }
+    accounts.append(entry)
+    created_files = _scaffold_account_files(slug)
+    _save_accounts_registry(registry)
+
+    print(
+        json.dumps(
+            {
+                "status": "ok",
+                "account": entry,
+                "scaffolded_files": created_files,
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+def cmd_accounts_remove(args: argparse.Namespace) -> int:
+    slug = str(args.slug or "").strip()
+    registry = _load_accounts_registry()
+    accounts: list[dict[str, Any]] = [
+        a for a in registry.get("accounts", []) if isinstance(a, dict) and a.get("slug")
+    ]
+    target = next((a for a in accounts if a.get("slug") == slug), None)
+    if target is None:
+        print(json.dumps({"status": "error", "error": f"Unknown account slug '{slug}'."}, indent=2))
+        return 1
+
+    if len(accounts) <= 1:
+        print(
+            json.dumps(
+                {
+                    "status": "error",
+                    "error": "Cannot remove the last remaining account.",
+                },
+                indent=2,
+            )
+        )
+        return 1
+
+    if target.get("default") is True or registry.get("default_account") == slug:
+        print(
+            json.dumps(
+                {
+                    "status": "error",
+                    "error": f"Account '{slug}' is currently the default account. Run 'accounts set-default <other_slug>' first.",
+                },
+                indent=2,
+            )
+        )
+        return 1
+
+    registry["accounts"] = [a for a in accounts if a.get("slug") != slug]
+    _save_accounts_registry(registry)
+
+    purged = False
+    acc_dir = resolve_account_paths(slug)["account_dir"]
+    if getattr(args, "purge", False) and acc_dir.exists():
+        shutil.rmtree(acc_dir)
+        purged = True
+
+    print(
+        json.dumps(
+            {
+                "status": "ok",
+                "removed": slug,
+                "purged_directory": purged,
+                "remaining_accounts": [a["slug"] for a in registry["accounts"]],
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+def cmd_accounts_set_default(args: argparse.Namespace) -> int:
+    slug = str(args.slug or "").strip()
+    registry = _load_accounts_registry()
+    accounts: list[dict[str, Any]] = [
+        a for a in registry.get("accounts", []) if isinstance(a, dict) and a.get("slug")
+    ]
+    if not any(a.get("slug") == slug for a in accounts):
+        available = ", ".join(str(a["slug"]) for a in accounts)
+        print(
+            json.dumps(
+                {
+                    "status": "error",
+                    "error": f"Unknown account slug '{slug}'. Available accounts: {available}.",
+                },
+                indent=2,
+            )
+        )
+        return 1
+
+    for acc in accounts:
+        acc["default"] = acc.get("slug") == slug
+    registry["default_account"] = slug
+    _save_accounts_registry(registry)
+
+    print(
+        json.dumps(
+            {
+                "status": "ok",
+                "default_account": slug,
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+def _add_account_args(p: argparse.ArgumentParser, *, include_force: bool = False) -> None:
+    p.add_argument(
+        "--account",
+        dest="account_sub",
+        default=None,
+        help="Account slug from data/accounts/accounts.json (defaults to .env.local or registry default)",
+    )
+    if include_force:
+        p.add_argument(
+            "--force-account",
+            action="store_true",
+            help="Bypass cross-account roster contamination guard when overwriting an existing GOOD export",
+        )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Agent CLI wrapper for GenshinScanner.")
+    parser.add_argument(
+        "--account",
+        default=None,
+        help="Default account slug for subcommands (overridden by subcommand --account)",
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_check = sub.add_parser("check", help="Check game window, scanner files, and export status (no UAC)")
+    _add_account_args(p_check)
     p_check.set_defaults(func=cmd_check)
 
     p_cfg = sub.add_parser("config", help="Inspect effective GenshinScanner configuration (no UAC)")
+    _add_account_args(p_cfg)
     p_cfg.set_defaults(func=cmd_config)
 
     p_cu = sub.add_parser("check-updates", help="Check Dimbreath AnimeGameData for newer version (no UAC)")
@@ -881,6 +1628,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_build.set_defaults(func=cmd_build)
 
     p_upd = sub.add_parser("update-db", help="Update scanner inventorylists via AnimeGameData")
+    _add_account_args(p_upd, include_force=True)
     p_upd.add_argument("--force", action="store_true", help="Force re-download of lookup lists")
     p_upd.add_argument("--sync-ref", action="store_true", help="Also run scripts/sync_ref.mjs and rebuild docs/data/")
     p_upd.set_defaults(func=cmd_update_db)
@@ -889,13 +1637,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_gui.set_defaults(func=cmd_gui)
 
     p_scan = sub.add_parser("scan", help="Run headless GenshinScanner OCR scan")
+    _add_account_args(p_scan, include_force=True)
     p_scan.add_argument("--weapons", action=argparse.BooleanOptionalAction, default=None)
     p_scan.add_argument("--artifacts", action=argparse.BooleanOptionalAction, default=None)
     p_scan.add_argument("--characters", action=argparse.BooleanOptionalAction, default=None)
     p_scan.add_argument("--materials", action=argparse.BooleanOptionalAction, default=None)
     p_scan.add_argument("--dev-items", action=argparse.BooleanOptionalAction, default=None)
     p_scan.add_argument("--recipes", action=argparse.BooleanOptionalAction, default=None, help="Scan unlocked cooking recipes from Cook menu (stove)")
-    p_scan.add_argument("--recipes-out-file", help="Exact path for recipe export JSON (e.g. data/raw/recipes-export.json)")
+    p_scan.add_argument("--recipes-out-file", help="Exact path for recipe export JSON (e.g. data/accounts/<slug>/raw/recipes-export.json)")
     p_scan.add_argument("--equip-weapons", action=argparse.BooleanOptionalAction, default=None)
     p_scan.add_argument("--equip-artifacts", action=argparse.BooleanOptionalAction, default=None)
     p_scan.add_argument("--min-weapon-rarity", type=int)
@@ -916,14 +1665,39 @@ def build_parser() -> argparse.ArgumentParser:
     p_scan.add_argument("--executables")
     p_scan.add_argument("--save-settings", action="store_true")
     p_scan.add_argument("--out-dir", help="Directory for timestamped GOOD JSON output")
-    p_scan.add_argument("--out-file", help="Exact path for GOOD JSON output (e.g. data/raw/good-export.json)")
+    p_scan.add_argument("--out-file", help="Exact path for GOOD JSON output (e.g. data/accounts/<slug>/raw/good-export.json)")
     p_scan.add_argument("--log-screenshots", action="store_true")
     p_scan.add_argument(
         "--sync-db",
         action="store_true",
-        help="Write to data/raw/good-export.json (unless --out-file is set) and run scripts/build_db.py",
+        help="Write to data/accounts/<slug>/raw/good-export.json (unless --out-file is set) and run scripts/build_db.py --account <slug>",
     )
     p_scan.set_defaults(func=cmd_scan)
+
+    p_acc = sub.add_parser("accounts", help="Manage registered Genshin Impact accounts")
+    acc_sub = p_acc.add_subparsers(dest="accounts_command", required=True)
+
+    p_acc_list = acc_sub.add_parser("list", help="List registered accounts (safe public metadata only)")
+    p_acc_list.add_argument("--table", action="store_true", help="Format as a compact human-readable table")
+    p_acc_list.set_defaults(func=cmd_accounts_list)
+
+    p_acc_add = acc_sub.add_parser("add", help="Register a new account and scaffold empty raw/override files")
+    p_acc_add.add_argument("slug", help="Account slug (^[a-z0-9][a-z0-9_-]{0,31}$)")
+    p_acc_add.add_argument("--label", help="Display label (defaults to traveler name or title-cased slug)")
+    p_acc_add.add_argument("--server", default=None, help="Server name (e.g. Asia, America, Europe, TW/HK/MO)")
+    p_acc_add.add_argument("--traveler-name", default=None, help="In-game Traveler nickname for scanner OCR")
+    p_acc_add.add_argument("--wanderer-name", default=None, help="In-game Wanderer name for scanner OCR")
+    p_acc_add.add_argument("--default", action="store_true", help="Make this the default account")
+    p_acc_add.set_defaults(func=cmd_accounts_add)
+
+    p_acc_rm = acc_sub.add_parser("remove", help="Remove a non-default account from accounts.json")
+    p_acc_rm.add_argument("slug", help="Account slug to remove")
+    p_acc_rm.add_argument("--purge", action="store_true", help="Also delete data/accounts/<slug>/ directory")
+    p_acc_rm.set_defaults(func=cmd_accounts_remove)
+
+    p_acc_def = acc_sub.add_parser("set-default", help="Set the default account in data/accounts/accounts.json")
+    p_acc_def.add_argument("slug", help="Account slug to mark as default")
+    p_acc_def.set_defaults(func=cmd_accounts_set_default)
 
     return parser
 
