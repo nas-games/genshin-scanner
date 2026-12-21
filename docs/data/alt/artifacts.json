@@ -1,1 +1,4602 @@
-[]
+[
+  {
+    "id": "art_d210cf56",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
+    "level": 20,
+    "main_stat_key": "atk_",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "TravelerCryo",
+    "substats": [
+      {
+        "key": "atk",
+        "value": 33.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 37.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 24.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_eb6352c5",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
+    "level": 20,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Sayu",
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 11.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 478.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 32.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 53.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_00fb7ade",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
+    "level": 20,
+    "main_stat_key": "hp",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "TravelerCryo",
+    "substats": [
+      {
+        "key": "def_",
+        "value": 21.9,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 10.4,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 37.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_494d8c08",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
+    "level": 20,
+    "main_stat_key": "hp",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Noelle",
+    "substats": [
+      {
+        "key": "def",
+        "value": 39.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 9.9,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 31.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 11.7,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_06ca9162",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
+    "level": 20,
+    "main_stat_key": "atk_",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Lisa",
+    "substats": [
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 61.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 20.2,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 20.2,
+    "total_cv": 20.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_f1616a63",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
+    "level": 20,
+    "main_stat_key": "atk_",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "TravelerCryo",
+    "substats": [
+      {
+        "key": "critDMG_",
+        "value": 14.8,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 33.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 58.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 12.4,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 14.8,
+    "total_cv": 14.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_df66bcbb",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
+    "level": 20,
+    "main_stat_key": "hydro_dmg_",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Barbara",
+    "substats": [
+      {
+        "key": "atk",
+        "value": 49.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 17.9,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 21.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 17.9,
+    "total_cv": 17.9,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_88e49bc1",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_2.png",
+    "level": 20,
+    "main_stat_key": "atk",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "TravelerCryo",
+    "substats": [
+      {
+        "key": "hp",
+        "value": 538.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 58.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 18.1,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 5.8,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_34f1e979",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
+    "level": 20,
+    "main_stat_key": "atk_",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Yanfei",
+    "substats": [
+      {
+        "key": "def_",
+        "value": 27.7,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 29.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 6.2,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 6.2,
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_f824e526",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
+    "level": 20,
+    "main_stat_key": "eleMas",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "TravelerCryo",
+    "substats": [
+      {
+        "key": "hp",
+        "value": 747.0,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 3.9,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 16.2,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 33.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 7.8,
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_6a1f3a07",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_3.png",
+    "level": 20,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Barbara",
+    "substats": [
+      {
+        "key": "atk",
+        "value": 45.0,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 3.1,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 538.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 60.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 6.2,
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_bdfbc49d",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_4.png",
+    "level": 20,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Barbara",
+    "substats": [
+      {
+        "key": "def",
+        "value": 106.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 6.6,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 33.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_c887f8a3",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_2.png",
+    "level": 20,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Barbara",
+    "substats": [
+      {
+        "key": "def_",
+        "value": 12.4,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 508.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 63.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_d752c256",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_5.png",
+    "level": 20,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Barbara",
+    "substats": [
+      {
+        "key": "critDMG_",
+        "value": 20.2,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 14.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 568.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 9.3,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 20.2,
+    "total_cv": 20.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_2ab345e9",
+    "set_key": "NoblesseOblige",
+    "set_name": "Noblesse Oblige",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15007_3.png",
+    "level": 20,
+    "main_stat_key": "heal_",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Yanfei",
+    "substats": [
+      {
+        "key": "atk",
+        "value": 49.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 46.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 9.9,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_4507effc",
+    "set_key": "NoblesseOblige",
+    "set_name": "Noblesse Oblige",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15007_4.png",
+    "level": 20,
+    "main_stat_key": "hp",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Yanfei",
+    "substats": [
+      {
+        "key": "critDMG_",
+        "value": 5.4,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 17.5,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 56.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 6.6,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 5.4,
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_7b734e27",
+    "set_key": "NoblesseOblige",
+    "set_name": "Noblesse Oblige",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15007_1.png",
+    "level": 20,
+    "main_stat_key": "atk_",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Yanfei",
+    "substats": [
+      {
+        "key": "atk",
+        "value": 35.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 9.7,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 35.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 46.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_432c3097",
+    "set_key": "NoblesseOblige",
+    "set_name": "Noblesse Oblige",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15007_2.png",
+    "level": 20,
+    "main_stat_key": "atk",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Yanfei",
+    "substats": [
+      {
+        "key": "critRate_",
+        "value": 9.3,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 12.4,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 5.4,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 33.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 24.0,
+    "total_cv": 24.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_1885d155",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_3.png",
+    "level": 20,
+    "main_stat_key": "critDMG_",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Lisa",
+    "substats": [
+      {
+        "key": "hp",
+        "value": 209.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 37.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 65.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 42.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 62.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_d790e57e",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_3.png",
+    "level": 20,
+    "main_stat_key": "hp_",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Noelle",
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 11.7,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 35.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 568.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 9.3,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_e6da39d8",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_4.png",
+    "level": 20,
+    "main_stat_key": "hp",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Lisa",
+    "substats": [
+      {
+        "key": "def",
+        "value": 60.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 16.3,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_18476fa9",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_1.png",
+    "level": 20,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Noelle",
+    "substats": [
+      {
+        "key": "eleMas",
+        "value": 61.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 239.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 8.7,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 12.3,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_033a4713",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_2.png",
+    "level": 20,
+    "main_stat_key": "atk",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Lisa",
+    "substats": [
+      {
+        "key": "eleMas",
+        "value": 40.0,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 9.3,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 807.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 18.6,
+    "total_cv": 18.6,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_5a9ba344",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_2.png",
+    "level": 20,
+    "main_stat_key": "atk",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Noelle",
+    "substats": [
+      {
+        "key": "def",
+        "value": 79.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 13.1,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 11.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_6f295801",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_5.png",
+    "level": 20,
+    "main_stat_key": "atk_",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Lisa",
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 10.4,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 10.1,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 46.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 20.2,
+    "total_cv": 20.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_f9467188",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_5.png",
+    "level": 20,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Noelle",
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 13.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 14.6,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 12.4,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 7.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 14.0,
+    "total_cv": 14.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_eb29ab58",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
+    "level": 18,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Sayu",
+    "substats": [
+      {
+        "key": "def_",
+        "value": 13.1,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 15.5,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 11.7,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 35.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 15.5,
+    "total_cv": 15.5,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_9ddb8533",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_2.png",
+    "level": 12,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Sayu",
+    "substats": [
+      {
+        "key": "atk_",
+        "value": 5.3,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 12.4,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 299.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 12.4,
+    "total_cv": 12.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_7f1dbc52",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
+    "level": 12,
+    "main_stat_key": "enerRech_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Sayu",
+    "substats": [
+      {
+        "key": "atk",
+        "value": 51.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 46.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 7.8,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 7.8,
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_2a2c7185",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
+    "level": 8,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Sayu",
+    "substats": [
+      {
+        "key": "atk_",
+        "value": 5.3,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 209.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 19.4,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 19.4,
+    "total_cv": 19.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_a0d85f52",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_1.png",
+    "level": 8,
+    "main_stat_key": "pyro_dmg_",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Aloy",
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 11.7,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 5.3,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 3.9,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 21.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 7.8,
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_7f1728a5",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_5.png",
+    "level": 8,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Aloy",
+    "substats": [
+      {
+        "key": "critRate_",
+        "value": 6.2,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 5.4,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 17.8,
+    "total_cv": 17.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_3c6aea5b",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
+    "level": 4,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Sucrose",
+    "substats": [
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 5.4,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 5.4,
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_e7771725",
+    "set_key": "NoblesseOblige",
+    "set_name": "Noblesse Oblige",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15007_5.png",
+    "level": 4,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "critDMG_",
+        "value": 5.4,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 14.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 5.4,
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_42cac44b",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_3.png",
+    "level": 4,
+    "main_stat_key": "atk_",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Aloy",
+    "substats": [
+      {
+        "key": "eleMas",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 5.2,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 3.1,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 6.2,
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_5a2da0cf",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_2.png",
+    "level": 4,
+    "main_stat_key": "atk",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Sucrose",
+    "substats": [
+      {
+        "key": "critRate_",
+        "value": 2.7,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 209.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 5.8,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 5.4,
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_e5052aea",
+    "set_key": "BlizzardStrayer",
+    "set_name": "Blizzard Strayer",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14001_3.png",
+    "level": 0,
+    "main_stat_key": "critDMG_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "atk_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_6224ed24",
+    "set_key": "BloodstainedChivalry",
+    "set_name": "Bloodstained Chivalry",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15008_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "def_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 2.7,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 7.8,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 13.2,
+    "total_cv": 13.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_5c71d3e6",
+    "set_key": "EmpyreanSojourn",
+    "set_name": "Empyrean Sojourn",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15050_1.png",
+    "level": 0,
+    "main_stat_key": "geo_dmg_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "def",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 2.7,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.1,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 239.0,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 5.4,
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_c20b9094",
+    "set_key": "EpochalAdvent",
+    "set_name": "Epochal Advent",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15049_3.png",
+    "level": 0,
+    "main_stat_key": "heal_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "atk",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 209.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 7.3,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 6.5,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_6fe2414e",
+    "set_key": "EpochalAdvent",
+    "set_name": "Epochal Advent",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15049_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 6.5,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 6.6,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 21.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_8b9bba63",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
+    "level": 0,
+    "main_stat_key": "critDMG_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Anastasya",
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 5.2,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 7.3,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 5.8,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_3d219b6d",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
+    "level": 0,
+    "main_stat_key": "critDMG_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 299.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_5e1c9464",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
+    "level": 0,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "critDMG_",
+        "value": 6.2,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 2.7,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 4.7,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 19.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 11.6,
+    "total_cv": 11.6,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_73ca7f83",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
+    "level": 0,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "hp_",
+        "value": 5.3,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 3.5,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 5.4,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 12.4,
+    "total_cv": 12.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_63a8bfe3",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
+    "level": 0,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 3.9,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 7.8,
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_019cbc17",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
+    "level": 0,
+    "main_stat_key": "eleMas",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Xiangling",
+    "substats": [
+      {
+        "key": "hp_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 4.7,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 7.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 7.0,
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_d8d0d6a1",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
+    "level": 0,
+    "main_stat_key": "heal_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 5.4,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 16.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 5.4,
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_f6775722",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
+    "level": 0,
+    "main_stat_key": "heal_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Kirara",
+    "substats": [
+      {
+        "key": "def",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 21.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_555a5ae0",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_3.png",
+    "level": 0,
+    "main_stat_key": "hp_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "critRate_",
+        "value": 2.7,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.1,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 5.4,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 18.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 10.8,
+    "total_cv": 10.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_f87a4c87",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "critRate_",
+        "value": 3.1,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 5.3,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 14.0,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 6.2,
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_7b2c4dff",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "atk",
+        "value": 14.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 7.8,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.7,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 3.5,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 14.8,
+    "total_cv": 14.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_63cf4cc7",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Xiangling",
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 7.3,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_ae8baae8",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 6.5,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 18.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 4.7,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_54152d17",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 5.2,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 5.3,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 7.3,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
+  },
+  {
+    "id": "art_303feda6",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Kirara",
+    "substats": [
+      {
+        "key": "def",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 6.6,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 5.2,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_5773d385",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
+    "level": 0,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Xiangling",
+    "substats": [
+      {
+        "key": "eleMas",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 6.5,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 299.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 18.0,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_a994f473",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
+    "level": 0,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Anastasya",
+    "substats": [
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.7,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 16.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_255b9903",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
+    "level": 0,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "def",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 5.3,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 209.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
+  },
+  {
+    "id": "art_f42ac62a",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
+    "level": 0,
+    "main_stat_key": "dendro_dmg_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "atk_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 5.3,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_c0d88d3c",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
+    "level": 0,
+    "main_stat_key": "geo_dmg_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Kirara",
+    "substats": [
+      {
+        "key": "hp",
+        "value": 239.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.1,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 5.8,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_92cad85d",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
+    "level": 0,
+    "main_stat_key": "hp_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "atk",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 2.7,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 7.8,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 4.7,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 13.2,
+    "total_cv": 13.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_843f65f9",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
+    "level": 0,
+    "main_stat_key": "hp_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "hp",
+        "value": 239.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 18.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 6.5,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 16.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_0eaf81d6",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
+    "level": 0,
+    "main_stat_key": "physical_dmg_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 6.5,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.1,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 299.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_de3e2902",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_1.png",
+    "level": 0,
+    "main_stat_key": "pyro_dmg_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 7.8,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 2.7,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 13.2,
+    "total_cv": 13.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_7744d919",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_2.png",
+    "level": 0,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "eleMas",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 5.3,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 5.8,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
+  },
+  {
+    "id": "art_8e9057fe",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_2.png",
+    "level": 0,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Xiangling",
+    "substats": [
+      {
+        "key": "eleMas",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.1,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 7.8,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.7,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 7.8,
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_ba03bf5e",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_2.png",
+    "level": 0,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "hp",
+        "value": 209.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.1,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
+  },
+  {
+    "id": "art_028aca8e",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_2.png",
+    "level": 0,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Kirara",
+    "substats": [
+      {
+        "key": "hp_",
+        "value": 5.3,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 7.3,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_ad8e980a",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
+    "level": 0,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Kirara",
+    "substats": [
+      {
+        "key": "eleMas",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 5.2,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_3dde39e9",
+    "set_key": "GladiatorsFinale",
+    "set_name": "Gladiator's Finale",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15001_5.png",
+    "level": 0,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Xiangling",
+    "substats": [
+      {
+        "key": "eleMas",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 18.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 3.1,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 6.2,
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_6c6ede82",
+    "set_key": "HeartOfDepth",
+    "set_name": "Heart of Depth",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15016_2.png",
+    "level": 0,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "eleMas",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_e0c3ccdb",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_3.png",
+    "level": 0,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 6.6,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 7.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 7.0,
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_8142f8b9",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_3.png",
+    "level": 0,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "def",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 6.6,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 19.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
+  },
+  {
+    "id": "art_210f727f",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_3.png",
+    "level": 0,
+    "main_stat_key": "critRate_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "def",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 18.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 16.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_07bee6b1",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 18.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 5.8,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 0 utility stat"
+  },
+  {
+    "id": "art_8e66c221",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 7.0,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 3.9,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 7.0,
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_d1f76c9d",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 5.4,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 4.1,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 5.4,
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_d9ba8eaa",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "def_",
+        "value": 5.1,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 5.2,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 16.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_1b425c2b",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_1.png",
+    "level": 0,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "hp_",
+        "value": 4.7,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 14.0,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
+  },
+  {
+    "id": "art_264ce811",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_5.png",
+    "level": 0,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "hp",
+        "value": 299.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 5.4,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 5.3,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 5.4,
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_c22162f1",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_5.png",
+    "level": 0,
+    "main_stat_key": "enerRech_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 16.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_88b582be",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_5.png",
+    "level": 0,
+    "main_stat_key": "hp_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "atk",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
+  },
+  {
+    "id": "art_cb582d42",
+    "set_key": "MaidenBeloved",
+    "set_name": "Maiden Beloved",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_14004_5.png",
+    "level": 0,
+    "main_stat_key": "hp_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "critRate_",
+        "value": 3.1,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 6.2,
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_de460d95",
+    "set_key": "ViridescentVenerer",
+    "set_name": "Viridescent Venerer",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_3.png",
+    "level": 0,
+    "main_stat_key": "hp_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 209.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 6.2,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.1,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 6.2,
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_edd2c185",
+    "set_key": "ViridescentVenerer",
+    "set_name": "Viridescent Venerer",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "critRate_",
+        "value": 3.5,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 18.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 7.0,
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_0474e384",
+    "set_key": "ViridescentVenerer",
+    "set_name": "Viridescent Venerer",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 6.2,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 6.6,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 5.3,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 6.2,
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_b6415697",
+    "set_key": "ViridescentVenerer",
+    "set_name": "Viridescent Venerer",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_1.png",
+    "level": 0,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 6.5,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 14.0,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 2.7,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 5.4,
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_ab294482",
+    "set_key": "ViridescentVenerer",
+    "set_name": "Viridescent Venerer",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_2.png",
+    "level": 0,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 5.3,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 3.1,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 6.2,
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_e91b4489",
+    "set_key": "ViridescentVenerer",
+    "set_name": "Viridescent Venerer",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_2.png",
+    "level": 0,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "critRate_",
+        "value": 2.7,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.7,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 16.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 5.4,
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_e921a73f",
+    "set_key": "ViridescentVenerer",
+    "set_name": "Viridescent Venerer",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_2.png",
+    "level": 0,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Anastasya",
+    "substats": [
+      {
+        "key": "hp_",
+        "value": 5.3,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 6.5,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 3.5,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 7.0,
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_22abd672",
+    "set_key": "ViridescentVenerer",
+    "set_name": "Viridescent Venerer",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15002_5.png",
+    "level": 0,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "eleMas",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 5.8,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_3db02bdc",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_3.png",
+    "level": 0,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "def_",
+        "value": 7.3,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 5.2,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 209.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 5.8,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
+  },
+  {
+    "id": "art_cd19e770",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_3.png",
+    "level": 0,
+    "main_stat_key": "critRate_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Fischl",
+    "substats": [
+      {
+        "key": "def",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 7.8,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 7.8,
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_e48c5113",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_3.png",
+    "level": 0,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "atk",
+        "value": 18.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 209.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 19.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 1 utility stat"
+  },
+  {
+    "id": "art_95bb2676",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_3.png",
+    "level": 0,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "eleMas",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 5.8,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_c319d587",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "circlet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_3.png",
+    "level": 0,
+    "main_stat_key": "heal_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Sucrose",
+    "substats": [
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 7.8,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 5.2,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 7.8,
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_2fbbe31f",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Aloy",
+    "substats": [
+      {
+        "key": "eleMas",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 14.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 5.2,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 6.2,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_c8f7a159",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "critRate_",
+        "value": 3.9,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 14.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 5.3,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 7.8,
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_2ed00d1e",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "flower",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_4.png",
+    "level": 0,
+    "main_stat_key": "hp",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Fischl",
+    "substats": [
+      {
+        "key": "critRate_",
+        "value": 3.5,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 7.8,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 5.2,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.7,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 14.8,
+    "total_cv": 14.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_cc835348",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_1.png",
+    "level": 0,
+    "main_stat_key": "atk_",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Sucrose",
+    "substats": [
+      {
+        "key": "def_",
+        "value": 7.3,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 16.0,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_cd698f20",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_1.png",
+    "level": 0,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "hp",
+        "value": 299.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.7,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 16.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": true,
+    "fodder_reason": "Lv.0 unequipped 5★: 0 Crit & 0 utility stat"
+  },
+  {
+    "id": "art_24fe586b",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_1.png",
+    "level": 0,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Fischl",
+    "substats": [
+      {
+        "key": "def",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 5.4,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 23.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 5.4,
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_f82e09b7",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_1.png",
+    "level": 0,
+    "main_stat_key": "geo_dmg_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "def_",
+        "value": 7.3,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 4.7,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_3e1b3f86",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_1.png",
+    "level": 0,
+    "main_stat_key": "geo_dmg_",
+    "locked": true,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "def_",
+        "value": 5.1,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 18.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 19.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_ded04ea3",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "goblet",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_1.png",
+    "level": 0,
+    "main_stat_key": "geo_dmg_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "eleMas",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "def_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 299.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk_",
+        "value": 5.3,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_43c245e5",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_2.png",
+    "level": 0,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Aloy",
+    "substats": [
+      {
+        "key": "critDMG_",
+        "value": 5.4,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 5.8,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 3.9,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 5.4,
+    "total_cv": 5.4,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_f27eea43",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_2.png",
+    "level": 0,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Fischl",
+    "substats": [
+      {
+        "key": "critDMG_",
+        "value": 7.8,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 209.0,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 3.9,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 15.6,
+    "total_cv": 15.6,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_fb796d29",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_2.png",
+    "level": 0,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "def_",
+        "value": 7.3,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 6.5,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "critRate_",
+        "value": 2.7,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_6eb281cd",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_2.png",
+    "level": 0,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "critRate_",
+        "value": 3.1,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 209.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.7,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 6.2,
+    "total_cv": 6.2,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_bf2c008f",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "plume",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_2.png",
+    "level": 0,
+    "main_stat_key": "atk",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "hp",
+        "value": 299.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 23.0,
+        "unactivated": false
+      },
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_5463e0b7",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_5.png",
+    "level": 0,
+    "main_stat_key": "atk_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 7.8,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 18.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 16.0,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 7.8,
+    "total_cv": 7.8,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_463c5824",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_5.png",
+    "level": 0,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": null,
+    "substats": [
+      {
+        "key": "critRate_",
+        "value": 3.5,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 269.0,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 19.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 7.0,
+    "total_cv": 7.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_4c48f599",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_5.png",
+    "level": 0,
+    "main_stat_key": "def_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Sucrose",
+    "substats": [
+      {
+        "key": "enerRech_",
+        "value": 4.5,
+        "unactivated": false
+      },
+      {
+        "key": "hp",
+        "value": 299.0,
+        "unactivated": false
+      },
+      {
+        "key": "def",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "hp_",
+        "value": 5.3,
+        "unactivated": false
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  },
+  {
+    "id": "art_14701142",
+    "set_key": "WanderersTroupe",
+    "set_name": "Wanderer's Troupe",
+    "slot_key": "sands",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_RelicIcon_15003_5.png",
+    "level": 0,
+    "main_stat_key": "enerRech_",
+    "locked": false,
+    "astral_mark": false,
+    "elixir_crafted": false,
+    "equipped_char_key": "Fischl",
+    "substats": [
+      {
+        "key": "hp_",
+        "value": 4.1,
+        "unactivated": false
+      },
+      {
+        "key": "atk",
+        "value": 16.0,
+        "unactivated": false
+      },
+      {
+        "key": "eleMas",
+        "value": 21.0,
+        "unactivated": false
+      },
+      {
+        "key": "critDMG_",
+        "value": 5.4,
+        "unactivated": true
+      }
+    ],
+    "substat_cv": 0.0,
+    "total_cv": 0.0,
+    "fodder_candidate": false,
+    "fodder_reason": null
+  }
+]

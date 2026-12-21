@@ -227,7 +227,15 @@ class TestMultiAccountRegistryAndSchemas(unittest.TestCase):
                 self.assertIsNone(pub_acc["uid"])
 
         self.assertIs(pub_by_slug["main"]["has_scan"], True)
-        self.assertIs(pub_by_slug["alt"]["has_scan"], False)
+        alt_counts = pub_by_slug["alt"]["counts"]
+        expected_alt_has_scan = (
+            alt_counts["characters"] > 0
+            or alt_counts["weapons"] > 0
+            or alt_counts["artifacts"] > 0
+            or alt_counts["unlocked_recipes"] > 0
+            or alt_counts["materials_owned_types"] > 0
+        )
+        self.assertIs(pub_by_slug["alt"]["has_scan"], expected_alt_has_scan)
 
     def test_per_account_manifests_and_root_mirror_schemas(self) -> None:
         registry = json.loads((REPO_ROOT / "data" / "accounts" / "accounts.json").read_text(encoding="utf-8"))

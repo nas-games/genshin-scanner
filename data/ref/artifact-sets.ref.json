@@ -324,6 +324,42 @@
     "effect_2pc": "Increases Elemental Mastery by 80.",
     "effect_4pc": "The equipping character's Bloom, Hyperbloom, and Burgeon reaction DMG are increased by 40%, and their Lunar-Bloom reaction DMG is increased by 10%. Additionally, after the equipping character triggers Bloom, Hyperbloom, Lunar-Bloom, or Burgeon, they will gain another 25% bonus to the effects mentioned prior. Each stack of this lasts 10s. Max 4 stacks simultaneously. This effect can only be triggered once per second. The character who equips this can still trigger its effects when not on the field."
   },
+  "EmpyreanSojourn": {
+    "key": "EmpyreanSojourn",
+    "name": "Empyrean Sojourn",
+    "rarity_list": [
+      4,
+      5
+    ],
+    "icon_url": "https://enka.network/ui/UI_RelicIcon_15050_4.png",
+    "slot_icons": {
+      "flower": "https://enka.network/ui/UI_RelicIcon_15050_4.png",
+      "plume": "https://enka.network/ui/UI_RelicIcon_15050_2.png",
+      "sands": "https://enka.network/ui/UI_RelicIcon_15050_5.png",
+      "goblet": "https://enka.network/ui/UI_RelicIcon_15050_1.png",
+      "circlet": "https://enka.network/ui/UI_RelicIcon_15050_3.png"
+    },
+    "effect_2pc": "Energy Recharge +20%.",
+    "effect_4pc": "Increases the equipping character's Elemental Skill and Elemental Burst DMG by 25%. Nearby Enlightened party members gain a 30% All Elemental DMG Bonus for 10s when the equipping character's Elemental Skill or Elemental Burst hits an opponent."
+  },
+  "EpochalAdvent": {
+    "key": "EpochalAdvent",
+    "name": "Epochal Advent",
+    "rarity_list": [
+      4,
+      5
+    ],
+    "icon_url": "https://enka.network/ui/UI_RelicIcon_15049_4.png",
+    "slot_icons": {
+      "flower": "https://enka.network/ui/UI_RelicIcon_15049_4.png",
+      "plume": "https://enka.network/ui/UI_RelicIcon_15049_2.png",
+      "sands": "https://enka.network/ui/UI_RelicIcon_15049_5.png",
+      "goblet": "https://enka.network/ui/UI_RelicIcon_15049_1.png",
+      "circlet": "https://enka.network/ui/UI_RelicIcon_15049_3.png"
+    },
+    "effect_2pc": "ATK +18%.",
+    "effect_4pc": "The equipping character gains 1 Starspark when they use an Elemental Skill, Elemental Burst, or perform a Normal Attack. Up to 2 Starsparks can be held at once. While holding at least 1 Starspark, gains Undying Radiance, increasing Cryo DMG CRIT Rate by 20%, plus an additional 20% CRIT Rate for Stellar Glimmer reaction DMG."
+  },
   "FragmentOfHarmonicWhimsy": {
     "key": "FragmentOfHarmonicWhimsy",
     "name": "Fragment of Harmonic Whimsy",

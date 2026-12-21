@@ -85,6 +85,7 @@ const DEFAULT_CONSTANTS = {
   ],
   ER_2PC_SETS: [
     'EmblemOfSeveredFate',
+    'EmpyreanSojourn',
     'SilkenMoonsSerenade',
     'TheExile',
     'Scholar',

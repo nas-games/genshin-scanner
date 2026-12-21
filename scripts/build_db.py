@@ -35,6 +35,7 @@ NON_STACKING_4PC_SETS = {
 
 ER_2PC_SETS = {
     "EmblemOfSeveredFate",
+    "EmpyreanSojourn",
     "SilkenMoonsSerenade",
     "TheExile",
     "Scholar",
