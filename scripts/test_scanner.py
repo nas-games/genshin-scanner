@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline regression tests for GenshinScanner wrapper, lookup tables, GOOD data, and DB build."""
+"""Offline regression tests for GenshinScanner wrapper, lookup tables, GOOD data, and multi-account DB build."""
 
 from __future__ import annotations
 
@@ -8,11 +8,14 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
+import build_db  # noqa: E402
 import genshin_scanner  # noqa: E402
 
 
@@ -72,7 +75,7 @@ class TestWrapperToggles(unittest.TestCase):
 
 
 class TestInventoryListsAndGoodData(unittest.TestCase):
-    """Verify scanner lookup tables, GOOD v3 export invariants, and build_db validation."""
+    """Verify scanner lookup tables, per-account GOOD v3 exports, and build_db validation."""
 
     def test_inventory_lists_integrity(self) -> None:
         inv_dir = REPO_ROOT / "tools" / "GenshinScanner" / "inventorylists"
@@ -94,23 +97,30 @@ class TestInventoryListsAndGoodData(unittest.TestCase):
                 self.assertEqual(chars[auto_c3_key]["ConstellationOrder"][0], "auto")
 
     def test_good_export_invariants(self) -> None:
-        export_path = REPO_ROOT / "data" / "raw" / "good-export.json"
-        data = json.loads(export_path.read_text(encoding="utf-8"))
-        self.assertEqual(data.get("format"), "GOOD")
-        self.assertEqual(data.get("version"), 3)
+        for slug, expect_non_empty in (("main", True), ("alt", False)):
+            export_path = REPO_ROOT / "data" / "accounts" / slug / "raw" / "good-export.json"
+            self.assertTrue(export_path.exists(), msg=f"Missing GOOD export for account '{slug}': {export_path}")
+            data = json.loads(export_path.read_text(encoding="utf-8"))
+            self.assertEqual(data.get("format"), "GOOD")
+            self.assertEqual(data.get("version"), 3)
 
-        for weapon in data.get("weapons", []):
-            self.assertTrue(weapon.get("key"))
-            self.assertGreaterEqual(weapon.get("refinement", 0), 1)
-            self.assertLessEqual(weapon.get("refinement", 0), 5)
+            if expect_non_empty:
+                self.assertGreater(len(data.get("characters", [])), 0)
+                self.assertGreater(len(data.get("weapons", [])), 0)
+                self.assertGreater(len(data.get("artifacts", [])), 0)
 
-        for art in data.get("artifacts", []):
-            self.assertTrue(art.get("setKey"))
-            self.assertIn(art.get("slotKey"), {"flower", "plume", "sands", "goblet", "circlet"})
-            self.assertTrue(art.get("mainStatKey"))
-            for sub in art.get("substats", []):
-                self.assertTrue(sub.get("key"))
-                self.assertGreater(sub.get("value", 0), 0)
+            for weapon in data.get("weapons", []):
+                self.assertTrue(weapon.get("key"))
+                self.assertGreaterEqual(weapon.get("refinement", 0), 1)
+                self.assertLessEqual(weapon.get("refinement", 0), 5)
+
+            for art in data.get("artifacts", []):
+                self.assertTrue(art.get("setKey"))
+                self.assertIn(art.get("slotKey"), {"flower", "plume", "sands", "goblet", "circlet"})
+                self.assertTrue(art.get("mainStatKey"))
+                for sub in art.get("substats", []):
+                    self.assertTrue(sub.get("key"))
+                    self.assertGreater(sub.get("value", 0), 0)
 
     def test_exe_staleness_check_runs(self) -> None:
         up_to_date, reason = genshin_scanner._is_exe_up_to_date()
@@ -128,8 +138,6 @@ class TestInventoryListsAndGoodData(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, msg=proc.stdout + "\n" + proc.stderr)
 
     def test_pity_compilation_and_rates(self) -> None:
-        import build_db  # noqa: E402
-
         self.assertAlmostEqual(build_db.single_pull_five_star_rate("character", 0), 0.006)
         self.assertAlmostEqual(build_db.single_pull_five_star_rate("character", 73), 0.066)
         self.assertEqual(build_db.single_pull_five_star_rate("character", 89), 1.0)
@@ -174,6 +182,408 @@ class TestInventoryListsAndGoodData(unittest.TestCase):
         self.assertEqual(compiled["summary"]["fifty_fifty_win_rate"], 100.0)
         self.assertEqual(compiled["banners"]["character"]["next_5_status"], "Guaranteed Featured")
         self.assertEqual(compiled["banners"]["weapon"]["next_5_status"], "Fate Point Guaranteed")
+
+
+class TestMultiAccountRegistryAndSchemas(unittest.TestCase):
+    """Verify multi-account registry, public-safe outputs, schemas, and CLI account flags."""
+
+    def test_accounts_registry_and_public_output_schemas(self) -> None:
+        reg_path = REPO_ROOT / "data" / "accounts" / "accounts.json"
+        pub_path = REPO_ROOT / "docs" / "data" / "accounts.json"
+        self.assertTrue(reg_path.exists())
+        self.assertTrue(pub_path.exists())
+
+        registry = json.loads(reg_path.read_text(encoding="utf-8"))
+        public_doc = json.loads(pub_path.read_text(encoding="utf-8"))
+
+        errors: list[str] = []
+        build_db.validate_against_schema("accounts", registry, errors)
+        build_db.validate_against_schema("accounts", public_doc, errors)
+        self.assertEqual(errors, [])
+
+        reg_accounts = registry["accounts"]
+        defaults = [a for a in reg_accounts if a.get("default") is True]
+        self.assertEqual(len(defaults), 1)
+        self.assertEqual(defaults[0]["slug"], registry["default_account"])
+
+        forbidden_private_keys = {
+            "traveler_name",
+            "wanderer_name",
+            "email",
+            "password",
+            "phone",
+            "hoyoverse_id",
+            "username",
+        }
+        pub_by_slug = {a["slug"]: a for a in public_doc["accounts"]}
+        self.assertEqual(set(pub_by_slug.keys()), {a["slug"] for a in reg_accounts})
+
+        for slug, pub_acc in pub_by_slug.items():
+            self.assertEqual(set(pub_acc.keys()) & forbidden_private_keys, set())
+            self.assertIsInstance(pub_acc["has_scan"], bool)
+            if not pub_acc["uid_public"]:
+                self.assertIsNone(pub_acc["uid"])
+
+        self.assertIs(pub_by_slug["main"]["has_scan"], True)
+        self.assertIs(pub_by_slug["alt"]["has_scan"], False)
+
+    def test_per_account_manifests_and_root_mirror_schemas(self) -> None:
+        registry = json.loads((REPO_ROOT / "data" / "accounts" / "accounts.json").read_text(encoding="utf-8"))
+        default_slug = registry["default_account"]
+        out_dir = REPO_ROOT / "docs" / "data"
+
+        constants_doc = json.loads((out_dir / "constants.json").read_text(encoding="utf-8"))
+        for req_key in (
+            "NON_STACKING_4PC_SETS",
+            "ER_2PC_SETS",
+            "RESONANCE_LABELS",
+            "WEAPON_ER_MAX",
+            "CHAR_ER_ASCENSION_MAX",
+            "STAT_LABELS",
+            "ROLE_LABELS",
+        ):
+            self.assertIn(req_key, constants_doc)
+
+        errors: list[str] = []
+        for acc in registry["accounts"]:
+            slug = acc["slug"]
+            acc_out = out_dir / slug
+            manifest_path = acc_out / "manifest.json"
+            self.assertTrue(manifest_path.exists(), msg=f"Missing manifest for '{slug}'")
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(manifest["account"], slug)
+            build_db.validate_against_schema("manifest", manifest, errors)
+
+            for dataset in ("characters", "weapons", "artifacts", "teams", "recipes", "materials", "pity"):
+                ds_path = acc_out / f"{dataset}.json"
+                self.assertTrue(ds_path.exists(), msg=f"Missing {dataset}.json for '{slug}'")
+                ds_payload = json.loads(ds_path.read_text(encoding="utf-8"))
+                build_db.validate_against_schema(dataset, ds_payload, errors)
+
+        root_manifest = json.loads((out_dir / "manifest.json").read_text(encoding="utf-8"))
+        default_manifest = json.loads((out_dir / default_slug / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(root_manifest["account"], default_slug)
+        self.assertEqual(root_manifest["counts"], default_manifest["counts"])
+        self.assertEqual(errors, [])
+
+    def test_per_account_cli_flags_and_error_prefix(self) -> None:
+        for cli_args, expected_token in (
+            (["--validate-only", "--account", "alt"], "[account:alt]"),
+            (["--validate-only", "--account", "main"], "[account:main]"),
+            (["--validate-only", "--all"], "[account:alt]"),
+        ):
+            proc = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "scripts" / "build_db.py"), *cli_args],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stdout + "\n" + proc.stderr)
+            self.assertIn(expected_token, proc.stdout)
+
+        bad_proc = subprocess.run(
+            [sys.executable, str(REPO_ROOT / "scripts" / "build_db.py"), "--validate-only", "--account", "unknown_acct"],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+        )
+        self.assertNotEqual(bad_proc.returncode, 0)
+        self.assertIn("Unknown account slug 'unknown_acct'", bad_proc.stderr)
+
+        chars_ref = json.loads((REPO_ROOT / "data" / "ref" / "characters.ref.json").read_text(encoding="utf-8"))
+        weapons_ref = json.loads((REPO_ROOT / "data" / "ref" / "weapons.ref.json").read_text(encoding="utf-8"))
+        sets_ref = json.loads((REPO_ROOT / "data" / "ref" / "artifact-sets.ref.json").read_text(encoding="utf-8"))
+        foods_ref = json.loads((REPO_ROOT / "data" / "ref" / "foods.ref.json").read_text(encoding="utf-8"))
+        materials_ref = json.loads((REPO_ROOT / "data" / "ref" / "materials.ref.json").read_text(encoding="utf-8"))
+        char_meta = json.loads((REPO_ROOT / "data" / "overrides" / "character-meta.json").read_text(encoding="utf-8"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_accounts = Path(tmp)
+            # acct_a: valid empty GOOD v3 export
+            acct_a_raw = tmp_accounts / "acct_a" / "raw"
+            acct_a_raw.mkdir(parents=True)
+            (acct_a_raw / "good-export.json").write_text(
+                json.dumps(
+                    {
+                        "format": "GOOD",
+                        "version": 3,
+                        "source": "GenshinScanner",
+                        "characters": [],
+                        "weapons": [],
+                        "artifacts": [],
+                        "materials": {},
+                    }
+                ),
+                encoding="utf-8",
+            )
+            # acct_b: invalid character key -> must fail with [account:acct_b] prefix
+            acct_b_raw = tmp_accounts / "acct_b" / "raw"
+            acct_b_raw.mkdir(parents=True)
+            (acct_b_raw / "good-export.json").write_text(
+                json.dumps(
+                    {
+                        "format": "GOOD",
+                        "version": 3,
+                        "source": "GenshinScanner",
+                        "characters": [
+                            {
+                                "key": "NotARealCharacterKey",
+                                "level": 90,
+                                "constellation": 0,
+                                "ascension": 6,
+                                "talent": {"auto": 8, "skill": 8, "burst": 8},
+                            }
+                        ],
+                        "weapons": [],
+                        "artifacts": [],
+                        "materials": {},
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            with mock.patch.object(build_db, "ACCOUNTS_DIR", tmp_accounts):
+                ok_errors: list[str] = []
+                bundle_a = build_db.compile_account(
+                    slug="acct_a",
+                    chars_ref=chars_ref,
+                    weapons_ref=weapons_ref,
+                    sets_ref=sets_ref,
+                    foods_ref=foods_ref,
+                    materials_ref=materials_ref,
+                    char_meta=char_meta,
+                    errors=ok_errors,
+                )
+                self.assertEqual(ok_errors, [])
+                self.assertIsNotNone(bundle_a)
+                self.assertEqual(bundle_a["manifest"]["counts"]["characters"], 0)
+                self.assertFalse(build_db.compute_has_scan(bundle_a["manifest"]))
+
+                bad_errors: list[str] = []
+                bundle_b = build_db.compile_account(
+                    slug="acct_b",
+                    chars_ref=chars_ref,
+                    weapons_ref=weapons_ref,
+                    sets_ref=sets_ref,
+                    foods_ref=foods_ref,
+                    materials_ref=materials_ref,
+                    char_meta=char_meta,
+                    errors=bad_errors,
+                )
+                self.assertIsNone(bundle_b)
+                self.assertTrue(any(err.startswith("[account:acct_b]") for err in bad_errors), msg=str(bad_errors))
+
+
+class TestCrossAccountIsolationAndMetrics(unittest.TestCase):
+    """Verify cross-account reference isolation, artifact CV math, and storage scoping rules."""
+
+    def test_cross_account_isolation_in_teams_and_integrity(self) -> None:
+        chars_ref = json.loads((REPO_ROOT / "data" / "ref" / "characters.ref.json").read_text(encoding="utf-8"))
+        weapons_ref = json.loads((REPO_ROOT / "data" / "ref" / "weapons.ref.json").read_text(encoding="utf-8"))
+        sets_ref = json.loads((REPO_ROOT / "data" / "ref" / "artifact-sets.ref.json").read_text(encoding="utf-8"))
+        char_meta = json.loads((REPO_ROOT / "data" / "overrides" / "character-meta.json").read_text(encoding="utf-8"))
+
+        # Account A: owns Varesa + LostPrayerToTheSacredWinds + LongNightsOath flower
+        err_a: list[str] = []
+        wpns_a = build_db.compile_weapons(
+            [
+                {
+                    "key": "LostPrayerToTheSacredWinds",
+                    "level": 90,
+                    "ascension": 6,
+                    "refinement": 1,
+                    "location": "Varesa",
+                    "lock": True,
+                }
+            ],
+            weapons_ref,
+            err_a,
+        )
+        arts_a = build_db.compile_artifacts(
+            [
+                {
+                    "setKey": "LongNightsOath",
+                    "slotKey": "flower",
+                    "level": 20,
+                    "rarity": 5,
+                    "mainStatKey": "hp",
+                    "location": "Varesa",
+                    "lock": True,
+                    "substats": [
+                        {"key": "critRate_", "value": 10.5},
+                        {"key": "critDMG_", "value": 21.0},
+                    ],
+                }
+            ],
+            sets_ref,
+            err_a,
+        )
+        chars_a = build_db.compile_characters(
+            [
+                {
+                    "key": "Varesa",
+                    "level": 90,
+                    "constellation": 0,
+                    "ascension": 6,
+                    "talent": {"auto": 9, "skill": 9, "burst": 9},
+                }
+            ],
+            chars_ref,
+            char_meta,
+            wpns_a,
+            err_a,
+        )
+        build_db.check_global_integrity(chars_a, wpns_a, arts_a, err_a)
+        self.assertEqual(err_a, [])
+
+        # Account B: owns Mavuika + WolfsGravestone + ObsidianCodex flower
+        err_b: list[str] = []
+        wpns_b = build_db.compile_weapons(
+            [
+                {
+                    "key": "WolfsGravestone",
+                    "level": 90,
+                    "ascension": 6,
+                    "refinement": 1,
+                    "location": "Mavuika",
+                    "lock": True,
+                }
+            ],
+            weapons_ref,
+            err_b,
+        )
+        arts_b = build_db.compile_artifacts(
+            [
+                {
+                    "setKey": "ObsidianCodex",
+                    "slotKey": "flower",
+                    "level": 20,
+                    "rarity": 5,
+                    "mainStatKey": "hp",
+                    "location": "Mavuika",
+                    "lock": True,
+                    "substats": [
+                        {"key": "critRate_", "value": 7.0},
+                        {"key": "critDMG_", "value": 14.0},
+                    ],
+                }
+            ],
+            sets_ref,
+            err_b,
+        )
+        chars_b = build_db.compile_characters(
+            [
+                {
+                    "key": "Mavuika",
+                    "level": 90,
+                    "constellation": 0,
+                    "ascension": 6,
+                    "talent": {"auto": 6, "skill": 10, "burst": 10},
+                }
+            ],
+            chars_ref,
+            char_meta,
+            wpns_b,
+            err_b,
+        )
+        build_db.check_global_integrity(chars_b, wpns_b, arts_b, err_b)
+        self.assertEqual(err_b, [])
+
+        # 1. Equipping an item in Account B onto Account A's character must fail integrity in Account B.
+        leaked_wpns_b = [dict(wpns_b[0], equipped_char_key="Varesa")]
+        leak_errors: list[str] = []
+        build_db.check_global_integrity(chars_b, leaked_wpns_b, arts_b, leak_errors)
+        self.assertTrue(any("unknown character 'Varesa'" in e for e in leak_errors), msg=str(leak_errors))
+
+        # 2. Referencing Account A's character, weapon ID, or artifact ID inside Account B's team must fail.
+        team_errors: list[str] = []
+        build_db.compile_teams(
+            raw_teams=[
+                {
+                    "id": "team_cross_leak",
+                    "name": "Cross Leak Test",
+                    "mode": "abyss",
+                    "archetype": "Plunge Carry",
+                    "slots": [
+                        {
+                            "slot_index": 0,
+                            "char_key": "Varesa",
+                            "role": "on_field_dps",
+                            "assigned_weapon_id": wpns_a[0]["id"],
+                            "assigned_artifact_ids": [arts_a[0]["id"]],
+                        }
+                    ],
+                }
+            ],
+            chars_by_key={c["key"]: c for c in chars_b},
+            chars_ref=chars_ref,
+            weapons_by_id={w["id"]: w for w in wpns_b},
+            weapons_ref=weapons_ref,
+            artifacts_by_id={a["id"]: a for a in arts_b},
+            errors=team_errors,
+        )
+        self.assertTrue(any("unknown char_key 'Varesa'" in e for e in team_errors), msg=str(team_errors))
+        self.assertTrue(any(f"unknown weapon_id '{wpns_a[0]['id']}'" in e for e in team_errors), msg=str(team_errors))
+        self.assertTrue(any(f"unknown artifact_id '{arts_a[0]['id']}'" in e for e in team_errors), msg=str(team_errors))
+
+    def test_compute_artifact_cv_rarity_and_unactivated(self) -> None:
+        # Unactivated 4th substat must be ignored in both substat_cv and total_cv
+        subs = [
+            {"key": "critRate_", "value": 10.0, "unactivated": False},
+            {"key": "critDMG_", "value": 20.0, "unactivated": False},
+            {"key": "critDMG_", "value": 7.8, "unactivated": True},
+        ]
+        sub_cv, tot_cv = build_db.compute_artifact_cv(level=20, main_stat_key="atk_", substats=subs, rarity=5)
+        self.assertEqual(sub_cv, 40.0)
+        self.assertEqual(tot_cv, 40.0)
+
+        # 5-star Crit circlet scaling (62.2 max at Lv.20)
+        _, tot_5_20 = build_db.compute_artifact_cv(level=20, main_stat_key="critRate_", substats=subs, rarity=5)
+        _, tot_5_10 = build_db.compute_artifact_cv(level=10, main_stat_key="critRate_", substats=subs, rarity=5)
+        _, tot_5_0 = build_db.compute_artifact_cv(level=0, main_stat_key="critDMG_", substats=subs, rarity=5)
+        self.assertEqual(tot_5_20, 102.2)
+        self.assertEqual(tot_5_10, 71.1)
+        self.assertEqual(tot_5_0, 40.0)
+
+        # 4-star Crit circlet scaling (46.4 max at Lv.16)
+        _, tot_4_16 = build_db.compute_artifact_cv(level=16, main_stat_key="critDMG_", substats=[], rarity=4)
+        _, tot_4_8 = build_db.compute_artifact_cv(level=8, main_stat_key="critRate_", substats=[], rarity=4)
+        self.assertEqual(tot_4_16, 46.4)
+        self.assertEqual(tot_4_8, 23.2)
+
+        # 3-star Crit circlet scaling (30.8 max at Lv.12)
+        _, tot_3_12 = build_db.compute_artifact_cv(level=12, main_stat_key="critRate_", substats=[], rarity=3)
+        _, tot_3_6 = build_db.compute_artifact_cv(level=6, main_stat_key="critDMG_", substats=[], rarity=3)
+        self.assertEqual(tot_3_12, 30.8)
+        self.assertEqual(tot_3_6, 15.4)
+
+    def test_localstorage_account_scoping_migration_spec(self) -> None:
+        base_keys = ("genshin_roster_teams_draft_v1", "genshin_pity_draft_v1")
+
+        def scoped_key(base_key: str, slug: str) -> str:
+            return f"{base_key}:{slug}"
+
+        def migrate_legacy_storage(storage: dict[str, str], default_slug: str = "main") -> None:
+            for base_key in base_keys:
+                if base_key in storage:
+                    target_key = scoped_key(base_key, default_slug)
+                    if target_key not in storage:
+                        storage[target_key] = storage[base_key]
+                    del storage[base_key]
+
+        store = {
+            "genshin_roster_teams_draft_v1": '[{"id":"t1"}]',
+            "genshin_pity_draft_v1": '{"banners":{}}',
+            "teyvat_archive_theme_v1": "dark",
+        }
+        migrate_legacy_storage(store)
+
+        self.assertNotIn("genshin_roster_teams_draft_v1", store)
+        self.assertNotIn("genshin_pity_draft_v1", store)
+        self.assertEqual(store["genshin_roster_teams_draft_v1:main"], '[{"id":"t1"}]')
+        self.assertEqual(store["genshin_pity_draft_v1:main"], '{"banners":{}}')
+        self.assertNotIn("genshin_roster_teams_draft_v1:alt", store)
+        self.assertEqual(store["teyvat_archive_theme_v1"], "dark")
 
 
 def main() -> int:
