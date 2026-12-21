@@ -46,9 +46,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108058.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -140,10 +140,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108123.png",
     "version": "1.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 25,
+    "max_proficiency": 25,
+    "mastered": true
   },
   {
     "key": "AdventurersBreakfastSandwich",
@@ -186,9 +186,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108502.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 6,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -232,10 +232,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108137.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "AppleRolyPoly",
@@ -355,9 +355,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108452.png",
     "version": "3.1",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -401,10 +401,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108173.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "BarbatosRatatouille",
@@ -447,10 +447,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108113.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "BarbequeRibs",
@@ -670,10 +670,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108349.png",
     "version": "2.2",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "BirchSteamedPorkRibs",
@@ -753,10 +753,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108340.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 5,
+    "mastered": true
   },
   {
     "key": "Biryani",
@@ -846,10 +846,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108135.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "BlazedMeatStew",
@@ -1183,9 +1183,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108310.png",
     "version": "2.1",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -1461,9 +1461,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108271.png",
     "version": "2.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 1,
+    "max_proficiency": 20,
     "mastered": false
   },
   {
@@ -1507,9 +1507,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108175.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 13,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -1558,9 +1558,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108474.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -1774,9 +1774,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108478.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -1932,9 +1932,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108910.png",
     "version": "7.2",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -1975,10 +1975,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108247.png",
     "version": "1.6",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 20,
+    "max_proficiency": 20,
+    "mastered": true
   },
   {
     "key": "ChickenMushroomSkewer",
@@ -2016,10 +2016,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108014.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 5,
+    "mastered": true
   },
   {
     "key": "ChiliMinceCornbreadBuns",
@@ -2058,10 +2058,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108316.png",
     "version": "2.1",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 20,
+    "max_proficiency": 20,
+    "mastered": true
   },
   {
     "key": "Chocolate",
@@ -2197,10 +2197,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108117.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "ComeAndGetIt",
@@ -2249,9 +2249,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108140.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 1,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -2384,9 +2384,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108295.png",
     "version": "2.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -2426,10 +2426,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108244.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "CrabHamVeggieBake",
@@ -2478,10 +2478,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108146.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "CreamStew",
@@ -2524,10 +2524,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108040.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "CreamOfMushroomSoup",
@@ -2692,10 +2692,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108815.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "CrispyRoast",
@@ -2831,9 +2831,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108136.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 9,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -3069,9 +3069,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108372.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 3,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -3264,10 +3264,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108341.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 5,
+    "mastered": true
   },
   {
     "key": "EightTreasureDuck",
@@ -3358,9 +3358,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108509.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -3633,10 +3633,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108115.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "FivePickledTreasures",
@@ -3675,10 +3675,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108359.png",
     "version": "2.3",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "FlamingRedBolognese",
@@ -3721,10 +3721,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108018.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "FontaineAspic",
@@ -4053,10 +4053,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_Recipe_4002.png",
     "version": "1.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "FriedShrimpBeanballs",
@@ -4413,10 +4413,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108180.png",
     "version": "1.3",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "GarlicBaguette",
@@ -4746,10 +4746,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108102.png",
     "version": "1.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 20,
+    "max_proficiency": 20,
+    "mastered": true
   },
   {
     "key": "GoldenFriedChicken",
@@ -4827,10 +4827,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108126.png",
     "version": "1.1",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "GoldenTemperedJade",
@@ -4896,10 +4896,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108205.png",
     "version": "1.2",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "GrainfruitChips",
@@ -5098,9 +5098,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108145.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 3,
+    "max_proficiency": 5,
     "mastered": false
   },
   {
@@ -5130,9 +5130,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108337.png",
     "version": "2.1",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 4,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -5484,10 +5484,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108280.png",
     "version": "2.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "InvigoratingKittyMeal",
@@ -5586,9 +5586,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108510.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -5629,10 +5629,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_Recipe_4004.png",
     "version": "1.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 20,
+    "max_proficiency": 20,
+    "mastered": true
   },
   {
     "key": "JadeveinTeaEggs",
@@ -5699,10 +5699,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108087.png",
     "version": "1.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "JueyunChiliChicken",
@@ -5746,9 +5746,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108174.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 2,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -5788,9 +5788,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108211.png",
     "version": "1.2",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 4,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -5877,10 +5877,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108286.png",
     "version": "2.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "LaLettreAFocalors",
@@ -6099,9 +6099,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108422.png",
     "version": "3.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 5,
     "mastered": false
   },
   {
@@ -6225,10 +6225,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108162.png",
     "version": "1.1",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "LotusSeedAndBirdEggSoup",
@@ -6271,9 +6271,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108373.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 2,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -6462,10 +6462,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108090.png",
     "version": "1.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "MeatLoversMushroomPizza",
@@ -6975,10 +6975,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108339.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 5,
+    "mastered": true
   },
   {
     "key": "MintSalad",
@@ -7007,9 +7007,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108229.png",
     "version": "1.4",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 1,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -7040,9 +7040,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108413.png",
     "version": "3.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 5,
     "mastered": false
   },
   {
@@ -7082,9 +7082,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108499.png",
     "version": "3.5",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -7119,10 +7119,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108232.png",
     "version": "1.4",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "MisoSoup",
@@ -7160,10 +7160,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108354.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 5,
+    "mastered": true
   },
   {
     "key": "MixedYakisoba",
@@ -7207,10 +7207,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108364.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "MondstadtGrilledFish",
@@ -7249,10 +7249,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108134.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 5,
+    "mastered": true
   },
   {
     "key": "MondstadtHashBrown",
@@ -7295,10 +7295,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108048.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "MoonPie",
@@ -7346,10 +7346,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108245.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 20,
+    "max_proficiency": 20,
+    "mastered": true
   },
   {
     "key": "MoraMeat",
@@ -7388,10 +7388,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108139.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 5,
+    "mastered": true
   },
   {
     "key": "MoreAndMore",
@@ -7430,10 +7430,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108334.png",
     "version": "2.1",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "Mors",
@@ -7621,10 +7621,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108044.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "MystiqueSoup",
@@ -7835,9 +7835,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108144.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -7886,10 +7886,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108853.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "NorthernSmokedChicken",
@@ -7932,10 +7932,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108870.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "OmeletteRice",
@@ -7983,10 +7983,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108388.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "OncidiumTofu",
@@ -8025,9 +8025,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108313.png",
     "version": "2.1",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 11,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -8071,9 +8071,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108303.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 1,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -8122,9 +8122,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108466.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -8319,9 +8319,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108437.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -8615,9 +8615,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108487.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -8693,10 +8693,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_Recipe_3002.png",
     "version": "1.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 5,
+    "mastered": true
   },
   {
     "key": "RadishAndFishStew",
@@ -8731,9 +8731,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108343.png",
     "version": "2.2",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -8773,10 +8773,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108385.png",
     "version": "2.6",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "RainbowMacarons",
@@ -8856,9 +8856,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108198.png",
     "version": "1.6",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 1,
+    "max_proficiency": 5,
     "mastered": false
   },
   {
@@ -8898,10 +8898,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108289.png",
     "version": "2.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "RicePudding",
@@ -8940,10 +8940,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108307.png",
     "version": "2.1",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "RightAtHome",
@@ -9071,9 +9071,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108473.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -9215,9 +9215,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108486.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -9262,10 +9262,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108300.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "SakuraShrimpCrackers",
@@ -9299,10 +9299,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108362.png",
     "version": "2.3",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "SakuraTempura",
@@ -9350,10 +9350,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108387.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "Samosa",
@@ -9424,9 +9424,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108375.png",
     "version": "2.5",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -9519,10 +9519,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108114.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "SaurusCrackers",
@@ -9603,9 +9603,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_Recipe_1007.png",
     "version": "1.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 6,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -9645,9 +9645,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108484.png",
     "version": "3.4",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -9728,9 +9728,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108679.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -10069,10 +10069,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108352.png",
     "version": "2.2",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 5,
+    "mastered": true
   },
   {
     "key": "Solyanka",
@@ -10241,10 +10241,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108078.png",
     "version": "1.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "Steak",
@@ -10278,10 +10278,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108010.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 5,
+    "mastered": true
   },
   {
     "key": "SteakTartare",
@@ -10366,10 +10366,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_Recipe_2005.png",
     "version": "1.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "StirFriedFilet",
@@ -10408,10 +10408,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108138.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 5,
+    "mastered": true
   },
   {
     "key": "StirFriedFishNoodles",
@@ -10445,9 +10445,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108186.png",
     "version": "1.5",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 1,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -10491,9 +10491,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108389.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 14,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -10742,10 +10742,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108214.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "SuperMagnificentPizza",
@@ -10785,9 +10785,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108496.png",
     "version": "3.5",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 20,
     "mastered": false
   },
   {
@@ -10877,10 +10877,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108234.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "SweetScoops",
@@ -10953,10 +10953,10 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108322.png",
     "version": "2.1",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 5,
+    "mastered": true
   },
   {
     "key": "Tahchin",
@@ -11055,10 +11055,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108668.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "TandooriRoastChicken",
@@ -11234,10 +11234,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108118.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "TeaSmokedSquab",
@@ -11303,10 +11303,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108116.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 5,
+    "max_proficiency": 5,
+    "mastered": true
   },
   {
     "key": "ThePalaceJewels",
@@ -11431,9 +11431,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108159.png",
     "version": "1.1",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 20,
     "mastered": false
   },
   {
@@ -11575,10 +11575,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108365.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "TremblingStringsAndRushingReeds",
@@ -11660,9 +11660,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108274.png",
     "version": "2.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -11711,9 +11711,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108302.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 9,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -11796,9 +11796,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108156.png",
     "version": "1.1",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 7,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -11902,9 +11902,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108250.png",
     "version": "2.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -11949,9 +11949,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108380.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 1,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -12000,9 +12000,9 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108479.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   },
   {
@@ -12051,10 +12051,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108213.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 15,
+    "max_proficiency": 15,
+    "mastered": true
   },
   {
     "key": "VegetarianAbalone",
@@ -12093,10 +12093,10 @@
         "icon_url": "./assets/icons/UI_ItemIcon_108200.png"
       }
     ],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
-    "mastered": false
+    "unlocked": true,
+    "proficiency": 10,
+    "max_proficiency": 10,
+    "mastered": true
   },
   {
     "key": "VeggiePotSoup",
@@ -12262,9 +12262,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108346.png",
     "version": "2.2",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 10,
     "mastered": false
   },
   {
@@ -12397,9 +12397,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108072.png",
     "version": "1.0",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   }
 ]

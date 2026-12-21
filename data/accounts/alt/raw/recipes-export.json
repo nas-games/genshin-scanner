@@ -1,5 +1,696 @@
 {
   "source": "GenshinScanner",
-  "scanned_at": null,
-  "recipes": []
+  "scanned_at": "2026-12-21T06:31:04.6609414Z",
+  "recipes": [
+    {
+      "key": "ChickenMushroomSkewer",
+      "proficiency": 5,
+      "max_proficiency": 5,
+      "mastered": true
+    },
+    {
+      "key": "TeyvatFriedEgg",
+      "proficiency": 5,
+      "max_proficiency": 5,
+      "mastered": true
+    },
+    {
+      "key": "Steak",
+      "proficiency": 5,
+      "max_proficiency": 5,
+      "mastered": true
+    },
+    {
+      "key": "RadishVeggieSoup",
+      "proficiency": 5,
+      "max_proficiency": 5,
+      "mastered": true
+    },
+    {
+      "key": "MondstadtGrilledFish",
+      "proficiency": 5,
+      "max_proficiency": 5,
+      "mastered": true
+    },
+    {
+      "key": "MintJelly",
+      "proficiency": 5,
+      "max_proficiency": 5,
+      "mastered": true
+    },
+    {
+      "key": "MoraMeat",
+      "proficiency": 5,
+      "max_proficiency": 5,
+      "mastered": true
+    },
+    {
+      "key": "StirFriedFilet",
+      "proficiency": 5,
+      "max_proficiency": 5,
+      "mastered": true
+    },
+    {
+      "key": "GrilledTigerFish",
+      "proficiency": 3,
+      "max_proficiency": 5,
+      "mastered": false
+    },
+    {
+      "key": "RiceBuns",
+      "proficiency": 1,
+      "max_proficiency": 5,
+      "mastered": false
+    },
+    {
+      "key": "EggRoll",
+      "proficiency": 5,
+      "max_proficiency": 5,
+      "mastered": true
+    },
+    {
+      "key": "MisoSoup",
+      "proficiency": 5,
+      "max_proficiency": 5,
+      "mastered": true
+    },
+    {
+      "key": "SweetShrimpSushi",
+      "proficiency": 5,
+      "max_proficiency": 5,
+      "mastered": true
+    },
+    {
+      "key": "BirdEggSushi",
+      "proficiency": 5,
+      "max_proficiency": 5,
+      "mastered": true
+    },
+    {
+      "key": "SobaNoodles",
+      "proficiency": 5,
+      "max_proficiency": 5,
+      "mastered": true
+    },
+    {
+      "key": "MintyBeanSoup",
+      "proficiency": 0,
+      "max_proficiency": 5,
+      "mastered": false
+    },
+    {
+      "key": "LambadFishRoll",
+      "proficiency": 0,
+      "max_proficiency": 5,
+      "mastered": false
+    },
+    {
+      "key": "FlamingRedBolognese",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "SweetMadame",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "TeaBreakPancake",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "MatsutakeMeatRolls",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "CrystalShrimp",
+      "proficiency": 9,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "VegetarianAbalone",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "CrabRoeTofu",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "StirFriedFishNoodles",
+      "proficiency": 1,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "TunaSushi",
+      "proficiency": 0,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "Onigiri",
+      "proficiency": 1,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "MixedYakisoba",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "GrilledUnagiFillet",
+      "proficiency": 4,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "BerryMizuManjuu",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "UdonNoodles",
+      "proficiency": 1,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "RoseCustard",
+      "proficiency": 0,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "Fatteh",
+      "proficiency": 0,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "GoldenShrimpBalls",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "CrabHamVeggieBake",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "MushroomPizza",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "MondstadtHashBrown",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "NorthernAppleStew",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "CrispyPotatoShrimpPlatter",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "BlackBackPerchStew",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "SquirrelFish",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "BambooShootSoup",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "UniversalPeace",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "FullmoonEgg",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "TricolorDango",
+      "proficiency": 9,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "TonkotsuRamen",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "SakuraMochi",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "KondaCuisine",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "Taiyaki",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "PitaPocket",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "CharcoalBakedAjilenakhCake",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "SabzMeatStew",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "ScentedMeatBalls",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "FriedRadishBalls",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "SatisfyingSalad",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "AlmondTofu",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "JueyunChiliChicken",
+      "proficiency": 2,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "MintSalad",
+      "proficiency": 1,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "CrabRoeKourayaki",
+      "proficiency": 0,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "RadishAndFishStew",
+      "proficiency": 0,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "ShawarmaWrap",
+      "proficiency": 0,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "SauteedMatsutake",
+      "proficiency": 6,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "ColdCutPlatter",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "PileEmUp",
+      "proficiency": 5,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "AdventurersBreakfastSandwich",
+      "proficiency": 6,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "QingceStirFry",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "ComeAndGetIt",
+      "proficiency": 1,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "JueyunGuoba",
+      "proficiency": 4,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "TriFlavoredSkewer",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "ImportedPoultry",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "BraisedMeat",
+      "proficiency": 5,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "MoreAndMore",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "DragonBeardNoodles",
+      "proficiency": 3,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "Baklava",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "ChickenKitezhgrad",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "JadeParcels",
+      "proficiency": 20,
+      "max_proficiency": 20,
+      "mastered": true
+    },
+    {
+      "key": "TianshuMeat",
+      "proficiency": 10,
+      "max_proficiency": 20,
+      "mastered": false
+    },
+    {
+      "key": "ChickenTofuPudding",
+      "proficiency": 20,
+      "max_proficiency": 20,
+      "mastered": true
+    },
+    {
+      "key": "SuperMagnificentPizza",
+      "proficiency": 0,
+      "max_proficiency": 20,
+      "mastered": false
+    },
+    {
+      "key": "AdeptusTemptation",
+      "proficiency": 25,
+      "max_proficiency": 25,
+      "mastered": true
+    },
+    {
+      "key": "NorthernSmokedChicken",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "CreamStew",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "LotusSeedAndBirdEggSoup",
+      "proficiency": 2,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "NoodlesWithMountainDelicacies",
+      "proficiency": 5,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "Sangayaki",
+      "proficiency": 0,
+      "max_proficiency": 10,
+      "mastered": false
+    },
+    {
+      "key": "StickyHoneyRoast",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "BarbatosRatatouille",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "ZhongyuanChopSuey",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "MintyMeatRolls",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "RicePudding",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "OncidiumTofu",
+      "proficiency": 11,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "OmeletteRice",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "FivePickledTreasures",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "RainbowAster",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "PadisarahPudding",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "FishermansToast",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "JewelrySoup",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "CallaLilySeafoodSoup",
+      "proficiency": 13,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "SunshineSprat",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "TripleLayeredConsomme",
+      "proficiency": 7,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "LotusFlowerCrisp",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "StirFriedShrimp",
+      "proficiency": 14,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "JadeFruitSoup",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "RiceCakeSoup",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "SakuraTempura",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "UnagiChazuke",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "SakuraShrimpCrackers",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "CandiedAjilenakhNut",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "MintyFruitTea",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
+      "key": "MoonPie",
+      "proficiency": 20,
+      "max_proficiency": 20,
+      "mastered": true
+    },
+    {
+      "key": "GoldenCrab",
+      "proficiency": 20,
+      "max_proficiency": 20,
+      "mastered": true
+    },
+    {
+      "key": "ButterCrab",
+      "proficiency": 1,
+      "max_proficiency": 20,
+      "mastered": false
+    },
+    {
+      "key": "ChiliMinceCornbreadBuns",
+      "proficiency": 20,
+      "max_proficiency": 20,
+      "mastered": true
+    },
+    {
+      "key": "Goulash",
+      "proficiency": 10,
+      "max_proficiency": 10,
+      "mastered": true
+    },
+    {
+      "key": "Wakatakeni",
+      "proficiency": 0,
+      "max_proficiency": 10,
+      "mastered": false
+    }
+  ]
 }
