@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "account": "alt",
+  "good_format": "GOOD",
+  "good_version": 3,
+  "good_source": "GenshinScanner",
+  "recipes_scanned_at": null,
+  "materials_scanned": false,
+  "built_at": "2026-12-21T04:19:20.964594+00:00",
+  "counts": {
+    "characters": 0,
+    "weapons": 0,
+    "artifacts": 0,
+    "teams": 0,
+    "recipes": 288,
+    "unlocked_recipes": 0,
+    "materials": 906,
+    "materials_owned_types": 0,
+    "pity_history": 0
+  }
+}

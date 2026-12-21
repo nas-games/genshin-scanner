@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "accounts.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "default_account", "accounts"],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "default_account": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$" },
+    "built_at": { "type": "string", "minLength": 1 },
+    "accounts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slug", "label", "server", "uid_public", "default"],
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$" },
+          "label": { "type": "string", "minLength": 1 },
+          "server": { "type": "string" },
+          "uid": { "type": ["string", "null"] },
+          "uid_public": { "type": "boolean" },
+          "default": { "type": "boolean" },
+          "traveler_name": { "type": ["string", "null"] },
+          "wanderer_name": { "type": ["string", "null"] },
+          "created_at": { "type": ["string", "null"] },
+          "has_scan": { "type": "boolean" },
+          "built_at": { "type": ["string", "null"] },
+          "counts": { "$ref": "#/$defs/counts" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "characters",
+        "weapons",
+        "artifacts",
+        "teams",
+        "recipes",
+        "unlocked_recipes",
+        "materials",
+        "materials_owned_types",
+        "pity_history"
+      ],
+      "properties": {
+        "characters": { "type": "integer", "minimum": 0 },
+        "weapons": { "type": "integer", "minimum": 0 },
+        "artifacts": { "type": "integer", "minimum": 0 },
+        "teams": { "type": "integer", "minimum": 0 },
+        "recipes": { "type": "integer", "minimum": 0 },
+        "unlocked_recipes": { "type": "integer", "minimum": 0 },
+        "materials": { "type": "integer", "minimum": 0 },
+        "materials_owned_types": { "type": "integer", "minimum": 0 },
+        "pity_history": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate and compile raw GOOD v3, reference, and override JSON data into docs/data/."""
+"""Validate and compile multi-account GOOD v3, reference, and override JSON data into docs/data/."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-RAW_EXPORT_PATH = ROOT_DIR / "data" / "raw" / "good-export.json"
-RECIPES_EXPORT_PATH = ROOT_DIR / "data" / "raw" / "recipes-export.json"
+ACCOUNTS_DIR = ROOT_DIR / "data" / "accounts"
+ACCOUNTS_REGISTRY_PATH = ACCOUNTS_DIR / "accounts.json"
 REF_DIR = ROOT_DIR / "data" / "ref"
 OVERRIDES_DIR = ROOT_DIR / "data" / "overrides"
 SCHEMAS_DIR = ROOT_DIR / "schemas"
@@ -50,6 +50,52 @@ RESONANCE_LABELS = {
     "Dendro": "Sprawling Greenery (Dendro)",
 }
 
+STAT_LABELS = {
+    "hp": "Flat HP",
+    "hp_": "HP%",
+    "atk": "Flat ATK",
+    "atk_": "ATK%",
+    "def": "Flat DEF",
+    "def_": "DEF%",
+    "eleMas": "EM",
+    "enerRech_": "ER%",
+    "heal_": "Healing Bonus",
+    "critRate_": "CRIT Rate%",
+    "critDMG_": "CRIT DMG%",
+    "anemo_dmg_": "Anemo DMG%",
+    "cryo_dmg_": "Cryo DMG%",
+    "dendro_dmg_": "Dendro DMG%",
+    "electro_dmg_": "Electro DMG%",
+    "geo_dmg_": "Geo DMG%",
+    "hydro_dmg_": "Hydro DMG%",
+    "physical_dmg_": "Physical DMG%",
+    "pyro_dmg_": "Pyro DMG%",
+}
+
+ROLE_LABELS = {
+    "on_field_dps": "On-Field DPS",
+    "off_field_dps": "Off-Field DPS",
+    "driver": "Driver",
+    "buffer": "Buffer",
+    "healer": "Healer",
+    "shielder": "Shielder",
+    "hybrid": "Hybrid",
+    "flex": "Flex",
+    "battery": "Battery",
+    "grouping": "Grouping",
+}
+
+ACCOUNT_DATASETS = (
+    "characters",
+    "weapons",
+    "artifacts",
+    "teams",
+    "recipes",
+    "materials",
+    "pity",
+    "manifest",
+)
+
 
 def load_json(path: Path) -> Any:
     """Load and parse a UTF-8 JSON file."""
@@ -76,7 +122,7 @@ def compile_weapons(
     errors: list[str],
 ) -> list[dict[str, Any]]:
     """Compile GOOD weapons with deterministic wpn_<hash> IDs and reference metadata."""
-    # Sort stably by immutable/priority attributes before collision numbering.
+
     def sort_key(w: dict[str, Any]) -> tuple[Any, ...]:
         ref = weapons_ref.get(w["key"], {})
         return (
@@ -125,270 +171,11 @@ def compile_weapons(
     return compiled
 
 
-def compile_materials(
-    raw_materials: dict[str, int],
-    materials_ref: dict[str, dict[str, Any]],
-    errors: list[str],
-) -> list[dict[str, Any]]:
-    """Compile material catalog merged with scanned GOOD bag counts."""
-    counts_by_key: dict[str, int] = {}
-    for k, v in (raw_materials or {}).items():
-        if not isinstance(k, str) or not k:
-            continue
-        try:
-            count_val = max(0, int(v))
-        except (TypeError, ValueError):
-            errors.append(f"Invalid material count '{v}' for '{k}'.")
-            continue
-        counts_by_key[k] = count_val
-
-    compiled: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for key, ref in materials_ref.items():
-        seen.add(key)
-        compiled.append(
-            {
-                "key": key,
-                "id": int(ref.get("id", 0)),
-                "name": ref["name"],
-                "category": ref.get("category"),
-                "type_text": ref.get("type_text"),
-                "rarity": max(1, min(5, int(ref.get("rarity", 1)))),
-                "icon_url": ref.get("icon_url"),
-                "days_of_week": list(ref.get("days_of_week") or []),
-                "domain_name": ref.get("domain_name"),
-                "count": counts_by_key.get(key, 0),
-            }
-        )
-
-    for key, count_val in counts_by_key.items():
-        if key in seen:
-            continue
-        compiled.append(
-            {
-                "key": key,
-                "id": 0,
-                "name": key,
-                "category": None,
-                "type_text": "Scanned Material",
-                "rarity": 1,
-                "icon_url": None,
-                "days_of_week": [],
-                "domain_name": None,
-                "count": count_val,
-            }
-        )
-
-    compiled.sort(key=lambda m: (-m["count"], -m["rarity"], m["name"]))
-    return compiled
-
-
-def single_pull_five_star_rate(banner: str, current_pity: int) -> float:
-    """Return the 5-star probability (0..1) for the next pull at `current_pity`."""
-    next_pull = current_pity + 1
-    if banner == "weapon":
-        if next_pull >= 80:
-            return 1.0
-        if next_pull < 63:
-            return 0.007
-        return min(1.0, round(0.007 + (next_pull - 62) * 0.07, 4))
-
-    if next_pull >= 90:
-        return 1.0
-    if next_pull < 74:
-        return 0.006
-    return min(1.0, round(0.006 + (next_pull - 73) * 0.06, 4))
-
-
-def compile_pity(
-    raw_pity: dict[str, Any],
-    chars_ref: dict[str, dict[str, Any]],
-    weapons_ref: dict[str, dict[str, Any]],
-    errors: list[str],
-) -> dict[str, Any]:
-    """Compile wish pity state, resource totals, and enriched pull history."""
-    banners_in = raw_pity.get("banners") or {}
-    char_in = banners_in.get("character") or {}
-    wpn_in = banners_in.get("weapon") or {}
-    chron_in = banners_in.get("chronicled") or {}
-    std_in = banners_in.get("standard") or {}
-
-    def clamp_int(val: Any, lo: int, hi: int, label: str) -> int:
-        try:
-            num = int(val)
-        except (TypeError, ValueError):
-            errors.append(f"Invalid integer for {label}: {val!r}")
-            return lo
-        if num < lo or num > hi:
-            errors.append(f"{label} value {num} out of range [{lo}, {hi}].")
-            return max(lo, min(hi, num))
-        return num
-
-    char_pity_5 = clamp_int(char_in.get("pity_5", 0), 0, 89, "banners.character.pity_5")
-    char_pity_4 = clamp_int(char_in.get("pity_4", 0), 0, 9, "banners.character.pity_4")
-    char_guar_5 = bool(char_in.get("guaranteed_featured_5", False))
-    char_guar_4 = bool(char_in.get("guaranteed_featured_4", False))
-    radiance = clamp_int(
-        char_in.get("radiance_counter", 0), 0, 3, "banners.character.radiance_counter"
-    )
-    if char_guar_5:
-        char_status = "Guaranteed Featured"
-    elif radiance >= 3:
-        char_status = "Capturing Radiance Guaranteed"
-    else:
-        char_status = "50/50"
-
-    wpn_pity_5 = clamp_int(wpn_in.get("pity_5", 0), 0, 79, "banners.weapon.pity_5")
-    wpn_pity_4 = clamp_int(wpn_in.get("pity_4", 0), 0, 9, "banners.weapon.pity_4")
-    wpn_guar_5 = bool(wpn_in.get("guaranteed_featured_5", False))
-    wpn_guar_4 = bool(wpn_in.get("guaranteed_featured_4", False))
-    wpn_fate = clamp_int(wpn_in.get("fate_points", 0), 0, 1, "banners.weapon.fate_points")
-    wpn_target = wpn_in.get("fate_target_key") or None
-    if wpn_fate >= 1:
-        wpn_status = "Fate Point Guaranteed"
-    elif wpn_guar_5:
-        wpn_status = "Guaranteed Featured (50/50)"
-    else:
-        wpn_status = "75/25 Featured"
-
-    chron_pity_5 = clamp_int(chron_in.get("pity_5", 0), 0, 89, "banners.chronicled.pity_5")
-    chron_pity_4 = clamp_int(chron_in.get("pity_4", 0), 0, 9, "banners.chronicled.pity_4")
-    chron_fate = clamp_int(
-        chron_in.get("fate_points", 0), 0, 1, "banners.chronicled.fate_points"
-    )
-    chron_target = chron_in.get("fate_target_key") or None
-    chron_status = "Fate Point Guaranteed" if chron_fate >= 1 else "50/50 Path Target"
-
-    std_pity_5 = clamp_int(std_in.get("pity_5", 0), 0, 89, "banners.standard.pity_5")
-    std_pity_4 = clamp_int(std_in.get("pity_4", 0), 0, 9, "banners.standard.pity_4")
-
-    res_in = raw_pity.get("resources") or {}
-    primogems = max(0, int(res_in.get("primogems", 0)))
-    intertwined = max(0, int(res_in.get("intertwined_fate", 0)))
-    acquaint = max(0, int(res_in.get("acquaint_fate", 0)))
-    starglitter = max(0, int(res_in.get("starglitter", 0)))
-
-    history_out: list[dict[str, Any]] = []
-    seen_ids: set[str] = set()
-    for idx, entry in enumerate(raw_pity.get("history") or []):
-        eid = str(entry.get("id") or f"wish_{idx + 1}")
-        if eid in seen_ids:
-            errors.append(f"Duplicate wish history id '{eid}'.")
-            continue
-        seen_ids.add(eid)
-
-        banner = entry.get("banner", "character")
-        item_key = str(entry.get("item_key") or "").strip()
-        item_name = str(entry.get("item_name") or item_key or "Unknown").strip()
-        item_type = entry.get("item_type", "character")
-        rarity = int(entry.get("rarity", 5))
-        pity_val = clamp_int(entry.get("pity", 1), 1, 90, f"history[{eid}].pity")
-        outcome = str(entry.get("outcome") or "featured")
-
-        icon_url = None
-        if item_type == "character" and item_key in chars_ref:
-            icon_url = resolve_local_icon(chars_ref[item_key].get("icon_url"))
-            item_name = entry.get("item_name") or chars_ref[item_key]["name"]
-        elif item_type == "weapon" and item_key in weapons_ref:
-            icon_url = resolve_local_icon(weapons_ref[item_key].get("icon_url"))
-            item_name = entry.get("item_name") or weapons_ref[item_key]["name"]
-
-        row: dict[str, Any] = {
-            "id": eid,
-            "banner": banner,
-            "item_key": item_key or item_name,
-            "item_name": item_name,
-            "item_type": item_type,
-            "rarity": rarity,
-            "pity": pity_val,
-            "outcome": outcome,
-            "icon_url": icon_url,
-            "date": entry.get("date") or None,
-        }
-        if entry.get("notes"):
-            row["notes"] = str(entry["notes"])
-        history_out.append(row)
-
-    five_stars = [h for h in history_out if h["rarity"] == 5]
-    four_stars = [h for h in history_out if h["rarity"] == 4]
-    char_5s = [h for h in five_stars if h["banner"] == "character"]
-    wins = sum(1 for h in char_5s if h["outcome"] in {"won_50_50", "capturing_radiance"})
-    losses = sum(1 for h in char_5s if h["outcome"] == "lost_50_50")
-    win_rate = round((wins / (wins + losses)) * 100.0, 1) if (wins + losses) > 0 else None
-    avg_5 = (
-        round(sum(h["pity"] for h in five_stars) / len(five_stars), 1) if five_stars else None
-    )
-
-    return {
-        "banners": {
-            "character": {
-                "pity_5": char_pity_5,
-                "pity_4": char_pity_4,
-                "hard_pity_5": 90,
-                "soft_pity_5": 74,
-                "guaranteed_featured_5": char_guar_5,
-                "guaranteed_featured_4": char_guar_4,
-                "radiance_counter": radiance,
-                "next_5_rate": single_pull_five_star_rate("character", char_pity_5),
-                "next_5_status": char_status,
-            },
-            "weapon": {
-                "pity_5": wpn_pity_5,
-                "pity_4": wpn_pity_4,
-                "hard_pity_5": 80,
-                "soft_pity_5": 63,
-                "guaranteed_featured_5": wpn_guar_5,
-                "guaranteed_featured_4": wpn_guar_4,
-                "fate_points": wpn_fate,
-                "fate_target_key": wpn_target,
-                "next_5_rate": single_pull_five_star_rate("weapon", wpn_pity_5),
-                "next_5_status": wpn_status,
-            },
-            "chronicled": {
-                "pity_5": chron_pity_5,
-                "pity_4": chron_pity_4,
-                "hard_pity_5": 90,
-                "soft_pity_5": 74,
-                "fate_points": chron_fate,
-                "fate_target_key": chron_target,
-                "next_5_rate": single_pull_five_star_rate("chronicled", chron_pity_5),
-                "next_5_status": chron_status,
-            },
-            "standard": {
-                "pity_5": std_pity_5,
-                "pity_4": std_pity_4,
-                "hard_pity_5": 90,
-                "soft_pity_5": 74,
-                "next_5_rate": single_pull_five_star_rate("standard", std_pity_5),
-                "next_5_status": "Standard Pool",
-            },
-        },
-        "resources": {
-            "primogems": primogems,
-            "intertwined_fate": intertwined,
-            "acquaint_fate": acquaint,
-            "starglitter": starglitter,
-        },
-        "history": history_out,
-        "summary": {
-            "total_intertwined_pulls": intertwined + (primogems // 160),
-            "total_starglitter_pulls": starglitter // 5,
-            "total_acquaint_pulls": acquaint,
-            "total_logged": len(history_out),
-            "five_star_count": len(five_stars),
-            "four_star_count": len(four_stars),
-            "avg_5_pity": avg_5,
-            "fifty_fifty_wins": wins,
-            "fifty_fifty_losses": losses,
-            "fifty_fifty_win_rate": win_rate,
-        },
-    }
-
-
 def compute_artifact_cv(
     level: int,
     main_stat_key: str,
     substats: list[dict[str, Any]],
+    rarity: int = 5,
 ) -> tuple[float, float]:
     """Compute activated substat CV and total CV (including Crit circlet main stat)."""
     substat_cv = 0.0
@@ -403,7 +190,13 @@ def compute_artifact_cv(
     substat_cv = round(substat_cv, 2)
     main_cv = 0.0
     if main_stat_key in ("critRate_", "critDMG_"):
-        main_cv = 62.2 * (min(max(level, 0), 20) / 20.0)
+        if rarity >= 5:
+            max_cv, max_lv = 62.2, 20
+        elif rarity == 4:
+            max_cv, max_lv = 46.4, 16
+        else:
+            max_cv, max_lv = 30.8, 12
+        main_cv = max_cv * (min(max(level, 0), max_lv) / float(max_lv))
 
     total_cv = round(substat_cv + main_cv, 2)
     return substat_cv, total_cv
@@ -439,6 +232,7 @@ def compile_artifacts(
     errors: list[str],
 ) -> list[dict[str, Any]]:
     """Compile GOOD artifacts with deterministic art_<hash> IDs and CV metrics."""
+
     def substat_sig(substats: list[dict[str, Any]]) -> str:
         parts = [
             f"{s['key']}={round(float(s['value']), 1)}"
@@ -477,8 +271,9 @@ def compile_artifacts(
             for s in raw_subs
         ]
 
+        rarity = int(a["rarity"])
         base_sig = (
-            f"art:{set_key}:{a['slotKey']}:{int(a['rarity'])}:"
+            f"art:{set_key}:{a['slotKey']}:{rarity}:"
             f"{a['mainStatKey']}:{substat_sig(norm_subs)}"
         )
         occ = occurrences[base_sig]
@@ -487,13 +282,13 @@ def compile_artifacts(
         art_id = f"art_{short_hash(sig)}"
 
         level = int(a["level"])
-        substat_cv, total_cv = compute_artifact_cv(level, a["mainStatKey"], norm_subs)
+        substat_cv, total_cv = compute_artifact_cv(level, a["mainStatKey"], norm_subs, rarity=rarity)
         location = a.get("location") or None
         astral_mark = bool(a.get("astralMark", False))
         elixir_crafted = bool(a.get("elixirCrafted", False))
         fodder_candidate, fodder_reason = compute_artifact_fodder(
             level=level,
-            rarity=int(a["rarity"]),
+            rarity=rarity,
             main_stat_key=a["mainStatKey"],
             equipped_char_key=location,
             astral_mark=astral_mark,
@@ -511,7 +306,7 @@ def compile_artifacts(
                 "set_key": set_key,
                 "set_name": ref["name"],
                 "slot_key": slot_key,
-                "rarity": int(a["rarity"]),
+                "rarity": rarity,
                 "icon_url": icon_url,
                 "level": level,
                 "main_stat_key": a["mainStatKey"],
@@ -528,266 +323,6 @@ def compile_artifacts(
         )
 
     return compiled
-
-
-def compile_materials(
-    raw_materials: dict[str, int],
-    materials_ref: dict[str, dict[str, Any]],
-    errors: list[str],
-) -> list[dict[str, Any]]:
-    """Compile material catalog merged with scanned GOOD bag counts."""
-    counts_by_key: dict[str, int] = {}
-    for k, v in (raw_materials or {}).items():
-        if not isinstance(k, str) or not k:
-            continue
-        try:
-            count_val = max(0, int(v))
-        except (TypeError, ValueError):
-            errors.append(f"Invalid material count '{v}' for '{k}'.")
-            continue
-        counts_by_key[k] = count_val
-
-    compiled: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for key, ref in materials_ref.items():
-        seen.add(key)
-        compiled.append(
-            {
-                "key": key,
-                "id": int(ref.get("id", 0)),
-                "name": ref["name"],
-                "category": ref.get("category"),
-                "type_text": ref.get("type_text"),
-                "rarity": max(1, min(5, int(ref.get("rarity", 1)))),
-                "icon_url": ref.get("icon_url"),
-                "days_of_week": list(ref.get("days_of_week") or []),
-                "domain_name": ref.get("domain_name"),
-                "count": counts_by_key.get(key, 0),
-            }
-        )
-
-    for key, count_val in counts_by_key.items():
-        if key in seen:
-            continue
-        compiled.append(
-            {
-                "key": key,
-                "id": 0,
-                "name": key,
-                "category": None,
-                "type_text": "Scanned Material",
-                "rarity": 1,
-                "icon_url": None,
-                "days_of_week": [],
-                "domain_name": None,
-                "count": count_val,
-            }
-        )
-
-    compiled.sort(key=lambda m: (-m["count"], -m["rarity"], m["name"]))
-    return compiled
-
-
-def single_pull_five_star_rate(banner: str, current_pity: int) -> float:
-    """Return the 5-star probability (0..1) for the next pull at `current_pity`."""
-    next_pull = current_pity + 1
-    if banner == "weapon":
-        if next_pull >= 80:
-            return 1.0
-        if next_pull < 63:
-            return 0.007
-        return min(1.0, round(0.007 + (next_pull - 62) * 0.07, 4))
-
-    if next_pull >= 90:
-        return 1.0
-    if next_pull < 74:
-        return 0.006
-    return min(1.0, round(0.006 + (next_pull - 73) * 0.06, 4))
-
-
-def compile_pity(
-    raw_pity: dict[str, Any],
-    chars_ref: dict[str, dict[str, Any]],
-    weapons_ref: dict[str, dict[str, Any]],
-    errors: list[str],
-) -> dict[str, Any]:
-    """Compile wish pity state, resource totals, and enriched pull history."""
-    banners_in = raw_pity.get("banners") or {}
-    char_in = banners_in.get("character") or {}
-    wpn_in = banners_in.get("weapon") or {}
-    chron_in = banners_in.get("chronicled") or {}
-    std_in = banners_in.get("standard") or {}
-
-    def clamp_int(val: Any, lo: int, hi: int, label: str) -> int:
-        try:
-            num = int(val)
-        except (TypeError, ValueError):
-            errors.append(f"Invalid integer for {label}: {val!r}")
-            return lo
-        if num < lo or num > hi:
-            errors.append(f"{label} value {num} out of range [{lo}, {hi}].")
-            return max(lo, min(hi, num))
-        return num
-
-    char_pity_5 = clamp_int(char_in.get("pity_5", 0), 0, 89, "banners.character.pity_5")
-    char_pity_4 = clamp_int(char_in.get("pity_4", 0), 0, 9, "banners.character.pity_4")
-    char_guar_5 = bool(char_in.get("guaranteed_featured_5", False))
-    char_guar_4 = bool(char_in.get("guaranteed_featured_4", False))
-    radiance = clamp_int(
-        char_in.get("radiance_counter", 0), 0, 3, "banners.character.radiance_counter"
-    )
-    if char_guar_5:
-        char_status = "Guaranteed Featured"
-    elif radiance >= 3:
-        char_status = "Capturing Radiance Guaranteed"
-    else:
-        char_status = "50/50"
-
-    wpn_pity_5 = clamp_int(wpn_in.get("pity_5", 0), 0, 79, "banners.weapon.pity_5")
-    wpn_pity_4 = clamp_int(wpn_in.get("pity_4", 0), 0, 9, "banners.weapon.pity_4")
-    wpn_guar_5 = bool(wpn_in.get("guaranteed_featured_5", False))
-    wpn_guar_4 = bool(wpn_in.get("guaranteed_featured_4", False))
-    wpn_fate = clamp_int(wpn_in.get("fate_points", 0), 0, 1, "banners.weapon.fate_points")
-    wpn_target = wpn_in.get("fate_target_key") or None
-    if wpn_fate >= 1:
-        wpn_status = "Fate Point Guaranteed"
-    elif wpn_guar_5:
-        wpn_status = "Guaranteed Featured (50/50)"
-    else:
-        wpn_status = "75/25 Featured"
-
-    chron_pity_5 = clamp_int(chron_in.get("pity_5", 0), 0, 89, "banners.chronicled.pity_5")
-    chron_pity_4 = clamp_int(chron_in.get("pity_4", 0), 0, 9, "banners.chronicled.pity_4")
-    chron_fate = clamp_int(
-        chron_in.get("fate_points", 0), 0, 1, "banners.chronicled.fate_points"
-    )
-    chron_target = chron_in.get("fate_target_key") or None
-    chron_status = "Fate Point Guaranteed" if chron_fate >= 1 else "50/50 Path Target"
-
-    std_pity_5 = clamp_int(std_in.get("pity_5", 0), 0, 89, "banners.standard.pity_5")
-    std_pity_4 = clamp_int(std_in.get("pity_4", 0), 0, 9, "banners.standard.pity_4")
-
-    res_in = raw_pity.get("resources") or {}
-    primogems = max(0, int(res_in.get("primogems", 0)))
-    intertwined = max(0, int(res_in.get("intertwined_fate", 0)))
-    acquaint = max(0, int(res_in.get("acquaint_fate", 0)))
-    starglitter = max(0, int(res_in.get("starglitter", 0)))
-
-    history_out: list[dict[str, Any]] = []
-    seen_ids: set[str] = set()
-    for idx, entry in enumerate(raw_pity.get("history") or []):
-        eid = str(entry.get("id") or f"wish_{idx + 1}")
-        if eid in seen_ids:
-            errors.append(f"Duplicate wish history id '{eid}'.")
-            continue
-        seen_ids.add(eid)
-
-        banner = entry.get("banner", "character")
-        item_key = str(entry.get("item_key") or "").strip()
-        item_name = str(entry.get("item_name") or item_key or "Unknown").strip()
-        item_type = entry.get("item_type", "character")
-        rarity = int(entry.get("rarity", 5))
-        pity_val = clamp_int(entry.get("pity", 1), 1, 90, f"history[{eid}].pity")
-        outcome = str(entry.get("outcome") or "featured")
-
-        icon_url = None
-        if item_type == "character" and item_key in chars_ref:
-            icon_url = resolve_local_icon(chars_ref[item_key].get("icon_url"))
-            item_name = entry.get("item_name") or chars_ref[item_key]["name"]
-        elif item_type == "weapon" and item_key in weapons_ref:
-            icon_url = resolve_local_icon(weapons_ref[item_key].get("icon_url"))
-            item_name = entry.get("item_name") or weapons_ref[item_key]["name"]
-
-        row: dict[str, Any] = {
-            "id": eid,
-            "banner": banner,
-            "item_key": item_key or item_name,
-            "item_name": item_name,
-            "item_type": item_type,
-            "rarity": rarity,
-            "pity": pity_val,
-            "outcome": outcome,
-            "icon_url": icon_url,
-            "date": entry.get("date") or None,
-        }
-        if entry.get("notes"):
-            row["notes"] = str(entry["notes"])
-        history_out.append(row)
-
-    five_stars = [h for h in history_out if h["rarity"] == 5]
-    four_stars = [h for h in history_out if h["rarity"] == 4]
-    char_5s = [h for h in five_stars if h["banner"] == "character"]
-    wins = sum(1 for h in char_5s if h["outcome"] in {"won_50_50", "capturing_radiance"})
-    losses = sum(1 for h in char_5s if h["outcome"] == "lost_50_50")
-    win_rate = round((wins / (wins + losses)) * 100.0, 1) if (wins + losses) > 0 else None
-    avg_5 = (
-        round(sum(h["pity"] for h in five_stars) / len(five_stars), 1) if five_stars else None
-    )
-
-    return {
-        "banners": {
-            "character": {
-                "pity_5": char_pity_5,
-                "pity_4": char_pity_4,
-                "hard_pity_5": 90,
-                "soft_pity_5": 74,
-                "guaranteed_featured_5": char_guar_5,
-                "guaranteed_featured_4": char_guar_4,
-                "radiance_counter": radiance,
-                "next_5_rate": single_pull_five_star_rate("character", char_pity_5),
-                "next_5_status": char_status,
-            },
-            "weapon": {
-                "pity_5": wpn_pity_5,
-                "pity_4": wpn_pity_4,
-                "hard_pity_5": 80,
-                "soft_pity_5": 63,
-                "guaranteed_featured_5": wpn_guar_5,
-                "guaranteed_featured_4": wpn_guar_4,
-                "fate_points": wpn_fate,
-                "fate_target_key": wpn_target,
-                "next_5_rate": single_pull_five_star_rate("weapon", wpn_pity_5),
-                "next_5_status": wpn_status,
-            },
-            "chronicled": {
-                "pity_5": chron_pity_5,
-                "pity_4": chron_pity_4,
-                "hard_pity_5": 90,
-                "soft_pity_5": 74,
-                "fate_points": chron_fate,
-                "fate_target_key": chron_target,
-                "next_5_rate": single_pull_five_star_rate("chronicled", chron_pity_5),
-                "next_5_status": chron_status,
-            },
-            "standard": {
-                "pity_5": std_pity_5,
-                "pity_4": std_pity_4,
-                "hard_pity_5": 90,
-                "soft_pity_5": 74,
-                "next_5_rate": single_pull_five_star_rate("standard", std_pity_5),
-                "next_5_status": "Standard Pool",
-            },
-        },
-        "resources": {
-            "primogems": primogems,
-            "intertwined_fate": intertwined,
-            "acquaint_fate": acquaint,
-            "starglitter": starglitter,
-        },
-        "history": history_out,
-        "summary": {
-            "total_intertwined_pulls": intertwined + (primogems // 160),
-            "total_starglitter_pulls": starglitter // 5,
-            "total_acquaint_pulls": acquaint,
-            "total_logged": len(history_out),
-            "five_star_count": len(five_stars),
-            "four_star_count": len(four_stars),
-            "avg_5_pity": avg_5,
-            "fifty_fifty_wins": wins,
-            "fifty_fifty_losses": losses,
-            "fifty_fifty_win_rate": win_rate,
-        },
-    }
 
 
 def compile_characters(
@@ -858,6 +393,68 @@ def compile_characters(
             }
         )
 
+    return compiled
+
+
+def compile_recipes(
+    raw_recipes_export: dict[str, Any],
+    foods_ref: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> list[dict[str, Any]]:
+    """Compile all canonical cooking recipes merged with scanned unlock and proficiency state."""
+    scanned_by_key: dict[str, dict[str, Any]] = {}
+    for entry in raw_recipes_export.get("recipes", []):
+        key = entry.get("key")
+        if not key:
+            errors.append("Scanned recipe entry is missing 'key'.")
+            continue
+        if key not in foods_ref:
+            errors.append(f"Unknown scanned recipe key '{key}' missing from foods.ref.json.")
+            continue
+        scanned_by_key[key] = entry
+
+    compiled: list[dict[str, Any]] = []
+    for key, ref in sorted(foods_ref.items(), key=lambda item: item[1]["name"]):
+        scanned = scanned_by_key.get(key)
+        unlocked = scanned is not None
+        proficiency = scanned.get("proficiency") if scanned else None
+        max_proficiency = scanned.get("max_proficiency") if scanned else None
+        if proficiency is not None and max_proficiency is not None and proficiency > max_proficiency:
+            errors.append(
+                f"Recipe '{key}' has proficiency {proficiency} exceeding max_proficiency {max_proficiency}."
+            )
+        mastered = bool(
+            scanned
+            and (
+                scanned.get("mastered") is True
+                or (
+                    proficiency is not None
+                    and max_proficiency is not None
+                    and proficiency >= max_proficiency
+                )
+            )
+        )
+        compiled.append(
+            {
+                "key": key,
+                "id": int(ref["id"]),
+                "name": ref["name"],
+                "rarity": int(ref["rarity"]),
+                "filter_type": ref.get("filter_type"),
+                "filter_text": ref.get("filter_text"),
+                "buff_tags": list(ref.get("buff_tags") or []),
+                "effect": ref.get("effect"),
+                "description": ref.get("description"),
+                "ingredients": list(ref.get("ingredients") or []),
+                "icon_url": ref.get("icon_url"),
+                "version": ref.get("version"),
+                "specialties": list(ref.get("specialties") or []),
+                "unlocked": unlocked,
+                "proficiency": proficiency,
+                "max_proficiency": max_proficiency,
+                "mastered": mastered,
+            }
+        )
     return compiled
 
 
@@ -1362,588 +959,6 @@ def compile_teams(
     return compiled
 
 
-def compile_materials(
-    raw_materials: dict[str, int],
-    materials_ref: dict[str, dict[str, Any]],
-    errors: list[str],
-) -> list[dict[str, Any]]:
-    """Compile material catalog merged with scanned GOOD bag counts."""
-    counts_by_key: dict[str, int] = {}
-    for k, v in (raw_materials or {}).items():
-        if not isinstance(k, str) or not k:
-            continue
-        try:
-            count_val = max(0, int(v))
-        except (TypeError, ValueError):
-            errors.append(f"Invalid material count '{v}' for '{k}'.")
-            continue
-        counts_by_key[k] = count_val
-
-    compiled: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for key, ref in materials_ref.items():
-        seen.add(key)
-        compiled.append(
-            {
-                "key": key,
-                "id": int(ref.get("id", 0)),
-                "name": ref["name"],
-                "category": ref.get("category"),
-                "type_text": ref.get("type_text"),
-                "rarity": max(1, min(5, int(ref.get("rarity", 1)))),
-                "icon_url": ref.get("icon_url"),
-                "days_of_week": list(ref.get("days_of_week") or []),
-                "domain_name": ref.get("domain_name"),
-                "count": counts_by_key.get(key, 0),
-            }
-        )
-
-    for key, count_val in counts_by_key.items():
-        if key in seen:
-            continue
-        compiled.append(
-            {
-                "key": key,
-                "id": 0,
-                "name": key,
-                "category": None,
-                "type_text": "Scanned Material",
-                "rarity": 1,
-                "icon_url": None,
-                "days_of_week": [],
-                "domain_name": None,
-                "count": count_val,
-            }
-        )
-
-    compiled.sort(key=lambda m: (-m["count"], -m["rarity"], m["name"]))
-    return compiled
-
-
-def single_pull_five_star_rate(banner: str, current_pity: int) -> float:
-    """Return the 5-star probability (0..1) for the next pull at `current_pity`."""
-    next_pull = current_pity + 1
-    if banner == "weapon":
-        if next_pull >= 80:
-            return 1.0
-        if next_pull < 63:
-            return 0.007
-        return min(1.0, round(0.007 + (next_pull - 62) * 0.07, 4))
-
-    if next_pull >= 90:
-        return 1.0
-    if next_pull < 74:
-        return 0.006
-    return min(1.0, round(0.006 + (next_pull - 73) * 0.06, 4))
-
-
-def compile_pity(
-    raw_pity: dict[str, Any],
-    chars_ref: dict[str, dict[str, Any]],
-    weapons_ref: dict[str, dict[str, Any]],
-    errors: list[str],
-) -> dict[str, Any]:
-    """Compile wish pity state, resource totals, and enriched pull history."""
-    banners_in = raw_pity.get("banners") or {}
-    char_in = banners_in.get("character") or {}
-    wpn_in = banners_in.get("weapon") or {}
-    chron_in = banners_in.get("chronicled") or {}
-    std_in = banners_in.get("standard") or {}
-
-    def clamp_int(val: Any, lo: int, hi: int, label: str) -> int:
-        try:
-            num = int(val)
-        except (TypeError, ValueError):
-            errors.append(f"Invalid integer for {label}: {val!r}")
-            return lo
-        if num < lo or num > hi:
-            errors.append(f"{label} value {num} out of range [{lo}, {hi}].")
-            return max(lo, min(hi, num))
-        return num
-
-    char_pity_5 = clamp_int(char_in.get("pity_5", 0), 0, 89, "banners.character.pity_5")
-    char_pity_4 = clamp_int(char_in.get("pity_4", 0), 0, 9, "banners.character.pity_4")
-    char_guar_5 = bool(char_in.get("guaranteed_featured_5", False))
-    char_guar_4 = bool(char_in.get("guaranteed_featured_4", False))
-    radiance = clamp_int(
-        char_in.get("radiance_counter", 0), 0, 3, "banners.character.radiance_counter"
-    )
-    if char_guar_5:
-        char_status = "Guaranteed Featured"
-    elif radiance >= 3:
-        char_status = "Capturing Radiance Guaranteed"
-    else:
-        char_status = "50/50"
-
-    wpn_pity_5 = clamp_int(wpn_in.get("pity_5", 0), 0, 79, "banners.weapon.pity_5")
-    wpn_pity_4 = clamp_int(wpn_in.get("pity_4", 0), 0, 9, "banners.weapon.pity_4")
-    wpn_guar_5 = bool(wpn_in.get("guaranteed_featured_5", False))
-    wpn_guar_4 = bool(wpn_in.get("guaranteed_featured_4", False))
-    wpn_fate = clamp_int(wpn_in.get("fate_points", 0), 0, 1, "banners.weapon.fate_points")
-    wpn_target = wpn_in.get("fate_target_key") or None
-    if wpn_fate >= 1:
-        wpn_status = "Fate Point Guaranteed"
-    elif wpn_guar_5:
-        wpn_status = "Guaranteed Featured (50/50)"
-    else:
-        wpn_status = "75/25 Featured"
-
-    chron_pity_5 = clamp_int(chron_in.get("pity_5", 0), 0, 89, "banners.chronicled.pity_5")
-    chron_pity_4 = clamp_int(chron_in.get("pity_4", 0), 0, 9, "banners.chronicled.pity_4")
-    chron_fate = clamp_int(
-        chron_in.get("fate_points", 0), 0, 1, "banners.chronicled.fate_points"
-    )
-    chron_target = chron_in.get("fate_target_key") or None
-    chron_status = "Fate Point Guaranteed" if chron_fate >= 1 else "50/50 Path Target"
-
-    std_pity_5 = clamp_int(std_in.get("pity_5", 0), 0, 89, "banners.standard.pity_5")
-    std_pity_4 = clamp_int(std_in.get("pity_4", 0), 0, 9, "banners.standard.pity_4")
-
-    res_in = raw_pity.get("resources") or {}
-    primogems = max(0, int(res_in.get("primogems", 0)))
-    intertwined = max(0, int(res_in.get("intertwined_fate", 0)))
-    acquaint = max(0, int(res_in.get("acquaint_fate", 0)))
-    starglitter = max(0, int(res_in.get("starglitter", 0)))
-
-    history_out: list[dict[str, Any]] = []
-    seen_ids: set[str] = set()
-    for idx, entry in enumerate(raw_pity.get("history") or []):
-        eid = str(entry.get("id") or f"wish_{idx + 1}")
-        if eid in seen_ids:
-            errors.append(f"Duplicate wish history id '{eid}'.")
-            continue
-        seen_ids.add(eid)
-
-        banner = entry.get("banner", "character")
-        item_key = str(entry.get("item_key") or "").strip()
-        item_name = str(entry.get("item_name") or item_key or "Unknown").strip()
-        item_type = entry.get("item_type", "character")
-        rarity = int(entry.get("rarity", 5))
-        pity_val = clamp_int(entry.get("pity", 1), 1, 90, f"history[{eid}].pity")
-        outcome = str(entry.get("outcome") or "featured")
-
-        icon_url = None
-        if item_type == "character" and item_key in chars_ref:
-            icon_url = resolve_local_icon(chars_ref[item_key].get("icon_url"))
-            item_name = entry.get("item_name") or chars_ref[item_key]["name"]
-        elif item_type == "weapon" and item_key in weapons_ref:
-            icon_url = resolve_local_icon(weapons_ref[item_key].get("icon_url"))
-            item_name = entry.get("item_name") or weapons_ref[item_key]["name"]
-
-        row: dict[str, Any] = {
-            "id": eid,
-            "banner": banner,
-            "item_key": item_key or item_name,
-            "item_name": item_name,
-            "item_type": item_type,
-            "rarity": rarity,
-            "pity": pity_val,
-            "outcome": outcome,
-            "icon_url": icon_url,
-            "date": entry.get("date") or None,
-        }
-        if entry.get("notes"):
-            row["notes"] = str(entry["notes"])
-        history_out.append(row)
-
-    five_stars = [h for h in history_out if h["rarity"] == 5]
-    four_stars = [h for h in history_out if h["rarity"] == 4]
-    char_5s = [h for h in five_stars if h["banner"] == "character"]
-    wins = sum(1 for h in char_5s if h["outcome"] in {"won_50_50", "capturing_radiance"})
-    losses = sum(1 for h in char_5s if h["outcome"] == "lost_50_50")
-    win_rate = round((wins / (wins + losses)) * 100.0, 1) if (wins + losses) > 0 else None
-    avg_5 = (
-        round(sum(h["pity"] for h in five_stars) / len(five_stars), 1) if five_stars else None
-    )
-
-    return {
-        "banners": {
-            "character": {
-                "pity_5": char_pity_5,
-                "pity_4": char_pity_4,
-                "hard_pity_5": 90,
-                "soft_pity_5": 74,
-                "guaranteed_featured_5": char_guar_5,
-                "guaranteed_featured_4": char_guar_4,
-                "radiance_counter": radiance,
-                "next_5_rate": single_pull_five_star_rate("character", char_pity_5),
-                "next_5_status": char_status,
-            },
-            "weapon": {
-                "pity_5": wpn_pity_5,
-                "pity_4": wpn_pity_4,
-                "hard_pity_5": 80,
-                "soft_pity_5": 63,
-                "guaranteed_featured_5": wpn_guar_5,
-                "guaranteed_featured_4": wpn_guar_4,
-                "fate_points": wpn_fate,
-                "fate_target_key": wpn_target,
-                "next_5_rate": single_pull_five_star_rate("weapon", wpn_pity_5),
-                "next_5_status": wpn_status,
-            },
-            "chronicled": {
-                "pity_5": chron_pity_5,
-                "pity_4": chron_pity_4,
-                "hard_pity_5": 90,
-                "soft_pity_5": 74,
-                "fate_points": chron_fate,
-                "fate_target_key": chron_target,
-                "next_5_rate": single_pull_five_star_rate("chronicled", chron_pity_5),
-                "next_5_status": chron_status,
-            },
-            "standard": {
-                "pity_5": std_pity_5,
-                "pity_4": std_pity_4,
-                "hard_pity_5": 90,
-                "soft_pity_5": 74,
-                "next_5_rate": single_pull_five_star_rate("standard", std_pity_5),
-                "next_5_status": "Standard Pool",
-            },
-        },
-        "resources": {
-            "primogems": primogems,
-            "intertwined_fate": intertwined,
-            "acquaint_fate": acquaint,
-            "starglitter": starglitter,
-        },
-        "history": history_out,
-        "summary": {
-            "total_intertwined_pulls": intertwined + (primogems // 160),
-            "total_starglitter_pulls": starglitter // 5,
-            "total_acquaint_pulls": acquaint,
-            "total_logged": len(history_out),
-            "five_star_count": len(five_stars),
-            "four_star_count": len(four_stars),
-            "avg_5_pity": avg_5,
-            "fifty_fifty_wins": wins,
-            "fifty_fifty_losses": losses,
-            "fifty_fifty_win_rate": win_rate,
-        },
-    }
-
-
-def compile_recipes(
-    raw_recipes_export: dict[str, Any],
-    foods_ref: dict[str, dict[str, Any]],
-    errors: list[str],
-) -> list[dict[str, Any]]:
-    """Compile all canonical cooking recipes merged with scanned unlock and proficiency state."""
-    scanned_by_key: dict[str, dict[str, Any]] = {}
-    for entry in raw_recipes_export.get("recipes", []):
-        key = entry.get("key")
-        if not key:
-            errors.append("Scanned recipe entry is missing 'key'.")
-            continue
-        if key not in foods_ref:
-            errors.append(f"Unknown scanned recipe key '{key}' missing from foods.ref.json.")
-            continue
-        scanned_by_key[key] = entry
-
-    compiled: list[dict[str, Any]] = []
-    for key, ref in sorted(foods_ref.items(), key=lambda item: item[1]["name"]):
-        scanned = scanned_by_key.get(key)
-        unlocked = scanned is not None
-        proficiency = scanned.get("proficiency") if scanned else None
-        max_proficiency = scanned.get("max_proficiency") if scanned else None
-        if proficiency is not None and max_proficiency is not None and proficiency > max_proficiency:
-            errors.append(
-                f"Recipe '{key}' has proficiency {proficiency} exceeding max_proficiency {max_proficiency}."
-            )
-        mastered = bool(
-            scanned
-            and (
-                scanned.get("mastered") is True
-                or (
-                    proficiency is not None
-                    and max_proficiency is not None
-                    and proficiency >= max_proficiency
-                )
-            )
-        )
-        compiled.append(
-            {
-                "key": key,
-                "id": int(ref["id"]),
-                "name": ref["name"],
-                "rarity": int(ref["rarity"]),
-                "filter_type": ref.get("filter_type"),
-                "filter_text": ref.get("filter_text"),
-                "buff_tags": list(ref.get("buff_tags") or []),
-                "effect": ref.get("effect"),
-                "description": ref.get("description"),
-                "ingredients": list(ref.get("ingredients") or []),
-                "icon_url": ref.get("icon_url"),
-                "version": ref.get("version"),
-                "specialties": list(ref.get("specialties") or []),
-                "unlocked": unlocked,
-                "proficiency": proficiency,
-                "max_proficiency": max_proficiency,
-                "mastered": mastered,
-            }
-        )
-    return compiled
-
-
-def compile_materials(
-    raw_materials: dict[str, int],
-    materials_ref: dict[str, dict[str, Any]],
-    errors: list[str],
-) -> list[dict[str, Any]]:
-    """Compile material catalog merged with scanned GOOD bag counts."""
-    counts_by_key: dict[str, int] = {}
-    for k, v in (raw_materials or {}).items():
-        if not isinstance(k, str) or not k:
-            continue
-        try:
-            count_val = max(0, int(v))
-        except (TypeError, ValueError):
-            errors.append(f"Invalid material count '{v}' for '{k}'.")
-            continue
-        counts_by_key[k] = count_val
-
-    compiled: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for key, ref in materials_ref.items():
-        seen.add(key)
-        compiled.append(
-            {
-                "key": key,
-                "id": int(ref.get("id", 0)),
-                "name": ref["name"],
-                "category": ref.get("category"),
-                "type_text": ref.get("type_text"),
-                "rarity": max(1, min(5, int(ref.get("rarity", 1)))),
-                "icon_url": ref.get("icon_url"),
-                "days_of_week": list(ref.get("days_of_week") or []),
-                "domain_name": ref.get("domain_name"),
-                "count": counts_by_key.get(key, 0),
-            }
-        )
-
-    for key, count_val in counts_by_key.items():
-        if key in seen:
-            continue
-        compiled.append(
-            {
-                "key": key,
-                "id": 0,
-                "name": key,
-                "category": None,
-                "type_text": "Scanned Material",
-                "rarity": 1,
-                "icon_url": None,
-                "days_of_week": [],
-                "domain_name": None,
-                "count": count_val,
-            }
-        )
-
-    compiled.sort(key=lambda m: (-m["count"], -m["rarity"], m["name"]))
-    return compiled
-
-
-def single_pull_five_star_rate(banner: str, current_pity: int) -> float:
-    """Return the 5-star probability (0..1) for the next pull at `current_pity`."""
-    next_pull = current_pity + 1
-    if banner == "weapon":
-        if next_pull >= 80:
-            return 1.0
-        if next_pull < 63:
-            return 0.007
-        return min(1.0, round(0.007 + (next_pull - 62) * 0.07, 4))
-
-    if next_pull >= 90:
-        return 1.0
-    if next_pull < 74:
-        return 0.006
-    return min(1.0, round(0.006 + (next_pull - 73) * 0.06, 4))
-
-
-def compile_pity(
-    raw_pity: dict[str, Any],
-    chars_ref: dict[str, dict[str, Any]],
-    weapons_ref: dict[str, dict[str, Any]],
-    errors: list[str],
-) -> dict[str, Any]:
-    """Compile wish pity state, resource totals, and enriched pull history."""
-    banners_in = raw_pity.get("banners") or {}
-    char_in = banners_in.get("character") or {}
-    wpn_in = banners_in.get("weapon") or {}
-    chron_in = banners_in.get("chronicled") or {}
-    std_in = banners_in.get("standard") or {}
-
-    def clamp_int(val: Any, lo: int, hi: int, label: str) -> int:
-        try:
-            num = int(val)
-        except (TypeError, ValueError):
-            errors.append(f"Invalid integer for {label}: {val!r}")
-            return lo
-        if num < lo or num > hi:
-            errors.append(f"{label} value {num} out of range [{lo}, {hi}].")
-            return max(lo, min(hi, num))
-        return num
-
-    char_pity_5 = clamp_int(char_in.get("pity_5", 0), 0, 89, "banners.character.pity_5")
-    char_pity_4 = clamp_int(char_in.get("pity_4", 0), 0, 9, "banners.character.pity_4")
-    char_guar_5 = bool(char_in.get("guaranteed_featured_5", False))
-    char_guar_4 = bool(char_in.get("guaranteed_featured_4", False))
-    radiance = clamp_int(
-        char_in.get("radiance_counter", 0), 0, 3, "banners.character.radiance_counter"
-    )
-    if char_guar_5:
-        char_status = "Guaranteed Featured"
-    elif radiance >= 3:
-        char_status = "Capturing Radiance Guaranteed"
-    else:
-        char_status = "50/50"
-
-    wpn_pity_5 = clamp_int(wpn_in.get("pity_5", 0), 0, 79, "banners.weapon.pity_5")
-    wpn_pity_4 = clamp_int(wpn_in.get("pity_4", 0), 0, 9, "banners.weapon.pity_4")
-    wpn_guar_5 = bool(wpn_in.get("guaranteed_featured_5", False))
-    wpn_guar_4 = bool(wpn_in.get("guaranteed_featured_4", False))
-    wpn_fate = clamp_int(wpn_in.get("fate_points", 0), 0, 1, "banners.weapon.fate_points")
-    wpn_target = wpn_in.get("fate_target_key") or None
-    if wpn_fate >= 1:
-        wpn_status = "Fate Point Guaranteed"
-    elif wpn_guar_5:
-        wpn_status = "Guaranteed Featured (50/50)"
-    else:
-        wpn_status = "75/25 Featured"
-
-    chron_pity_5 = clamp_int(chron_in.get("pity_5", 0), 0, 89, "banners.chronicled.pity_5")
-    chron_pity_4 = clamp_int(chron_in.get("pity_4", 0), 0, 9, "banners.chronicled.pity_4")
-    chron_fate = clamp_int(
-        chron_in.get("fate_points", 0), 0, 1, "banners.chronicled.fate_points"
-    )
-    chron_target = chron_in.get("fate_target_key") or None
-    chron_status = "Fate Point Guaranteed" if chron_fate >= 1 else "50/50 Path Target"
-
-    std_pity_5 = clamp_int(std_in.get("pity_5", 0), 0, 89, "banners.standard.pity_5")
-    std_pity_4 = clamp_int(std_in.get("pity_4", 0), 0, 9, "banners.standard.pity_4")
-
-    res_in = raw_pity.get("resources") or {}
-    primogems = max(0, int(res_in.get("primogems", 0)))
-    intertwined = max(0, int(res_in.get("intertwined_fate", 0)))
-    acquaint = max(0, int(res_in.get("acquaint_fate", 0)))
-    starglitter = max(0, int(res_in.get("starglitter", 0)))
-
-    history_out: list[dict[str, Any]] = []
-    seen_ids: set[str] = set()
-    for idx, entry in enumerate(raw_pity.get("history") or []):
-        eid = str(entry.get("id") or f"wish_{idx + 1}")
-        if eid in seen_ids:
-            errors.append(f"Duplicate wish history id '{eid}'.")
-            continue
-        seen_ids.add(eid)
-
-        banner = entry.get("banner", "character")
-        item_key = str(entry.get("item_key") or "").strip()
-        item_name = str(entry.get("item_name") or item_key or "Unknown").strip()
-        item_type = entry.get("item_type", "character")
-        rarity = int(entry.get("rarity", 5))
-        pity_val = clamp_int(entry.get("pity", 1), 1, 90, f"history[{eid}].pity")
-        outcome = str(entry.get("outcome") or "featured")
-
-        icon_url = None
-        if item_type == "character" and item_key in chars_ref:
-            icon_url = resolve_local_icon(chars_ref[item_key].get("icon_url"))
-            item_name = entry.get("item_name") or chars_ref[item_key]["name"]
-        elif item_type == "weapon" and item_key in weapons_ref:
-            icon_url = resolve_local_icon(weapons_ref[item_key].get("icon_url"))
-            item_name = entry.get("item_name") or weapons_ref[item_key]["name"]
-
-        row: dict[str, Any] = {
-            "id": eid,
-            "banner": banner,
-            "item_key": item_key or item_name,
-            "item_name": item_name,
-            "item_type": item_type,
-            "rarity": rarity,
-            "pity": pity_val,
-            "outcome": outcome,
-            "icon_url": icon_url,
-            "date": entry.get("date") or None,
-        }
-        if entry.get("notes"):
-            row["notes"] = str(entry["notes"])
-        history_out.append(row)
-
-    five_stars = [h for h in history_out if h["rarity"] == 5]
-    four_stars = [h for h in history_out if h["rarity"] == 4]
-    char_5s = [h for h in five_stars if h["banner"] == "character"]
-    wins = sum(1 for h in char_5s if h["outcome"] in {"won_50_50", "capturing_radiance"})
-    losses = sum(1 for h in char_5s if h["outcome"] == "lost_50_50")
-    win_rate = round((wins / (wins + losses)) * 100.0, 1) if (wins + losses) > 0 else None
-    avg_5 = (
-        round(sum(h["pity"] for h in five_stars) / len(five_stars), 1) if five_stars else None
-    )
-
-    return {
-        "banners": {
-            "character": {
-                "pity_5": char_pity_5,
-                "pity_4": char_pity_4,
-                "hard_pity_5": 90,
-                "soft_pity_5": 74,
-                "guaranteed_featured_5": char_guar_5,
-                "guaranteed_featured_4": char_guar_4,
-                "radiance_counter": radiance,
-                "next_5_rate": single_pull_five_star_rate("character", char_pity_5),
-                "next_5_status": char_status,
-            },
-            "weapon": {
-                "pity_5": wpn_pity_5,
-                "pity_4": wpn_pity_4,
-                "hard_pity_5": 80,
-                "soft_pity_5": 63,
-                "guaranteed_featured_5": wpn_guar_5,
-                "guaranteed_featured_4": wpn_guar_4,
-                "fate_points": wpn_fate,
-                "fate_target_key": wpn_target,
-                "next_5_rate": single_pull_five_star_rate("weapon", wpn_pity_5),
-                "next_5_status": wpn_status,
-            },
-            "chronicled": {
-                "pity_5": chron_pity_5,
-                "pity_4": chron_pity_4,
-                "hard_pity_5": 90,
-                "soft_pity_5": 74,
-                "fate_points": chron_fate,
-                "fate_target_key": chron_target,
-                "next_5_rate": single_pull_five_star_rate("chronicled", chron_pity_5),
-                "next_5_status": chron_status,
-            },
-            "standard": {
-                "pity_5": std_pity_5,
-                "pity_4": std_pity_4,
-                "hard_pity_5": 90,
-                "soft_pity_5": 74,
-                "next_5_rate": single_pull_five_star_rate("standard", std_pity_5),
-                "next_5_status": "Standard Pool",
-            },
-        },
-        "resources": {
-            "primogems": primogems,
-            "intertwined_fate": intertwined,
-            "acquaint_fate": acquaint,
-            "starglitter": starglitter,
-        },
-        "history": history_out,
-        "summary": {
-            "total_intertwined_pulls": intertwined + (primogems // 160),
-            "total_starglitter_pulls": starglitter // 5,
-            "total_acquaint_pulls": acquaint,
-            "total_logged": len(history_out),
-            "five_star_count": len(five_stars),
-            "four_star_count": len(four_stars),
-            "avg_5_pity": avg_5,
-            "fifty_fifty_wins": wins,
-            "fifty_fifty_losses": losses,
-            "fifty_fifty_win_rate": win_rate,
-        },
-    }
-
-
 def check_global_integrity(
     characters: list[dict[str, Any]],
     weapons: list[dict[str, Any]],
@@ -2012,50 +1027,146 @@ def validate_against_schema(name: str, data: Any, errors: list[str]) -> None:
         errors.append(f"Schema validation error in {name}.json at '{path_str}': {err.message}")
 
 
-def build(validate_only: bool = False) -> int:
-    """Run compilation, integrity verification, schema validation, and optional disk write."""
-    errors: list[str] = []
+def build_constants(
+    chars_ref: dict[str, dict[str, Any]],
+    weapons_ref: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Assemble shared domain constants consumed by the static frontend."""
+    weapon_er_max: dict[str, float] = {
+        key: float(ref["er_value_max"])
+        for key, ref in sorted(weapons_ref.items())
+        if float(ref.get("er_value_max") or 0) > 0
+    }
+    weapon_er_max.setdefault("SacrificialFragments", 22.1)
 
-    raw_export = load_json(RAW_EXPORT_PATH)
+    char_er_ascension_max: dict[str, float] = {
+        key: float(ref["ascension_er_max"])
+        for key, ref in sorted(chars_ref.items())
+        if float(ref.get("ascension_er_max") or 0) > 0
+    }
+
+    return {
+        "NON_STACKING_4PC_SETS": sorted(NON_STACKING_4PC_SETS),
+        "ER_2PC_SETS": sorted(ER_2PC_SETS),
+        "RESONANCE_LABELS": dict(RESONANCE_LABELS),
+        "WEAPON_ER_MAX": weapon_er_max,
+        "CHAR_ER_ASCENSION_MAX": char_er_ascension_max,
+        "STAT_LABELS": dict(STAT_LABELS),
+        "ROLE_LABELS": dict(ROLE_LABELS),
+    }
+
+
+def load_and_validate_accounts(errors: list[str]) -> tuple[dict[str, Any] | None, str | None]:
+    """Load and validate data/accounts/accounts.json against schema and uniqueness invariants."""
+    if not ACCOUNTS_REGISTRY_PATH.exists():
+        errors.append(f"Missing account registry at {ACCOUNTS_REGISTRY_PATH}.")
+        return None, None
+
+    registry = load_json(ACCOUNTS_REGISTRY_PATH)
+    validate_against_schema("accounts", registry, errors)
+    if not isinstance(registry, dict):
+        return None, None
+
+    accounts = registry.get("accounts")
+    if not isinstance(accounts, list) or not accounts:
+        return None, None
+
+    seen_slugs: set[str] = set()
+    default_slugs: list[str] = []
+    for acc in accounts:
+        if not isinstance(acc, dict):
+            continue
+        slug = str(acc.get("slug") or "")
+        if slug in seen_slugs:
+            errors.append(f"Duplicate account slug '{slug}' in data/accounts/accounts.json.")
+        seen_slugs.add(slug)
+        if acc.get("default") is True:
+            default_slugs.append(slug)
+
+    if len(default_slugs) != 1:
+        errors.append(
+            f"data/accounts/accounts.json must have exactly 1 account with default=true (found {len(default_slugs)})."
+        )
+        return registry, None
+
+    default_slug = default_slugs[0]
+    if registry.get("default_account") != default_slug:
+        errors.append(
+            f"data/accounts/accounts.json default_account '{registry.get('default_account')}' "
+            f"does not match the default=true account '{default_slug}'."
+        )
+        return registry, None
+
+    return registry, default_slug
+
+
+def compute_has_scan(manifest: dict[str, Any]) -> bool:
+    """Return True when an account has non-empty scan data."""
+    counts = manifest.get("counts") or {}
+    return bool(
+        int(counts.get("characters", 0)) > 0
+        or int(counts.get("weapons", 0)) > 0
+        or int(counts.get("artifacts", 0)) > 0
+        or int(counts.get("unlocked_recipes", 0)) > 0
+        or int(counts.get("materials_owned_types", 0)) > 0
+        or bool(manifest.get("materials_scanned"))
+        or bool(manifest.get("recipes_scanned_at"))
+    )
+
+
+def compile_account(
+    slug: str,
+    chars_ref: dict[str, dict[str, Any]],
+    weapons_ref: dict[str, dict[str, Any]],
+    sets_ref: dict[str, dict[str, Any]],
+    foods_ref: dict[str, dict[str, Any]],
+    materials_ref: dict[str, dict[str, Any]],
+    char_meta: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> dict[str, Any] | None:
+    """Compile and validate all datasets for a single account `<slug>`."""
+    acc_errors: list[str] = []
+    acc_dir = ACCOUNTS_DIR / slug
+    good_path = acc_dir / "raw" / "good-export.json"
+    recipes_path = acc_dir / "raw" / "recipes-export.json"
+    teams_path = acc_dir / "overrides" / "teams.source.json"
+    pity_path = acc_dir / "overrides" / "pity.source.json"
+
+    if not good_path.exists():
+        errors.append(f"[account:{slug}] Missing required GOOD export at {good_path}.")
+        return None
+
+    raw_export = load_json(good_path)
     if raw_export.get("format") != "GOOD" or int(raw_export.get("version", 0)) < 3:
-        errors.append("data/raw/good-export.json must have format='GOOD' and version >= 3.")
+        acc_errors.append("raw/good-export.json must have format='GOOD' and version >= 3.")
 
-    chars_ref = load_json(REF_DIR / "characters.ref.json")
-    weapons_ref = load_json(REF_DIR / "weapons.ref.json")
-    sets_ref = load_json(REF_DIR / "artifact-sets.ref.json")
-    foods_ref_path = REF_DIR / "foods.ref.json"
-    foods_ref = load_json(foods_ref_path) if foods_ref_path.exists() else {}
-    materials_ref_path = REF_DIR / "materials.ref.json"
-    materials_ref = load_json(materials_ref_path) if materials_ref_path.exists() else {}
     raw_recipes_export = (
-        load_json(RECIPES_EXPORT_PATH)
-        if RECIPES_EXPORT_PATH.exists()
+        load_json(recipes_path)
+        if recipes_path.exists()
         else {"source": "GenshinScanner", "scanned_at": None, "recipes": []}
     )
-    char_meta = load_json(OVERRIDES_DIR / "character-meta.json")
-    raw_teams = load_json(OVERRIDES_DIR / "teams.source.json")
-    pity_source_path = OVERRIDES_DIR / "pity.source.json"
+    raw_teams = load_json(teams_path) if teams_path.exists() else []
     raw_pity = (
-        load_json(pity_source_path)
-        if pity_source_path.exists()
+        load_json(pity_path)
+        if pity_path.exists()
         else {"banners": {}, "resources": {}, "history": []}
     )
 
-    weapons = compile_weapons(raw_export.get("weapons", []), weapons_ref, errors)
-    artifacts = compile_artifacts(raw_export.get("artifacts", []), sets_ref, errors)
+    weapons = compile_weapons(raw_export.get("weapons", []), weapons_ref, acc_errors)
+    artifacts = compile_artifacts(raw_export.get("artifacts", []), sets_ref, acc_errors)
     characters = compile_characters(
         raw_export.get("characters", []),
         chars_ref,
         char_meta,
         weapons,
-        errors,
+        acc_errors,
     )
-    recipes = compile_recipes(raw_recipes_export, foods_ref, errors)
+    recipes = compile_recipes(raw_recipes_export, foods_ref, acc_errors)
     raw_materials = raw_export.get("materials") or {}
-    materials = compile_materials(raw_materials, materials_ref, errors)
+    materials = compile_materials(raw_materials, materials_ref, acc_errors)
     localize_dataset_icons(characters, weapons, artifacts, recipes, materials)
 
-    check_global_integrity(characters, weapons, artifacts, errors)
+    check_global_integrity(characters, weapons, artifacts, acc_errors)
 
     chars_by_key = {c["key"]: c for c in characters}
     weapons_by_id = {w["id"]: w for w in weapons}
@@ -2068,26 +1179,13 @@ def build(validate_only: bool = False) -> int:
         weapons_by_id,
         weapons_ref,
         artifacts_by_id,
-        errors,
+        acc_errors,
     )
-    pity = compile_pity(raw_pity, chars_ref, weapons_ref, errors)
-
-    validate_against_schema("characters", characters, errors)
-    validate_against_schema("weapons", weapons, errors)
-    validate_against_schema("artifacts", artifacts, errors)
-    validate_against_schema("teams", teams, errors)
-    validate_against_schema("recipes", recipes, errors)
-    validate_against_schema("materials", materials, errors)
-    validate_against_schema("pity", pity, errors)
-
-    if errors:
-        print("Build validation FAILED:", file=sys.stderr)
-        for err in errors:
-            print(f"  - {err}", file=sys.stderr)
-        return 1
+    pity = compile_pity(raw_pity, chars_ref, weapons_ref, acc_errors)
 
     manifest = {
         "schema_version": SCHEMA_VERSION,
+        "account": slug,
         "good_format": raw_export.get("format"),
         "good_version": raw_export.get("version"),
         "good_source": raw_export.get("source"),
@@ -2107,28 +1205,189 @@ def build(validate_only: bool = False) -> int:
         },
     }
 
+    validate_against_schema("characters", characters, acc_errors)
+    validate_against_schema("weapons", weapons, acc_errors)
+    validate_against_schema("artifacts", artifacts, acc_errors)
+    validate_against_schema("teams", teams, acc_errors)
+    validate_against_schema("recipes", recipes, acc_errors)
+    validate_against_schema("materials", materials, acc_errors)
+    validate_against_schema("pity", pity, acc_errors)
+    validate_against_schema("manifest", manifest, acc_errors)
+
+    if acc_errors:
+        for err in acc_errors:
+            errors.append(f"[account:{slug}] {err}")
+        return None
+
+    return {
+        "characters": characters,
+        "weapons": weapons,
+        "artifacts": artifacts,
+        "teams": teams,
+        "recipes": recipes,
+        "materials": materials,
+        "pity": pity,
+        "manifest": manifest,
+    }
+
+
+def write_account_outputs(target_dir: Path, bundle: dict[str, Any]) -> None:
+    """Write all compiled JSON artifacts for an account into `target_dir`."""
+    for dataset in ACCOUNT_DATASETS:
+        write_json(target_dir / f"{dataset}.json", bundle[dataset])
+
+
+def build(
+    validate_only: bool = False,
+    target_accounts: list[str] | None = None,
+    build_all: bool = False,
+) -> int:
+    """Run compilation, integrity verification, schema validation, and optional disk write."""
+    errors: list[str] = []
+
+    registry, default_slug = load_and_validate_accounts(errors)
+    if errors or registry is None or default_slug is None:
+        print("Build validation FAILED:", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    registered_accounts: list[dict[str, Any]] = registry["accounts"]
+    registered_by_slug = {acc["slug"]: acc for acc in registered_accounts}
+    all_slugs = [acc["slug"] for acc in registered_accounts]
+
+    if build_all or not target_accounts:
+        selected_slugs = all_slugs
+    else:
+        selected_slugs = []
+        for slug in target_accounts:
+            if slug not in registered_by_slug:
+                errors.append(
+                    f"Unknown account slug '{slug}' (available: {', '.join(all_slugs)})."
+                )
+            elif slug not in selected_slugs:
+                selected_slugs.append(slug)
+
+    if errors:
+        print("Build validation FAILED:", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    chars_ref = load_json(REF_DIR / "characters.ref.json")
+    weapons_ref = load_json(REF_DIR / "weapons.ref.json")
+    sets_ref = load_json(REF_DIR / "artifact-sets.ref.json")
+    foods_ref_path = REF_DIR / "foods.ref.json"
+    foods_ref = load_json(foods_ref_path) if foods_ref_path.exists() else {}
+    materials_ref_path = REF_DIR / "materials.ref.json"
+    materials_ref = load_json(materials_ref_path) if materials_ref_path.exists() else {}
+    char_meta = load_json(OVERRIDES_DIR / "character-meta.json")
+
+    compiled_bundles: dict[str, dict[str, Any]] = {}
+    for slug in selected_slugs:
+        bundle = compile_account(
+            slug=slug,
+            chars_ref=chars_ref,
+            weapons_ref=weapons_ref,
+            sets_ref=sets_ref,
+            foods_ref=foods_ref,
+            materials_ref=materials_ref,
+            char_meta=char_meta,
+            errors=errors,
+        )
+        if bundle is not None:
+            compiled_bundles[slug] = bundle
+
+    # Ensure manifest metadata is available for every registered account when building docs/data/accounts.json.
+    manifests_by_slug: dict[str, dict[str, Any]] = {
+        slug: bundle["manifest"] for slug, bundle in compiled_bundles.items()
+    }
+    for slug in all_slugs:
+        if slug in manifests_by_slug:
+            continue
+        existing_manifest_path = OUT_DIR / slug / "manifest.json"
+        if existing_manifest_path.exists():
+            existing_manifest = load_json(existing_manifest_path)
+            manifest_errors: list[str] = []
+            validate_against_schema("manifest", existing_manifest, manifest_errors)
+            if not manifest_errors:
+                manifests_by_slug[slug] = existing_manifest
+                continue
+        fallback_bundle = compile_account(
+            slug=slug,
+            chars_ref=chars_ref,
+            weapons_ref=weapons_ref,
+            sets_ref=sets_ref,
+            foods_ref=foods_ref,
+            materials_ref=materials_ref,
+            char_meta=char_meta,
+            errors=errors,
+        )
+        if fallback_bundle is not None:
+            manifests_by_slug[slug] = fallback_bundle["manifest"]
+
+    public_accounts_list: list[dict[str, Any]] = []
+    for acc in registered_accounts:
+        slug = acc["slug"]
+        acc_manifest = manifests_by_slug.get(slug)
+        if acc_manifest is None:
+            continue
+        uid_public = bool(acc.get("uid_public", False))
+        public_accounts_list.append(
+            {
+                "slug": slug,
+                "label": acc["label"],
+                "server": acc["server"],
+                "uid": acc.get("uid") if uid_public else None,
+                "uid_public": uid_public,
+                "default": bool(acc["default"]),
+                "has_scan": compute_has_scan(acc_manifest),
+                "built_at": acc_manifest["built_at"],
+                "counts": dict(acc_manifest["counts"]),
+            }
+        )
+
+    public_accounts_doc: dict[str, Any] = {
+        "version": int(registry["version"]),
+        "default_account": default_slug,
+        "built_at": datetime.now(timezone.utc).isoformat(),
+        "accounts": public_accounts_list,
+    }
+    validate_against_schema("accounts", public_accounts_doc, errors)
+
+    if errors:
+        print("Build validation FAILED:", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    constants_doc = build_constants(chars_ref, weapons_ref)
+
     if not validate_only:
-        write_json(OUT_DIR / "characters.json", characters)
-        write_json(OUT_DIR / "weapons.json", weapons)
-        write_json(OUT_DIR / "artifacts.json", artifacts)
-        write_json(OUT_DIR / "teams.json", teams)
-        write_json(OUT_DIR / "recipes.json", recipes)
-        write_json(OUT_DIR / "materials.json", materials)
-        write_json(OUT_DIR / "pity.json", pity)
-        write_json(OUT_DIR / "manifest.json", manifest)
+        for slug, bundle in compiled_bundles.items():
+            write_account_outputs(OUT_DIR / slug, bundle)
+        if default_slug in compiled_bundles:
+            write_account_outputs(OUT_DIR, compiled_bundles[default_slug])
+        write_json(OUT_DIR / "accounts.json", public_accounts_doc)
+        write_json(OUT_DIR / "constants.json", constants_doc)
 
     mode_label = "Validation" if validate_only else "Build"
-    print(
-        f"{mode_label} SUCCEEDED: {len(characters)} characters, {len(weapons)} weapons, "
-        f"{len(artifacts)} artifacts, {len(teams)} teams, "
-        f"{manifest['counts']['unlocked_recipes']}/{len(recipes)} unlocked recipes, "
-        f"{manifest['counts']['materials_owned_types']}/{len(materials)} owned materials."
-    )
-    for t in teams:
-        if t["warnings"]:
-            print(f"  Advisory warnings for '{t['name']}':")
-            for w in t["warnings"]:
-                print(f"    * {w}")
+    for slug in selected_slugs:
+        bundle = compiled_bundles[slug]
+        manifest = bundle["manifest"]
+        counts = manifest["counts"]
+        teams = bundle["teams"]
+        print(
+            f"{mode_label} SUCCEEDED [account:{slug}]: {counts['characters']} characters, "
+            f"{counts['weapons']} weapons, {counts['artifacts']} artifacts, {counts['teams']} teams, "
+            f"{counts['unlocked_recipes']}/{counts['recipes']} unlocked recipes, "
+            f"{counts['materials_owned_types']}/{counts['materials']} owned materials."
+        )
+        for t in teams:
+            if t["warnings"]:
+                print(f"  Advisory warnings for '{t['name']}':")
+                for w in t["warnings"]:
+                    print(f"    * {w}")
 
     return 0
 
@@ -2136,15 +1395,30 @@ def build(validate_only: bool = False) -> int:
 def main() -> int:
     """Parse CLI arguments and run build."""
     parser = argparse.ArgumentParser(
-        description="Validate and compile Genshin roster data into docs/data/."
+        description="Validate and compile multi-account Genshin roster data into docs/data/."
     )
     parser.add_argument(
         "--validate-only",
         action="store_true",
         help="Validate inputs and compiled output in memory without writing docs/data/.",
     )
+    parser.add_argument(
+        "--account",
+        action="append",
+        default=None,
+        metavar="SLUG",
+        help="Account slug to build/validate (repeatable; defaults to all accounts).",
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Build/validate all registered accounts (default when --account is omitted).",
+    )
     args = parser.parse_args()
-    return build(validate_only=args.validate_only)
+    requested: list[str] | None = None
+    if args.account:
+        requested = [s.strip() for item in args.account for s in item.split(",") if s.strip()]
+    return build(validate_only=args.validate_only, target_accounts=requested, build_all=args.all)
 
 
 if __name__ == "__main__":

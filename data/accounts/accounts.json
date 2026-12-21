@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "default_account": "main",
+  "accounts": [
+    {
+      "slug": "main",
+      "label": "Mororon",
+      "server": "Asia",
+      "uid": null,
+      "uid_public": false,
+      "default": true,
+      "traveler_name": "Mororon",
+      "wanderer_name": "Wanderer",
+      "created_at": "2026-12-21T00:00:00Z"
+    },
+    {
+      "slug": "alt",
+      "label": "Alt Account",
+      "server": "",
+      "uid": null,
+      "uid_public": false,
+      "default": false,
+      "traveler_name": null,
+      "wanderer_name": null,
+      "created_at": "2026-12-21T00:00:00Z"
+    }
+  ]
+}

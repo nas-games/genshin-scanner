@@ -1,0 +1,36 @@
+{
+  "banners": {
+    "character": {
+      "pity_5": 0,
+      "pity_4": 0,
+      "guaranteed_featured_5": false,
+      "guaranteed_featured_4": false,
+      "radiance_counter": 0
+    },
+    "weapon": {
+      "pity_5": 0,
+      "pity_4": 0,
+      "guaranteed_featured_5": false,
+      "guaranteed_featured_4": false,
+      "fate_points": 0,
+      "fate_target_key": null
+    },
+    "chronicled": {
+      "pity_5": 0,
+      "pity_4": 0,
+      "fate_points": 0,
+      "fate_target_key": null
+    },
+    "standard": {
+      "pity_5": 0,
+      "pity_4": 0
+    }
+  },
+  "resources": {
+    "primogems": 0,
+    "intertwined_fate": 0,
+    "acquaint_fate": 0,
+    "starglitter": 0
+  },
+  "history": []
+}

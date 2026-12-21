@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manifest.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "account",
+    "good_format",
+    "good_version",
+    "good_source",
+    "recipes_scanned_at",
+    "materials_scanned",
+    "built_at",
+    "counts"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "minLength": 1 },
+    "account": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$" },
+    "good_format": { "type": ["string", "null"] },
+    "good_version": { "type": ["integer", "null"] },
+    "good_source": { "type": ["string", "null"] },
+    "recipes_scanned_at": { "type": ["string", "null"] },
+    "materials_scanned": { "type": "boolean" },
+    "built_at": { "type": "string", "minLength": 1 },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "characters",
+        "weapons",
+        "artifacts",
+        "teams",
+        "recipes",
+        "unlocked_recipes",
+        "materials",
+        "materials_owned_types",
+        "pity_history"
+      ],
+      "properties": {
+        "characters": { "type": "integer", "minimum": 0 },
+        "weapons": { "type": "integer", "minimum": 0 },
+        "artifacts": { "type": "integer", "minimum": 0 },
+        "teams": { "type": "integer", "minimum": 0 },
+        "recipes": { "type": "integer", "minimum": 0 },
+        "unlocked_recipes": { "type": "integer", "minimum": 0 },
+        "materials": { "type": "integer", "minimum": 0 },
+        "materials_owned_types": { "type": "integer", "minimum": 0 },
+        "pity_history": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
