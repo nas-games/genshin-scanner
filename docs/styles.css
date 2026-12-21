@@ -354,6 +354,52 @@ a.tab-btn {
   color: var(--gold-strong);
 }
 
+.account-select {
+  align-self: center;
+  margin-bottom: 6px;
+  height: 36px;
+  max-width: 220px;
+  padding: 0 28px 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-input);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23e6be6a' stroke-width='2.5' stroke-linecap='square'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  background-size: 12px 12px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.account-select:hover {
+  border-color: var(--gold);
+  background-color: var(--bg-card-hover);
+}
+
+.account-select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold-soft);
+}
+
+[data-theme="light"] .account-select {
+  background-color: var(--bg-card);
+  border-color: var(--border-strong);
+  color: var(--text);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a67418' stroke-width='2.5' stroke-linecap='square'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+[data-theme="light"] .account-select:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--gold);
+}
+
 .btn-icon {
   align-self: center;
   margin-bottom: 6px;
@@ -408,6 +454,43 @@ a.tab-btn {
   border-radius: var(--radius-sm);
   margin-bottom: 14px;
   font-size: 0.83rem;
+}
+
+.onboarding-banner {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-gold);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  display: grid;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.onboarding-banner-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  color: var(--gold-strong);
+}
+
+.onboarding-banner p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.onboarding-banner pre {
+  margin: 2px 0 0;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  color: var(--metro-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  overflow-x: auto;
 }
 
 .planner-panel {
@@ -1419,10 +1502,16 @@ a.tab-btn {
   }
 
   .tab-nav {
-    flex: 1 1 auto;
+    flex: 1 1 100%;
+    order: 2;
     overflow-x: auto;
     flex-wrap: nowrap;
     scrollbar-width: thin;
+  }
+
+  .account-select {
+    flex: 1 1 auto;
+    max-width: none;
   }
 
   a.tab-btn {
@@ -1643,7 +1732,7 @@ a.tab-btn {
 
 .hub-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 14px;
 }
 
@@ -1696,7 +1785,7 @@ a.btn {
 /* Wish & Pity System */
 .pity-banners-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 12px;
   margin-bottom: 14px;
 }

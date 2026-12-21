@@ -3,6 +3,7 @@ import { uiIcon, elementIcon, weaponTypeIcon, artifactSlotIcon } from './icons.j
 const DRAFT_STORAGE_KEY = 'genshin_roster_teams_draft_v1';
 const PITY_DRAFT_STORAGE_KEY = 'genshin_pity_draft_v1';
 const THEME_STORAGE_KEY = 'teyvat_archive_theme_v1';
+const ACTIVE_ACCOUNT_STORAGE_KEY = 'teyvat_archive_active_account_v1';
 const VALID_VIEWS = ['roster', 'weapons', 'artifacts', 'recipes', 'materials', 'teams', 'pity'];
 
 const PITY_BANNER_META = {
@@ -74,96 +75,128 @@ const SCALING_TO_SUB = {
 const RES_SHRED_CHARS = new Set(['Kazuha', 'Sucrose', 'Venti', 'Jean', 'Xilonen', 'Zhongli', 'Chevreuse', 'Citlali', 'Escoffier', 'Faruzan', 'Shenhe']);
 const THEATER_ELEMENTS = ['Pyro', 'Hydro', 'Cryo', 'Electro', 'Anemo', 'Geo', 'Dendro'];
 
-const NON_STACKING_4PC_SETS = new Set([
-  'NoblesseOblige',
-  'DeepwoodMemories',
-  'TenacityOfTheMillelith',
-  'ScrollOfTheHeroOfCinderCity',
-  'Instructor',
-]);
-
-const ER_2PC_SETS = new Set([
-  'EmblemOfSeveredFate',
-  'SilkenMoonsSerenade',
-  'TheExile',
-  'Scholar',
-]);
-
-const RESONANCE_LABELS = {
-  Pyro: 'Fervent Flames (Pyro)',
-  Hydro: 'Soothing Water (Hydro)',
-  Cryo: 'Shattering Ice (Cryo)',
-  Electro: 'High Voltage (Electro)',
-  Anemo: 'Impetuous Winds (Anemo)',
-  Geo: 'Enduring Rock (Geo)',
-  Dendro: 'Sprawling Greenery (Dendro)',
+const DEFAULT_CONSTANTS = {
+  NON_STACKING_4PC_SETS: [
+    'NoblesseOblige',
+    'DeepwoodMemories',
+    'TenacityOfTheMillelith',
+    'ScrollOfTheHeroOfCinderCity',
+    'Instructor',
+  ],
+  ER_2PC_SETS: [
+    'EmblemOfSeveredFate',
+    'SilkenMoonsSerenade',
+    'TheExile',
+    'Scholar',
+  ],
+  RESONANCE_LABELS: {
+    Pyro: 'Fervent Flames (Pyro)',
+    Hydro: 'Soothing Water (Hydro)',
+    Cryo: 'Shattering Ice (Cryo)',
+    Electro: 'High Voltage (Electro)',
+    Anemo: 'Impetuous Winds (Anemo)',
+    Geo: 'Enduring Rock (Geo)',
+    Dendro: 'Sprawling Greenery (Dendro)',
+  },
+  STAT_LABELS: {
+    hp: 'Flat HP',
+    hp_: 'HP%',
+    atk: 'Flat ATK',
+    atk_: 'ATK%',
+    def: 'Flat DEF',
+    def_: 'DEF%',
+    eleMas: 'EM',
+    enerRech_: 'ER%',
+    heal_: 'Healing Bonus',
+    critRate_: 'CRIT Rate%',
+    critDMG_: 'CRIT DMG%',
+    anemo_dmg_: 'Anemo DMG%',
+    cryo_dmg_: 'Cryo DMG%',
+    dendro_dmg_: 'Dendro DMG%',
+    electro_dmg_: 'Electro DMG%',
+    geo_dmg_: 'Geo DMG%',
+    hydro_dmg_: 'Hydro DMG%',
+    physical_dmg_: 'Physical DMG%',
+    pyro_dmg_: 'Pyro DMG%',
+  },
+  ROLE_LABELS: {
+    on_field_dps: 'On-Field DPS',
+    off_field_dps: 'Off-Field DPS',
+    driver: 'Driver',
+    buffer: 'Buffer',
+    healer: 'Healer',
+    shielder: 'Shielder',
+    hybrid: 'Hybrid',
+    flex: 'Flex',
+    battery: 'Battery',
+    grouping: 'Grouping',
+  },
+  WEAPON_ER_MAX: {
+    FavoniusSword: 61.3,
+    SacrificialSword: 61.3,
+    FavoniusWarbow: 61.3,
+    SacrificialBow: 30.6,
+    SacrificialFragments: 22.1,
+    TheCatch: 45.9,
+    FavoniusLance: 30.6,
+    FavoniusGreatsword: 61.3,
+    FavoniusCodex: 45.9,
+    EngulfingLightning: 55.1,
+    SkywardBlade: 55.1,
+    SkywardPride: 36.8,
+    SkywardSpine: 36.8,
+    ElegyForTheEnd: 55.1,
+    FesteringDesire: 45.9,
+    FleuveCendreFerryman: 45.9,
+  },
+  CHAR_ER_ASCENSION_MAX: {
+    Bennett: 26.7,
+    RaidenShogun: 32.0,
+    Venti: 32.0,
+    Mona: 32.0,
+    YunJin: 26.7,
+  },
 };
 
-const STAT_LABELS = {
-  hp: 'Flat HP',
-  hp_: 'HP%',
-  atk: 'Flat ATK',
-  atk_: 'ATK%',
-  def: 'Flat DEF',
-  def_: 'DEF%',
-  eleMas: 'EM',
-  enerRech_: 'ER%',
-  heal_: 'Healing Bonus',
-  critRate_: 'CRIT Rate%',
-  critDMG_: 'CRIT DMG%',
-  anemo_dmg_: 'Anemo DMG%',
-  cryo_dmg_: 'Cryo DMG%',
-  dendro_dmg_: 'Dendro DMG%',
-  electro_dmg_: 'Electro DMG%',
-  geo_dmg_: 'Geo DMG%',
-  hydro_dmg_: 'Hydro DMG%',
-  physical_dmg_: 'Physical DMG%',
-  pyro_dmg_: 'Pyro DMG%',
-};
+let NON_STACKING_4PC_SETS = new Set(DEFAULT_CONSTANTS.NON_STACKING_4PC_SETS);
+let ER_2PC_SETS = new Set(DEFAULT_CONSTANTS.ER_2PC_SETS);
+let RESONANCE_LABELS = { ...DEFAULT_CONSTANTS.RESONANCE_LABELS };
+let STAT_LABELS = { ...DEFAULT_CONSTANTS.STAT_LABELS };
+let ROLE_LABELS = { ...DEFAULT_CONSTANTS.ROLE_LABELS };
+let WEAPON_ER_MAX = { ...DEFAULT_CONSTANTS.WEAPON_ER_MAX };
+let CHAR_ER_ASCENSION_MAX = { ...DEFAULT_CONSTANTS.CHAR_ER_ASCENSION_MAX };
 
-const ROLE_LABELS = {
-  on_field_dps: 'On-Field DPS',
-  off_field_dps: 'Off-Field DPS',
-  driver: 'Driver',
-  buffer: 'Buffer',
-  healer: 'Healer',
-  shielder: 'Shielder',
-  hybrid: 'Hybrid',
-  flex: 'Flex',
-  battery: 'Battery',
-  grouping: 'Grouping',
-};
+function applyConstants(raw) {
+  if (!raw || typeof raw !== 'object') return;
+  if (Array.isArray(raw.NON_STACKING_4PC_SETS)) {
+    NON_STACKING_4PC_SETS = new Set(raw.NON_STACKING_4PC_SETS);
+  }
+  if (Array.isArray(raw.ER_2PC_SETS)) {
+    ER_2PC_SETS = new Set(raw.ER_2PC_SETS);
+  }
+  if (raw.RESONANCE_LABELS && typeof raw.RESONANCE_LABELS === 'object') {
+    RESONANCE_LABELS = { ...DEFAULT_CONSTANTS.RESONANCE_LABELS, ...raw.RESONANCE_LABELS };
+  }
+  if (raw.STAT_LABELS && typeof raw.STAT_LABELS === 'object') {
+    STAT_LABELS = { ...DEFAULT_CONSTANTS.STAT_LABELS, ...raw.STAT_LABELS };
+  }
+  if (raw.ROLE_LABELS && typeof raw.ROLE_LABELS === 'object') {
+    ROLE_LABELS = { ...DEFAULT_CONSTANTS.ROLE_LABELS, ...raw.ROLE_LABELS };
+  }
+  if (raw.WEAPON_ER_MAX && typeof raw.WEAPON_ER_MAX === 'object') {
+    WEAPON_ER_MAX = { ...DEFAULT_CONSTANTS.WEAPON_ER_MAX, ...raw.WEAPON_ER_MAX };
+  }
+  if (raw.CHAR_ER_ASCENSION_MAX && typeof raw.CHAR_ER_ASCENSION_MAX === 'object') {
+    CHAR_ER_ASCENSION_MAX = { ...DEFAULT_CONSTANTS.CHAR_ER_ASCENSION_MAX, ...raw.CHAR_ER_ASCENSION_MAX };
+  }
+}
 
 const SLOT_ORDER = ['flower', 'plume', 'sands', 'goblet', 'circlet'];
 
-const WEAPON_ER_MAX = {
-  FavoniusSword: 61.3,
-  SacrificialSword: 61.3,
-  FavoniusWarbow: 61.3,
-  SacrificialBow: 30.6,
-  SacrificialFragments: 22.1,
-  TheCatch: 45.9,
-  FavoniusLance: 30.6,
-  FavoniusGreatsword: 61.3,
-  FavoniusCodex: 45.9,
-  EngulfingLightning: 55.1,
-  SkywardBlade: 55.1,
-  SkywardPride: 36.8,
-  SkywardSpine: 36.8,
-  ElegyForTheEnd: 55.1,
-  FesteringDesire: 45.9,
-  FleuveCendreFerryman: 45.9,
-};
-
-const CHAR_ER_ASCENSION_MAX = {
-  Bennett: 26.7,
-  RaidenShogun: 32.0,
-  Venti: 32.0,
-  Mona: 32.0,
-  YunJin: 26.7,
-};
-
 const state = {
+  accountSlug: 'main',
+  accountsRegistry: null,
+  activeAccountMeta: null,
   characters: [],
   weapons: [],
   artifacts: [],
@@ -236,6 +269,8 @@ function applyTheme(theme) {
   if (meta) meta.setAttribute('content', next === 'light' ? '#f1ede4' : '#070b14');
   const icon = document.getElementById('theme-toggle-icon');
   if (icon) icon.innerHTML = next === 'light' ? uiIcon('moon') : uiIcon('sun');
+  const toggleBtn = document.getElementById('btn-theme-toggle');
+  if (toggleBtn) toggleBtn.setAttribute('aria-pressed', String(next === 'light'));
   localStorage.setItem(THEME_STORAGE_KEY, next);
 }
 
@@ -294,12 +329,54 @@ function deepClone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
 
+function getDraftKeys(slug) {
+  const safeSlug = String(slug || 'main').trim() || 'main';
+  return {
+    teamsKey: `${DRAFT_STORAGE_KEY}:${safeSlug}`,
+    pityKey: `${PITY_DRAFT_STORAGE_KEY}:${safeSlug}`,
+  };
+}
+
+function migrateLegacyStorage(storage, defaultSlug = 'main') {
+  if (!storage) return storage;
+  const isWebStorage =
+    typeof storage.getItem === 'function' &&
+    typeof storage.setItem === 'function' &&
+    typeof storage.removeItem === 'function';
+  const { teamsKey, pityKey } = getDraftKeys(defaultSlug);
+  const pairs = [
+    [DRAFT_STORAGE_KEY, teamsKey],
+    [PITY_DRAFT_STORAGE_KEY, pityKey],
+  ];
+  for (const [legacyKey, targetKey] of pairs) {
+    if (isWebStorage) {
+      const legacyVal = storage.getItem(legacyKey);
+      if (legacyVal !== null) {
+        if (storage.getItem(targetKey) === null) {
+          storage.setItem(targetKey, legacyVal);
+        }
+        storage.removeItem(legacyKey);
+      }
+    } else if (Object.prototype.hasOwnProperty.call(storage, legacyKey) && storage[legacyKey] !== undefined) {
+      if (!Object.prototype.hasOwnProperty.call(storage, targetKey) || storage[targetKey] === undefined) {
+        storage[targetKey] = storage[legacyKey];
+      }
+      delete storage[legacyKey];
+    }
+  }
+  return storage;
+}
+
+if (typeof globalThis !== 'undefined') {
+  globalThis.__teyvatMigrateLegacyStorage = migrateLegacyStorage;
+}
+
 function hasDraftEdits() {
-  return localStorage.getItem(DRAFT_STORAGE_KEY) !== null;
+  return localStorage.getItem(getDraftKeys(state.accountSlug).teamsKey) !== null;
 }
 
 function saveDraftTeams() {
-  localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(state.draftTeams));
+  localStorage.setItem(getDraftKeys(state.accountSlug).teamsKey, JSON.stringify(state.draftTeams));
   updateDraftBadge();
   updateNavCounts();
 }
@@ -336,9 +413,9 @@ function getCharRvUsefulStats(ch) {
   return useful;
 }
 
-function computeArtifactRv(art, ch) {
+function computeArtifactRv(art, ch, usefulOverride = null) {
   if (!art || !ch) return 0;
-  const useful = getCharRvUsefulStats(ch);
+  const useful = usefulOverride || getCharRvUsefulStats(ch);
   let rolls = 0;
   for (const sub of art.substats || []) {
     if (sub.unactivated || !useful.has(sub.key)) continue;
@@ -348,6 +425,14 @@ function computeArtifactRv(art, ch) {
     }
   }
   return Math.round(rolls * 100);
+}
+
+function debounce(fn, wait = 90) {
+  let timer = null;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), wait);
+  };
 }
 
 function updateNavCounts() {
