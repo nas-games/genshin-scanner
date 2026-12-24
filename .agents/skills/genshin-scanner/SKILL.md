@@ -12,6 +12,8 @@ description: >-
 
 Use [scripts/genshin_scanner.py](file:///D:/GitHub/games/GenshinImpact/scripts/genshin_scanner.py) with `.venv\Scripts\python.exe` as the primary interface to `GenshinScanner`. All commands output structured JSON.
 
+> **Token-Saving Fast Path:** For routine roster, party, gear, recipe, wish-pity, team, or patch updates, prefer [genshin-quick-update](file:///D:/GitHub/games/GenshinImpact/.agents/skills/genshin-quick-update/SKILL.md) and use `scripts/genshin_scanner.py check --account <slug> --brief`, `scan ... --sync-db --sync-icons`, and `scripts/roster_diff.py --account <slug>` instead of reading raw exports or full `git diff` output.
+
 ## 0. Quick Scenario Decision Table
 
 | User Goal | Exact Command |

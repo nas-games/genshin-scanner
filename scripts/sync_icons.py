@@ -56,9 +56,9 @@ def discover_target_data_dirs(account: str | None = None) -> list[Path]:
         acc_dir = DATA_DIR / target_slug
         if acc_dir.is_dir():
             return [acc_dir]
-        if DATA_DIR.is_dir():
-            return [DATA_DIR]
-        return []
+        raise FileNotFoundError(
+            f"Compiled data directory missing for account '{target_slug}': {acc_dir}. Run scripts/build_db.py first."
+        )
 
     for slug in registered_slugs:
         acc_dir = DATA_DIR / slug
@@ -238,6 +238,7 @@ def sync_icons(
     force: bool = False,
     workers: int = 16,
     account: str | None = None,
+    strict: bool = False,
 ) -> int:
     """Download all missing icons locally into docs/assets/icons/."""
     ICONS_DIR.mkdir(parents=True, exist_ok=True)
@@ -264,6 +265,8 @@ def sync_icons(
     )
     if missing_names:
         print("Unavailable icons:", ", ".join(sorted(missing_names)[:15]))
+        if strict:
+            return 1
     return 0
 
 
@@ -280,6 +283,7 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
         help="Sync icons only for the specified account slug (defaults to all accounts in docs/data/accounts.json).",
     )
     parser.add_argument("--force", action="store_true", help="Re-download existing cached icons.")
+    parser.add_argument("--strict", action="store_true", help="Exit non-zero if any icon fails to download.")
     parser.add_argument("--workers", type=int, default=16, help="Concurrent download threads.")
     return parser.parse_args(list(argv) if argv is not None else None)
 
@@ -291,6 +295,7 @@ def main() -> int:
         force=args.force,
         workers=args.workers,
         account=args.account,
+        strict=args.strict,
     )
 
 

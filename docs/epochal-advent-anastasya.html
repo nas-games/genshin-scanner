@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Visual optimization report: Optimal build and team changes for Anastasya (Main DPS) with a full Lv.20 4pc Epochal Advent set on the alt (Lumine) account." />
+  <title>Epochal Advent Anastasya Report — Teyvat Archive</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .report-main {
+      max-width: 1420px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 22px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .report-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(125deg, rgba(103, 212, 246, 0.14), rgba(17, 25, 43, 0.94) 48%, rgba(230, 190, 106, 0.14));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    [data-theme="light"] .report-hero {
+      background:
+        linear-gradient(125deg, rgba(2, 132, 199, 0.1), rgba(255, 255, 255, 0.96) 50%, rgba(176, 127, 42, 0.12));
+    }
+
+    .hero-portrait-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: var(--radius);
+      border: 2px solid var(--el-cryo);
+      background: radial-gradient(circle at 50% 35%, rgba(103, 212, 246, 0.25), rgba(10, 16, 30, 0.92));
+      box-shadow: 0 0 28px rgba(103, 212, 246, 0.18);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-set-badge {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 11, 20, 0.9);
+      border: 1px solid var(--border-gold);
+      padding: 2px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--el-cryo);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 0.94rem;
+      max-width: 78ch;
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(128px, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-tile {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--el-cryo);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+    }
+
+    .kpi-tile.gold {
+      border-top-color: var(--gold);
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .kpi-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+      font-family: var(--font-mono);
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid rgba(45, 140, 255, 0.35);
+      color: var(--accent-hover);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Set Bonus + Crit Comparison Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 18px;
+    }
+
+    .sub-panel {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .sub-panel h3 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      color: var(--gold-strong);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .set-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .set-icon-pair {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-box-5 {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius);
+      background: linear-gradient(155deg, rgba(230, 190, 106, 0.34), rgba(140, 92, 26, 0.38));
+      border: 1px solid var(--border-gold);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .icon-box-4 {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius);
+      background: linear-gradient(155deg, rgba(184, 122, 255, 0.3), rgba(82, 48, 128, 0.38));
+      border: 1px solid rgba(184, 122, 255, 0.48);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .icon-box-5 img, .icon-box-4 img {
+      width: 92%;
+      height: 92%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .effect-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+
+    /* CRIT Rate Meter */
+    .meter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .meter-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .meter-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+    }
+
+    .meter-track {
+      position: relative;
+      height: 18px;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .seg-base { background: #3b82f6; }
+    .seg-set { background: #22d3ee; }
+    .seg-sub { background: #2dd4bf; }
+    .seg-over { background: #f87171; }
+
+    .meter-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #06101c;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+
+    .callout {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      border-left: 3px solid var(--success);
+      background: var(--success-soft);
+      color: var(--text-soft);
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    /* Comparison Table / Cards */
+    .synergy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .synergy-tile {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .synergy-tile.winner {
+      border-color: var(--el-cryo);
+      box-shadow: inset 0 0 0 1px rgba(103, 212, 246, 0.25);
+    }
+
+    .synergy-tile.rejected {
+      opacity: 0.84;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      width: fit-content;
+    }
+
+    .badge-win { background: var(--success-soft); color: var(--success); border: 1px solid rgba(45, 212, 191, 0.4); }
+    .badge-alt { background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(251, 191, 36, 0.4); }
+    .badge-no { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.4); }
+
+    .mini-avatars {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-avatars img {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      object-fit: cover;
+    }
+
+    /* Cascade Diff Box */
+    .cascade-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .cascade-arrow {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
+      padding: 6px 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+    }
+
+    .piece-chip-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .piece-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+
+    .piece-chip img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    /* Full 4-Member Roster Cards */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .member-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .member-card.el-cryo { border-top: 3px solid var(--el-cryo); }
+    .member-card.el-electro { border-top: 3px solid var(--el-electro); }
+    .member-card.el-anemo { border-top: 3px solid var(--el-anemo); }
+
+    .member-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .member-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .char-pic {
+      width: 66px;
+      height: 66px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-gold);
+      background: var(--bg-card);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .member-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+    }
+
+    .member-role {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .weapon-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 10px;
+    }
+
+    .weapon-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .weapon-meta {
+      font-size: 0.77rem;
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .stat-pill .s-k {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .stat-pill .s-v {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      font-family: var(--font-mono);
+    }
+
+    .artifact-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .art-slot {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+
+    .art-slot.offpiece {
+      border-color: var(--border-gold);
+      background: linear-gradient(180deg, rgba(230, 190, 106, 0.08), var(--bg-card));
+    }
+
+    .art-slot img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .art-slot-type {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .art-slot-main {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold-strong);
+      line-height: 1.15;
+    }
+
+    .art-slot-sub {
+      font-size: 0.66rem;
+      color: var(--text-soft);
+      line-height: 1.25;
+    }
+
+    .art-slot-id {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--text-muted);
+    }
+
+    /* Offpiece Options Row */
+    .offpiece-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    /* Rotation Flow */
+    .rotation-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .rot-step {
+      position: relative;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rot-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-strong);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .rot-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rot-head img {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-gold);
+      object-fit: cover;
+    }
+
+    .rot-cmd {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .rot-desc {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      margin: 0;
+    }
+
+    @media (max-width: 1120px) {
+      .report-hero { grid-template-columns: 1fr; }
+      .two-col, .roster-grid { grid-template-columns: 1fr; }
+      .synergy-grid, .offpiece-grid { grid-template-columns: 1fr; }
+      .rotation-grid { grid-template-columns: repeat(2, 1fr); }
+      .cascade-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .artifact-strip { grid-template-columns: repeat(2, 1fr); }
+      .stat-strip { grid-template-columns: repeat(2, 1fr); }
+      .rotation-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="./assets/brand/logo.svg" alt="Teyvat Archive logo" width="44" height="44" />
+        <div>
+          <div class="brand-title-row">
+            <h1>Teyvat Archive</h1>
+            <span class="brand-badge">Epochal Advent Report</span>
+          </div>
+          <p class="manifest-meta">Account: <code>alt</code> (Lumine) · Lv.90 Weapons / Lv.20 Artifacts · Snapshot Visual Report</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <nav class="tab-nav" aria-label="Archive Navigation">
+          <a class="tab-btn" href="./index.html"><span>Archive</span></a>
+          <a class="tab-btn" href="./stellar-swirl.html"><span>Stellar Swirl</span></a>
+          <a class="tab-btn" href="./team-stellar-conduct.html"><span>Stellar-Conduct</span></a>
+          <a class="tab-btn" href="./recommended-teams.html"><span>All Best Teams</span></a>
+          <a class="tab-btn is-active" href="./epochal-advent-anastasya.html"><span>Epochal Report</span></a>
+        </nav>
+
+        <button id="btn-theme-toggle" class="btn-icon" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme" aria-pressed="false">
+          <span id="theme-toggle-icon" aria-hidden="true">☀</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="report-main">
+    <!-- HERO SUMMARY -->
+    <section class="report-hero">
+      <div class="hero-portrait-wrap">
+        <img src="./assets/icons/UI_AvatarIcon_Anastasya.png" alt="Anastasya" />
+        <img class="hero-set-badge" src="./assets/icons/UI_RelicIcon_15049_4.png" alt="Epochal Advent" title="4pc Epochal Advent" />
+      </div>
+
+      <div>
+        <div class="hero-kicker">Optimal Build &amp; Team Changes · Anastasya Main DPS</div>
+        <h2 class="hero-title">Full 4pc Epochal Advent: Anastasya · Alyosha C2 · Fischl C3 · Sucrose C3</h2>
+        <p class="hero-subtitle">
+          Equipping a full Lv.20 <strong>4pc Epochal Advent</strong> set on <strong>Anastasya (C0)</strong> shifts her optimal circlet from CRIT Rate% to <strong>CRIT DMG%</strong> (preventing CRIT overcap), increases the value of <strong>Fading Twilight (R1)</strong>'s universal DMG% passive, keeps <strong>Sucrose (C3, 4pc VV)</strong> ahead of Cryo Resonance, and frees two high-value Glad/WT pieces to upgrade <strong>Fischl (C3)</strong>.
+        </p>
+      </div>
+
+      <div class="hero-kpis">
+        <div class="kpi-tile">
+          <div class="kpi-label">Cryo Base CR</div>
+          <div class="kpi-val">44.2%</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Stellar Base CR</div>
+          <div class="kpi-val">64.2%</div>
+        </div>
+        <div class="kpi-tile gold">
+          <div class="kpi-label">Circlet Shift</div>
+          <div class="kpi-val">CR → CD%</div>
+        </div>
+        <div class="kpi-tile gold">
+          <div class="kpi-label">Fischl Gain</div>
+          <div class="kpi-val">+7.4% CR</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: SET BONUS & CRIT OVERCAP MATH -->
+    <section class="section-card">
+      <div class="section-head">
+        <h2>1. Why 4pc Epochal Advent Changes Anastasya's Circlet &amp; Weapon</h2>
+        <span class="section-tag">CRIT Budget &amp; Stat Balance</span>
+      </div>
+
+      <div class="two-col">
+        <div class="sub-panel">
+          <h3>
+            <img src="./assets/icons/UI_RelicIcon_15049_4.png" width="24" height="24" alt="" />
+            Epochal Advent Set Effects
+          </h3>
+          <div class="set-preview-row">
+            <div class="set-icon-pair">
+              <div class="icon-box-5"><img src="./assets/icons/UI_RelicIcon_15049_4.png" alt="Epochal Advent Flower" /></div>
+              <div class="icon-box-5"><img src="./assets/icons/UI_RelicIcon_15049_3.png" alt="Epochal Advent Circlet" /></div>
+            </div>
+            <div style="font-size: 0.84rem; color: var(--text-soft);">
+              <strong>Anastasya Lv.90 Baseline:</strong> 5.0% Base CR + 19.2% Ascension CR = <strong>24.2% CR</strong> (356 Base ATK).
+            </div>
+          </div>
+          <ul class="effect-list">
+            <li><strong>2-Piece Bonus:</strong> ATK <strong>+18%</strong>.</li>
+            <li><strong>4-Piece Bonus (<em>Undying Radiance</em>):</strong> Using Skill, Burst, or Normal Attack grants 1 <em>Starspark</em> (max 2). While holding ≥1 Starspark, gain <strong>+20% CRIT Rate</strong> on Cryo DMG, plus an <strong>additional +20% CRIT Rate (+40% total)</strong> on Stellar Glimmer reaction DMG.</li>
+            <li><strong>Missing Stat Gap:</strong> The 4pc set provides <strong>0% DMG Bonus</strong>, making <strong>Fading Twilight (R1)</strong>'s unconditional <strong>+14%→28% All DMG Bonus</strong> and <strong>30.6% ER</strong> even stronger than before.</li>
+          </ul>
+        </div>
+
+        <div class="sub-panel">
+          <h3>CRIT Rate Budget: CRIT DMG% vs. CRIT Rate% Circlet</h3>
+          <div class="meter-group">
+            <div class="meter-item">
+              <div class="meter-label-row">
+                <span><strong>CD% Circlet</strong> · Cryo DMG (~22% sub CR)</span>
+                <span style="color: var(--success);">66.2% CR (Ideal)</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-seg seg-base" style="width: 24.2%;">24.2%</div>
+                <div class="meter-seg seg-set" style="width: 20%;">+20%</div>
+                <div class="meter-seg seg-sub" style="width: 22%;">~22%</div>
+              </div>
+            </div>
+
+            <div class="meter-item">
+              <div class="meter-label-row">
+                <span><strong>CD% Circlet</strong> · Stellar Glimmer (~22% sub CR)</span>
+                <span style="color: var(--success);">86.2% CR (Sweet Spot)</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-seg seg-base" style="width: 24.2%;">24.2%</div>
+                <div class="meter-seg seg-set" style="width: 40%;">+40%</div>
+                <div class="meter-seg seg-sub" style="width: 22%;">~22%</div>
+              </div>
+            </div>
+
+            <div class="meter-item">
+              <div class="meter-label-row">
+                <span><strong>CR% Circlet</strong> · Stellar Glimmer (even 15% sub CR)</span>
+                <span style="color: var(--danger);">110.3% CR (Overcap!)</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-seg seg-base" style="width: 24.2%;">24.2%</div>
+                <div class="meter-seg seg-set" style="width: 40%;">+40%</div>
+                <div class="meter-seg seg-sub" style="width: 31.1%;">+31.1%</div>
+                <div class="meter-seg seg-over" style="width: 4.7%;">Wasted</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend-row">
+            <span><span class="legend-dot seg-base"></span>Lv.90 Base (24.2%)</span>
+            <span><span class="legend-dot seg-set"></span>4pc Epochal (+20% / +40%)</span>
+            <span><span class="legend-dot seg-sub"></span>Substats / Circlet</span>
+            <span><span class="legend-dot seg-over"></span>&gt;100% Wasted</span>
+          </div>
+
+          <div class="callout">
+            <strong>Verdict:</strong> Switch Circlet to <strong>CRIT DMG% (62.2%)</strong>. With ~20–25% CR in substats, Anastasya hits ~65–70% Cryo CR, ~85–90% Stellar Glimmer CR, and 160–190%+ CD with zero wasted stats.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TEAM SELECTION COMPARISON -->
+    <section class="section-card">
+      <div class="section-head">
+        <h2>2. Why This Quartet Stays Best With 4pc Epochal Advent</h2>
+        <span class="section-tag">Archetype &amp; Slot 4 Comparison</span>
+      </div>
+
+      <div class="synergy-grid">
+        <div class="synergy-tile winner">
+          <span class="badge-pill badge-win">Optimal Choice</span>
+          <div class="mini-avatars">
+            <img src="./assets/icons/UI_AvatarIcon_Anastasya.png" alt="Anastasya" title="Anastasya C0" />
+            <img src="./assets/icons/UI_AvatarIcon_Alyosha.png" alt="Alyosha" title="Alyosha C2" />
+            <img src="./assets/icons/UI_AvatarIcon_Fischl.png" alt="Fischl" title="Fischl C3" />
+            <img src="./assets/icons/UI_AvatarIcon_Sucrose.png" alt="Sucrose" title="Sucrose C3" />
+          </div>
+          <strong>Stellar-Conduct + Stellar Swirl (Sucrose C3)</strong>
+          <p style="margin:0; font-size:0.84rem; color:var(--text-soft);">
+            Activates <strong>both</strong> +20% Cryo CR and +40% Stellar Glimmer CR. 4pc VV shreds <strong>-40% Cryo &amp; Electro RES</strong> (+27.8% multiplier vs 10% RES), shares ~150–180 EM, groups enemies, and accelerates Seal breaks.
+          </p>
+        </div>
+
+        <div class="synergy-tile rejected">
+          <span class="badge-pill badge-alt">Downgrade in Slot 4</span>
+          <div class="mini-avatars">
+            <img src="./assets/icons/UI_AvatarIcon_Anastasya.png" alt="Anastasya" />
+            <img src="./assets/icons/UI_AvatarIcon_Alyosha.png" alt="Alyosha" />
+            <img src="./assets/icons/UI_AvatarIcon_Fischl.png" alt="Fischl" />
+            <img src="./assets/icons/UI_AvatarIcon_PlayerBoy.png" alt="Traveler Cryo" title="Traveler Cryo C0" />
+          </div>
+          <strong>Cryo Resonance (Traveler Cryo C0)</strong>
+          <p style="margin:0; font-size:0.84rem; color:var(--text-soft);">
+            Even weaker once Anastasya wears 4pc Epochal Advent: +15% Cryo Resonance CR risks overcapping Stellar Glimmer past 100%, Traveler is only C0, and <code>alt</code> lacks Tenacity / Heart of the Furnace / Exaiphanes Blade.
+          </p>
+        </div>
+
+        <div class="synergy-tile rejected">
+          <span class="badge-pill badge-no">Avoid for This Set</span>
+          <div class="mini-avatars">
+            <img src="./assets/icons/UI_AvatarIcon_Anastasya.png" alt="Anastasya" />
+            <img src="./assets/icons/UI_AvatarIcon_Bennett.png" alt="Bennett" />
+            <img src="./assets/icons/UI_AvatarIcon_Xiangling.png" alt="Xiangling" />
+            <img src="./assets/icons/UI_AvatarIcon_Sucrose.png" alt="Sucrose" />
+          </div>
+          <strong>Reverse Melt (Bennett + Xiangling)</strong>
+          <p style="margin:0; font-size:0.84rem; color:var(--text-soft);">
+            Cryo + Pyro produces Melt instead of Stellar-Conduct, <strong>wasting half of 4pc Epochal Advent's passive</strong> (+20% Stellar Glimmer CR) and losing Alyosha C2's +20% Stellar-Conduct buff &amp; Anastasya's Seal synergy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ANASTASYA OFF-PIECE & FISCHL UPGRADE CASCADE -->
+    <section class="section-card">
+      <div class="section-head">
+        <h2>3. Artifact Cascade: How 4pc Epochal Advent Upgrades Fischl C3</h2>
+        <span class="section-tag">Inventory Ripple Effect</span>
+      </div>
+
+      <div class="cascade-row">
+        <div class="sub-panel">
+          <h3>Before (2pc Gladiator + 2pc Wanderer's on Anastasya)</h3>
+          <p style="margin:0 0 8px; font-size:0.84rem; color:var(--text-soft);">
+            Anastasya needed <code>art_7b2c4dff</code> (Glad Flower) and <code>art_6f295801</code> (WT ATK% Sands), leaving Fischl on lower-CV fallback pieces:
+          </p>
+          <div class="piece-chip-row">
+            <div class="piece-chip">
+              <img src="./assets/icons/UI_AvatarIcon_Fischl.png" alt="Fischl" />
+              <div>
+                <strong>Fischl C3 Previous Stats (Pre-Rolls):</strong><br />
+                <span style="font-family:var(--font-mono); color:var(--text-muted);">2,385 ATK · 46.2% CR / 93.5% CD · 177 EM · 166.8% ER</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cascade-arrow" title="Freed Pieces Cascade">→</div>
+
+        <div class="sub-panel" style="border-color: rgba(192, 132, 252, 0.45);">
+          <h3 style="color: var(--el-electro);">After (Anastasya Takes 4pc Epochal Advent)</h3>
+          <p style="margin:0 0 8px; font-size:0.84rem; color:var(--text-soft);">
+            Anastasya frees both pieces directly to <strong>Fischl C3</strong> (while keeping 1 off-piece for herself):
+          </p>
+          <div class="piece-chip-row">
+            <div class="piece-chip">
+              <img src="./assets/icons/UI_RelicIcon_15001_4.png" alt="Gladiator Flower" />
+              <div>
+                <strong>art_7b2c4dff</strong> (Glad Flower, Lv.0) → CR 3.5%, CD 7.8%, ATK 14
+              </div>
+            </div>
+            <div class="piece-chip">
+              <img src="./assets/icons/UI_RelicIcon_15003_5.png" alt="Wanderer Sands" />
+              <div>
+                <strong>art_6f295801</strong> (WT Sands, Lv.20) → ATK% 46.6%, <strong>CR 10.1%</strong>, ER 10.4%
+              </div>
+            </div>
+            <div class="piece-chip" style="border-color: var(--success);">
+              <img src="./assets/icons/UI_AvatarIcon_Fischl.png" alt="Fischl" />
+              <div>
+                <strong>Fischl C3 Upgraded (Pre-Rolls):</strong><br />
+                <span style="font-family:var(--font-mono); color:var(--success);">2,399 ATK · 53.6% CR (+7.4%) / 80.4% CD · 165.5% ER</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin: 18px 0 8px; font-size: 0.96rem; color: var(--gold-strong);">Best 5th Off-Piece Options From <code>alt</code> for Anastasya's 4pc Epochal Advent</h3>
+      <div class="offpiece-grid">
+        <div class="piece-chip" style="border-color: var(--el-cryo);">
+          <img src="./assets/icons/UI_RelicIcon_15001_1.png" alt="Gladiator Goblet" />
+          <div>
+            <strong>1. Best Existing Off-Piece:</strong> <code>art_06ca9162</code><br />
+            Gladiator ATK% Goblet (Lv.20) · <strong>20.2% CD, 61 EM</strong><br />
+            <span style="color:var(--text-muted); font-size:0.76rem;">Scales both Cryo Spear &amp; Direct Stellar-Conduct; replaces missing Cryo Goblet.</span>
+          </div>
+        </div>
+        <div class="piece-chip">
+          <img src="./assets/icons/UI_RelicIcon_15007_2.png" alt="Noblesse Plume" />
+          <div>
+            <strong>2. If Epochal Goblet Owned:</strong> <code>art_432c3097</code><br />
+            Noblesse Plume (Lv.20) · <strong>9.3% CR, 5.4% CD (24.0 CV), 33 EM</strong><br />
+            <span style="color:var(--text-muted); font-size:0.76rem;">Alyosha wears <code>art_88e49bc1</code> ER Plume, leaving this Plume free.</span>
+          </div>
+        </div>
+        <div class="piece-chip">
+          <img src="./assets/icons/UI_RelicIcon_15003_3.png" alt="Wanderer Circlet" />
+          <div>
+            <strong>3. If Epochal Circlet Missing:</strong> <code>art_1885d155</code><br />
+            Wanderer CRIT DMG% Circlet (Lv.20) · <strong>65 EM, 37 ATK</strong><br />
+            <span style="color:var(--text-muted); font-size:0.76rem;">Instant Lv.20 62.2% CD + EM boost for Stellar reactions.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: COMPLETE VISUAL TEAM BUILD CARDS -->
+    <section class="section-card">
+      <div class="section-head">
+        <h2>4. Complete Visual Team Loadouts (Zero Weapon or Artifact Conflicts)</h2>
+        <span class="section-tag">Full 4-Slot Blueprint</span>
+      </div>
+
+      <div class="roster-grid">
+        <!-- SLOT 1: ANASTASYA -->
+        <article class="member-card el-cryo">
+          <div class="member-top">
+            <div class="member-id">
+              <img class="char-pic" src="./assets/icons/UI_AvatarIcon_Anastasya.png" alt="Anastasya" />
+              <div>
+                <h3 class="member-name">Anastasya (C0)</h3>
+                <div class="member-role">Slot 1 · Cryo Bow · On-Field DPS (Hold E)</div>
+              </div>
+            </div>
+            <span class="badge-pill badge-win">4pc Epochal Advent</span>
+          </div>
+
+          <div class="weapon-box">
+            <div class="icon-box-4"><img src="./assets/icons/UI_EquipIcon_Bow_Fallensun.png" alt="Fading Twilight" /></div>
+            <div>
+              <div class="weapon-title">Fading Twilight (R1) · <code>wpn_a381ea3c</code></div>
+              <div class="weapon-meta">565 Base ATK · 30.6% ER · +14%→28% All DMG Bonus</div>
+            </div>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-pill"><div class="s-k">Base CR</div><div class="s-v">44.2% / 64.2%</div></div>
+            <div class="stat-pill"><div class="s-k">Target CR</div><div class="s-v">65% / 85%+</div></div>
+            <div class="stat-pill"><div class="s-k">Target CD</div><div class="s-v">160%–190%+</div></div>
+            <div class="stat-pill"><div class="s-k">Target ER</div><div class="s-v">130%+</div></div>
+          </div>
+
+          <div class="artifact-strip">
+            <div class="art-slot">
+              <span class="art-slot-type">Flower</span>
+              <img src="./assets/icons/UI_RelicIcon_15049_4.png" alt="Epochal Flower" />
+              <span class="art-slot-main">HP 4,780</span>
+              <span class="art-slot-sub">CR / CD / ATK%</span>
+              <span class="art-slot-id">Epochal (Lv20)</span>
+            </div>
+            <div class="art-slot">
+              <span class="art-slot-type">Plume</span>
+              <img src="./assets/icons/UI_RelicIcon_15049_4.png" alt="Epochal Plume" />
+              <span class="art-slot-main">ATK 311</span>
+              <span class="art-slot-sub">CR / CD / EM</span>
+              <span class="art-slot-id">Epochal (Lv20)</span>
+            </div>
+            <div class="art-slot">
+              <span class="art-slot-type">Sands</span>
+              <img src="./assets/icons/UI_RelicIcon_15049_4.png" alt="Epochal Sands" />
+              <span class="art-slot-main">ATK% 46.6%</span>
+              <span class="art-slot-sub">CR / CD / ER</span>
+              <span class="art-slot-id">Epochal (Lv20)</span>
+            </div>
+            <div class="art-slot offpiece">
+              <span class="art-slot-type">Goblet ★Off</span>
+              <img src="./assets/icons/UI_RelicIcon_15001_1.png" alt="Gladiator Goblet" />
+              <span class="art-slot-main">ATK% 46.6%</span>
+              <span class="art-slot-sub">CD 20.2% · EM 61</span>
+              <span class="art-slot-id">art_06ca9162</span>
+            </div>
+            <div class="art-slot">
+              <span class="art-slot-type">Circlet</span>
+              <img src="./assets/icons/UI_RelicIcon_15049_3.png" alt="Epochal Circlet" />
+              <span class="art-slot-main">CRIT DMG% 62.2%</span>
+              <span class="art-slot-sub">CR / ATK% / EM</span>
+              <span class="art-slot-id">Epochal (Lv20)</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLOT 2: ALYOSHA -->
+        <article class="member-card el-electro">
+          <div class="member-top">
+            <div class="member-id">
+              <img class="char-pic" src="./assets/icons/UI_AvatarIcon_Alyosha.png" alt="Alyosha" />
+              <div>
+                <h3 class="member-name">Alyosha (C2)</h3>
+                <div class="member-role">Slot 2 · Electro Polearm · Healer / Buffer</div>
+              </div>
+            </div>
+            <span class="badge-pill badge-win">4pc Noblesse</span>
+          </div>
+
+          <div class="weapon-box">
+            <div class="icon-box-4"><img src="./assets/icons/UI_EquipIcon_Pole_Maria.png" alt="Wavebreaker's Fin" /></div>
+            <div>
+              <div class="weapon-title">Wavebreaker's Fin (R1) · <code>wpn_3007b5f5</code></div>
+              <div class="weapon-meta">620 Base ATK · 13.8% ATK% · Burst DMG%</div>
+            </div>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-pill"><div class="s-k">ATK</div><div class="s-v">2,231</div></div>
+            <div class="stat-pill"><div class="s-k">ER</div><div class="s-v">172.0%</div></div>
+            <div class="stat-pill"><div class="s-k">Heal</div><div class="s-v">35.9%</div></div>
+            <div class="stat-pill"><div class="s-k">Buffs</div><div class="s-v">+20% ATK / SC</div></div>
+          </div>
+
+          <div class="artifact-strip">
+            <div class="art-slot">
+              <span class="art-slot-type">Flower</span>
+              <img src="./assets/icons/UI_RelicIcon_15007_4.png" alt="Noblesse Flower" />
+              <span class="art-slot-main">HP 4,780</span>
+              <span class="art-slot-sub">ER 17.5% · EM 56</span>
+              <span class="art-slot-id">art_4507effc</span>
+            </div>
+            <div class="art-slot offpiece">
+              <span class="art-slot-type">Plume ★Off</span>
+              <img src="./assets/icons/UI_RelicIcon_15001_2.png" alt="Gladiator Plume" />
+              <span class="art-slot-main">ATK 311</span>
+              <span class="art-slot-sub">ER 18.1% · HP% 5.8%</span>
+              <span class="art-slot-id">art_88e49bc1</span>
+            </div>
+            <div class="art-slot">
+              <span class="art-slot-type">Sands</span>
+              <img src="./assets/icons/UI_RelicIcon_15007_5.png" alt="Noblesse Sands" />
+              <span class="art-slot-main">ATK% 46.6%</span>
+              <span class="art-slot-sub">CD 5.4% (Lv4→20)</span>
+              <span class="art-slot-id">art_e7771725</span>
+            </div>
+            <div class="art-slot">
+              <span class="art-slot-type">Goblet</span>
+              <img src="./assets/icons/UI_RelicIcon_15007_1.png" alt="Noblesse Goblet" />
+              <span class="art-slot-main">ATK% 46.6%</span>
+              <span class="art-slot-sub">ER 9.7% · EM 35</span>
+              <span class="art-slot-id">art_7b734e27</span>
+            </div>
+            <div class="art-slot">
+              <span class="art-slot-type">Circlet</span>
+              <img src="./assets/icons/UI_RelicIcon_15007_3.png" alt="Noblesse Circlet" />
+              <span class="art-slot-main">Heal% 35.9%</span>
+              <span class="art-slot-sub">ATK% 9.9% · EM 23</span>
+              <span class="art-slot-id">art_2ab345e9</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLOT 3: FISCHL -->
+        <article class="member-card el-electro">
+          <div class="member-top">
+            <div class="member-id">
+              <img class="char-pic" src="./assets/icons/UI_AvatarIcon_Fischl.png" alt="Fischl" />
+              <div>
+                <h3 class="member-name">Fischl (C3) · Upgraded!</h3>
+                <div class="member-role">Slot 3 · Electro Bow · Off-Field DPS / Elegy</div>
+              </div>
+            </div>
+            <span class="badge-pill badge-win">2pc Glad + 2pc WT</span>
+          </div>
+
+          <div class="weapon-box">
+            <div class="icon-box-5"><img src="./assets/icons/UI_EquipIcon_Bow_Widsith.png" alt="Elegy for the End" /></div>
+            <div>
+              <div class="weapon-title">Elegy for the End (R1) · <code>wpn_d7686a18</code></div>
+              <div class="weapon-meta">608 Base ATK · 55.1% ER · Team +20% ATK &amp; +100 EM</div>
+            </div>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-pill"><div class="s-k">ATK</div><div class="s-v">2,399</div></div>
+            <div class="stat-pill"><div class="s-k">CR / CD</div><div class="s-v">53.6 / 80.4</div></div>
+            <div class="stat-pill"><div class="s-k">EM</div><div class="s-v">156</div></div>
+            <div class="stat-pill"><div class="s-k">ER</div><div class="s-v">165.5%</div></div>
+          </div>
+
+          <div class="artifact-strip">
+            <div class="art-slot">
+              <span class="art-slot-type">Flower ★New</span>
+              <img src="./assets/icons/UI_RelicIcon_15001_4.png" alt="Gladiator Flower" />
+              <span class="art-slot-main">HP 4,780</span>
+              <span class="art-slot-sub">CR 3.5% · CD 7.8%</span>
+              <span class="art-slot-id">art_7b2c4dff</span>
+            </div>
+            <div class="art-slot">
+              <span class="art-slot-type">Plume</span>
+              <img src="./assets/icons/UI_RelicIcon_15003_2.png" alt="Wanderer Plume" />
+              <span class="art-slot-main">ATK 311</span>
+              <span class="art-slot-sub">CR 3.9% · CD 7.8%</span>
+              <span class="art-slot-id">art_f27eea43</span>
+            </div>
+            <div class="art-slot">
+              <span class="art-slot-type">Sands ★New</span>
+              <img src="./assets/icons/UI_RelicIcon_15003_5.png" alt="Wanderer Sands" />
+              <span class="art-slot-main">ATK% 46.6%</span>
+              <span class="art-slot-sub">CR 10.1% · ER 10.4%</span>
+              <span class="art-slot-id">art_6f295801</span>
+            </div>
+            <div class="art-slot">
+              <span class="art-slot-type">Goblet</span>
+              <img src="./assets/icons/UI_RelicIcon_15001_1.png" alt="Gladiator Goblet" />
+              <span class="art-slot-main">ATK% 46.6%</span>
+              <span class="art-slot-sub">CD 14.8% · ATK 33</span>
+              <span class="art-slot-id">art_f1616a63</span>
+            </div>
+            <div class="art-slot offpiece">
+              <span class="art-slot-type">Circlet ★Off</span>
+              <img src="./assets/icons/UI_RelicIcon_14004_3.png" alt="Maiden Circlet" />
+              <span class="art-slot-main">CR% 31.1%</span>
+              <span class="art-slot-sub">EM 16 · ATK 18</span>
+              <span class="art-slot-id">art_210f727f</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLOT 4: SUCROSE -->
+        <article class="member-card el-anemo">
+          <div class="member-top">
+            <div class="member-id">
+              <img class="char-pic" src="./assets/icons/UI_AvatarIcon_Sucrose.png" alt="Sucrose" />
+              <div>
+                <h3 class="member-name">Sucrose (C3)</h3>
+                <div class="member-role">Slot 4 · Anemo Catalyst · VV Shred / EM Share</div>
+              </div>
+            </div>
+            <span class="badge-pill badge-win">4pc Viridescent</span>
+          </div>
+
+          <div class="weapon-box">
+            <div class="icon-box-4"><img src="./assets/icons/UI_EquipIcon_Catalyst_Fossil.png" alt="Sacrificial Fragments" /></div>
+            <div>
+              <div class="weapon-title">Sacrificial Fragments (R4) · <code>wpn_431570c3</code></div>
+              <div class="weapon-meta">454 Base ATK · 221 EM · Skill Cooldown Reset</div>
+            </div>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-pill"><div class="s-k">EM</div><div class="s-v">452+</div></div>
+            <div class="stat-pill"><div class="s-k">ER</div><div class="s-v">133.7%+</div></div>
+            <div class="stat-pill"><div class="s-k">RES Shred</div><div class="s-v">-40% C/E</div></div>
+            <div class="stat-pill"><div class="s-k">Team EM</div><div class="s-v">+150–180</div></div>
+          </div>
+
+          <div class="artifact-strip">
+            <div class="art-slot">
+              <span class="art-slot-type">Flower</span>
+              <img src="./assets/icons/UI_RelicIcon_15002_4.png" alt="VV Flower" />
+              <span class="art-slot-main">HP 4,780</span>
+              <span class="art-slot-sub">EM 23 · CR 3.5%</span>
+              <span class="art-slot-id">art_edd2c185</span>
+            </div>
+            <div class="art-slot">
+              <span class="art-slot-type">Plume</span>
+              <img src="./assets/icons/UI_RelicIcon_15002_2.png" alt="VV Plume" />
+              <span class="art-slot-main">ATK 311</span>
+              <span class="art-slot-sub">ER 6.5% · CR 3.5%</span>
+              <span class="art-slot-id">art_e921a73f</span>
+            </div>
+            <div class="art-slot offpiece">
+              <span class="art-slot-type">Sands ★Off</span>
+              <img src="./assets/icons/UI_RelicIcon_15001_5.png" alt="Gladiator Sands" />
+              <span class="art-slot-main">EM 186.5</span>
+              <span class="art-slot-sub">ER 16.2% · CR 3.9%</span>
+              <span class="art-slot-id">art_f824e526</span>
+            </div>
+            <div class="art-slot">
+              <span class="art-slot-type">Goblet</span>
+              <img src="./assets/icons/UI_RelicIcon_15002_1.png" alt="VV Goblet" />
+              <span class="art-slot-main">DEF% 58.3%</span>
+              <span class="art-slot-sub">EM 21 · ER 6.5%</span>
+              <span class="art-slot-id">art_b6415697</span>
+            </div>
+            <div class="art-slot">
+              <span class="art-slot-type">Circlet</span>
+              <img src="./assets/icons/UI_RelicIcon_15002_3.png" alt="VV Circlet" />
+              <span class="art-slot-main">HP% 46.6%</span>
+              <span class="art-slot-sub">ER 4.5% · CD 6.2%</span>
+              <span class="art-slot-id">art_de460d95</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ROTATION -->
+    <section class="section-card">
+      <div class="section-head">
+        <h2>5. Combat Rotation &amp; Seal-Break Synergy</h2>
+        <span class="section-tag">20s Loop</span>
+      </div>
+
+      <div class="rotation-grid">
+        <div class="rot-step">
+          <div class="rot-num">Step 1 · Setup</div>
+          <div class="rot-head">
+            <img src="./assets/icons/UI_AvatarIcon_Anastasya.png" alt="Anastasya" />
+            <div class="rot-cmd">Anastasya Tap E → Sucrose E (Sac) E Q</div>
+          </div>
+          <p class="rot-desc">Applies Cryo and triggers 4pc VV Stellar Swirl (-40% Cryo RES, +20% Stellar Swirl DMG, grouping, and EM share).</p>
+        </div>
+
+        <div class="rot-step">
+          <div class="rot-num">Step 2 · Electro + Elegy</div>
+          <div class="rot-head">
+            <img src="./assets/icons/UI_AvatarIcon_Fischl.png" alt="Fischl" />
+            <div class="rot-cmd">Fischl E (or Q)</div>
+          </div>
+          <p class="rot-desc">Deploys C3 Oz off-field; 4 hits trigger Elegy R1 (+20% ATK &amp; +100 EM teamwide) and Electro Resonance particles.</p>
+        </div>
+
+        <div class="rot-step">
+          <div class="rot-num">Step 3 · Buffs &amp; Heal</div>
+          <div class="rot-head">
+            <img src="./assets/icons/UI_AvatarIcon_Alyosha.png" alt="Alyosha" />
+            <div class="rot-cmd">Alyosha E → Q</div>
+          </div>
+          <p class="rot-desc">Procs 4pc Noblesse (+20% ATK), summons C2 extended Tugarin (+20% Stellar-Conduct DMG &amp; healing), and feeds C1 energy.</p>
+        </div>
+
+        <div class="rot-step" style="border-color: var(--el-cryo);">
+          <div class="rot-num" style="color: var(--el-cryo);">Step 4 · Spear Window</div>
+          <div class="rot-head">
+            <img src="./assets/icons/UI_AvatarIcon_Anastasya.png" alt="Anastasya" />
+            <div class="rot-cmd">Anastasya Hold E → Q → N1–N5</div>
+          </div>
+          <p class="rot-desc">Seals teammates and channels <em>Undying Radiance</em> (+20% Cryo / +40% Stellar CR) through spear combos until <strong>Palestar Edict: Doom</strong>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span>Teyvat Archive · Epochal Advent Optimization Report</span>
+      <span class="footer-meta">Account: alt (Lumine) · Snapshot Visual Guide</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("btn-theme-toggle");
+      const icon = document.getElementById("theme-toggle-icon");
+      const saved = localStorage.getItem("teyvat-theme");
+      if (saved === "light" || saved === "dark") {
+        root.setAttribute("data-theme", saved);
+      }
+      function syncIcon() {
+        const isLight = root.getAttribute("data-theme") === "light";
+        icon.textContent = isLight ? "☾" : "☀";
+        btn.setAttribute("aria-pressed", String(isLight));
+      }
+      syncIcon();
+      btn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("teyvat-theme", next);
+        syncIcon();
+      });
+    })();
+  </script>
+</body>
+</html>

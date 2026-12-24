@@ -10,7 +10,7 @@
     "ascension": 6,
     "refinement": 1,
     "locked": false,
-    "equipped_char_key": "Anastasya",
+    "equipped_char_key": "Fischl",
     "substat_key": "enerRech_",
     "passive_tags": [
       "burst_dmg",
@@ -136,6 +136,21 @@
     ]
   },
   {
+    "id": "wpn_a381ea3c",
+    "key": "FadingTwilight",
+    "name": "Fading Twilight",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_EquipIcon_Bow_Fallensun.png",
+    "level": 40,
+    "ascension": 1,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Anastasya",
+    "substat_key": "enerRech_",
+    "passive_tags": []
+  },
+  {
     "id": "wpn_9c248e74",
     "key": "PrototypeStarglitter",
     "name": "Prototype Starglitter",
@@ -178,11 +193,11 @@
     "weapon_type": "Catalyst",
     "rarity": 4,
     "icon_url": "./assets/icons/UI_EquipIcon_Catalyst_Fossil.png",
-    "level": 80,
-    "ascension": 5,
+    "level": 84,
+    "ascension": 6,
     "refinement": 4,
     "locked": false,
-    "equipped_char_key": "Mona",
+    "equipped_char_key": "Sucrose",
     "substat_key": "eleMas",
     "passive_tags": [
       "skill_dmg",
@@ -319,7 +334,7 @@
     "ascension": 6,
     "refinement": 2,
     "locked": false,
-    "equipped_char_key": "Sucrose",
+    "equipped_char_key": "Mona",
     "substat_key": "enerRech_",
     "passive_tags": [
       "energy_support",
@@ -461,21 +476,6 @@
     "passive_tags": []
   },
   {
-    "id": "wpn_a381ea3c",
-    "key": "FadingTwilight",
-    "name": "Fading Twilight",
-    "weapon_type": "Bow",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_EquipIcon_Bow_Fallensun.png",
-    "level": 20,
-    "ascension": 0,
-    "refinement": 1,
-    "locked": false,
-    "equipped_char_key": "Gorou",
-    "substat_key": "enerRech_",
-    "passive_tags": []
-  },
-  {
     "id": "wpn_7517af28",
     "key": "FavoniusLance",
     "name": "Favonius Lance",
@@ -522,7 +522,7 @@
     "ascension": 0,
     "refinement": 1,
     "locked": false,
-    "equipped_char_key": "HuTao",
+    "equipped_char_key": "Alyosha",
     "substat_key": "atk_",
     "passive_tags": [
       "burst_dmg",

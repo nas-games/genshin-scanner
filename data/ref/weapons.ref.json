@@ -2844,6 +2844,18 @@
       "na_ca_dmg"
     ]
   },
+  "TorrentsOfSpring": {
+    "key": "TorrentsOfSpring",
+    "name": "Torrents of Spring",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "https://enka.network/ui/UI_EquipIcon_Claymore_Anchor.png",
+    "substat_key": "atk_",
+    "er_value_max": 0,
+    "passive_tags": [
+      "team_buff"
+    ]
+  },
   "ToukabouShigure": {
     "key": "ToukabouShigure",
     "name": "Toukabou Shigure",

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Teyvat Archive — Live Map Sync logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b14"/>
+      <stop offset="1" stop-color="#12203a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7db94"/>
+      <stop offset="1" stop-color="#b58938"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#e6be6a" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#070b14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Celestial Midnight tile + gold hairline border -->
+  <rect width="128" height="128" rx="22" fill="url(#bg)"/>
+  <rect x="3" y="3" width="122" height="122" rx="19" fill="none" stroke="#e6be6a" stroke-opacity="0.58" stroke-width="1.8"/>
+  <circle cx="64" cy="64" r="54" fill="url(#glow)"/>
+
+  <!-- Metro cyan corner ticks -->
+  <path d="M16 14h14M14 16v14M112 114H98M114 112V98" stroke="#00b7c3" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+
+  <!-- Outer gold compass ring & inner cyan radar ring -->
+  <circle cx="64" cy="64" r="44" fill="none" stroke="url(#gold)" stroke-width="2.6" opacity="0.92"/>
+  <circle cx="64" cy="64" r="33" fill="none" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.72"/>
+
+  <!-- Cardinal diamond markers (N/E/S/W) -->
+  <polygon points="64,14 68,20 64,26 60,20" fill="#f7db94"/>
+  <polygon points="114,64 108,68 102,64 108,60" fill="#e6be6a"/>
+  <polygon points="64,114 60,108 64,102 68,108" fill="#e6be6a"/>
+  <polygon points="14,64 20,60 26,64 20,68" fill="#e6be6a"/>
+
+  <!-- Live Sync NE navigation arrow -->
+  <g transform="rotate(42 64 64)">
+    <path d="M64 31 L84 85 L64 73 L44 85 Z" fill="url(#teal)" stroke="#07101c" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M64 31 L84 85 L64 73 Z" fill="#99f6e4" opacity="0.32"/>
+  </g>
+
+  <!-- Subtle gold star glint at base -->
+  <path d="M51 77 L53.5 82.5 L59 85 L53.5 87.5 L51 93 L48.5 87.5 L43 85 L48.5 82.5 Z" fill="#f7db94"/>
+</svg>

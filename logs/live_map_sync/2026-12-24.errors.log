@@ -1,0 +1,22 @@
+2026-12-24 19:12:05,536 [WARNING] live_map_sync: Stuck searching for >=5s on map 'teyvat' (diag={'stage': 'global', 'score': 0.2622, 'thresh': 0.58, 'sp': 46, 'map_slug': 'teyvat'}, m_hint_pending=True)
+2026-12-24 19:12:49,122 [WARNING] live_map_sync: Stuck searching for >=5s on map 'teyvat' (diag={'stage': 'global', 'score': 0.3006, 'thresh': 0.58, 'sp': 46, 'map_slug': 'teyvat'}, m_hint_pending=True)
+2026-12-24 19:17:06,637 [WARNING] live_map_sync: Stuck searching for >=5s on map 'teyvat' (diag={'stage': 'global', 'score': 0.1927, 'thresh': 0.58, 'sp': 46, 'map_slug': 'teyvat'}, m_hint_pending=True)
+2026-12-24 19:17:26,674 [WARNING] live_map_sync: Stuck searching for >=5s on map 'teyvat' (diag={'stage': 'global', 'score': 0.2237, 'thresh': 0.46, 'sp': 46, 'map_slug': 'teyvat'}, m_hint_pending=False)
+2026-12-24 19:19:19,782 [WARNING] live_map_sync: Stuck searching for >=5s on map 'teyvat' (diag={'stage': 'global', 'score': 0.2608, 'thresh': 0.46, 'sp': 46, 'map_slug': 'teyvat'}, m_hint_pending=False)
+2026-12-24 19:20:27,379 [WARNING] live_map_sync: Stuck searching for >=5s on map 'teyvat' (diag={'stage': 'global', 'score': 0.2324, 'thresh': 0.46, 'sp': 46, 'map_slug': 'teyvat'}, m_hint_pending=True)
+2026-12-24 19:22:10,059 [WARNING] live_map_sync: Stuck searching for >=5s on map 'teyvat' (diag={'stage': 'global', 'score': 0.2801, 'thresh': 0.46, 'sp': 46, 'map_slug': 'teyvat'}, m_hint_pending=True)
+2026-12-24 19:28:06,287 [ERROR] live_map_sync: Capture loop error: Windows graphics function failed: BitBlt: The pipe has been ended.
+BrokenPipeError: [WinError 109] The pipe has been ended.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\GitHub\games\GenshinImpact\scripts\live_map_server.py", line 1023, in _loop
+  File "D:\GitHub\games\GenshinImpact\.venv\Lib\site-packages\mss\base.py", line 312, in grab
+    img_data_and_maybe_size = self._impl.grab(monitor)
+  File "D:\GitHub\games\GenshinImpact\.venv\Lib\site-packages\mss\windows\gdi.py", line 380, in grab
+    gdi.BitBlt(memdc, 0, 0, width, height, srcdc, monitor["left"], monitor["top"], SRCCOPY | CAPTUREBLT)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GitHub\games\GenshinImpact\.venv\Lib\site-packages\mss\windows\gdi.py", line 129, in _errcheck
+    raise ScreenShotError(msg, details=details) from winerror
+mss.exception.ScreenShotError: Windows graphics function failed: BitBlt: The pipe has been ended.

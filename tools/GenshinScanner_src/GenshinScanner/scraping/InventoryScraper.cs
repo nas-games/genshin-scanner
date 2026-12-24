@@ -91,7 +91,17 @@ namespace GenshinScanner
             {
                 Navigation.SetCursor(item.Center().X, item.Center().Y + offsetY);
                 Navigation.Click();
-                Navigation.WaitForCardUpdate(probeRect, before, minWait, maxWait);
+                if (!Navigation.WaitForCardUpdate(probeRect, before, minWait, maxWait))
+                {
+                    // Retry once in case the game dropped the click or hovered mid-frame.
+                    Navigation.SetCursor(item.Center().X, item.Center().Y + offsetY);
+                    Navigation.Wait(15);
+                    Navigation.Click();
+                    if (!Navigation.WaitForCardUpdate(probeRect, before, minWait, maxWait))
+                    {
+                        Logger.Debug("Card probe unchanged after retry at ({0}, {1})", item.Center().X, item.Center().Y + offsetY);
+                    }
+                }
             }
         }
 
@@ -226,13 +236,10 @@ namespace GenshinScanner
                         height: (int)(sortHeight * Navigation.GetHeight()));
                     break;
                 case InventoryPage.Artifacts:
-                    // TODO: Update this
-                    region = new Rectangle(
-                        x: (int)(140.0 / 1280.0 * Navigation.GetWidth()),
-                        y: (int)(sortY * Navigation.GetHeight()),
-                        width: (int)(175.0 / 1280.0 * Navigation.GetWidth()),
-                        height: (int)(sortHeight * Navigation.GetHeight()));
-                    break;
+                    // Genshin 6.x replaced the Artifacts sort-mode label with a compact 1≡ "Sort by Affix"
+                    // drawer alongside Lock Assistance and Salvage; Artifacts always sort by Quality first
+                    // (5★ -> 4★ -> 3★ -> 2★ -> 1★).
+                    return "quality";
                 default:
                     throw new NotImplementedException($"{inventoryPage} cannot be sorted");
             }

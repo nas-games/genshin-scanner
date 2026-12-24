@@ -5,4 +5,8 @@ __pycache__/
 tools/GenshinScanner/logging/
 tools/GenshinScanner_src/**/bin/
 tools/GenshinScanner_src/**/obj/
+.tmp/
+logs/live_map_sync/*.log
+logs/live_map_sync/*.log.[0-9]*
+!logs/live_map_sync/*.errors.log
 

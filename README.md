@@ -119,3 +119,18 @@ Then open `http://127.0.0.1:8765/` (or `http://127.0.0.1:8765/?account=alt`) in 
 - `tools/GenshinScanner/` — Compiled `Release|x64` binary, `tessdata/`, and `inventorylists/`
 - `tools/GenshinScanner_src/` — C# `.NET Framework 4.7.2` WinForms & CLI source (`GenshinScanner.sln`)
 - `docs/` — Static multi-account Roster, Weapons, Artifacts, Recipes, Materials, Team Builder, and Wish Pity web app with local icons (`docs/assets/icons/`), `docs/data/accounts.json`, `docs/data/constants.json`, `docs/data/<slug>/*.json` (8 files per account), and root default-account mirror `docs/data/*.json`
+
+## Live Map Sync
+
+Dual-screen passive tracking that overlays your live player arrow, trail, and auto-follow directly onto HoYoLAB's official Teyvat Interactive Map in Chrome:
+
+```pwsh
+# Start the local Live Map Sync server (or double-click start_live_map_sync.bat)
+.venv\Scripts\python.exe -m pip install -r requirements-live-map.txt
+.venv\Scripts\python.exe scripts/live_map_server.py --port 8765 --map teyvat
+
+# Check status / warnings on a running instance
+.venv\Scripts\python.exe scripts/live_map_server.py --status
+```
+
+Load the unpacked Chrome MV3 extension from `tools/hoyolab_live_bridge/` via `chrome://extensions` (Developer mode → **Load unpacked**), then open HoYoLAB's Teyvat Interactive Map on your second monitor. See the complete guide at [guides/live-map-sync.md](guides/live-map-sync.md) and the audit/roadmap at [guides/live-map-sync-roadmap.md](guides/live-map-sync-roadmap.md).

@@ -597,10 +597,10 @@ def compile_pity(
     std_pity_4 = clamp_int(std_in.get("pity_4", 0), 0, 9, "banners.standard.pity_4")
 
     res_in = raw_pity.get("resources") or {}
-    primogems = max(0, int(res_in.get("primogems", 0)))
-    intertwined = max(0, int(res_in.get("intertwined_fate", 0)))
-    acquaint = max(0, int(res_in.get("acquaint_fate", 0)))
-    starglitter = max(0, int(res_in.get("starglitter", 0)))
+    primogems = clamp_int(res_in.get("primogems", 0), 0, 10_000_000, "resources.primogems")
+    intertwined = clamp_int(res_in.get("intertwined_fate", 0), 0, 100_000, "resources.intertwined_fate")
+    acquaint = clamp_int(res_in.get("acquaint_fate", 0), 0, 100_000, "resources.acquaint_fate")
+    starglitter = clamp_int(res_in.get("starglitter", 0), 0, 1_000_000, "resources.starglitter")
 
     history_out: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
@@ -615,7 +615,7 @@ def compile_pity(
         item_key = str(entry.get("item_key") or "").strip()
         item_name = str(entry.get("item_name") or item_key or "Unknown").strip()
         item_type = entry.get("item_type", "character")
-        rarity = int(entry.get("rarity", 5))
+        rarity = clamp_int(entry.get("rarity", 5), 3, 5, f"history[{eid}].rarity")
         pity_val = clamp_int(entry.get("pity", 1), 1, 90, f"history[{eid}].pity")
         outcome = str(entry.get("outcome") or "featured")
 
@@ -786,8 +786,9 @@ def estimate_slot_er(
             if not sub.get("unactivated", False) and sub["key"] == "enerRech_":
                 er += float(sub["value"])
 
-    if any(set_counts[s] >= 2 for s in ER_2PC_SETS):
-        er += 20.0
+    for set_key in ER_2PC_SETS:
+        if set_counts[set_key] >= 2:
+            er += 20.0
 
     return round(er, 1)
 
@@ -803,14 +804,26 @@ def compile_teams(
 ) -> list[dict[str, Any]]:
     """Compile teams, validate intra-team integrity, compute resonances, and populate warnings."""
     compiled: list[dict[str, Any]] = []
+    seen_team_ids: set[str] = set()
 
     for team in raw_teams:
         team_id = team["id"]
+        if team_id in seen_team_ids:
+            errors.append(f"Duplicate team id '{team_id}'.")
+            continue
+        seen_team_ids.add(team_id)
         slots = team.get("slots", [])
 
         seen_chars: set[str] = set()
         seen_wpns: set[str] = set()
         seen_arts: set[str] = set()
+        seen_slot_indices: set[int] = set()
+
+        for slot in slots:
+            slot_index = slot["slot_index"]
+            if slot_index in seen_slot_indices:
+                errors.append(f"Team '{team_id}': duplicate slot_index {slot_index}.")
+            seen_slot_indices.add(slot_index)
 
         for slot in slots:
             char_key = slot["char_key"]
@@ -1046,6 +1059,30 @@ def build_constants(
         if float(ref.get("ascension_er_max") or 0) > 0
     }
 
+    wish_catalog: list[dict[str, Any]] = []
+    for key, ref in sorted(chars_ref.items()):
+        if isinstance(ref, dict) and ref.get("name"):
+            wish_catalog.append(
+                {
+                    "key": key,
+                    "name": ref["name"],
+                    "type": "character",
+                    "rarity": int(ref.get("rarity", 5)),
+                    "icon_url": resolve_local_icon(ref.get("icon_url")),
+                }
+            )
+    for key, ref in sorted(weapons_ref.items()):
+        if isinstance(ref, dict) and ref.get("name") and int(ref.get("rarity", 3)) >= 4:
+            wish_catalog.append(
+                {
+                    "key": key,
+                    "name": ref["name"],
+                    "type": "weapon",
+                    "rarity": int(ref.get("rarity", 4)),
+                    "icon_url": resolve_local_icon(ref.get("icon_url")),
+                }
+            )
+
     return {
         "NON_STACKING_4PC_SETS": sorted(NON_STACKING_4PC_SETS),
         "ER_2PC_SETS": sorted(ER_2PC_SETS),
@@ -1054,6 +1091,7 @@ def build_constants(
         "CHAR_ER_ASCENSION_MAX": char_er_ascension_max,
         "STAT_LABELS": dict(STAT_LABELS),
         "ROLE_LABELS": dict(ROLE_LABELS),
+        "WISH_CATALOG": wish_catalog,
     }
 
 

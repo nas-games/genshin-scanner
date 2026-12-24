@@ -104,7 +104,14 @@ namespace GenshinScanner
 				int cardsRemaining = artifactCount - cardsQueued;
 				// Go through each "page" of items and queue. In the event that not a full page of
 				// items are scrolled to, offset the index of rectangle to start clicking from
-				for (int i = cardsRemaining < fullPage ? ( rows - ( totalRows - rowsQueued ) ) * cols : 0; i < rectangles.Count; i++)
+				int startIdx = cardsRemaining < fullPage ? ( rows - ( totalRows - rowsQueued ) ) * cols : 0;
+				startIdx = Math.Max(0, Math.Min(startIdx, rectangles.Count));
+				if (rectangles.Count == 0 || startIdx >= rectangles.Count)
+				{
+					Logger.Warn("No clickable artifact rectangles on page {0} (count={1}, startIdx={2}); stopping artifact scan.", page, rectangles.Count, startIdx);
+					return;
+				}
+				for (int i = startIdx; i < rectangles.Count; i++)
 				{
 					Rectangle item = rectangles[i];
 					ClickItemAndWaitForCard(item);
@@ -292,9 +299,16 @@ namespace GenshinScanner
             bool canStopByQuality = string.Equals(activeSortMethod, "quality", StringComparison.OrdinalIgnoreCase);
             int scannedRarity = GetRarity(name);
             int scannedLevel = ScanArtifactLevel(level);
-            bool belowRarity = scannedRarity < Properties.Settings.Default.MinimumArtifactRarity;
+            if (scannedLevel == -1 && IsEnhancementMaterial(card))
+            {
+                Logger.Info("Stopping artifact scan at item {0}: reached enhancement material.", id);
+                StopScanning = true;
+                artifactImages.ForEach(i => i.Dispose());
+                return;
+            }
+            bool belowRarity = scannedRarity >= 1 && scannedRarity < Properties.Settings.Default.MinimumArtifactRarity;
             bool belowLevel = scannedLevel < Properties.Settings.Default.MinimumArtifactLevel;
-            StopScanning = (SortByLevel && canStopByLevel && belowLevel) || (!SortByLevel && canStopByQuality && belowRarity);
+            StopScanning = (SortByLevel && canStopByLevel && belowLevel) || (canStopByQuality && belowRarity);
 
 			if (StopScanning || belowRarity || belowLevel)
             {
@@ -454,7 +468,10 @@ namespace GenshinScanner
 				Bottom: (int)( 38.0 / reference.Height * card.Height )), card.PixelFormat))
 			{
 				string material = ScanEnhancementMaterialName(nameBitmap);
-				return !string.IsNullOrWhiteSpace(material) && GenshinProcesor.enhancementMaterials.Contains(material.ToLower());
+				if (string.IsNullOrWhiteSpace(material))
+					return false;
+				string lower = material.ToLower();
+				return GenshinProcesor.enhancementMaterials.Contains(lower) || lower.Contains("sanctifying");
 			}
 		}
 
@@ -467,6 +484,8 @@ namespace GenshinScanner
 
 				// Analyze
 				string name = Regex.Replace(GenshinProcesor.AnalyzeText(n).ToLower(), @"[\W]", string.Empty);
+				if (GenshinProcesor.enhancementMaterials.Contains(name) || name.Contains("sanctifying"))
+					return name;
 				return GenshinProcesor.FindClosestMaterialName(name);
 			}
 		}

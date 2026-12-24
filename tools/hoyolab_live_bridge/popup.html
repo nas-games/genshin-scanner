@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Map Sync</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hdr">
+    <img class="logo" src="icons/icon48.png" width="32" height="32" alt="Live Map Sync logo" />
+    <div class="title-wrap">
+      <div class="title">Live Map Sync</div>
+      <div class="subtitle">Teyvat Archive</div>
+    </div>
+    <span id="ext-ver" class="ver">v—</span>
+  </header>
+
+  <section id="status-card" class="status-card is-offline">
+    <span class="dot" aria-hidden="true"></span>
+    <span id="status-text" class="status-text">Checking server…</span>
+  </section>
+
+  <section class="grid" aria-label="Telemetry">
+    <div class="cell">
+      <div class="label">Region / Map</div>
+      <div id="val-region" class="value">—</div>
+    </div>
+    <div class="cell">
+      <div class="label">Coordinates</div>
+      <div id="val-coords" class="value mono">—</div>
+    </div>
+    <div class="cell">
+      <div class="label">Heading / Mode</div>
+      <div id="val-mode" class="value">—</div>
+    </div>
+    <div class="cell">
+      <div class="label">Match / FPS</div>
+      <div id="val-score" class="value mono">—</div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="btn-relock" class="btn btn-primary" type="button">Relock Now</button>
+    <a
+      class="btn btn-secondary"
+      href="https://act.hoyolab.com/ys/app/interactive-map?lang=en-us#/map/2"
+      target="_blank"
+      rel="noopener noreferrer"
+    >Open HoYoLAB Map</a>
+  </div>
+
+  <section id="offline-box" class="offline-box" hidden>
+    <div class="offline-title">Local server is not running. Double-click <code>start_live_map_sync.bat</code> or run:</div>
+    <code id="cmd-text" class="cmd">.venv\Scripts\python.exe scripts/live_map_server.py --port 8765 --map teyvat</code>
+    <button id="btn-copy" class="btn btn-copy" type="button">Copy Command</button>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

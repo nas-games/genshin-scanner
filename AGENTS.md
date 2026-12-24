@@ -18,13 +18,21 @@
 - `data/ref/artifact-sets.ref.json` — Shared auto-generated artifact set metadata (from `genshin-db`)
 - `data/ref/foods.ref.json` — Shared auto-generated food/recipe & specialty metadata (from `genshin-db`)
 - `data/ref/materials.ref.json` & `data/ref/element-emblems.json` — Shared material & element emblem metadata
+- `data/ref/maps.ref.json` — Slim HoYoLAB map metadata, origins, anchors, and `map_version` (CV tiles cached on demand in gitignored `.tmp/map_cv_cache/`)
 - `data/overrides/character-meta.json` — Shared roles, scaling stats, reaction archetypes, ER baselines
 - `schemas/*.schema.json` — Draft 2020-12 JSON Schemas (`accounts`, `manifest`, `characters`, `weapons`, `artifacts`, `teams`, `recipes`, `materials`, `pity`)
 - `scripts/sync_ref.mjs` — Pulls slim static metadata via `genshin-db` -> `data/ref/`
 - `scripts/sync_icons.py` — Caches referenced icon PNGs locally across accounts (including `teams.json` and `pity.json`) into `docs/assets/icons/` (supports `--account <slug>`, `--all-ref`, `--force`)
+- `scripts/live_map/` — Modular Live Map Sync package (`__init__.py`, `logging_setup.py`, `reference.py`, `aligner.py`, `window.py`, `minimap.py`, `controller.py`, `http_api.py`, `selftest.py`)
+- `scripts/map_overlay.py` — Windows Screen-Overlay Companion sharing `scripts/live_map/` CV primitives (Guided Queue + All-in-Viewport, corner card, global hotkeys F6–F12)
+- `scripts/live_map_server.py` — Live Map Sync thin CLI entrypoint exposing `/api/live-pos`, `/api/live-health`, `/api/live-logs`, and `/api/live-config` (`--status`, `--snapshot`, `--rebuild-cache`, `--log-dir`, `--debug`, `--self-test`)
+- `guides/live-map-sync.md` & `guides/live-map-sync-roadmap.md` — Complete Live Map Sync user/dev guide, API docs, audit findings, and roadmap
+- `requirements-live-map.txt` — Optional CV dependencies (`opencv-python`, `mss>=10`, `numpy`, `pillow`) for Live Map Sync & overlay companion
+- `.agents/skills/live-map-sync/SKILL.md` — Token-efficient playbook for operating, debugging, tuning, and extending Live Map Sync
 - `scripts/build_db.py` — Validates & compiles multi-account raw + ref + overrides -> `docs/data/<slug>/`, root default-account mirror `docs/data/*.json`, `docs/data/accounts.json`, and `docs/data/constants.json` (rewriting `icon_url` to `./assets/icons/` when cached)
 - `scripts/genshin_scanner.py` — Agent-accessible CLI wrapper for `GenshinScanner` (preflight, scan, account management, logs, build, DB sync)
 - `scripts/test_scanner.py` — Offline regression, schema, CV, and cross-account isolation test suite
+- `tools/hoyolab_live_bridge/` — Live Map Sync unpacked Chrome MV3 extension overlaying live minimap and `M`-map following directly onto HoYoLAB's Teyvat Interactive Map
 - `tools/GenshinScanner/` — Compiled `GenshinScanner.exe`, OCR `tessdata/`, `inventorylists/`, and runtime `logging/`
 - `tools/GenshinScanner_src/` — C# `.NET Framework 4.7.2` WinForms + CLI source (`GenshinScanner.sln`)
 - `.agents/skills/genshin-scanner/SKILL.md` — Antigravity skill for operating & developing `GenshinScanner`

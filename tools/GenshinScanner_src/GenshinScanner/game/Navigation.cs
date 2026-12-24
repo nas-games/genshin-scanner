@@ -526,13 +526,13 @@ namespace GenshinScanner
 			Thread.Sleep(ms);
 		}
 
-		public static void WaitForCardUpdate(Rectangle probeRegion, Bitmap beforeProbe, int minWaitMs, int maxWaitMs, int pollMs = 20)
+		public static bool WaitForCardUpdate(Rectangle probeRegion, Bitmap beforeProbe, int minWaitMs, int maxWaitMs, int pollMs = 20)
 		{
 			if (minWaitMs > 0) Wait(minWaitMs);
 			if (beforeProbe == null || probeRegion.Width <= 0 || probeRegion.Height <= 0)
 			{
 				if (maxWaitMs > minWaitMs) Wait(maxWaitMs - minWaitMs);
-				return;
+				return true;
 			}
 
 			var sw = Stopwatch.StartNew();
@@ -543,11 +543,12 @@ namespace GenshinScanner
 					if (!GenshinProcesor.CompareBitmapsFast(beforeProbe, current))
 					{
 						Wait(20);
-						return;
+						return true;
 					}
 				}
 				Wait(pollMs);
 			}
+			return false;
 		}
 
 		public static void SetDelay(double _delay)

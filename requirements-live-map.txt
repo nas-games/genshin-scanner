@@ -1,0 +1,4 @@
+opencv-python
+mss>=10
+numpy
+pillow

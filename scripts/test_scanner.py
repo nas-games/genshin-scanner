@@ -17,7 +17,11 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import build_db  # noqa: E402
+import equip_diff  # noqa: E402
 import genshin_scanner  # noqa: E402
+import pity_add  # noqa: E402
+import relink_teams  # noqa: E402
+import roster_diff  # noqa: E402
 import sync_icons  # noqa: E402
 
 
@@ -74,6 +78,55 @@ class TestWrapperToggles(unittest.TestCase):
         self.assertIs(toggles["artifacts"], False)
         self.assertIs(toggles["has_good_scan"], True)
         self.assertIs(toggles["merge_output"], True)
+
+    def test_single_section_sync_db_does_not_pull_other_sections(self) -> None:
+        for flag, expected_true in (
+            ("--weapons", "weapons"),
+            ("--artifacts", "artifacts"),
+            ("--characters", "characters"),
+        ):
+            args = self.parser.parse_args(["scan", flag, "--sync-db"])
+            toggles = genshin_scanner.resolve_scan_toggles(args)
+            for key in ("weapons", "artifacts", "characters"):
+                self.assertIs(toggles[key], key == expected_true, msg=f"{flag} -> {key}")
+            self.assertIs(toggles["merge_output"], True)
+
+    def test_partial_scan_without_sync_db_still_merges(self) -> None:
+        args = self.parser.parse_args(["scan", "--materials", "--out-file", "good.json"])
+        toggles = genshin_scanner.resolve_scan_toggles(args)
+        self.assertIs(toggles["characters"], False)
+        self.assertIs(toggles["weapons"], False)
+        self.assertIs(toggles["artifacts"], False)
+        self.assertIs(toggles["merge_output"], True)
+
+    def test_preserve_unscanned_sections_and_zero_char_backup(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "good.json"
+            prev_obj = {
+                "format": "GOOD",
+                "version": 3,
+                "characters": [],
+                "weapons": [{"key": "FavoniusSword", "level": 90, "ascension": 6, "refinement": 5, "location": ""}],
+                "artifacts": [],
+                "materials": {"Mora": 12345},
+            }
+            p.write_text(json.dumps(prev_obj), encoding="utf-8")
+            parsed, raw = genshin_scanner._backup_good_file(p)
+            self.assertIsNotNone(parsed)
+            self.assertIsNotNone(raw)
+
+            cand = {"format": "GOOD", "version": 3, "characters": [{"key": "Diluc"}], "weapons": [], "artifacts": []}
+            preserved = genshin_scanner.preserve_unscanned_sections(
+                parsed,
+                cand,
+                scanned_materials=False,
+                scanned_characters=True,
+                scanned_weapons=False,
+                scanned_artifacts=True,
+            )
+            self.assertEqual(preserved, {"materials": 1, "weapons": 1})
+            self.assertEqual(cand["materials"], {"Mora": 12345})
+            self.assertEqual(len(cand["weapons"]), 1)
 
 
 class TestInventoryListsAndGoodData(unittest.TestCase):
@@ -756,6 +809,457 @@ class TestScannerMultiAccountAndSyncIcons(unittest.TestCase):
         self.assertTrue(anastasya_icon.exists(), msg="Missing custom Anastasya icon asset")
         targets_all = sync_icons.collect_target_urls(include_all_ref=False, account=None)
         self.assertGreaterEqual(len(targets_all), len(targets))
+
+    def test_rescan_id_stability_and_duplicate_swap(self) -> None:
+        wref = json.loads((REPO_ROOT / "data" / "ref" / "weapons.ref.json").read_text(encoding="utf-8"))
+        aref = json.loads((REPO_ROOT / "data" / "ref" / "artifact-sets.ref.json").read_text(encoding="utf-8"))
+
+        # Single copy weapon ID survives leveling; 2 copies swap occ when lower-leveled copy overtakes higher-leveled one.
+        errs: list[str] = []
+        w_before = build_db.compile_weapons(
+            [
+                {"key": "FavoniusSword", "level": 90, "ascension": 6, "refinement": 5, "location": "Bennett"},
+                {"key": "FavoniusSword", "level": 70, "ascension": 4, "refinement": 5, "location": "Xilonen"},
+            ],
+            wref,
+            errs,
+        )
+        w_after = build_db.compile_weapons(
+            [
+                {"key": "FavoniusSword", "level": 80, "ascension": 5, "refinement": 5, "location": "Bennett"},
+                {"key": "FavoniusSword", "level": 90, "ascension": 6, "refinement": 5, "location": "Xilonen"},
+            ],
+            wref,
+            errs,
+        )
+        self.assertEqual(errs, [])
+        bennett_before = next(w["id"] for w in w_before if w["equipped_char_key"] == "Bennett")
+        bennett_after = next(w["id"] for w in w_after if w["equipped_char_key"] == "Bennett")
+        self.assertNotEqual(bennett_before, bennett_after)
+
+        # Artifact ID stays identical on equip move, changes when substat upgrades.
+        art_base = {
+            "setKey": "NoblesseOblige",
+            "slotKey": "flower",
+            "rarity": 5,
+            "mainStatKey": "hp",
+            "level": 4,
+            "substats": [{"key": "critRate_", "value": 3.5, "unactivated": False}],
+            "location": "",
+        }
+        art_moved = {**art_base, "location": "Bennett"}
+        art_upgraded = {
+            **art_base,
+            "level": 8,
+            "substats": [{"key": "critRate_", "value": 7.0, "unactivated": False}],
+        }
+        id_base = build_db.compile_artifacts([art_base], aref, errs)[0]["id"]
+        id_moved = build_db.compile_artifacts([art_moved], aref, errs)[0]["id"]
+        id_up = build_db.compile_artifacts([art_upgraded], aref, errs)[0]["id"]
+        self.assertEqual(id_base, id_moved)
+        self.assertNotEqual(id_base, id_up)
+
+    def test_compile_teams_2pc_er_and_duplicate_id_check(self) -> None:
+        chars_ref = json.loads((REPO_ROOT / "data" / "ref" / "characters.ref.json").read_text(encoding="utf-8"))
+        wref = json.loads((REPO_ROOT / "data" / "ref" / "weapons.ref.json").read_text(encoding="utf-8"))
+        chars_by_key = {
+            "Bennett": {"key": "Bennett", "name": "Bennett", "element": "Pyro", "weapon_type": "Sword", "ascension": 6},
+            "Fischl": {"key": "Fischl", "name": "Fischl", "element": "Electro", "weapon_type": "Bow", "ascension": 6},
+        }
+        arts_by_id = {
+            "art_1": {"id": "art_1", "set_key": "EmblemOfSeveredFate", "slot_key": "flower", "rarity": 5, "level": 20, "main_stat_key": "hp", "substats": []},
+            "art_2": {"id": "art_2", "set_key": "EmblemOfSeveredFate", "slot_key": "plume", "rarity": 5, "level": 20, "main_stat_key": "atk", "substats": []},
+            "art_3": {"id": "art_3", "set_key": "SilkenMoonsSerenade", "slot_key": "sands", "rarity": 5, "level": 20, "main_stat_key": "hp_", "substats": []},
+            "art_4": {"id": "art_4", "set_key": "SilkenMoonsSerenade", "slot_key": "goblet", "rarity": 5, "level": 20, "main_stat_key": "pyro_dmg_", "substats": []},
+        }
+        er = build_db.estimate_slot_er(
+            {"char_key": "Bennett", "assigned_weapon_id": None, "assigned_artifact_ids": ["art_1", "art_2", "art_3", "art_4"]},
+            chars_by_key,
+            chars_ref,
+            {},
+            wref,
+            arts_by_id,
+        )
+        # 100 base + 26.7 Bennett A6 + 20 Emblem 2pc + 20 Silken Moon 2pc = 166.7
+        self.assertAlmostEqual(er, 166.7, places=1)
+
+        errs: list[str] = []
+        dup_teams = [
+            {"id": "team_dup", "name": "T1", "mode": "boss", "archetype": "Test", "slots": [{"slot_index": 1, "char_key": "Bennett", "role": "buffer"}]},
+            {"id": "team_dup", "name": "T2", "mode": "boss", "archetype": "Test", "slots": [{"slot_index": 1, "char_key": "Fischl", "role": "off_field_dps"}]},
+        ]
+        build_db.compile_teams(dup_teams, chars_by_key, chars_ref, {}, wref, arts_by_id, errs)
+        self.assertTrue(any("Duplicate team id" in e for e in errs))
+
+    def test_roster_diff_character_delta(self) -> None:
+        res = roster_diff._diff_characters(
+            [{"key": "Diluc", "level": 80, "ascension": 5, "constellation": 0, "talent": {"auto": 6, "skill": 6, "burst": 6}}],
+            [
+                {"key": "Diluc", "level": 90, "ascension": 6, "constellation": 0, "talent": {"auto": 8, "skill": 6, "burst": 6}},
+                {"key": "Varesa", "level": 90, "ascension": 6, "constellation": 2, "talent": {"auto": 9, "skill": 9, "burst": 9}},
+            ],
+        )
+        self.assertEqual(res["added"], ["Varesa"])
+        self.assertEqual(res["removed"], [])
+        self.assertEqual(res["changed"], [{"key": "Diluc", "level": "80->90", "ascension": "5->6", "talent": {"auto": "6->8"}}])
+
+    def test_relink_teams_matches_upgraded_artifact(self) -> None:
+        aref = json.loads((REPO_ROOT / "data" / "ref" / "artifact-sets.ref.json").read_text(encoding="utf-8"))
+        errs: list[str] = []
+        old_raw = {
+            "setKey": "NoblesseOblige",
+            "slotKey": "flower",
+            "rarity": 5,
+            "mainStatKey": "hp",
+            "level": 4,
+            "substats": [
+                {"key": "critRate_", "value": 3.5, "unactivated": False},
+                {"key": "critDMG_", "value": 7.0, "unactivated": False},
+                {"key": "enerRech_", "value": 5.8, "unactivated": False},
+                {"key": "atk_", "value": 4.7, "unactivated": False},
+            ],
+            "location": "Bennett",
+        }
+        new_raw = {
+            **old_raw,
+            "level": 20,
+            "substats": [
+                {"key": "critRate_", "value": 10.5, "unactivated": False},
+                {"key": "critDMG_", "value": 14.0, "unactivated": False},
+                {"key": "enerRech_", "value": 5.8, "unactivated": False},
+                {"key": "atk_", "value": 4.7, "unactivated": False},
+            ],
+        }
+        old_art = build_db.compile_artifacts([old_raw], aref, errs)[0]
+        new_art = build_db.compile_artifacts([new_raw], aref, errs)[0]
+        teams = [
+            {
+                "id": "team_test",
+                "name": "Test",
+                "mode": "boss",
+                "archetype": "Test",
+                "slots": [{"slot_index": 1, "char_key": "Bennett", "role": "buffer", "assigned_artifact_ids": [old_art["id"]]}],
+            }
+        ]
+        suggestions = relink_teams.suggest_relinks(teams, [new_art], [], prev_arts_by_id={old_art["id"]: old_art})
+        self.assertEqual(len(suggestions["orphaned_artifacts"]), 1)
+        self.assertEqual(suggestions["orphaned_artifacts"][0]["candidates"][0]["id"], new_art["id"])
+        applied = relink_teams.apply_artifact_relinks(teams, suggestions)
+        self.assertEqual(len(applied), 1)
+        self.assertEqual(teams[0]["slots"][0]["assigned_artifact_ids"], [new_art["id"]])
+
+    def test_equip_diff_and_pity_add(self) -> None:
+        teams = [
+            {
+                "id": "team_t1",
+                "name": "T1",
+                "mode": "boss",
+                "archetype": "Test",
+                "slots": [
+                    {
+                        "slot_index": 1,
+                        "char_key": "Bennett",
+                        "assigned_weapon_id": "wpn_1",
+                        "assigned_artifact_ids": ["art_1", "art_2"],
+                    }
+                ],
+            }
+        ]
+        wpns = [{"id": "wpn_1", "name": "Skyward Blade", "level": 90, "refinement": 1, "equipped_char_key": "Bennett"}]
+        arts = [
+            {"id": "art_1", "set_name": "Noblesse", "slot_key": "flower", "main_stat_key": "hp", "level": 20, "equipped_char_key": "Bennett"},
+            {"id": "art_2", "set_name": "Noblesse", "slot_key": "plume", "main_stat_key": "atk", "level": 20, "equipped_char_key": "Xingqiu"},
+        ]
+        diff = equip_diff.compute_equip_diff(teams, wpns, arts)
+        self.assertEqual(diff[0]["already_equipped"], 2)
+        self.assertEqual(diff[0]["swaps_needed_count"], 1)
+        self.assertEqual(diff[0]["swaps_needed"][0]["currently_on"], "Xingqiu")
+
+        chars_ref = json.loads((REPO_ROOT / "data" / "ref" / "characters.ref.json").read_text(encoding="utf-8"))
+        weapons_ref = json.loads((REPO_ROOT / "data" / "ref" / "weapons.ref.json").read_text(encoding="utf-8"))
+        pity_doc = {"banners": {"character": {"pity_5": 76, "pity_4": 5, "guaranteed_featured_5": True, "radiance_counter": 2}}, "resources": {}, "history": []}
+        res = pity_add.apply_pity_update(
+            pity_doc,
+            banner="character",
+            item_key="Varesa",
+            rarity=5,
+            pity_val=77,
+            outcome="guaranteed",
+            wish_date="2026-12-24",
+            primogems=9000,
+            chars_ref=chars_ref,
+        )
+        self.assertEqual(res["added_wish"]["item_name"], "Varesa")
+        self.assertEqual(pity_doc["banners"]["character"]["pity_5"], 0)
+        self.assertFalse(pity_doc["banners"]["character"]["guaranteed_featured_5"])
+        self.assertEqual(pity_doc["banners"]["character"]["radiance_counter"], 2)
+        self.assertEqual(pity_doc["resources"]["primogems"], 9000)
+
+        # Verify UIGF import calculates exact pity and prepends newest-first
+        uigf_sample = {
+            "hk4e": [
+                {
+                    "uid": "123",
+                    "list": [
+                        {"id": "10", "gacha_type": "301", "rank_type": "3", "name": "Slingshot", "item_type": "Weapon", "time": "2026-12-01 00:00:00"},
+                        {"id": "11", "gacha_type": "301", "rank_type": "4", "name": "Sucrose", "item_type": "Character", "time": "2026-12-01 00:00:01"},
+                        {"id": "12", "gacha_type": "301", "rank_type": "5", "name": "Varesa", "item_type": "Character", "time": "2026-12-01 00:00:02"},
+                        {"id": "13", "gacha_type": "301", "rank_type": "3", "name": "Cool Steel", "item_type": "Weapon", "time": "2026-12-01 00:00:03"},
+                    ],
+                }
+            ]
+        }
+        u_doc = {"banners": {"character": {}}, "resources": {}, "history": []}
+        u_res = pity_add.import_uigf_history(u_doc, uigf_sample, chars_ref=chars_ref, weapons_ref=weapons_ref)
+        self.assertEqual(u_res["imported_count"], 2)
+        self.assertEqual(u_res["computed_pity_5"]["character"], 1)
+        self.assertEqual(u_res["computed_pity_4"]["character"], 2)
+        self.assertEqual(u_doc["history"][0]["item_key"], "Varesa")
+        self.assertEqual(u_doc["history"][0]["pity"], 3)
+
+
+try:
+    from PIL import Image as _PIL_IMAGE  # noqa: F401
+
+    HAS_PIL = True
+except ImportError:
+    HAS_PIL = False
+
+try:
+    import cv2 as _CV2  # noqa: F401
+    import mss as _MSS  # noqa: F401
+    import numpy as _NP  # noqa: F401
+
+    HAS_CV = HAS_PIL
+except ImportError:
+    HAS_CV = False
+
+CV_CACHE_READY = (REPO_ROOT / ".tmp" / "map_cv_cache" / "teyvat_N2.png").exists()
+
+
+class TestMapSystemAndOverlay(unittest.TestCase):
+    """Verify lean map metadata, Chrome MV3 live bridge, HTTP API, and passive CV trackers."""
+
+    def test_slim_maps_ref_metadata(self) -> None:
+        maps_ref_path = REPO_ROOT / "data" / "ref" / "maps.ref.json"
+        self.assertTrue(maps_ref_path.exists())
+        self.assertLess(maps_ref_path.stat().st_size, 100 * 1024)
+        maps_doc = json.loads(maps_ref_path.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(maps_doc.get("maps", {})), 7)
+        for m in maps_doc["maps"].values():
+            for key in ("id", "slug", "name", "total_size", "origin", "min_zoom", "max_zoom", "map_version"):
+                self.assertIn(key, m)
+
+    def test_cache_meta_status(self) -> None:
+        from live_map.reference import cache_meta_status  # noqa: E402
+
+        self.assertEqual(cache_meta_status({"min_tx": 0, "min_ty": 0}, "v1"), "legacy")
+        self.assertEqual(cache_meta_status({"map_version": ""}, "v1"), "legacy")
+        self.assertEqual(cache_meta_status({"map_version": "v1"}, "v1"), "ok")
+        self.assertEqual(cache_meta_status({"map_version": b"v1"}, "v1"), "ok")
+        self.assertEqual(cache_meta_status({"map_version": "v1"}, "v2"), "stale")
+
+    @unittest.skipUnless(HAS_PIL, "Pillow not installed")
+    def test_chrome_mv3_bridge_files_and_manifest(self) -> None:
+        from PIL import Image  # noqa: E402
+
+        ext_dir = REPO_ROOT / "tools" / "hoyolab_live_bridge"
+        required_files = (
+            "manifest.json",
+            "background.js",
+            "bridge.js",
+            "page_hook.js",
+            "popup.html",
+            "popup.css",
+            "popup.js",
+            "icons/logo.svg",
+            "icons/icon16.png",
+            "icons/icon32.png",
+            "icons/icon48.png",
+            "icons/icon128.png",
+        )
+        for fname in required_files:
+            self.assertTrue((ext_dir / fname).is_file(), msg=f"Missing extension file: {fname}")
+        manifest = json.loads((ext_dir / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest.get("manifest_version"), 3)
+        self.assertEqual(manifest.get("version"), "1.1.0.0")
+        self.assertEqual(manifest.get("minimum_chrome_version"), "111")
+        self.assertEqual(manifest.get("action", {}).get("default_popup"), "popup.html")
+        self.assertEqual(manifest.get("background", {}).get("service_worker"), "background.js")
+        self.assertGreaterEqual(len(manifest.get("content_scripts") or []), 2)
+        icons = manifest.get("icons") or {}
+        for sz in ("16", "32", "48", "128"):
+            self.assertIn(sz, icons)
+            icon_path = ext_dir / icons[sz]
+            with Image.open(icon_path) as im:
+                self.assertEqual(im.mode, "RGBA", msg=f"{icon_path} must be RGBA")
+                self.assertEqual(im.size, (int(sz), int(sz)), msg=f"{icon_path} size mismatch")
+
+    @unittest.skipUnless(HAS_CV and CV_CACHE_READY, "CV deps or cached teyvat_N2 reference missing")
+    def test_map_overlay_self_test(self) -> None:
+        import map_overlay  # noqa: E402
+
+        self.assertEqual(map_overlay.run_self_test(), 0)
+
+    @unittest.skipUnless(HAS_CV and CV_CACHE_READY, "CV deps or cached teyvat_N2 reference missing")
+    def test_live_minimap_tracker_self_test(self) -> None:
+        import live_map_server  # noqa: E402
+
+        self.assertEqual(live_map_server.run_self_test(), 0)
+
+    def test_live_map_http_api_security_and_routes(self) -> None:
+        import http.client  # noqa: E402
+        import threading  # noqa: E402
+
+        from live_map.http_api import LiveMapHTTPServer, make_handler  # noqa: E402
+
+        class _FakeController:
+            def get_snapshot(self) -> dict[str, object]:
+                return {"available": True, "locked": False, "status": "initializing"}
+
+            def configure(self, body: dict[str, object]) -> dict[str, object]:
+                return {"ok": True, "received": body}
+
+            def health(self) -> dict[str, object]:
+                return {"service": "teyvat-live-map-sync", "fps": 5.0}
+
+        server = LiveMapHTTPServer(("127.0.0.1", 0), make_handler(_FakeController()))
+        port = server.server_address[1]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            def req(method: str, path: str, body: bytes | None = None, headers: dict[str, str] | None = None):
+                conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+                try:
+                    conn.request(method, path, body=body, headers=headers or {})
+                    resp = conn.getresponse()
+                    raw = resp.read()
+                    return resp.status, dict(resp.getheaders()), raw
+                finally:
+                    conn.close()
+
+            st, _hdrs, raw = req("GET", "/api/live-pos")
+            self.assertEqual(st, 200)
+            self.assertTrue(json.loads(raw.decode("utf-8"))["available"])
+
+            st, hdrs, raw = req("GET", "/api/live-health")
+            self.assertEqual(st, 200)
+            self.assertEqual(json.loads(raw.decode("utf-8"))["service"], "teyvat-live-map-sync")
+
+            st, hdrs, _raw = req("GET", "/api/live-pos", headers={"Origin": "chrome-extension://abc"})
+            self.assertEqual(st, 200)
+            self.assertEqual(hdrs.get("Access-Control-Allow-Origin"), "chrome-extension://abc")
+
+            st, hdrs, _raw = req("GET", "/api/live-pos", headers={"Origin": "https://evil.example"})
+            self.assertEqual(st, 200)
+            self.assertIsNone(hdrs.get("Access-Control-Allow-Origin"))
+
+            st, _hdrs, _raw = req(
+                "POST",
+                "/api/live-config",
+                body=b"{}",
+                headers={"Origin": "https://evil.example", "Content-Type": "application/json"},
+            )
+            self.assertEqual(st, 403)
+
+            st, _hdrs, _raw = req("GET", "/api/live-pos", headers={"Host": "evil.example"})
+            self.assertEqual(st, 403)
+
+            st, _hdrs, _raw = req(
+                "POST",
+                "/api/live-config",
+                body=b"{not-json",
+                headers={"Content-Type": "application/json"},
+            )
+            self.assertEqual(st, 400)
+
+            st, _hdrs, _raw = req(
+                "POST",
+                "/api/live-config",
+                body=b" " * 70000,
+                headers={"Content-Type": "application/json", "Content-Length": "70000"},
+            )
+            self.assertEqual(st, 413)
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2.0)
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows-only ctypes locator")
+    def test_game_window_locator_fast(self) -> None:
+        import time  # noqa: E402
+
+        from live_map.window import GameWindowLocator  # noqa: E402
+
+        locator = GameWindowLocator()
+        first = locator.locate()
+        self.assertIn("running", first)
+        t0 = time.perf_counter()
+        second = locator.locate()
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        self.assertIn("running", second)
+        self.assertLess(elapsed_ms, 50.0, msg=f"Second locate() took {elapsed_ms:.2f}ms")
+
+    def test_live_map_sync_logging_and_memory_handler(self) -> None:
+        import logging  # noqa: E402
+        from logging.handlers import RotatingFileHandler  # noqa: E402
+        import tempfile  # noqa: E402
+        from live_map import logging_setup  # noqa: E402
+
+        lms_logger = logging.getLogger("live_map_sync")
+        with tempfile.TemporaryDirectory() as td:
+            log_dir = Path(td)
+            log_file = logging_setup.normal_log_path(log_dir)
+            err_file = logging_setup.daily_log_path(log_dir, suffix=".errors.log")
+            try:
+                mem_handler = logging_setup.setup_logging(debug=False, log_dir=log_dir)
+                rot_handlers = [h for h in lms_logger.handlers if isinstance(h, RotatingFileHandler)]
+                self.assertEqual(len(rot_handlers), 1)
+                self.assertEqual(rot_handlers[0].maxBytes, 2 * 1024 * 1024)
+                self.assertEqual(rot_handlers[0].backupCount, 3)
+
+                lms_logger.info("unit-test-info-line")
+                for h in lms_logger.handlers:
+                    h.flush()
+                self.assertTrue(log_file.exists())
+                # Errors log must be created lazily (only when WARNING/ERROR happens)
+                self.assertFalse(err_file.exists())
+
+                lms_logger.warning("unit-test-warning-line")
+                for h in lms_logger.handlers:
+                    h.flush()
+                self.assertTrue(err_file.exists())
+
+                # Re-init must append cleanly to both files (no truncation, no .errors.log.1)
+                logging_setup.setup_logging(debug=False, log_dir=log_dir)
+                lms_logger.info("unit-test-append-line")
+                lms_logger.error("unit-test-error-line")
+                for h in lms_logger.handlers:
+                    h.flush()
+
+                text = log_file.read_text(encoding="utf-8")
+                self.assertIn("unit-test-info-line", text)
+                self.assertIn("unit-test-warning-line", text)
+                self.assertIn("unit-test-append-line", text)
+                self.assertIn("unit-test-error-line", text)
+
+                err_text = err_file.read_text(encoding="utf-8")
+                self.assertNotIn("unit-test-info-line", err_text)
+                self.assertNotIn("unit-test-append-line", err_text)
+                self.assertIn("unit-test-warning-line", err_text)
+                self.assertIn("unit-test-error-line", err_text)
+                self.assertFalse(Path(f"{err_file}.1").exists())
+
+                warn_entries = mem_handler.get_entries(min_level="WARNING")
+                self.assertEqual(len(warn_entries), 1)
+                self.assertEqual(warn_entries[0]["level"], "WARNING")
+                self.assertIn("unit-test-warning-line", warn_entries[0]["message"])
+            finally:
+                for h in list(lms_logger.handlers):
+                    lms_logger.removeHandler(h)
+                    h.close()
+                logging_setup._MEM_LOG_HANDLER = None
+                logging_setup._DAILY_LOG_DIR = logging_setup.LOG_DIR
 
 
 def main() -> int:

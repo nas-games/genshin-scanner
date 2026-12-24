@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import argparse
 import ctypes
-from ctypes import wintypes
 from datetime import datetime, timezone
 import json
 import math
@@ -24,6 +23,11 @@ import tempfile
 from typing import Any
 import urllib.request
 import xml.etree.ElementTree as ET
+
+if sys.platform == "win32":
+    from ctypes import wintypes
+else:  # pragma: no cover - non-Windows CI compatibility
+    wintypes = None  # type: ignore[assignment]
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -667,6 +671,20 @@ def cmd_check(args: argparse.Namespace) -> int:
         and game.get("supported_resolution")
     )
 
+    if getattr(args, "brief", False):
+        brief_payload = {
+            "status": "ready" if ready_to_scan else "not_ready",
+            "ready_to_scan": ready_to_scan,
+            "active_account": slug,
+            "exe_up_to_date": exe_info.get("up_to_date", False),
+            "resolution": game.get("resolution"),
+            "supported_resolution": bool(game.get("supported_resolution")),
+            "export_counts": good_info.get("counts") or {},
+            "in_sync_with_export": docs_db.get("in_sync_with_export"),
+        }
+        print(json.dumps(brief_payload, indent=2))
+        return 0
+
     payload = {
         "status": "ready" if ready_to_scan else "not_ready",
         "ready_to_scan": ready_to_scan,
@@ -717,6 +735,20 @@ def cmd_config(args: argparse.Namespace) -> int:
         effective["EffectiveOutputPath"] = str(paths["good_export_path"].parent)
     else:
         effective["EffectiveOutputPath"] = effective["OutputPath"]
+
+    if getattr(args, "brief", False):
+        brief_payload = {
+            "status": "ready" if ready_to_scan else "not_ready",
+            "ready_to_scan": ready_to_scan,
+            "active_account": slug,
+            "exe_up_to_date": exe_info.get("up_to_date", False),
+            "resolution": game.get("resolution"),
+            "supported_resolution": bool(game.get("supported_resolution")),
+            "export_counts": good_info.get("counts") or {},
+            "in_sync_with_export": docs_db.get("in_sync_with_export"),
+        }
+        print(json.dumps(brief_payload, indent=2))
+        return 0
 
     payload = {
         "status": "ok",
@@ -837,6 +869,20 @@ def cmd_logs(args: argparse.Namespace) -> int:
     if args.errors_only:
         tail_lines = errors[-args.tail :] if args.tail > 0 else errors
 
+    if getattr(args, "brief", False):
+        brief_payload = {
+            "status": "ready" if ready_to_scan else "not_ready",
+            "ready_to_scan": ready_to_scan,
+            "active_account": slug,
+            "exe_up_to_date": exe_info.get("up_to_date", False),
+            "resolution": game.get("resolution"),
+            "supported_resolution": bool(game.get("supported_resolution")),
+            "export_counts": good_info.get("counts") or {},
+            "in_sync_with_export": docs_db.get("in_sync_with_export"),
+        }
+        print(json.dumps(brief_payload, indent=2))
+        return 0
+
     payload = {
         "status": "ok",
         "log_file": str(log_path),
@@ -932,12 +978,15 @@ def _run_scanner_cli(scanner_args: list[str]) -> tuple[int, dict[str, Any]]:
             )
             exit_code = proc.returncode
         else:
-            ps_arg_list = ",".join("'" + a.replace("'", "''") + "'" for a in full_args)
+            ps_arg_list = ",".join(
+                "'" + ('"' + a.replace('"', '\\"') + '"' if any(c in a for c in (' ', '\t', '"')) else a).replace("'", "''") + "'"
+                for a in full_args
+            )
             ps_cmd = (
                 f"$p = Start-Process -FilePath '{str(SCANNER_EXE)}' "
                 f"-WorkingDirectory '{str(SCANNER_DIR)}' "
                 f"-ArgumentList @({ps_arg_list}) -Verb RunAs -PassThru -Wait; "
-                f"exit $p.ExitCode"
+                f"if (-not $p) {{ exit 1 }}; exit $p.ExitCode"
             )
             proc = subprocess.run(
                 ["pwsh", "-NoProfile", "-Command", ps_cmd],
@@ -965,8 +1014,17 @@ def _run_scanner_cli(scanner_args: list[str]) -> tuple[int, dict[str, Any]]:
 
 def _run_build_db_for_account(slug: str) -> tuple[int, dict[str, Any]]:
     """Run build_db.py --validate-only followed by build_db.py for `slug`."""
+    build_script = REPO_ROOT / "scripts" / "build_db.py"
+    if not build_script.exists():
+        return 0, {
+            "account": slug,
+            "validate_exit_code": None,
+            "build_exit_code": None,
+            "stdout": "",
+            "stderr": "",
+        }
     val_proc = subprocess.run(
-        [sys.executable, str(BUILD_DB_SCRIPT), "--validate-only", "--account", slug],
+        [sys.executable, str(build_script), "--validate-only", "--account", slug],
         cwd=str(REPO_ROOT),
         capture_output=True,
         text=True,
@@ -974,7 +1032,7 @@ def _run_build_db_for_account(slug: str) -> tuple[int, dict[str, Any]]:
     build_proc = None
     if val_proc.returncode == 0:
         build_proc = subprocess.run(
-            [sys.executable, str(BUILD_DB_SCRIPT), "--account", slug],
+            [sys.executable, str(build_script), "--account", slug],
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,
@@ -1051,13 +1109,23 @@ def resolve_scan_toggles(args: argparse.Namespace) -> dict[str, Any]:
     targeted = bool(args.only_characters) or bool(args.party)
     with_gear = bool(getattr(args, "with_gear", False))
     recipes = args.recipes
-    mat_only_requested = bool(args.materials or args.dev_items) and not targeted
+    explicit_section = any(
+        v is True
+        for v in (
+            args.weapons,
+            args.artifacts,
+            args.characters,
+            args.materials,
+            args.dev_items,
+            recipes,
+        )
+    )
 
     if args.characters is not None:
         characters = args.characters
     elif targeted:
         characters = True
-    elif recipes is True or mat_only_requested:
+    elif explicit_section:
         characters = False
     elif args.sync_db:
         characters = True
@@ -1068,7 +1136,7 @@ def resolve_scan_toggles(args: argparse.Namespace) -> dict[str, Any]:
         weapons = args.weapons
     elif with_gear:
         weapons = True
-    elif targeted or recipes is True or mat_only_requested:
+    elif targeted or explicit_section:
         weapons = False
     elif args.sync_db:
         weapons = True
@@ -1079,7 +1147,7 @@ def resolve_scan_toggles(args: argparse.Namespace) -> dict[str, Any]:
         artifacts = args.artifacts
     elif with_gear:
         artifacts = True
-    elif targeted or recipes is True or mat_only_requested:
+    elif targeted or explicit_section:
         artifacts = False
     elif args.sync_db:
         artifacts = True
@@ -1090,7 +1158,7 @@ def resolve_scan_toggles(args: argparse.Namespace) -> dict[str, Any]:
         v is True for v in (weapons, artifacts, characters, args.materials, args.dev_items)
     )
     partial_scan = targeted or (
-        args.sync_db and has_good_scan and (weapons is False or artifacts is False or characters is False)
+        has_good_scan and (weapons is False or artifacts is False or characters is False)
     )
     merge_output = partial_scan if args.merge is None else args.merge
     return {
@@ -1111,18 +1179,70 @@ def _backup_good_file(target_path: Path) -> tuple[dict[str, Any] | None, str | N
     try:
         raw_text = target_path.read_text(encoding="utf-8-sig")
         parsed = json.loads(raw_text)
-        if isinstance(parsed, dict) and len(parsed.get("characters") or []) > 0:
+        if isinstance(parsed, dict):
             return parsed, raw_text
     except Exception:
         pass
     return None, None
 
 
+def preserve_unscanned_sections(
+    prev: dict[str, Any] | None,
+    candidate: dict[str, Any],
+    *,
+    scanned_materials: bool,
+    scanned_characters: bool = True,
+    scanned_weapons: bool = True,
+    scanned_artifacts: bool = True,
+) -> dict[str, int]:
+    """Carry over GOOD sections that a non-merge scan did not re-scan.
+
+    A non-merge scan rewrites the whole GOOD file, which would otherwise wipe
+    sections omitted from the scan (most commonly ``materials`` on standard scans,
+    or ``characters``/``weapons``/``artifacts`` when ``--no-merge`` is forced on a
+    partial scan). Mutates ``candidate`` in place.
+
+    Returns:
+        Mapping of section name -> number of carried-over entries (empty if none).
+    """
+    preserved: dict[str, int] = {}
+    if not isinstance(prev, dict):
+        return preserved
+
+    section_flags = (
+        ("materials", scanned_materials, dict),
+        ("characters", scanned_characters, list),
+        ("weapons", scanned_weapons, list),
+        ("artifacts", scanned_artifacts, list),
+    )
+    for key, was_scanned, expected_type in section_flags:
+        if was_scanned:
+            continue
+        prev_val = prev.get(key)
+        cand_val = candidate.get(key)
+        if isinstance(prev_val, expected_type) and prev_val and not cand_val:
+            candidate[key] = prev_val
+            preserved[key] = len(prev_val)
+    return preserved
+
+
+def _write_json_atomic(target_path: Path, data: Any) -> None:
+    """Write JSON (LF newlines, UTF-8) via a temp file + atomic replace."""
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = target_path.with_suffix(target_path.suffix + ".tmp")
+    with tmp_path.open("w", encoding="utf-8", newline="\n") as handle:
+        json.dump(data, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+    os.replace(tmp_path, target_path)
+
+
 def _restore_good_backup(target_path: Path, raw_text: str) -> None:
     """Restore a previously backed-up GOOD JSON file atomically."""
     target_path.parent.mkdir(parents=True, exist_ok=True)
-    with target_path.open("w", encoding="utf-8", newline="\n") as handle:
+    tmp_path = target_path.with_suffix(target_path.suffix + ".tmp")
+    with tmp_path.open("w", encoding="utf-8", newline="\n") as handle:
         handle.write(raw_text.replace("\r\n", "\n"))
+    os.replace(tmp_path, target_path)
 
 
 def cmd_scan(args: argparse.Namespace) -> int:
@@ -1238,7 +1358,10 @@ def cmd_scan(args: argparse.Namespace) -> int:
     force_account = bool(getattr(args, "force_account", False))
     prev_good_data: dict[str, Any] | None = None
     prev_good_raw: str | None = None
-    if target_good_file is not None and characters is not False:
+    if target_good_file is not None:
+        # Always snapshot so unscanned sections (e.g. materials) can be carried over
+        # after a non-merge full scan; the contamination guard below still only runs
+        # when characters were part of the scan.
         prev_good_data, prev_good_raw = _backup_good_file(target_good_file)
 
     up_to_date, stale_reason = _is_exe_up_to_date()
@@ -1258,7 +1381,7 @@ def cmd_scan(args: argparse.Namespace) -> int:
             candidate_good = _read_json_tolerant(target_good_file)
         except Exception:
             candidate_good = None
-        if isinstance(candidate_good, dict):
+        if isinstance(candidate_good, dict) and characters is not False:
             contaminated, reason = detect_account_contamination(
                 prev_good_data,
                 candidate_good,
@@ -1271,9 +1394,35 @@ def cmd_scan(args: argparse.Namespace) -> int:
                 payload["error"] = reason
                 print(json.dumps(payload, indent=2))
                 return 3
+        if isinstance(candidate_good, dict) and not merge_output:
+            preserved = preserve_unscanned_sections(
+                prev_good_data,
+                candidate_good,
+                scanned_materials=bool(args.materials or args.dev_items),
+                scanned_characters=characters is not False,
+                scanned_weapons=weapons is not False,
+                scanned_artifacts=artifacts is not False,
+            )
+            if preserved:
+                _write_json_atomic(target_good_file, candidate_good)
+                payload["preserved_sections"] = preserved
 
     if code == 0 and args.sync_db:
         build_code, build_info = _run_build_db_for_account(slug)
+        if build_code == 0 and getattr(args, "sync_icons", False):
+            icon_proc = subprocess.run(
+                [sys.executable, str(REPO_ROOT / "scripts" / "sync_icons.py"), "--account", slug],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+            )
+            icon_out = (icon_proc.stdout or "").strip()
+            payload["sync_icons"] = {
+                "exit_code": icon_proc.returncode,
+                "summary": icon_out.splitlines()[0] if icon_out else "",
+            }
+            if icon_proc.returncode == 0 and "0 downloaded" not in icon_out:
+                build_code, build_info = _run_build_db_for_account(slug)
         payload["build_db"] = {
             "account": slug,
             "validate_exit_code": build_info["validate_exit_code"],
@@ -1524,22 +1673,28 @@ def cmd_accounts_remove(args: argparse.Namespace) -> int:
 
     purged = False
     acc_dir = resolve_account_paths(slug)["account_dir"]
-    if getattr(args, "purge", False) and acc_dir.exists():
-        shutil.rmtree(acc_dir)
-        purged = True
+    if getattr(args, "purge", False):
+        if acc_dir.exists():
+            shutil.rmtree(acc_dir)
+            purged = True
+        docs_acc_dir = REPO_ROOT / "docs" / "data" / slug
+        if docs_acc_dir.exists():
+            shutil.rmtree(docs_acc_dir)
 
+    build_code, build_info = _run_build_db_for_account(str(registry.get("default_account") or "main"))
     print(
         json.dumps(
             {
-                "status": "ok",
+                "status": "ok" if build_code == 0 else "warning",
                 "removed": slug,
                 "purged_directory": purged,
                 "remaining_accounts": [a["slug"] for a in registry["accounts"]],
+                "build_exit_code": build_info["build_exit_code"],
             },
             indent=2,
         )
     )
-    return 0
+    return 0 if build_code == 0 else 1
 
 
 def cmd_accounts_set_default(args: argparse.Namespace) -> int:
@@ -1566,16 +1721,18 @@ def cmd_accounts_set_default(args: argparse.Namespace) -> int:
     registry["default_account"] = slug
     _save_accounts_registry(registry)
 
+    build_code, build_info = _run_build_db_for_account(slug)
     print(
         json.dumps(
             {
-                "status": "ok",
+                "status": "ok" if build_code == 0 else "warning",
                 "default_account": slug,
+                "build_exit_code": build_info["build_exit_code"],
             },
             indent=2,
         )
     )
-    return 0
+    return 0 if build_code == 0 else 1
 
 
 def _add_account_args(p: argparse.ArgumentParser, *, include_force: bool = False) -> None:
@@ -1604,6 +1761,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_check = sub.add_parser("check", help="Check game window, scanner files, and export status (no UAC)")
     _add_account_args(p_check)
+    p_check.add_argument("--brief", action="store_true", help="Print compact readiness summary")
     p_check.set_defaults(func=cmd_check)
 
     p_cfg = sub.add_parser("config", help="Inspect effective GenshinScanner configuration (no UAC)")
@@ -1671,6 +1829,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--sync-db",
         action="store_true",
         help="Write to data/accounts/<slug>/raw/good-export.json (unless --out-file is set) and run scripts/build_db.py --account <slug>",
+    )
+    p_scan.add_argument(
+        "--sync-icons",
+        action="store_true",
+        help="With --sync-db, also cache any newly referenced icon PNGs via sync_icons.py and refresh local icon URLs",
     )
     p_scan.set_defaults(func=cmd_scan)
 

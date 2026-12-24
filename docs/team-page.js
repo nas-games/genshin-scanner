@@ -204,10 +204,8 @@ function estimateSlotEr(slot, ctx) {
   }
   const wpn = slot.assigned_weapon_id ? ctx.weaponsById.get(slot.assigned_weapon_id) : null;
   if (wpn && wpn.substat_key === 'enerRech_' && WEAPON_ER_MAX[wpn.key]) {
-    er += WEAPON_ER_MAX[wpn.key];
-  }
-  if (wpn && wpn.key === 'BreezeborneRefrain') {
-    er += 20.0 + 5.0 * Math.max(0, (wpn.refinement || 1) - 1);
+    const maxLv = wpn.rarity <= 2 ? 70 : 90;
+    er += WEAPON_ER_MAX[wpn.key] * Math.min((wpn.level || 0) / maxLv, 1.0);
   }
   const setCounts = new Map();
   for (const aid of slot.assigned_artifact_ids || []) {
@@ -215,7 +213,9 @@ function estimateSlotEr(slot, ctx) {
     if (!art) continue;
     setCounts.set(art.set_key, (setCounts.get(art.set_key) || 0) + 1);
     if (art.main_stat_key === 'enerRech_') {
-      er += art.rarity >= 5 ? 51.8 : 38.7;
+      er += art.rarity >= 5
+        ? 51.8 * (Math.min(art.level || 0, 20) / 20.0)
+        : 38.7 * (Math.min(art.level || 0, 16) / 16.0);
     }
     for (const sub of art.substats || []) {
       if (!sub.unactivated && sub.key === 'enerRech_') {
@@ -226,7 +226,6 @@ function estimateSlotEr(slot, ctx) {
   for (const [setKey, cnt] of setCounts.entries()) {
     if (cnt >= 2 && ER_2PC_SETS.has(setKey)) {
       er += 20.0;
-      break;
     }
   }
   return Math.round(er * 10) / 10;

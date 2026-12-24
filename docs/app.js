@@ -166,6 +166,7 @@ let STAT_LABELS = { ...DEFAULT_CONSTANTS.STAT_LABELS };
 let ROLE_LABELS = { ...DEFAULT_CONSTANTS.ROLE_LABELS };
 let WEAPON_ER_MAX = { ...DEFAULT_CONSTANTS.WEAPON_ER_MAX };
 let CHAR_ER_ASCENSION_MAX = { ...DEFAULT_CONSTANTS.CHAR_ER_ASCENSION_MAX };
+let WISH_CATALOG = [];
 
 function applyConstants(raw) {
   if (!raw || typeof raw !== 'object') return;
@@ -189,6 +190,9 @@ function applyConstants(raw) {
   }
   if (raw.CHAR_ER_ASCENSION_MAX && typeof raw.CHAR_ER_ASCENSION_MAX === 'object') {
     CHAR_ER_ASCENSION_MAX = { ...DEFAULT_CONSTANTS.CHAR_ER_ASCENSION_MAX, ...raw.CHAR_ER_ASCENSION_MAX };
+  }
+  if (Array.isArray(raw.WISH_CATALOG)) {
+    WISH_CATALOG = raw.WISH_CATALOG;
   }
 }
 
@@ -537,7 +541,6 @@ function estimateSlotEr(slot) {
   for (const setKey of ER_2PC_SETS) {
     if ((setCounts.get(setKey) || 0) >= 2) {
       er += 20.0;
-      break;
     }
   }
   return Math.round(er * 10) / 10;
@@ -1992,9 +1995,10 @@ function bindEditorEvents(team) {
   });
 
   document.getElementById('btn-add-slot').addEventListener('click', () => {
-    if (team.slots.length >= 4) return;
+    if (team.slots.length >= 4 || !state.characters.length) return;
     const usedChars = new Set(team.slots.map((s) => s.char_key));
     const nextChar = state.characters.find((c) => !usedChars.has(c.key)) || state.characters[0];
+    if (!nextChar) return;
     team.slots.push({
       slot_index: team.slots.length + 1,
       char_key: nextChar.key,
@@ -2765,13 +2769,20 @@ function getBannerStatusInfo(bannerKey, bState) {
 function resolveWishIcon(itemType, itemKey) {
   if (!itemKey) return null;
   if (itemType === 'character') {
-    return state.charsByKey.get(itemKey)?.icon_url || null;
+    const owned = state.charsByKey.get(itemKey)?.icon_url;
+    if (owned) return owned;
   }
   if (itemType === 'weapon') {
     const match = state.weapons.find((w) => w.key === itemKey || w.name === itemKey);
-    return match?.icon_url || null;
+    if (match?.icon_url) return match.icon_url;
   }
-  return null;
+  const cat = WISH_CATALOG.find(
+    (x) =>
+      (!itemType || x.type === itemType) &&
+      (x.key.toLowerCase() === String(itemKey).toLowerCase() ||
+        x.name.toLowerCase() === String(itemKey).toLowerCase())
+  );
+  return cat?.icon_url || null;
 }
 
 function applyPullToBanner(bannerKey, rarity, outcome) {
@@ -3023,7 +3034,7 @@ function renderPityBanners() {
       const b = state.draftPity.banners[bKey];
       const meta = PITY_BANNER_META[bKey];
       b.pity_5 = clampNum(b.pity_5 + delta, 0, meta.hard5 - 1);
-      b.pity_4 = clampNum(b.pity_4 + delta, 0, meta.hard4 - 1);
+      b.pity_4 = ((b.pity_4 + delta) % meta.hard4 + meta.hard4) % meta.hard4;
       saveDraftPity();
       renderPityView();
     });
@@ -3265,6 +3276,7 @@ function renderPityLogger() {
   const todayStr = new Date().toISOString().slice(0, 10);
 
   const datalistItems = [
+    ...WISH_CATALOG.map((x) => x.name),
     ...state.characters.map((c) => c.name),
     'Diluc',
     'Jean',
@@ -3318,7 +3330,7 @@ function renderPityLogger() {
       </label>
       <label class="form-field">
         <span>Pity Count</span>
-        <input id="log-wish-pity" class="input" type="number" min="1" max="${PITY_BANNER_META[bKey].hard5}" value="${defaultPity}" />
+        <input id="log-wish-pity" class="input" type="number" min="1" max="${rarity === 5 ? PITY_BANNER_META[bKey].hard5 : PITY_BANNER_META[bKey].hard4}" value="${defaultPity}" />
       </label>
       <label class="form-field">
         <span>Outcome</span>
@@ -3382,11 +3394,18 @@ function renderPityLogger() {
     const matchedWpn = state.weapons.find(
       (w) => w.name.toLowerCase() === itemName.toLowerCase() || w.key.toLowerCase() === itemName.toLowerCase()
     );
+    const matchedCat = WISH_CATALOG.find(
+      (x) =>
+        x.type === itemType &&
+        (x.name.toLowerCase() === itemName.toLowerCase() || x.key.toLowerCase() === itemName.toLowerCase())
+    );
     const itemKey =
       itemType === 'character' && matchedChar
         ? matchedChar.key
         : itemType === 'weapon' && matchedWpn
         ? matchedWpn.key
+        : matchedCat
+        ? matchedCat.key
         : itemName.replace(/[^a-zA-Z0-9]+/g, '');
 
     const entry = {
@@ -3666,10 +3685,16 @@ function bindEvents() {
   document.getElementById('account-switcher')?.addEventListener('change', async (e) => {
     const nextSlug = e.target.value;
     if (!nextSlug || nextSlug === state.accountSlug) return;
-    localStorage.setItem(ACTIVE_ACCOUNT_STORAGE_KEY, nextSlug);
-    syncAccountUrl(nextSlug);
-    populateAccountSwitcher(state.accountsRegistry, nextSlug);
-    await loadAccountData(nextSlug, state.accountsRegistry);
+    const prevSlug = state.accountSlug;
+    try {
+      await loadAccountData(nextSlug, state.accountsRegistry);
+      localStorage.setItem(ACTIVE_ACCOUNT_STORAGE_KEY, nextSlug);
+      syncAccountUrl(nextSlug);
+      populateAccountSwitcher(state.accountsRegistry, nextSlug);
+    } catch (err) {
+      populateAccountSwitcher(state.accountsRegistry, prevSlug);
+      console.error(err);
+    }
   });
 
   document.querySelectorAll('.tab-btn').forEach((btn) => {

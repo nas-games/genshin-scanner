@@ -1,5 +1,248 @@
 [
   {
+    "key": "Aloy",
+    "name": "Aloy",
+    "element": "Cryo",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Aloy.png",
+    "level": 90,
+    "ascension": 6,
+    "constellation": 0,
+    "talents": {
+      "auto": 5,
+      "skill": 7,
+      "burst": 4
+    },
+    "build_status": "built",
+    "equipped_weapon_id": "wpn_f646c763",
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "MoltenMoment",
+        "name": "Molten Moment"
+      }
+    },
+    "team_meta": {
+      "primary_role": "hybrid",
+      "roles": [],
+      "scaling_stats": [
+        "ATK"
+      ],
+      "burst_cost": 40,
+      "off_field_app": false,
+      "archetypes": []
+    }
+  },
+  {
+    "key": "Barbara",
+    "name": "Barbara",
+    "element": "Hydro",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Barbara.png",
+    "level": 90,
+    "ascension": 6,
+    "constellation": 6,
+    "talents": {
+      "auto": 8,
+      "skill": 10,
+      "burst": 10
+    },
+    "build_status": "built",
+    "equipped_weapon_id": "wpn_2ed2642f",
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "RingOfBoreas",
+        "name": "Ring of Boreas"
+      }
+    },
+    "team_meta": {
+      "primary_role": "healer",
+      "roles": [
+        "healer",
+        "driver"
+      ],
+      "scaling_stats": [
+        "HP"
+      ],
+      "burst_cost": 80,
+      "off_field_app": false,
+      "archetypes": [
+        "Bloom",
+        "Freeze",
+        "Taser"
+      ],
+      "default_er_target": 140.0,
+      "notes": "C6 with 4pc Ocean-Hued Clam."
+    }
+  },
+  {
+    "key": "Anastasya",
+    "name": "Anastasya",
+    "element": "Cryo",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Anastasya.png",
+    "level": 60,
+    "ascension": 3,
+    "constellation": 0,
+    "talents": {
+      "auto": 3,
+      "skill": 3,
+      "burst": 3
+    },
+    "build_status": "in_progress",
+    "equipped_weapon_id": "wpn_a381ea3c",
+    "talent_upgrade": {
+      "book_series": "Charity",
+      "book_keys": [
+        "TeachingsOfCharity",
+        "GuideToCharity",
+        "PhilosophiesOfCharity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Contemplation",
+      "boss_drop": {
+        "key": "MaskOfTheVirtuousDoctor",
+        "name": "Mask of the Virtuous Doctor"
+      }
+    },
+    "team_meta": {
+      "primary_role": "hybrid",
+      "roles": [
+        "off_field_dps",
+        "buffer",
+        "on_field_dps"
+      ],
+      "scaling_stats": [
+        "ATK",
+        "EM"
+      ],
+      "burst_cost": 50,
+      "off_field_app": true,
+      "archetypes": [
+        "Stellar Swirl",
+        "Stellar-Conduct",
+        "Freeze"
+      ],
+      "default_er_target": 120.0,
+      "notes": "Cryo Bow Archon (Tsaritsa): off-field Stellar Glimmer buffer/sub-DPS (Tap E) or on-field spear DPS (Hold E)."
+    }
+  },
+  {
+    "key": "Sucrose",
+    "name": "Sucrose",
+    "element": "Anemo",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Sucrose.png",
+    "level": 90,
+    "ascension": 6,
+    "constellation": 3,
+    "talents": {
+      "auto": 7,
+      "skill": 4,
+      "burst": 5
+    },
+    "build_status": "built",
+    "equipped_weapon_id": "wpn_431570c3",
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "SpiritLocketOfBoreas",
+        "name": "Spirit Locket of Boreas"
+      }
+    },
+    "team_meta": {
+      "primary_role": "hybrid",
+      "roles": [],
+      "scaling_stats": [
+        "ATK"
+      ],
+      "burst_cost": 80,
+      "off_field_app": false,
+      "archetypes": []
+    }
+  },
+  {
+    "key": "TravelerCryo",
+    "name": "Traveler (Cryo)",
+    "element": "Cryo",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_AvatarIcon_PlayerBoy.png",
+    "level": 90,
+    "ascension": 6,
+    "constellation": 0,
+    "talents": {
+      "auto": 1,
+      "skill": 1,
+      "burst": 1
+    },
+    "build_status": "built",
+    "equipped_weapon_id": "wpn_8377b0ed",
+    "talent_upgrade": null,
+    "team_meta": {
+      "primary_role": "buffer",
+      "roles": [
+        "buffer",
+        "off_field_dps"
+      ],
+      "scaling_stats": [
+        "ATK",
+        "ER"
+      ],
+      "burst_cost": 60,
+      "off_field_app": true,
+      "archetypes": [
+        "Stellar Swirl",
+        "Stellar-Conduct",
+        "Freeze"
+      ],
+      "default_er_target": 135.0,
+      "notes": "C6 Cryo Traveler with R5 Exaiphanes Blade (+40% Stellar DMG team buff) and 4pc Tenacity."
+    }
+  },
+  {
     "key": "Noelle",
     "name": "Noelle",
     "element": "Geo",
@@ -102,6 +345,201 @@
     }
   },
   {
+    "key": "Yanfei",
+    "name": "Yanfei",
+    "element": "Pyro",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Feiyan.png",
+    "level": 90,
+    "ascension": 6,
+    "constellation": 4,
+    "talents": {
+      "auto": 10,
+      "skill": 10,
+      "burst": 10
+    },
+    "build_status": "built",
+    "equipped_weapon_id": "wpn_1e7a2a38",
+    "talent_upgrade": {
+      "book_series": "Gold",
+      "book_keys": [
+        "TeachingsOfGold",
+        "GuideToGold",
+        "PhilosophiesOfGold"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Circle of Embers",
+      "boss_drop": {
+        "key": "BloodjadeBranch",
+        "name": "Bloodjade Branch"
+      }
+    },
+    "team_meta": {
+      "primary_role": "hybrid",
+      "roles": [],
+      "scaling_stats": [
+        "ATK"
+      ],
+      "burst_cost": 80,
+      "off_field_app": false,
+      "archetypes": []
+    }
+  },
+  {
+    "key": "Kirara",
+    "name": "Kirara",
+    "element": "Dendro",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Momoka.png",
+    "level": 40,
+    "ascension": 1,
+    "constellation": 0,
+    "talents": {
+      "auto": 1,
+      "skill": 1,
+      "burst": 1
+    },
+    "build_status": "unbuilt",
+    "equipped_weapon_id": "wpn_72fbf34a",
+    "talent_upgrade": {
+      "book_series": "Transience",
+      "book_keys": [
+        "TeachingsOfTransience",
+        "GuideToTransience",
+        "PhilosophiesOfTransience"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Reign of Violet",
+      "boss_drop": {
+        "key": "Everamber",
+        "name": "Everamber"
+      }
+    },
+    "team_meta": {
+      "primary_role": "hybrid",
+      "roles": [],
+      "scaling_stats": [
+        "ATK"
+      ],
+      "burst_cost": 60,
+      "off_field_app": false,
+      "archetypes": []
+    }
+  },
+  {
+    "key": "Fischl",
+    "name": "Fischl",
+    "element": "Electro",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Fischl.png",
+    "level": 90,
+    "ascension": 6,
+    "constellation": 4,
+    "talents": {
+      "auto": 6,
+      "skill": 7,
+      "burst": 6
+    },
+    "build_status": "built",
+    "equipped_weapon_id": "wpn_d7686a18",
+    "talent_upgrade": {
+      "book_series": "Ballad",
+      "book_keys": [
+        "TeachingsOfBallad",
+        "GuideToBallad",
+        "PhilosophiesOfBallad"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Realm of Slumber",
+      "boss_drop": {
+        "key": "SpiritLocketOfBoreas",
+        "name": "Spirit Locket of Boreas"
+      }
+    },
+    "team_meta": {
+      "primary_role": "off_field_dps",
+      "roles": [
+        "off_field_dps",
+        "battery"
+      ],
+      "scaling_stats": [
+        "ATK",
+        "EM"
+      ],
+      "burst_cost": 60,
+      "off_field_app": true,
+      "archetypes": [
+        "Aggravate",
+        "Overload",
+        "Taser",
+        "Quickbloom"
+      ],
+      "default_er_target": 125.0,
+      "notes": "C6 + 4pc Golden Troupe + R5 Favonius Warbow."
+    }
+  },
+  {
+    "key": "Sayu",
+    "name": "Sayu",
+    "element": "Anemo",
+    "weapon_type": "Claymore",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Sayu.png",
+    "level": 90,
+    "ascension": 6,
+    "constellation": 3,
+    "talents": {
+      "auto": 8,
+      "skill": 8,
+      "burst": 7
+    },
+    "build_status": "built",
+    "equipped_weapon_id": "wpn_852e171e",
+    "talent_upgrade": {
+      "book_series": "Light",
+      "book_keys": [
+        "TeachingsOfLight",
+        "GuideToLight",
+        "PhilosophiesOfLight"
+      ],
+      "book_days": [
+        "Wednesday",
+        "Saturday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Vine-Infested Ruins",
+      "boss_drop": {
+        "key": "GildedScale",
+        "name": "Gilded Scale"
+      }
+    },
+    "team_meta": {
+      "primary_role": "hybrid",
+      "roles": [],
+      "scaling_stats": [
+        "ATK"
+      ],
+      "burst_cost": 80,
+      "off_field_app": false,
+      "archetypes": []
+    }
+  },
+  {
     "key": "Xiangling",
     "name": "Xiangling",
     "element": "Pyro",
@@ -156,444 +594,6 @@
       ],
       "default_er_target": 200.0,
       "notes": "C6 with R5 Dragon's Bane; consider swapping to Emblem of Severed Fate."
-    }
-  },
-  {
-    "key": "Yanfei",
-    "name": "Yanfei",
-    "element": "Pyro",
-    "weapon_type": "Catalyst",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_AvatarIcon_Feiyan.png",
-    "level": 90,
-    "ascension": 6,
-    "constellation": 4,
-    "talents": {
-      "auto": 10,
-      "skill": 10,
-      "burst": 10
-    },
-    "build_status": "built",
-    "equipped_weapon_id": "wpn_1e7a2a38",
-    "talent_upgrade": {
-      "book_series": "Gold",
-      "book_keys": [
-        "TeachingsOfGold",
-        "GuideToGold",
-        "PhilosophiesOfGold"
-      ],
-      "book_days": [
-        "Wednesday",
-        "Saturday",
-        "Sunday"
-      ],
-      "domain_name": "Domain of Mastery: Circle of Embers",
-      "boss_drop": {
-        "key": "BloodjadeBranch",
-        "name": "Bloodjade Branch"
-      }
-    },
-    "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
-      "scaling_stats": [
-        "ATK"
-      ],
-      "burst_cost": 80,
-      "off_field_app": false,
-      "archetypes": []
-    }
-  },
-  {
-    "key": "Aloy",
-    "name": "Aloy",
-    "element": "Cryo",
-    "weapon_type": "Bow",
-    "rarity": 5,
-    "icon_url": "./assets/icons/UI_AvatarIcon_Aloy.png",
-    "level": 90,
-    "ascension": 6,
-    "constellation": 0,
-    "talents": {
-      "auto": 5,
-      "skill": 7,
-      "burst": 4
-    },
-    "build_status": "built",
-    "equipped_weapon_id": "wpn_f646c763",
-    "talent_upgrade": {
-      "book_series": "Freedom",
-      "book_keys": [
-        "TeachingsOfFreedom",
-        "GuideToFreedom",
-        "PhilosophiesOfFreedom"
-      ],
-      "book_days": [
-        "Monday",
-        "Thursday",
-        "Sunday"
-      ],
-      "domain_name": "Domain of Mastery: Frosted Altar",
-      "boss_drop": {
-        "key": "MoltenMoment",
-        "name": "Molten Moment"
-      }
-    },
-    "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
-      "scaling_stats": [
-        "ATK"
-      ],
-      "burst_cost": 40,
-      "off_field_app": false,
-      "archetypes": []
-    }
-  },
-  {
-    "key": "TravelerCryo",
-    "name": "Traveler (Cryo)",
-    "element": "Cryo",
-    "weapon_type": "Sword",
-    "rarity": 5,
-    "icon_url": "./assets/icons/UI_AvatarIcon_PlayerBoy.png",
-    "level": 90,
-    "ascension": 6,
-    "constellation": 0,
-    "talents": {
-      "auto": 1,
-      "skill": 1,
-      "burst": 1
-    },
-    "build_status": "built",
-    "equipped_weapon_id": "wpn_8377b0ed",
-    "talent_upgrade": null,
-    "team_meta": {
-      "primary_role": "buffer",
-      "roles": [
-        "buffer",
-        "off_field_dps"
-      ],
-      "scaling_stats": [
-        "ATK",
-        "ER"
-      ],
-      "burst_cost": 60,
-      "off_field_app": true,
-      "archetypes": [
-        "Stellar Swirl",
-        "Stellar-Conduct",
-        "Freeze"
-      ],
-      "default_er_target": 135.0,
-      "notes": "C6 Cryo Traveler with R5 Exaiphanes Blade (+40% Stellar DMG team buff) and 4pc Tenacity."
-    }
-  },
-  {
-    "key": "Barbara",
-    "name": "Barbara",
-    "element": "Hydro",
-    "weapon_type": "Catalyst",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_AvatarIcon_Barbara.png",
-    "level": 90,
-    "ascension": 6,
-    "constellation": 6,
-    "talents": {
-      "auto": 8,
-      "skill": 10,
-      "burst": 10
-    },
-    "build_status": "built",
-    "equipped_weapon_id": "wpn_2ed2642f",
-    "talent_upgrade": {
-      "book_series": "Freedom",
-      "book_keys": [
-        "TeachingsOfFreedom",
-        "GuideToFreedom",
-        "PhilosophiesOfFreedom"
-      ],
-      "book_days": [
-        "Monday",
-        "Thursday",
-        "Sunday"
-      ],
-      "domain_name": "Domain of Mastery: Frosted Altar",
-      "boss_drop": {
-        "key": "RingOfBoreas",
-        "name": "Ring of Boreas"
-      }
-    },
-    "team_meta": {
-      "primary_role": "healer",
-      "roles": [
-        "healer",
-        "driver"
-      ],
-      "scaling_stats": [
-        "HP"
-      ],
-      "burst_cost": 80,
-      "off_field_app": false,
-      "archetypes": [
-        "Bloom",
-        "Freeze",
-        "Taser"
-      ],
-      "default_er_target": 140.0,
-      "notes": "C6 with 4pc Ocean-Hued Clam."
-    }
-  },
-  {
-    "key": "Kirara",
-    "name": "Kirara",
-    "element": "Dendro",
-    "weapon_type": "Sword",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_AvatarIcon_Momoka.png",
-    "level": 40,
-    "ascension": 1,
-    "constellation": 0,
-    "talents": {
-      "auto": 1,
-      "skill": 1,
-      "burst": 1
-    },
-    "build_status": "unbuilt",
-    "equipped_weapon_id": "wpn_72fbf34a",
-    "talent_upgrade": {
-      "book_series": "Transience",
-      "book_keys": [
-        "TeachingsOfTransience",
-        "GuideToTransience",
-        "PhilosophiesOfTransience"
-      ],
-      "book_days": [
-        "Monday",
-        "Thursday",
-        "Sunday"
-      ],
-      "domain_name": "Domain of Mastery: Reign of Violet",
-      "boss_drop": {
-        "key": "Everamber",
-        "name": "Everamber"
-      }
-    },
-    "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
-      "scaling_stats": [
-        "ATK"
-      ],
-      "burst_cost": 60,
-      "off_field_app": false,
-      "archetypes": []
-    }
-  },
-  {
-    "key": "Anastasya",
-    "name": "Anastasya",
-    "element": "Cryo",
-    "weapon_type": "Bow",
-    "rarity": 5,
-    "icon_url": "./assets/icons/UI_AvatarIcon_Anastasya.png",
-    "level": 60,
-    "ascension": 3,
-    "constellation": 0,
-    "talents": {
-      "auto": 1,
-      "skill": 1,
-      "burst": 1
-    },
-    "build_status": "in_progress",
-    "equipped_weapon_id": "wpn_d7686a18",
-    "talent_upgrade": {
-      "book_series": "Charity",
-      "book_keys": [
-        "TeachingsOfCharity",
-        "GuideToCharity",
-        "PhilosophiesOfCharity"
-      ],
-      "book_days": [
-        "Monday",
-        "Thursday",
-        "Sunday"
-      ],
-      "domain_name": "Domain of Mastery: Contemplation",
-      "boss_drop": {
-        "key": "MaskOfTheVirtuousDoctor",
-        "name": "Mask of the Virtuous Doctor"
-      }
-    },
-    "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [
-        "off_field_dps",
-        "buffer",
-        "on_field_dps"
-      ],
-      "scaling_stats": [
-        "ATK",
-        "EM"
-      ],
-      "burst_cost": 50,
-      "off_field_app": true,
-      "archetypes": [
-        "Stellar Swirl",
-        "Stellar-Conduct",
-        "Freeze"
-      ],
-      "default_er_target": 120.0,
-      "notes": "Cryo Bow Archon (Tsaritsa): off-field Stellar Glimmer buffer/sub-DPS (Tap E) or on-field spear DPS (Hold E)."
-    }
-  },
-  {
-    "key": "Sayu",
-    "name": "Sayu",
-    "element": "Anemo",
-    "weapon_type": "Claymore",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_AvatarIcon_Sayu.png",
-    "level": 90,
-    "ascension": 6,
-    "constellation": 3,
-    "talents": {
-      "auto": 8,
-      "skill": 8,
-      "burst": 7
-    },
-    "build_status": "built",
-    "equipped_weapon_id": "wpn_852e171e",
-    "talent_upgrade": {
-      "book_series": "Light",
-      "book_keys": [
-        "TeachingsOfLight",
-        "GuideToLight",
-        "PhilosophiesOfLight"
-      ],
-      "book_days": [
-        "Wednesday",
-        "Saturday",
-        "Sunday"
-      ],
-      "domain_name": "Domain of Mastery: Vine-Infested Ruins",
-      "boss_drop": {
-        "key": "GildedScale",
-        "name": "Gilded Scale"
-      }
-    },
-    "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
-      "scaling_stats": [
-        "ATK"
-      ],
-      "burst_cost": 80,
-      "off_field_app": false,
-      "archetypes": []
-    }
-  },
-  {
-    "key": "Sucrose",
-    "name": "Sucrose",
-    "element": "Anemo",
-    "weapon_type": "Catalyst",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_AvatarIcon_Sucrose.png",
-    "level": 90,
-    "ascension": 6,
-    "constellation": 3,
-    "talents": {
-      "auto": 7,
-      "skill": 4,
-      "burst": 5
-    },
-    "build_status": "built",
-    "equipped_weapon_id": "wpn_f8206c3f",
-    "talent_upgrade": {
-      "book_series": "Freedom",
-      "book_keys": [
-        "TeachingsOfFreedom",
-        "GuideToFreedom",
-        "PhilosophiesOfFreedom"
-      ],
-      "book_days": [
-        "Monday",
-        "Thursday",
-        "Sunday"
-      ],
-      "domain_name": "Domain of Mastery: Frosted Altar",
-      "boss_drop": {
-        "key": "SpiritLocketOfBoreas",
-        "name": "Spirit Locket of Boreas"
-      }
-    },
-    "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
-      "scaling_stats": [
-        "ATK"
-      ],
-      "burst_cost": 80,
-      "off_field_app": false,
-      "archetypes": []
-    }
-  },
-  {
-    "key": "Fischl",
-    "name": "Fischl",
-    "element": "Electro",
-    "weapon_type": "Bow",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_AvatarIcon_Fischl.png",
-    "level": 70,
-    "ascension": 4,
-    "constellation": 3,
-    "talents": {
-      "auto": 3,
-      "skill": 2,
-      "burst": 1
-    },
-    "build_status": "built",
-    "equipped_weapon_id": null,
-    "talent_upgrade": {
-      "book_series": "Ballad",
-      "book_keys": [
-        "TeachingsOfBallad",
-        "GuideToBallad",
-        "PhilosophiesOfBallad"
-      ],
-      "book_days": [
-        "Wednesday",
-        "Saturday",
-        "Sunday"
-      ],
-      "domain_name": "Domain of Mastery: Realm of Slumber",
-      "boss_drop": {
-        "key": "SpiritLocketOfBoreas",
-        "name": "Spirit Locket of Boreas"
-      }
-    },
-    "team_meta": {
-      "primary_role": "off_field_dps",
-      "roles": [
-        "off_field_dps",
-        "battery"
-      ],
-      "scaling_stats": [
-        "ATK",
-        "EM"
-      ],
-      "burst_cost": 60,
-      "off_field_app": true,
-      "archetypes": [
-        "Aggravate",
-        "Overload",
-        "Taser",
-        "Quickbloom"
-      ],
-      "default_er_target": 125.0,
-      "notes": "C6 + 4pc Golden Troupe + R5 Favonius Warbow."
     }
   },
   {
@@ -658,7 +658,7 @@
       "burst": 1
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_431570c3",
+    "equipped_weapon_id": "wpn_f8206c3f",
     "talent_upgrade": {
       "book_series": "Resistance",
       "book_keys": [
@@ -705,16 +705,16 @@
     "weapon_type": "Polearm",
     "rarity": 5,
     "icon_url": "./assets/icons/UI_AvatarIcon_Hutao.png",
-    "level": 30,
-    "ascension": 1,
+    "level": 50,
+    "ascension": 2,
     "constellation": 0,
     "talents": {
       "auto": 1,
       "skill": 1,
       "burst": 1
     },
-    "build_status": "unbuilt",
-    "equipped_weapon_id": "wpn_3007b5f5",
+    "build_status": "in_progress",
+    "equipped_weapon_id": null,
     "talent_upgrade": {
       "book_series": "Diligence",
       "book_keys": [
@@ -999,6 +999,60 @@
     }
   },
   {
+    "key": "Alyosha",
+    "name": "Alyosha",
+    "element": "Electro",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Alyosha.png",
+    "level": 40,
+    "ascension": 1,
+    "constellation": 3,
+    "talents": {
+      "auto": 1,
+      "skill": 1,
+      "burst": 1
+    },
+    "build_status": "built",
+    "equipped_weapon_id": "wpn_3007b5f5",
+    "talent_upgrade": {
+      "book_series": "Fortitude",
+      "book_keys": [
+        "TeachingsOfFortitude",
+        "GuideToFortitude",
+        "PhilosophiesOfFortitude"
+      ],
+      "book_days": [
+        "Tuesday",
+        "Friday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Hermitage",
+      "boss_drop": {
+        "key": "ElixirOfTheHeretic",
+        "name": "Elixir of the Heretic"
+      }
+    },
+    "team_meta": {
+      "primary_role": "healer",
+      "roles": [
+        "healer",
+        "buffer"
+      ],
+      "scaling_stats": [
+        "ATK",
+        "ER"
+      ],
+      "burst_cost": 70,
+      "off_field_app": true,
+      "archetypes": [
+        "Stellar-Conduct"
+      ],
+      "default_er_target": 160.0,
+      "notes": "C3 Electro Polearm Stellar-Conduct healer and buffer with Song of the Vigil."
+    }
+  },
+  {
     "key": "Zhongli",
     "name": "Zhongli",
     "element": "Geo",
@@ -1216,7 +1270,7 @@
       "burst": 1
     },
     "build_status": "unbuilt",
-    "equipped_weapon_id": "wpn_a381ea3c",
+    "equipped_weapon_id": null,
     "talent_upgrade": {
       "book_series": "Light",
       "book_keys": [
@@ -1434,60 +1488,6 @@
       "burst_cost": 40,
       "off_field_app": false,
       "archetypes": []
-    }
-  },
-  {
-    "key": "Alyosha",
-    "name": "Alyosha",
-    "element": "Electro",
-    "weapon_type": "Polearm",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_AvatarIcon_Alyosha.png",
-    "level": 20,
-    "ascension": 1,
-    "constellation": 2,
-    "talents": {
-      "auto": 1,
-      "skill": 1,
-      "burst": 1
-    },
-    "build_status": "built",
-    "equipped_weapon_id": null,
-    "talent_upgrade": {
-      "book_series": "Fortitude",
-      "book_keys": [
-        "TeachingsOfFortitude",
-        "GuideToFortitude",
-        "PhilosophiesOfFortitude"
-      ],
-      "book_days": [
-        "Tuesday",
-        "Friday",
-        "Sunday"
-      ],
-      "domain_name": "Domain of Mastery: Hermitage",
-      "boss_drop": {
-        "key": "ElixirOfTheHeretic",
-        "name": "Elixir of the Heretic"
-      }
-    },
-    "team_meta": {
-      "primary_role": "healer",
-      "roles": [
-        "healer",
-        "buffer"
-      ],
-      "scaling_stats": [
-        "ATK",
-        "ER"
-      ],
-      "burst_cost": 70,
-      "off_field_app": true,
-      "archetypes": [
-        "Stellar-Conduct"
-      ],
-      "default_er_target": 160.0,
-      "notes": "C3 Electro Polearm Stellar-Conduct healer and buffer with Song of the Vigil."
     }
   },
   {

@@ -100,7 +100,7 @@
     "ascension": 6,
     "refinement": 1,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Bennett",
     "substat_key": "enerRech_",
     "passive_tags": [
       "burst_dmg",
@@ -154,10 +154,27 @@
     "ascension": 4,
     "refinement": 1,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Yaoyao",
     "substat_key": "critRate_",
     "passive_tags": [
       "energy_support"
+    ]
+  },
+  {
+    "id": "wpn_e7aefa6e",
+    "key": "TorrentsOfSpring",
+    "name": "Torrents of Spring",
+    "weapon_type": "Claymore",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_EquipIcon_Claymore_Anchor.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Beidou",
+    "substat_key": "atk_",
+    "passive_tags": [
+      "team_buff"
     ]
   },
   {
@@ -171,7 +188,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Bennett",
+    "equipped_char_key": "Valeriy",
     "substat_key": "atk_",
     "passive_tags": [
       "burst_dmg",
@@ -190,7 +207,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Sethos",
     "substat_key": "atk_",
     "passive_tags": [
       "em_buff"
@@ -260,7 +277,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Kachina",
+    "equipped_char_key": "Alyosha",
     "substat_key": "enerRech_",
     "passive_tags": [
       "energy_support",
@@ -286,6 +303,24 @@
     ]
   },
   {
+    "id": "wpn_ff612e25",
+    "key": "FavoniusSword",
+    "name": "Favonius Sword",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_EquipIcon_Sword_Zephyrus.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Xilonen",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  {
     "id": "wpn_f646c763",
     "key": "FavoniusWarbow",
     "name": "Favonius Warbow",
@@ -296,7 +331,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Fischl",
+    "equipped_char_key": "Tighnari",
     "substat_key": "enerRech_",
     "passive_tags": [
       "energy_support",
@@ -340,6 +375,21 @@
     ]
   },
   {
+    "id": "wpn_0f8d13e3",
+    "key": "LionsRoar",
+    "name": "Lion's Roar",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_EquipIcon_Sword_Rockkiller.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Keqing",
+    "substat_key": "atk_",
+    "passive_tags": []
+  },
+  {
     "id": "wpn_fb416e95",
     "key": "PrototypeAmber",
     "name": "Prototype Amber",
@@ -370,7 +420,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Lynette",
     "substat_key": "physical_dmg_",
     "passive_tags": [
       "na_ca_dmg"
@@ -387,7 +437,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Ororon",
+    "equipped_char_key": "Linnea",
     "substat_key": "enerRech_",
     "passive_tags": []
   },
@@ -453,7 +503,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Dahlia",
     "substat_key": "enerRech_",
     "passive_tags": [
       "skill_dmg",
@@ -506,11 +556,29 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Dori",
     "substat_key": "hp_",
     "passive_tags": [
       "hp_synergy",
       "shield_synergy"
+    ]
+  },
+  {
+    "id": "wpn_d16da2d2",
+    "key": "TheStringless",
+    "name": "The Stringless",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_EquipIcon_Bow_Troupe.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Fischl",
+    "substat_key": "eleMas",
+    "passive_tags": [
+      "burst_dmg",
+      "skill_dmg"
     ]
   },
   {
@@ -573,7 +641,7 @@
     "ascension": 2,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "KujouSara",
     "substat_key": "atk_",
     "passive_tags": [
       "na_ca_dmg"
@@ -590,7 +658,7 @@
     "ascension": 2,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Xingqiu",
     "substat_key": "atk_",
     "passive_tags": [
       "na_ca_dmg"
@@ -607,7 +675,7 @@
     "ascension": 1,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Yanfei",
     "substat_key": "atk_",
     "passive_tags": [
       "na_ca_dmg"
@@ -624,7 +692,7 @@
     "ascension": 1,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Chongyun",
     "substat_key": "enerRech_",
     "passive_tags": [
       "skill_dmg",
@@ -642,7 +710,7 @@
     "ascension": 0,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Chevreuse",
     "substat_key": "eleMas",
     "passive_tags": []
   },
@@ -657,7 +725,7 @@
     "ascension": 0,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Faruzan",
     "substat_key": "enerRech_",
     "passive_tags": [
       "energy_support",
@@ -675,7 +743,7 @@
     "ascension": 0,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Sayu",
     "substat_key": "eleMas",
     "passive_tags": []
   },
@@ -690,7 +758,7 @@
     "ascension": 0,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Amber",
     "substat_key": "hp_",
     "passive_tags": [
       "hp_synergy"
@@ -707,10 +775,30 @@
     "ascension": 0,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Freminet",
     "substat_key": "physical_dmg_",
     "passive_tags": [
       "na_ca_dmg"
+    ]
+  },
+  {
+    "id": "wpn_6a562c5a",
+    "key": "BreezeborneRefrain",
+    "name": "Breezeborne Refrain",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_EquipIcon_Bow_Windtalker.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 4,
+    "locked": false,
+    "equipped_char_key": "Anastasya",
+    "substat_key": "critRate_",
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support",
+      "skill_dmg",
+      "team_buff"
     ]
   },
   {
@@ -747,39 +835,6 @@
     ]
   },
   {
-    "id": "wpn_ff612e25",
-    "key": "FavoniusSword",
-    "name": "Favonius Sword",
-    "weapon_type": "Sword",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_EquipIcon_Sword_Zephyrus.png",
-    "level": 90,
-    "ascension": 6,
-    "refinement": 4,
-    "locked": false,
-    "equipped_char_key": "Xilonen",
-    "substat_key": "enerRech_",
-    "passive_tags": [
-      "energy_support",
-      "favonius_particles"
-    ]
-  },
-  {
-    "id": "wpn_0f8d13e3",
-    "key": "LionsRoar",
-    "name": "Lion's Roar",
-    "weapon_type": "Sword",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_EquipIcon_Sword_Rockkiller.png",
-    "level": 90,
-    "ascension": 6,
-    "refinement": 4,
-    "locked": false,
-    "equipped_char_key": null,
-    "substat_key": "atk_",
-    "passive_tags": []
-  },
-  {
     "id": "wpn_8ead7ad3",
     "key": "SacrificialJade",
     "name": "Sacrificial Jade",
@@ -799,24 +854,6 @@
     ]
   },
   {
-    "id": "wpn_d16da2d2",
-    "key": "TheStringless",
-    "name": "The Stringless",
-    "weapon_type": "Bow",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_EquipIcon_Bow_Troupe.png",
-    "level": 90,
-    "ascension": 6,
-    "refinement": 4,
-    "locked": false,
-    "equipped_char_key": "Tighnari",
-    "substat_key": "eleMas",
-    "passive_tags": [
-      "burst_dmg",
-      "skill_dmg"
-    ]
-  },
-  {
     "id": "wpn_52b304f1",
     "key": "DragonsBane",
     "name": "Dragon's Bane",
@@ -827,7 +864,7 @@
     "ascension": 0,
     "refinement": 4,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "YunJin",
     "substat_key": "eleMas",
     "passive_tags": []
   },
@@ -842,7 +879,7 @@
     "ascension": 0,
     "refinement": 4,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Illuga",
     "substat_key": "enerRech_",
     "passive_tags": [
       "energy_support",
@@ -895,7 +932,7 @@
     "ascension": 1,
     "refinement": 3,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Kaveh",
     "substat_key": "enerRech_",
     "passive_tags": [
       "em_buff"
@@ -912,31 +949,11 @@
     "ascension": 1,
     "refinement": 3,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Razor",
     "substat_key": "enerRech_",
     "passive_tags": [
       "energy_support",
       "favonius_particles"
-    ]
-  },
-  {
-    "id": "wpn_6a562c5a",
-    "key": "BreezeborneRefrain",
-    "name": "Breezeborne Refrain",
-    "weapon_type": "Bow",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_EquipIcon_Bow_Windtalker.png",
-    "level": 20,
-    "ascension": 0,
-    "refinement": 3,
-    "locked": false,
-    "equipped_char_key": null,
-    "substat_key": "critRate_",
-    "passive_tags": [
-      "burst_dmg",
-      "energy_support",
-      "skill_dmg",
-      "team_buff"
     ]
   },
   {
@@ -1002,7 +1019,7 @@
     "ascension": 6,
     "refinement": 2,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Sucrose",
     "substat_key": "eleMas",
     "passive_tags": [
       "skill_dmg",
@@ -1020,7 +1037,7 @@
     "ascension": 6,
     "refinement": 2,
     "locked": false,
-    "equipped_char_key": "Linnea",
+    "equipped_char_key": "Jahoda",
     "substat_key": "enerRech_",
     "passive_tags": [
       "em_buff"
@@ -1037,7 +1054,7 @@
     "ascension": 6,
     "refinement": 2,
     "locked": false,
-    "equipped_char_key": "Alyosha",
+    "equipped_char_key": "Kachina",
     "substat_key": "eleMas",
     "passive_tags": [
       "energy_support"
@@ -1054,7 +1071,7 @@
     "ascension": 5,
     "refinement": 2,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "LanYan",
     "substat_key": "enerRech_",
     "passive_tags": [
       "hp_synergy",
@@ -1072,7 +1089,7 @@
     "ascension": 1,
     "refinement": 2,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Kirara",
     "substat_key": "atk_",
     "passive_tags": [
       "crit_buff",
@@ -1126,7 +1143,7 @@
     "ascension": 0,
     "refinement": 2,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Gaming",
     "substat_key": "atk_",
     "passive_tags": [
       "crit_buff"
@@ -1194,7 +1211,7 @@
     "ascension": 6,
     "refinement": 1,
     "locked": false,
-    "equipped_char_key": "Jahoda",
+    "equipped_char_key": "Ororon",
     "substat_key": "critRate_",
     "passive_tags": [
       "na_ca_dmg"
@@ -1228,7 +1245,7 @@
     "ascension": 2,
     "refinement": 1,
     "locked": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "KukiShinobu",
     "substat_key": "atk_",
     "passive_tags": []
   },
@@ -1267,6 +1284,39 @@
       "energy_support",
       "na_ca_dmg"
     ]
+  },
+  {
+    "id": "wpn_8d79988f",
+    "key": "FavoniusLance",
+    "name": "Favonius Lance",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_EquipIcon_Pole_Zephyrus.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "energy_support",
+      "favonius_particles"
+    ]
+  },
+  {
+    "id": "wpn_7fe0b00c",
+    "key": "LionsRoar",
+    "name": "Lion's Roar",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_EquipIcon_Sword_Rockkiller.png",
+    "level": 1,
+    "ascension": 0,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": null,
+    "substat_key": "atk_",
+    "passive_tags": []
   },
   {
     "id": "wpn_fdbd6ff4",
