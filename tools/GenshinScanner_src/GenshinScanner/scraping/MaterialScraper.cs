@@ -6,6 +6,8 @@ using System.Drawing;
 using System.Linq;
 using System.Runtime.Serialization;
 using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace GenshinScanner
 {
@@ -62,142 +64,174 @@ namespace GenshinScanner
 			}
 
 			int scrollCount = 0;
+			HashSet<string> seenNames = new HashSet<string>(inventory.Materials.Select(m => m.name));
+			object materialsLock = new object();
+			List<Task> pendingWorkers = new List<Task>();
+			SemaphoreSlim workerGate = new SemaphoreSlim(3, 3);
+			Inventory targetInventory = inventory;
 
-			Material material = new Material(null, 0);
-			Material previousMaterial = new Material(null, -1);
+			void QueueMaterialQuantity(Rectangle rect, string itemName, Bitmap itemNameplate)
+			{
+				int bottom = Math.Min(Navigation.GetHeight(), rect.Bottom + 18);
+				var region = new RECT(
+					Left: rect.X,
+					Top: (int)(rect.Y + (0.8 * rect.Height)),
+					Right: rect.Right,
+					Bottom: bottom);
+				Bitmap qtyBmp = Navigation.CaptureRegion(region);
+				Bitmap plateBmp = itemNameplate;
+
+				workerGate.Wait();
+				Task t = Task.Run(() =>
+				{
+					try
+					{
+						int count = ParseQuantityFromBitmap(qtyBmp);
+						if (count == 0)
+						{
+							UserInterface.AddError($"Failed to parse quantity for {itemName}");
+							SaveInventoryBitmap(qtyBmp, $"{itemName}_Quantity.png");
+						}
+						else if (Properties.Settings.Default.LogScreenshots)
+						{
+							SaveInventoryBitmap(qtyBmp, $"{itemName}_Quantity.png");
+						}
+						var mat = new Material(itemName, count);
+						lock (materialsLock)
+						{
+							targetInventory.Materials.Add(mat);
+						}
+						UserInterface.ResetCharacterDisplay();
+						UserInterface.SetMaterial(plateBmp, qtyBmp, itemName, count);
+					}
+					catch (Exception ex)
+					{
+						Logger.Error(ex, "Error processing material quantity for {0}", itemName);
+						UserInterface.AddError($"Failed to parse quantity for {itemName}");
+					}
+					finally
+					{
+						qtyBmp.Dispose();
+						plateBmp?.Dispose();
+						workerGate.Release();
+					}
+				});
+				pendingWorkers.Add(t);
+			}
 
 			List<Rectangle> rectangles;
 			int page = 1;
 
-			// Keep scanning while not repeating any items names
-			while (true)
+			try
 			{
-				int rows, cols;
-				// Find all items on the screen
-				(rectangles, cols, rows) = GetPageOfItems(page, acceptLess: true);
-
-				// Remove last row. Sometimes the bottom of a page of items is caught which results
-				// in a faded quantity that can't be parsed. Removing slightly increases the number of pages that
-				// need to be scrolled but it's fine.
-				var r = rectangles.Take(rectangles.Count() - cols).ToList();
-
-				Logger.Debug("Scanning material page {0}", page);
-				Logger.Debug("Located {0} possible item locations on page.", rectangles.Count);
-
-				foreach (var rectangle in r)
+				// Keep scanning while not repeating any items names
+				while (true)
 				{
-					// Select Material
-					Navigation.SetCursor(rectangle.Center().X, rectangle.Center().Y);
-					Navigation.Click();
-					Navigation.SystemWait(Navigation.Speed.SelectNextInventoryItem);
+					int rows, cols;
+					// Find all items on the screen
+					(rectangles, cols, rows) = GetPageOfItems(page, acceptLess: true);
 
-					material.name = ScanMaterialName(out Bitmap nameplate);
-					material.count = 0;
+					// Remove last row. Sometimes the bottom of a page of items is caught which results
+					// in a faded quantity that can't be parsed.
+					var r = rectangles.Take(rectangles.Count() - cols).ToList();
 
-					// Check if new material has been found
-					if (inventory.Materials.Contains(material))
+					Logger.Debug("Scanning material page {0}", page);
+					Logger.Debug("Located {0} possible item locations on page.", rectangles.Count);
+
+					foreach (var rectangle in r)
 					{
-						Logger.Debug("Repeat material found. Scrolling until end");
-						goto LastPage;
+						ClickItemAndWaitForCard(rectangle);
+
+						string itemName = ScanMaterialName(out Bitmap nameplate);
+
+						// Check if repeat material has been found
+						if (seenNames.Contains(itemName))
+						{
+							Logger.Debug("Repeat material found. Scrolling until end");
+							nameplate.Dispose();
+							goto LastPage;
+						}
+						else if (!string.IsNullOrEmpty(itemName))
+						{
+							seenNames.Add(itemName);
+							// Offload quantity OCR to parallel worker (worker disposes nameplate & quantity bitmaps)
+							QueueMaterialQuantity(rectangle, itemName, nameplate);
+						}
+						else
+						{
+							nameplate.Dispose();
+						}
+					}
+
+					Navigation.SetCursor(r.Last().Center().X, r.Last().Center().Y);
+					Navigation.Click();
+					Navigation.Wait(40);
+
+					Logger.Debug("Finished page of materials. Scrolling...");
+
+					// 2560x1600 material card row pitch (~9.67 notches/row): 39, 39, 38 notches for 4-row advance
+					int scrollNotches = (int)Math.Floor(9.67 * Math.Max(1, rows - 1)) + (scrollCount % 3 != 2 ? 1 : 0);
+					for (int k = 0; k < scrollNotches; k++)
+					{
+						Navigation.sim.Mouse.VerticalScroll(-1);
+						Navigation.Wait(8);
+					}
+					scrollCount++;
+					Navigation.SystemWait(Navigation.Speed.Fast);
+					++page;
+				}
+
+			LastPage:
+				// scroll down as much as possible
+				for (int i = 0; i < 20; i++)
+				{
+					Navigation.sim.Mouse.VerticalScroll(-1);
+					Navigation.SystemWait(Navigation.Speed.InventoryScroll);
+				}
+
+				Navigation.Wait(350);
+
+				(rectangles, _, _) = GetPageOfItems(page, acceptLess: true);
+				bool passby = true;
+				for (int i = rectangles.Count - 1; i >= 0; i--) // Click through backwards to short-circuit after new materials
+				{
+					Rectangle rectangle = rectangles[i];
+					ClickItemAndWaitForCard(rectangle);
+
+					string itemName = ScanMaterialName(out Bitmap nameplate);
+
+					if (seenNames.Contains(itemName) && passby)
+					{
+						nameplate.Dispose();
+						continue;
+					}
+
+					if (!seenNames.Contains(itemName))
+					{
+						if (!string.IsNullOrEmpty(itemName))
+						{
+							seenNames.Add(itemName);
+							QueueMaterialQuantity(rectangle, itemName, nameplate);
+							passby = false; // New material found so break on next old material
+						}
+						else
+						{
+							nameplate.Dispose();
+						}
 					}
 					else
 					{
-						if (!string.IsNullOrEmpty(material.name))
-						{
-							// Scan Material Quantity
-							material.count = ScanMaterialCount(rectangle, out Bitmap quantity);
-							if (material.count == 0)
-							{
-								UserInterface.AddError($"Failed to parse quantity for {material.name}");
-								SaveInventoryBitmap(quantity, $"{material.name}_Quantity.png");
-							}
-							if (Properties.Settings.Default.LogScreenshots || material.count == 0)
-                            {
-								SaveInventoryBitmap(quantity, $"{material.name}_Quantity.png");
-                            }
-							inventory.Materials.Add(material);
-							UserInterface.ResetCharacterDisplay();
-							UserInterface.SetMaterial(nameplate, quantity, material.name, material.count);
-
-							previousMaterial.name = material.name;
-						}
-					}
-					nameplate.Dispose();
-					Navigation.Wait(150);
-				}
-
-				Navigation.SetCursor(r.Last().Center().X, r.Last().Center().Y);
-				Navigation.Click();
-				Navigation.Wait(150);
-
-				Logger.Debug("Finished page of materials. Scrolling...");
-
-				// 2560x1600 material card row pitch (~9.67 notches/row): 39, 39, 38 notches for 4-row advance
-				int scrollNotches = (int)Math.Floor(9.67 * Math.Max(1, rows - 1)) + (scrollCount % 3 != 2 ? 1 : 0);
-				for (int k = 0; k < scrollNotches; k++)
-				{
-					Navigation.sim.Mouse.VerticalScroll(-1);
-					Navigation.Wait(8);
-				}
-				scrollCount++;
-				Navigation.SystemWait(Navigation.Speed.Fast);
-				++page;
-			}
-
-		LastPage:
-			// scroll down as much as possible
-			for (int i = 0; i < 20; i++)
-			{
-				Navigation.sim.Mouse.VerticalScroll(-1);
-				Navigation.SystemWait(Navigation.Speed.InventoryScroll);
-			}
-
-			Navigation.Wait(500);
-
-			(rectangles, _, _) = GetPageOfItems(page, acceptLess: true);
-			bool passby = true;
-			for (int i = rectangles.Count - 1; i >= 0; i--) // Click through but backwards to short-circuit after new materials
-			{
-				// Select Material
-				Rectangle rectangle = rectangles[i];
-				Navigation.SetCursor(rectangle.Center().X, rectangle.Center().Y);
-				Navigation.Click();
-				Navigation.SystemWait(Navigation.Speed.SelectNextInventoryItem);
-
-				material.name = ScanMaterialName(out Bitmap nameplate);
-				material.count = 0;
-
-				if (inventory.Materials.Contains(material) && passby) continue;
-
-				if (!inventory.Materials.Contains(material))
-				{
-					if (!string.IsNullOrEmpty(material.name))
-					{
-						// Scan Material Number
-						material.count = ScanMaterialCount(rectangle, out Bitmap quantity);
-						if (material.count == 0)
-						{
-							UserInterface.AddError($"Failed to parse quantity for {material.name}");
-							SaveInventoryBitmap(quantity, $"{material.name}_Quantity.png");
-						}
-						else if (Properties.Settings.Default.LogScreenshots)
-						{
-							SaveInventoryBitmap(quantity, $"{material.name}_Quantity.png");
-						}
-						inventory.Materials.Add(material);
-						UserInterface.ResetCharacterDisplay();
-						UserInterface.SetMaterial(nameplate, quantity, material.name, material.count);
-						passby = false; // New material found so break on next old material
-						quantity.Dispose();
+						Logger.Debug("Last material scanned, {0}.", itemName);
+						nameplate.Dispose();
+						break;
 					}
 				}
-				else
-				{
-					Logger.Debug("Last material scanned, {0}.", inventory.Materials.Last().name);
-					nameplate.Dispose();
-					break;
-				}
-				Navigation.Wait(150);
+			}
+			finally
+			{
+				if (pendingWorkers.Count > 0)
+					Task.WaitAll(pendingWorkers.ToArray());
+				workerGate.Dispose();
 			}
 		}
 
@@ -286,80 +320,215 @@ namespace GenshinScanner
 			}
 		}
 
+		private static int ParseCleanQuantity(Bitmap bm)
+		{
+			int w = bm.Width;
+			int h = bm.Height;
+			int xStart = (int)(w * 0.12);
+			int xEnd = (int)(w * 0.88);
+			if (xEnd <= xStart + 2 || h < 8) return 0;
+
+			// Locate the cream pill band (excludes dark bag background under selected cards)
+			int pillStart = -1;
+			int pillEnd = -1;
+			int lastStarRow = -1;
+			int innerW = xEnd - xStart;
+
+			for (int y = 0; y < h; y++)
+			{
+				int creamCount = 0;
+				int starCount = 0;
+				for (int x = xStart; x < xEnd; x++)
+				{
+					Color c = bm.GetPixel(x, y);
+					int maxC = Math.Max(c.R, Math.Max(c.G, c.B));
+					int minC = Math.Min(c.R, Math.Min(c.G, c.B));
+					int spread = maxC - minC;
+					if (c.R > 190 && c.G > 185 && c.B > 175 && spread < 45)
+						creamCount++;
+					if (c.R - c.B > 55 && c.R > 170)
+						starCount++;
+				}
+				if (creamCount >= innerW * 0.55)
+				{
+					if (pillStart == -1) pillStart = y;
+					pillEnd = y;
+				}
+				if (starCount >= 3 && y < h * 0.65)
+					lastStarRow = y;
+			}
+
+			int yStart = pillStart >= 0 ? pillStart + 1 : (int)(h * 0.35);
+			if (lastStarRow >= 0 && lastStarRow + 2 > yStart)
+				yStart = lastStarRow + 2;
+			int yEnd = pillEnd >= yStart ? pillEnd : h - 1;
+
+			// Extract dark low-saturation slate digit pixels inside the pill band
+			int minX = w, maxX = -1, minY = h, maxY = -1;
+			int darkPixels = 0;
+			bool[,] isDigit = new bool[w, h];
+			for (int y = yStart; y <= yEnd; y++)
+			{
+				for (int x = xStart; x < xEnd; x++)
+				{
+					Color c = bm.GetPixel(x, y);
+					double lum = c.R * 0.299 + c.G * 0.587 + c.B * 0.114;
+					int spread = Math.Max(c.R, Math.Max(c.G, c.B)) - Math.Min(c.R, Math.Min(c.G, c.B));
+					if (lum < 145 && spread < 55)
+					{
+						isDigit[x, y] = true;
+						darkPixels++;
+						if (x < minX) minX = x;
+						if (x > maxX) maxX = x;
+						if (y < minY) minY = y;
+						if (y > maxY) maxY = y;
+					}
+				}
+			}
+
+			if (darkPixels < 15 || maxX < minX || maxY < minY)
+				return 0;
+
+			int cropW = maxX - minX + 1;
+			int cropH = maxY - minY + 1;
+			int scale = Math.Max(2, (int)Math.Ceiling(48.0 / Math.Max(1, cropH)));
+			int pad = 16;
+
+			using (Bitmap clean = new Bitmap(cropW + 2 * 4, cropH + 2 * 4))
+			{
+				using (Graphics g = Graphics.FromImage(clean))
+					g.Clear(Color.White);
+				for (int y = minY; y <= maxY; y++)
+					for (int x = minX; x <= maxX; x++)
+						if (isDigit[x, y])
+							clean.SetPixel(x - minX + 4, y - minY + 4, Color.Black);
+
+				using (Bitmap scaled = GenshinProcesor.ResizeImage(clean, clean.Width * scale, clean.Height * scale))
+				using (Bitmap padded = new Bitmap(scaled.Width + 2 * pad, scaled.Height + 2 * pad))
+				{
+					using (Graphics g = Graphics.FromImage(padded))
+					{
+						g.Clear(Color.White);
+						g.DrawImage(scaled, pad, pad);
+					}
+					// Threshold back to crisp black-on-white after resize
+					Bitmap gray = GenshinProcesor.ConvertToGrayscale(padded);
+					Bitmap bin = new Threshold(160).Apply(gray);
+					gray.Dispose();
+
+					try
+					{
+						Tesseract.PageSegMode[] modes =
+						{
+							Tesseract.PageSegMode.SingleWord,
+							Tesseract.PageSegMode.SingleChar,
+							Tesseract.PageSegMode.SingleLine
+						};
+						foreach (var mode in modes)
+						{
+							string raw = GenshinProcesor.AnalyzeText(bin, mode, numbersOnly: true).Trim();
+							string digits = Regex.Replace(raw, @"[^0-9]", string.Empty);
+							if (int.TryParse(digits, out int val) && val > 0)
+								return val;
+						}
+					}
+					finally
+					{
+						bin.Dispose();
+					}
+				}
+			}
+			return 0;
+		}
+
 		public static int ScanMaterialCount(Rectangle rectangle, out Bitmap quantity)
 		{
-			Dictionary<int, int> counts = new Dictionary<int, int>();
+			int bottom = Math.Min(Navigation.GetHeight(), rectangle.Bottom + 18);
 			var region = new RECT(
 				Left: rectangle.X,
 				Top: (int)(rectangle.Y + (0.8 * rectangle.Height)), // Only get the bottom of inventory item
 				Right: rectangle.Right,
-				Bottom: rectangle.Bottom + 10);
+				Bottom: bottom);
 
-            var rRange = new Accord.IntRange(0, 150);
-            var bRange = new Accord.IntRange(0, 150);
-            var gRange = new Accord.IntRange(0, 150);
-
-            using (Bitmap bm = Navigation.CaptureRegion(region))
+			using (Bitmap bm = Navigation.CaptureRegion(region))
 			{
 				quantity = (Bitmap)bm.Clone();
-
-				for (var scale = 1.0; scale <= 3; scale += 0.5)
-                {
-					using (Bitmap rescaled = GenshinProcesor.ResizeImage(bm, (int)(bm.Width * scale), (int)(bm.Height * scale)))
-                    {
-                        Bitmap copy = (Bitmap)rescaled.Clone();
-                        GenshinProcesor.FilterColors(ref copy, rRange, bRange, gRange);
-
-                        for (int i = 0; i < copy.Width; i++)
-                            for (int j = 0; j < copy.Height * 0.33; j++)
-                                copy.SetPixel(i, j, Color.White);
-
-                        Bitmap n = GenshinProcesor.ConvertToGrayscale(copy);
-                        
-						GenshinProcesor.SetInvert(ref n);
-                        n = new Threshold(50).Apply(n);
-
-                        string original = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.SingleWord, numbersOnly: true).Trim();
-                        if (string.IsNullOrEmpty(original))
-                            original = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.SingleLine, numbersOnly: true).Trim();
-
-						n.Dispose();
-						copy.Dispose();
-
-                        if (int.TryParse(original, out int val) && val > 0) return val;
-
-                        // Might be worth it to train some more numbers
-                        var cleaned = original;
-
-                        cleaned = cleaned.Replace("M", "111");
-
-                        cleaned = Regex.Replace(cleaned, @"[^0-9]", string.Empty);
-
-                        int.TryParse(cleaned, out val);
-
-                        Logger.Debug($"Scanned: {original} -> Regex: {cleaned} -> Parsed: {val}");
-
-                        if (counts.TryGetValue(val, out var counter))
-                        {
-                            if (counter >= 3 && val != 0) return val;
-                            counts[val]++;
-                        }
-                        else
-                        {
-                            counts.Add(val, 1);
-                        }
-                    }
-                }
+				return ParseQuantityFromBitmap(bm);
 			}
-			
+		}
+
+		private static int ParseQuantityFromBitmap(Bitmap bm)
+		{
+			Dictionary<int, int> counts = new Dictionary<int, int>();
+
+			var rRange = new Accord.IntRange(0, 150);
+			var bRange = new Accord.IntRange(0, 150);
+			var gRange = new Accord.IntRange(0, 150);
+
+			// Primary pass: isolated black-on-white digit with star & border masking + padding
+			int cleanVal = ParseCleanQuantity(bm);
+			if (cleanVal > 0)
+				return cleanVal;
+
+			for (var scale = 1.0; scale <= 3; scale += 0.5)
+			{
+				using (Bitmap rescaled = GenshinProcesor.ResizeImage(bm, (int)(bm.Width * scale), (int)(bm.Height * scale)))
+				{
+					Bitmap copy = (Bitmap)rescaled.Clone();
+					GenshinProcesor.FilterColors(ref copy, rRange, bRange, gRange);
+
+					for (int i = 0; i < copy.Width; i++)
+						for (int j = 0; j < copy.Height * 0.33; j++)
+							copy.SetPixel(i, j, Color.White);
+
+					Bitmap n = GenshinProcesor.ConvertToGrayscale(copy);
+
+					GenshinProcesor.SetInvert(ref n);
+					n = new Threshold(50).Apply(n);
+
+					string original = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.SingleWord, numbersOnly: true).Trim();
+					if (string.IsNullOrEmpty(original))
+						original = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.SingleLine, numbersOnly: true).Trim();
+
+					n.Dispose();
+					copy.Dispose();
+
+					if (int.TryParse(original, out int val) && val > 0) return val;
+
+					// Might be worth it to train some more numbers
+					var cleaned = original;
+
+					cleaned = cleaned.Replace("M", "111");
+
+					cleaned = Regex.Replace(cleaned, @"[^0-9]", string.Empty);
+
+					int.TryParse(cleaned, out val);
+
+					Logger.Debug($"Scanned: {original} -> Regex: {cleaned} -> Parsed: {val}");
+
+					if (counts.TryGetValue(val, out var counter))
+					{
+						if (counter >= 3 && val != 0) return val;
+						counts[val]++;
+					}
+					else
+					{
+						counts.Add(val, 1);
+					}
+				}
+			}
+
 			var nullableMode = SafeExtractMaxCounter(counts);
 			if (nullableMode == null)
 				return 0;
 
 			var mode = nullableMode.Value;
-			if (mode.Key == 0 && counts.Count >= 5) 
+			if (mode.Key > 0)
+				return mode.Key;
+
+			if (counts.Count >= 5)
 				return 0;
-			
+
 			counts.Remove(mode.Key);
 			return SafeExtractMaxCounter(counts)?.Key ?? 0;
 		}

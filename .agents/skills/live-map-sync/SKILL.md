@@ -66,7 +66,46 @@ description: >-
 - **Modify the Chrome extension:** Edit files in `tools/hoyolab_live_bridge/`, bump both `version` and `version_name` in `manifest.json`, update the version assertion in `scripts/test_scanner.py` (`test_chrome_mv3_bridge_files_and_manifest`), run `node --check` on all 4 JS files, and tell the user to reload the extension in `chrome://extensions` and refresh HoYoLAB.
 - **Keep `live_map` CI-safe:** Do not add top-level `cv2`, `mss`, `numpy`, `PIL`, or unguarded `ctypes.windll` imports to `__init__.py`, `logging_setup.py`, `http_api.py`, or `window.py` (must import cleanly on Linux CI).
 
-## 5. Verification Checklist
+## 5. Companion-Gamer Live Triage & Decision Tree
+
+One-shot PowerShell health/log check while the user is playing:
+```powershell
+.venv\Scripts\python.exe scripts/live_map_server.py --status | ConvertFrom-Json | Select-Object reachable, @{n='game';e={$_.health.game}}, @{n='fps';e={$_.health.fps}}, @{n='tick_ms';e={$_.health.tick_ms}}, @{n='err';e={$_.health.last_error}}
+(Invoke-RestMethod http://127.0.0.1:8765/api/live-pos | ConvertTo-Json -Compress)
+Get-Content "logs/live_map_sync/live_map_sync.log" -Tail 15
+$errLog = "logs/live_map_sync/$(Get-Date -Format yyyy-MM-dd).errors.log"
+if (Test-Path $errLog) { Get-Content $errLog -Tail 15 }
+```
+
+| Symptom | Root Cause / Module | Action |
+|---|---|---|
+| False `login_screen` flicker on bright menus | `_is_login_screen` corner white icons matched (`screen_classifier.py`) | Verify dark-slate bottom-center server bar (`y=0.88–0.94, x=0.39–0.61`, `bar_dark >= 0.55`, `bar_white <= 0.12`). |
+| Brief `unlabeled` blip on Login Screen | OCR garbled `"START GAME CLICK TO BEGIN"` (`screen_classifier.py`) | Match partial OCR tokens (`tart game`, `to begin`, `click to`) paired with region string. |
+| Layered M-map probe spikes (`>2 s`) | Stage 1/2 global scan over all floors (`layers.py`) | Tune Stage 1 coarse ladder / `coarse_hits` cap (`[:12]`, early break `>= 0.78`) and keep `_last_layer_probe` throttle. |
+| Anchor flapping on snow/featureless terrain | Low-score match bouncing across anchor borders (`minimap.py`) | `_stabilize_anchor()` requires 2 consecutive hits when `score < 0.52` and jump `<= 500` HoYoLAB units; teleports & `>= 0.52` switch immediately. |
+| Far cross-continent M-map jump | Unconfirmed global M-map hit (`minimap.py`) | Guard requires `score >= 0.66` for `dist > 2500` HoYoLAB units. |
+| Underground 1-tick drop to surface | Single miss while `active_floor_id` set (`minimap.py`) | Keep 1-miss cavern hold before dropping to surface. |
+| `domain_hud` bounce on burst VFX | Transient dark/bright frame in Domain (`minimap.py`) | Rely on `8.0 s` `domain_hud` hysteresis. |
+| Transient `ScreenShotError: BitBlt` | Alt-tab / focus change during GDI grab (`controller.py`) | Log throttled `WARNING` (no traceback) and retry next tick; do not flip `status` to `"error"`. |
+| Extended `game_hidden` | Game minimized/closed | Cancel recurring cron monitor and leave daemon idle until the user resumes. |
+
+**Screen labeling policy:** Only add explicit labels for verified, unambiguous screens (`Open World`, `Open World (Layered)`, `M-Map`, `Domain`, `Loading`, `Inventory`, `Dialogue`, `Shop`, `Wish`, `Shooting Range`, `Edge of Survival`, `Serenitea Pot`, `Login Screen`). Keep unknown/transient screens as `Unlabeled` — never guess.
+
+**Edit-test-restart loop:**
+- `scripts/live_map/*`: add test in `selftest.py` → run `live_map_server.py --self-test && map_overlay.py --self-test && test_scanner.py` → restart port `8765` daemon → verify `--status`.
+- `tools/hoyolab_live_bridge/*`: run `node --check` on all 4 JS files → bump `manifest.json` + `test_scanner.py` → run `test_scanner.py` → ask user to reload in `chrome://extensions`.
+
+## 6. Play-Session Handoff Template
+
+Paste into a new chat to resume in 1 turn:
+```markdown
+- Account: `main` (Mororon) | `alt` (Lumine)
+- Server: `http://127.0.0.1:8765` (`--map teyvat`, daemon running? Y/N)
+- Last good test baseline: `live_map_server --self-test` (X/X), `map_overlay --self-test` (X/X), `test_scanner.py` (X/X)
+- Open live issues observed: <1 bullet per issue with timestamp/anchor/screen>
+```
+
+## 7. Verification Checklist
 
 1. `.venv\Scripts\python.exe scripts/live_map_server.py --self-test` (exit `0`).
 2. `.venv\Scripts\python.exe scripts/map_overlay.py --self-test` (exit `0`).

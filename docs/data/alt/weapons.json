@@ -112,7 +112,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Xinyan",
+    "equipped_char_key": "Noelle",
     "substat_key": "def_",
     "passive_tags": [
       "na_ca_dmg"
@@ -142,8 +142,8 @@
     "weapon_type": "Bow",
     "rarity": 4,
     "icon_url": "./assets/icons/UI_EquipIcon_Bow_Fallensun.png",
-    "level": 40,
-    "ascension": 1,
+    "level": 50,
+    "ascension": 3,
     "refinement": 5,
     "locked": false,
     "equipped_char_key": "Anastasya",
@@ -193,7 +193,7 @@
     "weapon_type": "Catalyst",
     "rarity": 4,
     "icon_url": "./assets/icons/UI_EquipIcon_Catalyst_Fossil.png",
-    "level": 84,
+    "level": 89,
     "ascension": 6,
     "refinement": 4,
     "locked": false,
@@ -248,7 +248,7 @@
     "ascension": 6,
     "refinement": 3,
     "locked": false,
-    "equipped_char_key": "Noelle",
+    "equipped_char_key": "Xinyan",
     "substat_key": "hp_",
     "passive_tags": [
       "hp_synergy",
@@ -305,6 +305,24 @@
     "equipped_char_key": null,
     "substat_key": "eleMas",
     "passive_tags": []
+  },
+  {
+    "id": "wpn_a202b27d",
+    "key": "SacrificialBow",
+    "name": "Sacrificial Bow",
+    "weapon_type": "Bow",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_EquipIcon_Bow_Fossil.png",
+    "level": 20,
+    "ascension": 0,
+    "refinement": 3,
+    "locked": false,
+    "equipped_char_key": "Diona",
+    "substat_key": "enerRech_",
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
   },
   {
     "id": "wpn_1e7a2a38",
@@ -461,6 +479,24 @@
     ]
   },
   {
+    "id": "wpn_3007b5f5",
+    "key": "WavebreakersFin",
+    "name": "Wavebreaker's Fin",
+    "weapon_type": "Polearm",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_EquipIcon_Pole_Maria.png",
+    "level": 41,
+    "ascension": 2,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Alyosha",
+    "substat_key": "atk_",
+    "passive_tags": [
+      "burst_dmg",
+      "energy_support"
+    ]
+  },
+  {
     "id": "wpn_bb90f596",
     "key": "KagotsurubeIsshin",
     "name": "Kagotsurube Isshin",
@@ -491,42 +527,6 @@
     "passive_tags": [
       "energy_support",
       "favonius_particles"
-    ]
-  },
-  {
-    "id": "wpn_a202b27d",
-    "key": "SacrificialBow",
-    "name": "Sacrificial Bow",
-    "weapon_type": "Bow",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_EquipIcon_Bow_Fossil.png",
-    "level": 20,
-    "ascension": 0,
-    "refinement": 1,
-    "locked": false,
-    "equipped_char_key": "Diona",
-    "substat_key": "enerRech_",
-    "passive_tags": [
-      "skill_dmg",
-      "skill_reset"
-    ]
-  },
-  {
-    "id": "wpn_3007b5f5",
-    "key": "WavebreakersFin",
-    "name": "Wavebreaker's Fin",
-    "weapon_type": "Polearm",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_EquipIcon_Pole_Maria.png",
-    "level": 20,
-    "ascension": 0,
-    "refinement": 1,
-    "locked": false,
-    "equipped_char_key": "Alyosha",
-    "substat_key": "atk_",
-    "passive_tags": [
-      "burst_dmg",
-      "energy_support"
     ]
   },
   {
@@ -562,24 +562,6 @@
     "passive_tags": [
       "energy_support",
       "favonius_particles"
-    ]
-  },
-  {
-    "id": "wpn_4d2a5f54",
-    "key": "SacrificialBow",
-    "name": "Sacrificial Bow",
-    "weapon_type": "Bow",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_EquipIcon_Bow_Fossil.png",
-    "level": 1,
-    "ascension": 0,
-    "refinement": 1,
-    "locked": false,
-    "equipped_char_key": null,
-    "substat_key": "enerRech_",
-    "passive_tags": [
-      "skill_dmg",
-      "skill_reset"
     ]
   }
 ]

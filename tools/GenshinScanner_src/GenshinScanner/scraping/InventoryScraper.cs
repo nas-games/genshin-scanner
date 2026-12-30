@@ -199,20 +199,23 @@ namespace GenshinScanner
 
                 if (Regex.IsMatch(text, "/")) // Check for slash
                 {
-                    count = int.Parse(text.Split('/')[0]);
+                    string[] parts = text.Split('/');
+                    if (int.TryParse(parts[0], out count) && count > 0)
+                        return count;
+                    SaveInventoryBitmap(countBitmap, "ItemCount.png");
+                    SaveInventoryBitmap(Navigation.CaptureWindow(), $"InventoryWindow_{Navigation.GetWidth()}x{Navigation.GetHeight()}.png");
+                    throw new FormatException($"Unable to locate {inventoryPage} item count.");
                 }
                 else if (Regex.Matches(text, pageCapacity).Count == 1) // Remove the inventory capacity from number
                 {
                     text = text.Replace(pageCapacity, string.Empty);
-                    count = int.Parse(text);
-                }
-                else // Extreme worst case
-                {
-                    count = 2000;
-                    Logger.Debug("Defaulted to 2000 for inventory page capacity");
+                    if (int.TryParse(text, out count) && count > 0)
+                        return count;
                 }
 
-                return count;
+                SaveInventoryBitmap(countBitmap, "ItemCount.png");
+                SaveInventoryBitmap(Navigation.CaptureWindow(), $"InventoryWindow_{Navigation.GetWidth()}x{Navigation.GetHeight()}.png");
+                throw new FormatException($"Unable to locate {inventoryPage} item count (OCR='{text}').");
             }
         }
 

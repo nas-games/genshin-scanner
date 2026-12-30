@@ -137,11 +137,26 @@ namespace GenshinScanner
 			{
 				Logger.Info("Scanning weapons...");
 				// Get Weapons
-				Navigation.InventoryScreen();
-				Navigation.SelectWeaponInventory();
+				bool inventoryOpened = false;
 				try
 				{
-                    weaponScraper.ScanWeapons();
+					Navigation.InventoryScreen();
+					Navigation.SelectWeaponInventory();
+					try
+					{
+						weaponScraper.ScanWeapons();
+						inventoryOpened = true;
+					}
+					catch (FormatException)
+					{
+						// Recover once if a stray menu (e.g., Paimon menu) blocked 'B'
+						Logger.Warn("Inventory not detected for weapons; retrying after closing stray menu...");
+						Navigation.MainMenuScreen();
+						Navigation.InventoryScreen();
+						Navigation.SelectWeaponInventory();
+						weaponScraper.ScanWeapons();
+						inventoryOpened = true;
+					}
 				}
 				catch (FormatException ex) { UserInterface.AddError(ex.Message); }
 				catch (ThreadAbortException) { }
@@ -149,7 +164,8 @@ namespace GenshinScanner
 				{
 					UserInterface.AddError(ex.Message + "\n" + ex.StackTrace);
 				}
-				Navigation.MainMenuScreen();
+				if (inventoryOpened)
+					Navigation.MainMenuScreen();
 				Logger.Info("Done scanning weapons");
 			}
 
@@ -158,11 +174,25 @@ namespace GenshinScanner
 				Logger.Info("Scanning artifacts...");
 
 				// Get Artifacts
-				Navigation.InventoryScreen();
-				Navigation.SelectArtifactInventory();
+				bool inventoryOpened = false;
 				try
 				{
-					artifactScraper.ScanArtifacts();
+					Navigation.InventoryScreen();
+					Navigation.SelectArtifactInventory();
+					try
+					{
+						artifactScraper.ScanArtifacts();
+						inventoryOpened = true;
+					}
+					catch (FormatException)
+					{
+						Logger.Warn("Inventory not detected for artifacts; retrying after closing stray menu...");
+						Navigation.MainMenuScreen();
+						Navigation.InventoryScreen();
+						Navigation.SelectArtifactInventory();
+						artifactScraper.ScanArtifacts();
+						inventoryOpened = true;
+					}
 				}
 				catch (FormatException ex) { UserInterface.AddError(ex.Message); }
 				catch (ThreadAbortException) { }
@@ -170,7 +200,8 @@ namespace GenshinScanner
 				{
 					UserInterface.AddError(ex.Message + "\n" + ex.StackTrace);
 				}
-				Navigation.MainMenuScreen();
+				if (inventoryOpened)
+					Navigation.MainMenuScreen();
 				Logger.Info("Done scanning artifacts");
 			}
 

@@ -81,7 +81,7 @@
       "level": 90,
       "ascension": 6,
       "refinement": 5,
-      "location": "Xinyan",
+      "location": "Noelle",
       "lock": false,
       "id": 8
     },
@@ -90,7 +90,7 @@
       "level": 90,
       "ascension": 6,
       "refinement": 3,
-      "location": "Noelle",
+      "location": "Xinyan",
       "lock": false,
       "id": 9
     },
@@ -123,7 +123,7 @@
     },
     {
       "key": "SacrificialFragments",
-      "level": 84,
+      "level": 89,
       "ascension": 6,
       "refinement": 4,
       "location": "Sucrose",
@@ -149,13 +149,22 @@
       "id": 15
     },
     {
+      "key": "FadingTwilight",
+      "level": 50,
+      "ascension": 3,
+      "refinement": 5,
+      "location": "Anastasya",
+      "lock": false,
+      "id": 16
+    },
+    {
       "key": "TheStringless",
       "level": 50,
       "ascension": 2,
       "refinement": 3,
       "location": "Amber",
       "lock": false,
-      "id": 16
+      "id": 17
     },
     {
       "key": "SnowTombedStarsilver",
@@ -164,16 +173,16 @@
       "refinement": 1,
       "location": "Chongyun",
       "lock": false,
-      "id": 17
+      "id": 18
     },
     {
-      "key": "FadingTwilight",
-      "level": 40,
-      "ascension": 1,
-      "refinement": 5,
-      "location": "Anastasya",
+      "key": "WavebreakersFin",
+      "level": 41,
+      "ascension": 2,
+      "refinement": 1,
+      "location": "Alyosha",
       "lock": false,
-      "id": 18
+      "id": 19
     },
     {
       "key": "PrototypeStarglitter",
@@ -182,7 +191,7 @@
       "refinement": 5,
       "location": "YunJin",
       "lock": false,
-      "id": 19
+      "id": 20
     },
     {
       "key": "KagotsurubeIsshin",
@@ -191,7 +200,7 @@
       "refinement": 1,
       "location": "Kaeya",
       "lock": false,
-      "id": 20
+      "id": 21
     },
     {
       "key": "Rust",
@@ -200,23 +209,14 @@
       "refinement": 2,
       "location": "KujouSara",
       "lock": false,
-      "id": 21
+      "id": 22
     },
     {
       "key": "SacrificialBow",
       "level": 20,
       "ascension": 0,
-      "refinement": 1,
+      "refinement": 3,
       "location": "Diona",
-      "lock": false,
-      "id": 22
-    },
-    {
-      "key": "WavebreakersFin",
-      "level": 20,
-      "ascension": 0,
-      "refinement": 1,
-      "location": "Alyosha",
       "lock": false,
       "id": 23
     },
@@ -284,22 +284,13 @@
       "id": 30
     },
     {
-      "key": "SacrificialBow",
-      "level": 1,
-      "ascension": 0,
-      "refinement": 1,
-      "location": "",
-      "lock": false,
-      "id": 31
-    },
-    {
       "key": "BalladOfTheBoundlessBlue",
       "level": 1,
       "ascension": 0,
       "refinement": 1,
       "location": "Nahida",
       "lock": false,
-      "id": 32
+      "id": 31
     },
     {
       "key": "FavoniusLance",
@@ -308,7 +299,7 @@
       "refinement": 1,
       "location": "",
       "lock": false,
-      "id": 33
+      "id": 32
     }
   ],
   "artifacts": [
@@ -374,9 +365,9 @@
           "unactivated": false
         }
       ],
-      "location": "Yanfei",
+      "location": "Alyosha",
       "lock": true,
-      "astralMark": false,
+      "astralMark": true,
       "elixirCrafted": false,
       "id": 1
     },
@@ -410,7 +401,7 @@
       ],
       "location": "Alyosha",
       "lock": true,
-      "astralMark": false,
+      "astralMark": true,
       "elixirCrafted": false,
       "id": 2
     },
@@ -442,7 +433,7 @@
           "unactivated": false
         }
       ],
-      "location": "Alyosha",
+      "location": "TravelerCryo",
       "lock": true,
       "astralMark": true,
       "elixirCrafted": false,
@@ -490,40 +481,6 @@
       "level": 20,
       "substats": [
         {
-          "key": "def",
-          "value": 79.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 13.1,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 11.0,
-          "unactivated": false
-        }
-      ],
-      "location": "Noelle",
-      "lock": true,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 5
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 20,
-      "substats": [
-        {
           "key": "eleMas",
           "value": 40.0,
           "unactivated": false
@@ -544,7 +501,41 @@
           "unactivated": false
         }
       ],
-      "location": "Aloy",
+      "location": "Anastasya",
+      "lock": true,
+      "astralMark": true,
+      "elixirCrafted": false,
+      "id": 5
+    },
+    {
+      "setKey": "WanderersTroupe",
+      "slotKey": "plume",
+      "rarity": 5,
+      "mainStatKey": "atk",
+      "level": 20,
+      "substats": [
+        {
+          "key": "def",
+          "value": 79.0,
+          "unactivated": false
+        },
+        {
+          "key": "hp",
+          "value": 269.0,
+          "unactivated": false
+        },
+        {
+          "key": "def_",
+          "value": 13.1,
+          "unactivated": false
+        },
+        {
+          "key": "enerRech_",
+          "value": 11.0,
+          "unactivated": false
+        }
+      ],
+      "location": "",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -580,7 +571,7 @@
       ],
       "location": "Fischl",
       "lock": true,
-      "astralMark": true,
+      "astralMark": false,
       "elixirCrafted": false,
       "id": 7
     },
@@ -612,7 +603,7 @@
           "unactivated": false
         }
       ],
-      "location": "Aloy",
+      "location": "Anastasya",
       "lock": true,
       "astralMark": true,
       "elixirCrafted": false,
@@ -680,7 +671,7 @@
           "unactivated": false
         }
       ],
-      "location": "Noelle",
+      "location": "",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
@@ -728,6 +719,40 @@
       "level": 20,
       "substats": [
         {
+          "key": "def_",
+          "value": 13.1,
+          "unactivated": false
+        },
+        {
+          "key": "critDMG_",
+          "value": 15.5,
+          "unactivated": false
+        },
+        {
+          "key": "enerRech_",
+          "value": 11.7,
+          "unactivated": false
+        },
+        {
+          "key": "def",
+          "value": 51.0,
+          "unactivated": false
+        }
+      ],
+      "location": "Fischl",
+      "lock": true,
+      "astralMark": true,
+      "elixirCrafted": false,
+      "id": 12
+    },
+    {
+      "setKey": "GladiatorsFinale",
+      "slotKey": "flower",
+      "rarity": 5,
+      "mainStatKey": "hp",
+      "level": 20,
+      "substats": [
+        {
           "key": "def",
           "value": 39.0,
           "unactivated": false
@@ -752,7 +777,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 12
+      "id": 13
     },
     {
       "setKey": "GladiatorsFinale",
@@ -786,7 +811,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 13
+      "id": 14
     },
     {
       "setKey": "GladiatorsFinale",
@@ -816,11 +841,11 @@
           "unactivated": false
         }
       ],
-      "location": "Alyosha",
+      "location": "Yanfei",
       "lock": true,
-      "astralMark": true,
+      "astralMark": false,
       "elixirCrafted": false,
-      "id": 14
+      "id": 15
     },
     {
       "setKey": "GladiatorsFinale",
@@ -854,7 +879,7 @@
       "lock": true,
       "astralMark": true,
       "elixirCrafted": false,
-      "id": 15
+      "id": 16
     },
     {
       "setKey": "GladiatorsFinale",
@@ -888,40 +913,6 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 16
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 20,
-      "substats": [
-        {
-          "key": "atk",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 61.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 20.2,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": false
-        }
-      ],
-      "location": "Fischl",
-      "lock": true,
-      "astralMark": false,
-      "elixirCrafted": false,
       "id": 17
     },
     {
@@ -952,11 +943,45 @@
           "unactivated": false
         }
       ],
-      "location": "TravelerCryo",
+      "location": "Fischl",
+      "lock": true,
+      "astralMark": false,
+      "elixirCrafted": false,
+      "id": 18
+    },
+    {
+      "setKey": "GladiatorsFinale",
+      "slotKey": "goblet",
+      "rarity": 5,
+      "mainStatKey": "atk_",
+      "level": 20,
+      "substats": [
+        {
+          "key": "atk",
+          "value": 19.0,
+          "unactivated": false
+        },
+        {
+          "key": "eleMas",
+          "value": 61.0,
+          "unactivated": false
+        },
+        {
+          "key": "critDMG_",
+          "value": 20.2,
+          "unactivated": false
+        },
+        {
+          "key": "def",
+          "value": 23.0,
+          "unactivated": false
+        }
+      ],
+      "location": "Anastasya",
       "lock": true,
       "astralMark": true,
       "elixirCrafted": false,
-      "id": 18
+      "id": 19
     },
     {
       "setKey": "GladiatorsFinale",
@@ -990,7 +1015,7 @@
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 19
+      "id": 20
     },
     {
       "setKey": "GladiatorsFinale",
@@ -1020,11 +1045,11 @@
           "unactivated": false
         }
       ],
-      "location": "TravelerCryo",
+      "location": "Alyosha",
       "lock": true,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 20
+      "id": 21
     },
     {
       "setKey": "GladiatorsFinale",
@@ -1058,7 +1083,7 @@
       "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 21
+      "id": 22
     },
     {
       "setKey": "MaidenBeloved",
@@ -1092,7 +1117,7 @@
       "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 22
+      "id": 23
     },
     {
       "setKey": "MaidenBeloved",
@@ -1126,7 +1151,7 @@
       "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 23
+      "id": 24
     },
     {
       "setKey": "MaidenBeloved",
@@ -1160,7 +1185,7 @@
       "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 24
+      "id": 25
     },
     {
       "setKey": "MaidenBeloved",
@@ -1194,23 +1219,86 @@
       "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 25
+      "id": 26
     },
     {
-      "setKey": "GladiatorsFinale",
+      "setKey": "ViridescentVenerer",
       "slotKey": "flower",
       "rarity": 5,
       "mainStatKey": "hp",
-      "level": 18,
+      "level": 17,
       "substats": [
         {
-          "key": "def_",
-          "value": 13.1,
+          "key": "critRate_",
+          "value": 3.5,
           "unactivated": false
         },
         {
-          "key": "critDMG_",
-          "value": 15.5,
+          "key": "atk",
+          "value": 18.0,
+          "unactivated": false
+        },
+        {
+          "key": "eleMas",
+          "value": 23.0,
+          "unactivated": false
+        },
+        {
+          "key": "hp_",
+          "value": 19.8,
+          "unactivated": false
+        }
+      ],
+      "location": "Sucrose",
+      "lock": false,
+      "astralMark": true,
+      "elixirCrafted": false,
+      "id": 27
+    },
+    {
+      "setKey": "GladiatorsFinale",
+      "slotKey": "circlet",
+      "rarity": 5,
+      "mainStatKey": "critDMG_",
+      "level": 17,
+      "substats": [
+        {
+          "key": "enerRech_",
+          "value": 10.4,
+          "unactivated": false
+        },
+        {
+          "key": "hp_",
+          "value": 4.1,
+          "unactivated": false
+        },
+        {
+          "key": "def_",
+          "value": 7.3,
+          "unactivated": false
+        },
+        {
+          "key": "atk_",
+          "value": 18.7,
+          "unactivated": false
+        }
+      ],
+      "location": "Anastasya",
+      "lock": true,
+      "astralMark": true,
+      "elixirCrafted": false,
+      "id": 28
+    },
+    {
+      "setKey": "ViridescentVenerer",
+      "slotKey": "plume",
+      "rarity": 5,
+      "mainStatKey": "atk",
+      "level": 16,
+      "substats": [
+        {
+          "key": "hp_",
+          "value": 15.2,
           "unactivated": false
         },
         {
@@ -1220,15 +1308,190 @@
         },
         {
           "key": "def",
-          "value": 35.0,
+          "value": 16.0,
+          "unactivated": false
+        },
+        {
+          "key": "critRate_",
+          "value": 6.2,
           "unactivated": false
         }
       ],
-      "location": "Sayu",
-      "lock": false,
-      "astralMark": false,
+      "location": "Sucrose",
+      "lock": true,
+      "astralMark": true,
       "elixirCrafted": false,
-      "id": 26
+      "id": 29
+    },
+    {
+      "setKey": "ViridescentVenerer",
+      "slotKey": "goblet",
+      "rarity": 5,
+      "mainStatKey": "def_",
+      "level": 16,
+      "substats": [
+        {
+          "key": "enerRech_",
+          "value": 6.5,
+          "unactivated": false
+        },
+        {
+          "key": "eleMas",
+          "value": 65.0,
+          "unactivated": false
+        },
+        {
+          "key": "atk",
+          "value": 31.0,
+          "unactivated": false
+        },
+        {
+          "key": "critRate_",
+          "value": 6.2,
+          "unactivated": false
+        }
+      ],
+      "location": "Sucrose",
+      "lock": true,
+      "astralMark": true,
+      "elixirCrafted": false,
+      "id": 30
+    },
+    {
+      "setKey": "ViridescentVenerer",
+      "slotKey": "circlet",
+      "rarity": 5,
+      "mainStatKey": "hp_",
+      "level": 16,
+      "substats": [
+        {
+          "key": "enerRech_",
+          "value": 4.5,
+          "unactivated": false
+        },
+        {
+          "key": "hp",
+          "value": 209.0,
+          "unactivated": false
+        },
+        {
+          "key": "critDMG_",
+          "value": 12.4,
+          "unactivated": false
+        },
+        {
+          "key": "def_",
+          "value": 17.5,
+          "unactivated": false
+        }
+      ],
+      "location": "Sucrose",
+      "lock": true,
+      "astralMark": true,
+      "elixirCrafted": false,
+      "id": 31
+    },
+    {
+      "setKey": "GladiatorsFinale",
+      "slotKey": "flower",
+      "rarity": 5,
+      "mainStatKey": "hp",
+      "level": 16,
+      "substats": [
+        {
+          "key": "atk",
+          "value": 31.0,
+          "unactivated": false
+        },
+        {
+          "key": "critDMG_",
+          "value": 14.0,
+          "unactivated": false
+        },
+        {
+          "key": "hp_",
+          "value": 4.7,
+          "unactivated": false
+        },
+        {
+          "key": "critRate_",
+          "value": 10.1,
+          "unactivated": false
+        }
+      ],
+      "location": "Anastasya",
+      "lock": true,
+      "astralMark": true,
+      "elixirCrafted": false,
+      "id": 32
+    },
+    {
+      "setKey": "WanderersTroupe",
+      "slotKey": "plume",
+      "rarity": 5,
+      "mainStatKey": "atk",
+      "level": 14,
+      "substats": [
+        {
+          "key": "critDMG_",
+          "value": 5.4,
+          "unactivated": false
+        },
+        {
+          "key": "hp_",
+          "value": 5.8,
+          "unactivated": false
+        },
+        {
+          "key": "eleMas",
+          "value": 35.0,
+          "unactivated": false
+        },
+        {
+          "key": "critRate_",
+          "value": 6.6,
+          "unactivated": false
+        }
+      ],
+      "location": "Fischl",
+      "lock": true,
+      "astralMark": true,
+      "elixirCrafted": false,
+      "id": 33
+    },
+    {
+      "setKey": "NoblesseOblige",
+      "slotKey": "sands",
+      "rarity": 5,
+      "mainStatKey": "atk_",
+      "level": 12,
+      "substats": [
+        {
+          "key": "critDMG_",
+          "value": 13.2,
+          "unactivated": false
+        },
+        {
+          "key": "hp",
+          "value": 269.0,
+          "unactivated": false
+        },
+        {
+          "key": "def",
+          "value": 23.0,
+          "unactivated": false
+        },
+        {
+          "key": "atk",
+          "value": 31.0,
+          "unactivated": false
+        }
+      ],
+      "location": "Alyosha",
+      "lock": true,
+      "astralMark": true,
+      "elixirCrafted": false,
+      "id": 34
     },
     {
       "setKey": "GladiatorsFinale",
@@ -1262,7 +1525,7 @@
       "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 27
+      "id": 35
     },
     {
       "setKey": "GladiatorsFinale",
@@ -1296,18 +1559,18 @@
       "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 28
+      "id": 36
     },
     {
-      "setKey": "NoblesseOblige",
-      "slotKey": "sands",
+      "setKey": "MaidenBeloved",
+      "slotKey": "circlet",
       "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 8,
+      "mainStatKey": "critRate_",
+      "level": 12,
       "substats": [
         {
-          "key": "critDMG_",
-          "value": 5.4,
+          "key": "def",
+          "value": 44.0,
           "unactivated": false
         },
         {
@@ -1316,21 +1579,21 @@
           "unactivated": false
         },
         {
-          "key": "def",
-          "value": 23.0,
+          "key": "atk",
+          "value": 33.0,
           "unactivated": false
         },
         {
-          "key": "atk",
-          "value": 31.0,
+          "key": "eleMas",
+          "value": 33.0,
           "unactivated": false
         }
       ],
-      "location": "Alyosha",
+      "location": "Fischl",
       "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 29
+      "id": 37
     },
     {
       "setKey": "WanderersTroupe",
@@ -1360,11 +1623,11 @@
           "unactivated": false
         }
       ],
-      "location": "Anastasya",
+      "location": "Aloy",
       "lock": true,
       "astralMark": true,
       "elixirCrafted": false,
-      "id": 30
+      "id": 38
     },
     {
       "setKey": "WanderersTroupe",
@@ -1396,9 +1659,9 @@
       ],
       "location": "Lisa",
       "lock": false,
-      "astralMark": true,
+      "astralMark": false,
       "elixirCrafted": false,
-      "id": 31
+      "id": 39
     },
     {
       "setKey": "WanderersTroupe",
@@ -1432,177 +1695,7 @@
       "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 32
-    },
-    {
-      "setKey": "ViridescentVenerer",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 8,
-      "substats": [
-        {
-          "key": "critRate_",
-          "value": 3.5,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 18.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 9.9,
-          "unactivated": false
-        }
-      ],
-      "location": "Sucrose",
-      "lock": true,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 33
-    },
-    {
-      "setKey": "ViridescentVenerer",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 8,
-      "substats": [
-        {
-          "key": "hp_",
-          "value": 11.1,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 11.7,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.5,
-          "unactivated": false
-        }
-      ],
-      "location": "Sucrose",
-      "lock": true,
-      "astralMark": true,
-      "elixirCrafted": false,
-      "id": 34
-    },
-    {
-      "setKey": "ViridescentVenerer",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 8,
-      "substats": [
-        {
-          "key": "enerRech_",
-          "value": 6.5,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 65.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 14.0,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 2.7,
-          "unactivated": false
-        }
-      ],
-      "location": "Sucrose",
-      "lock": true,
-      "astralMark": true,
-      "elixirCrafted": false,
-      "id": 35
-    },
-    {
-      "setKey": "ViridescentVenerer",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "hp_",
-      "level": 8,
-      "substats": [
-        {
-          "key": "enerRech_",
-          "value": 4.5,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 209.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 6.2,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 12.4,
-          "unactivated": false
-        }
-      ],
-      "location": "Sucrose",
-      "lock": true,
-      "astralMark": true,
-      "elixirCrafted": false,
-      "id": 36
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 8,
-      "substats": [
-        {
-          "key": "atk",
-          "value": 31.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.8,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.7,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 6.2,
-          "unactivated": false
-        }
-      ],
-      "location": "Fischl",
-      "lock": true,
-      "astralMark": true,
-      "elixirCrafted": false,
-      "id": 37
+      "id": 40
     },
     {
       "setKey": "GladiatorsFinale",
@@ -1632,11 +1725,11 @@
           "unactivated": false
         }
       ],
-      "location": "Anastasya",
+      "location": "Sayu",
       "lock": true,
       "astralMark": true,
       "elixirCrafted": false,
-      "id": 38
+      "id": 41
     },
     {
       "setKey": "GladiatorsFinale",
@@ -1668,3015 +1761,12 @@
       ],
       "location": "Sayu",
       "lock": false,
-      "astralMark": true,
-      "elixirCrafted": false,
-      "id": 39
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "critDMG_",
-      "level": 8,
-      "substats": [
-        {
-          "key": "enerRech_",
-          "value": 5.2,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 7.3,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 14.6,
-          "unactivated": false
-        }
-      ],
-      "location": "Anastasya",
-      "lock": false,
-      "astralMark": true,
-      "elixirCrafted": false,
-      "id": 40
-    },
-    {
-      "setKey": "MaidenBeloved",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "critRate_",
-      "level": 8,
-      "substats": [
-        {
-          "key": "def",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 33.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 33.0,
-          "unactivated": false
-        }
-      ],
-      "location": "Fischl",
-      "lock": true,
-      "astralMark": true,
-      "elixirCrafted": false,
-      "id": 41
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 4,
-      "substats": [
-        {
-          "key": "critDMG_",
-          "value": 5.4,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.9,
-          "unactivated": false
-        }
-      ],
-      "location": "Fischl",
-      "lock": true,
-      "astralMark": true,
-      "elixirCrafted": false,
-      "id": 44
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 4,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 5.2,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.1,
-          "unactivated": false
-        }
-      ],
-      "location": "Aloy",
-      "lock": true,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 45
-    },
-    {
-      "setKey": "EmpyreanSojourn",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "geo_dmg_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 2.7,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.1,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 239.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 46
-    },
-    {
-      "setKey": "EpochalAdvent",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "enerRech_",
-          "value": 6.5,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 6.6,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 21.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": true,
-      "elixirCrafted": false,
-      "id": 47
-    },
-    {
-      "setKey": "EpochalAdvent",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "heal_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "atk",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 209.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 7.3,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 6.5,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": true,
-      "elixirCrafted": false,
-      "id": 48
-    },
-    {
-      "setKey": "HeartOfDepth",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 4.5,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 49
-    },
-    {
-      "setKey": "BloodstainedChivalry",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 2.7,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.8,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": true,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 50
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critRate_",
-          "value": 3.9,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 4.5,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 14.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 5.3,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 51
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critRate_",
-          "value": 3.5,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.8,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 5.2,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.7,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 52
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 14.0,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 5.2,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 6.2,
-          "unactivated": true
-        }
-      ],
-      "location": "Aloy",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 53
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.9,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 5.8,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 54
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 5.3,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 5.2,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 55
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp",
-          "value": 299.0,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 4.5,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 56
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critDMG_",
-          "value": 7.8,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 209.0,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.9,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 57
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critRate_",
-          "value": 3.1,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 209.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.7,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 58
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 5.3,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 59
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def_",
-          "value": 7.3,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 6.5,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 2.7,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 60
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "enerRech_",
-          "value": 4.5,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 299.0,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 5.3,
-          "unactivated": false
-        }
-      ],
-      "location": "TravelerCryo",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 61
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critRate_",
-          "value": 3.5,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 62
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.8,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 18.0,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 16.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 63
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 14.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 5.3,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 21.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 64
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "enerRech_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 5.4,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 65
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp",
-          "value": 299.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.7,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 16.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 66
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "geo_dmg_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def_",
-          "value": 5.1,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 18.0,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 19.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": true,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 67
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def_",
-          "value": 7.3,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 16.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": true,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 68
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "geo_dmg_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 299.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 5.3,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 69
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "geo_dmg_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def_",
-          "value": 7.3,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 4.7,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 70
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 5.4,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 71
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "heal_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.8,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 5.2,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 72
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "atk",
-          "value": 18.0,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 209.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 19.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 73
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def_",
-          "value": 7.3,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 5.2,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 209.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 5.8,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 74
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 5.8,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 75
-    },
-    {
-      "setKey": "WanderersTroupe",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "critRate_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.8,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 76
-    },
-    {
-      "setKey": "ViridescentVenerer",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "atk",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 6.2,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 6.6,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 5.3,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 77
-    },
-    {
-      "setKey": "ViridescentVenerer",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 5.3,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.1,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 78
-    },
-    {
-      "setKey": "ViridescentVenerer",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critRate_",
-          "value": 2.7,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.7,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 16.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 79
-    },
-    {
-      "setKey": "ViridescentVenerer",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 4.5,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 5.8,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 80
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "enerRech_",
-          "value": 6.5,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 18.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 4.7,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 81
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "enerRech_",
-          "value": 5.2,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 5.3,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 7.3,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 82
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "enerRech_",
-          "value": 4.5,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 7.3,
-          "unactivated": false
-        }
-      ],
-      "location": "Xiangling",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 83
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critRate_",
-          "value": 3.1,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 14.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 4.1,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 84
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critRate_",
-          "value": 3.1,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 5.3,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 14.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 85
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 6.6,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 5.2,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 19.0,
-          "unactivated": true
-        }
-      ],
-      "location": "Kirara",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 86
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 5.3,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 5.8,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 87
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.1,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.8,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.7,
-          "unactivated": false
-        }
-      ],
-      "location": "Xiangling",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 88
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp",
-          "value": 209.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.1,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 89
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "plume",
-      "rarity": 5,
-      "mainStatKey": "atk",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp_",
-          "value": 5.3,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 7.3,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 4.5,
-          "unactivated": false
-        }
-      ],
-      "location": "Kirara",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 90
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 18.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.1,
-          "unactivated": false
-        }
-      ],
-      "location": "Xiangling",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 91
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 5.2,
-          "unactivated": false
-        }
-      ],
-      "location": "Kirara",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 92
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "eleMas",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.8,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.1,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 19.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 93
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critRate_",
-          "value": 2.7,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 16.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 94
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "geo_dmg_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp",
-          "value": 239.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.1,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 5.8,
-          "unactivated": false
-        }
-      ],
-      "location": "Kirara",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 95
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critDMG_",
-          "value": 5.4,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.1,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 14.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 209.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 96
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "hp_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp",
-          "value": 239.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 18.0,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 6.5,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 16.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 97
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "hp_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "atk",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 2.7,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.8,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 4.7,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 98
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "pyro_dmg_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.8,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 2.7,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 4.5,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 99
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "physical_dmg_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "enerRech_",
-          "value": 6.5,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.1,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 299.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 100
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "atk",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.7,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 16.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 101
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 5.3,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 209.0,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 4.5,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 102
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "cryo_dmg_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 14.0,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 2.7,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 103
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 6.5,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 5.4,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 104
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "dendro_dmg_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "atk_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 5.3,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 105
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 6.5,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 299.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 18.0,
-          "unactivated": true
-        }
-      ],
-      "location": "Xiangling",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 106
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "hp_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.8,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.1,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 4.1,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 107
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "heal_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 5.4,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 16.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 108
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp_",
-          "value": 5.3,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.5,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 5.4,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 109
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "hp_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critRate_",
-          "value": 2.7,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 5.1,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 5.4,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 18.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 110
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "heal_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 21.0,
-          "unactivated": false
-        }
-      ],
-      "location": "Kirara",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 111
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critDMG_",
-          "value": 6.2,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 2.7,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 4.7,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 19.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 112
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "critDMG_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "enerRech_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 299.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 113
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "eleMas",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 4.7,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 19.0,
-          "unactivated": false
-        }
-      ],
-      "location": "Xiangling",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 114
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "atk_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 2.7,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 6.5,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 115
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "critDMG_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 299.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 116
-    },
-    {
-      "setKey": "GladiatorsFinale",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "enerRech_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.9,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 117
-    },
-    {
-      "setKey": "MaidenBeloved",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def_",
-          "value": 5.1,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 5.2,
-          "unactivated": false
-        },
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 16.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 118
-    },
-    {
-      "setKey": "MaidenBeloved",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "enerRech_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.0,
-          "unactivated": false
-        },
-        {
-          "key": "critRate_",
-          "value": 3.9,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 119
-    },
-    {
-      "setKey": "MaidenBeloved",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 5.4,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 4.1,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 120
-    },
-    {
-      "setKey": "MaidenBeloved",
-      "slotKey": "flower",
-      "rarity": 5,
-      "mainStatKey": "hp",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 18.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 5.8,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 121
-    },
-    {
-      "setKey": "MaidenBeloved",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp",
-          "value": 299.0,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 5.4,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 5.3,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 122
-    },
-    {
-      "setKey": "MaidenBeloved",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "hp_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "atk",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 4.5,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 123
-    },
-    {
-      "setKey": "MaidenBeloved",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "hp_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "critRate_",
-          "value": 3.1,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 4.5,
-          "unactivated": false
-        },
-        {
-          "key": "atk_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 19.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 124
-    },
-    {
-      "setKey": "MaidenBeloved",
-      "slotKey": "sands",
-      "rarity": 5,
-      "mainStatKey": "enerRech_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp_",
-          "value": 4.1,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 16.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 16.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 125
-    },
-    {
-      "setKey": "MaidenBeloved",
-      "slotKey": "goblet",
-      "rarity": 5,
-      "mainStatKey": "def_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp_",
-          "value": 4.7,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 14.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 126
-    },
-    {
-      "setKey": "MaidenBeloved",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 23.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 6.6,
-          "unactivated": false
-        },
-        {
-          "key": "critDMG_",
-          "value": 7.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 127
-    },
-    {
-      "setKey": "MaidenBeloved",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "atk_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "def",
-          "value": 21.0,
-          "unactivated": false
-        },
-        {
-          "key": "hp",
-          "value": 269.0,
-          "unactivated": false
-        },
-        {
-          "key": "def_",
-          "value": 6.6,
-          "unactivated": false
-        },
-        {
-          "key": "eleMas",
-          "value": 19.0,
-          "unactivated": false
-        }
-      ],
-      "location": "",
-      "lock": false,
-      "astralMark": false,
-      "elixirCrafted": false,
-      "id": 128
-    },
-    {
-      "setKey": "BlizzardStrayer",
-      "slotKey": "circlet",
-      "rarity": 5,
-      "mainStatKey": "critDMG_",
-      "level": 0,
-      "substats": [
-        {
-          "key": "atk_",
-          "value": 5.8,
-          "unactivated": false
-        },
-        {
-          "key": "atk",
-          "value": 19.0,
-          "unactivated": false
-        },
-        {
-          "key": "enerRech_",
-          "value": 4.5,
-          "unactivated": false
-        },
-        {
-          "key": "def",
-          "value": 23.0,
-          "unactivated": true
-        }
-      ],
-      "location": "",
-      "lock": false,
       "astralMark": false,
       "elixirCrafted": false,
-      "id": 129
+      "id": 42
     }
   ],
   "characters": [
-    {
-      "key": "Aloy",
-      "level": 90,
-      "constellation": 0,
-      "ascension": 6,
-      "talent": {
-        "auto": 5,
-        "skill": 7,
-        "burst": 4
-      }
-    },
     {
       "key": "Barbara",
       "level": 90,
@@ -4689,31 +1779,53 @@
       }
     },
     {
-      "key": "Anastasya",
-      "level": 60,
-      "constellation": 0,
-      "ascension": 3,
+      "key": "Fischl",
+      "level": 90,
+      "constellation": 4,
+      "ascension": 6,
       "talent": {
-        "auto": 3,
-        "skill": 3,
-        "burst": 3
+        "auto": 6,
+        "skill": 7,
+        "burst": 6
       }
     },
     {
-      "key": "Sucrose",
+      "key": "Alyosha",
+      "level": 80,
+      "constellation": 5,
+      "ascension": 5,
+      "talent": {
+        "auto": 2,
+        "skill": 3,
+        "burst": 5
+      }
+    },
+    {
+      "key": "Anastasya",
+      "level": 80,
+      "constellation": 0,
+      "ascension": 5,
+      "talent": {
+        "auto": 6,
+        "skill": 6,
+        "burst": 6
+      }
+    },
+    {
+      "key": "Aloy",
       "level": 90,
-      "constellation": 3,
+      "constellation": 0,
       "ascension": 6,
       "talent": {
-        "auto": 7,
-        "skill": 4,
-        "burst": 5
+        "auto": 5,
+        "skill": 7,
+        "burst": 4
       }
     },
     {
       "key": "TravelerCryo",
       "level": 90,
-      "constellation": 0,
+      "constellation": 1,
       "ascension": 6,
       "talent": {
         "auto": 1,
@@ -4766,14 +1878,14 @@
       }
     },
     {
-      "key": "Fischl",
+      "key": "Sucrose",
       "level": 90,
-      "constellation": 4,
+      "constellation": 3,
       "ascension": 6,
       "talent": {
-        "auto": 6,
-        "skill": 7,
-        "burst": 6
+        "auto": 7,
+        "skill": 8,
+        "burst": 7
       }
     },
     {
@@ -4887,17 +1999,6 @@
       }
     },
     {
-      "key": "Alyosha",
-      "level": 40,
-      "constellation": 3,
-      "ascension": 1,
-      "talent": {
-        "auto": 1,
-        "skill": 1,
-        "burst": 1
-      }
-    },
-    {
       "key": "Zhongli",
       "level": 20,
       "constellation": 0,
@@ -4956,6 +2057,17 @@
       "key": "Ningguang",
       "level": 20,
       "constellation": 1,
+      "ascension": 1,
+      "talent": {
+        "auto": 1,
+        "skill": 1,
+        "burst": 1
+      }
+    },
+    {
+      "key": "Lynette",
+      "level": 20,
+      "constellation": 0,
       "ascension": 1,
       "talent": {
         "auto": 1,
@@ -5085,7 +2197,7 @@
       }
     },
     {
-      "key": "Lynette",
+      "key": "Layla",
       "level": 1,
       "constellation": 0,
       "ascension": 0,
@@ -5096,7 +2208,7 @@
       }
     },
     {
-      "key": "Layla",
+      "key": "Chevreuse",
       "level": 1,
       "constellation": 0,
       "ascension": 0,
@@ -5108,74 +2220,84 @@
     }
   ],
   "materials": {
-    "Mora": 2096751,
-    "GlowingGem": 4,
+    "Mora": 9980,
     "DandelionBookmark": 4,
-    "HerosWit": 432,
-    "AdventurersExperience": 728,
-    "BlackCrystalHorn": 17,
-    "BlackBronzeHorn": 228,
-    "HeavyHorn": 520,
-    "LeyLineSprout": 2,
-    "DeadLeyLineLeaves": 69,
-    "DeadLeyLineBranch": 370,
-    "ChaosCore": 10,
-    "ChaosCircuit": 19,
-    "ChaosDevice": 15,
+    "HerosWit": 3,
+    "AdventurersExperience": 268,
+    "BlackCrystalHorn": 18,
+    "BlackBronzeHorn": 233,
+    "HeavyHorn": 533,
+    "LeyLineSprout": 28,
+    "DeadLeyLineLeaves": 54,
+    "DeadLeyLineBranch": 372,
+    "ChaosCore": 2,
+    "ChaosCircuit": 2,
+    "ChaosDevice": 4,
     "MistGrassWick": 10,
     "MistGrass": 25,
     "MistGrassPollen": 103,
-    "InspectorsSacrificialKnife": 1,
-    "AgentsSacrificialKnife": 1,
-    "HuntersSacrificialKnife": 5,
+    "InspectorsSacrificialKnife": 3,
+    "AgentsSacrificialKnife": 2,
     "FossilizedBoneShard": 7,
-    "SturdyBoneShard": 36,
-    "FragileBoneShard": 223,
+    "SturdyBoneShard": 38,
+    "FragileBoneShard": 228,
     "ChaosOculus": 16,
-    "ChaosAxis": 86,
-    "ChaosGear": 117,
-    "PolarizingPrism": 1,
+    "ChaosAxis": 87,
+    "ChaosGear": 305,
+    "PolarizingPrism": 11,
     "CrystalPrism": 31,
-    "DismalPrism": 16,
-    "ConcealedTalon": 9,
-    "ConcealedUnguis": 35,
-    "ConcealedClaw": 152,
+    "DismalPrism": 116,
+    "ConcealedTalon": 33,
+    "ConcealedUnguis": 20,
+    "ConcealedClaw": 2,
     "DeathlyStatuette": 5,
     "DarkStatuette": 17,
     "GloomyStatuette": 58,
     "RobustFungalNucleus": 12,
     "DormantFungalNucleus": 28,
     "InactivatedFungalNucleus": 95,
-    "ChaosBolt": 1,
-    "ChaosModule": 3,
-    "ChaosStorage": 12,
+    "ChaosBolt": 2,
+    "ChaosModule": 4,
+    "ChaosStorage": 16,
     "RadiantPrism": 1,
     "TurbidPrism": 2,
     "DamagedPrism": 1,
     "TreasuredFlower": 1,
     "AFlowerYetToBloom": 6,
-    "SlimeConcentrate": 169,
-    "SlimeSecretions": 9,
+    "RadiantExoskeleton": 1,
+    "GlowingRemains": 2,
+    "LightlessBone": 6,
+    "AberrantCoreOfTheDeepShadow": 4,
+    "FracturedEyeOfTheDeepShadow": 10,
+    "AccretedGrowth": 14,
+    "AccretedMass": 67,
+    "AccretedFragment": 220,
+    "CoiledCoreOfLife": 1,
+    "SproutNodeOfLife": 6,
+    "HollowRootOfLife": 15,
+    "SlimeConcentrate": 170,
+    "SlimeSecretions": 10,
     "SlimeCondensate": 31,
-    "OminousMask": 20,
-    "StainedMask": 217,
-    "DamagedMask": 464,
-    "ForbiddenCurseScroll": 10,
-    "DiviningScroll": 1,
-    "WeatheredArrowhead": 66,
-    "SharpArrowhead": 173,
-    "FirmArrowhead": 479,
+    "OminousMask": 22,
+    "StainedMask": 219,
+    "DamagedMask": 475,
+    "ForbiddenCurseScroll": 19,
+    "SealedScroll": 11,
+    "WeatheredArrowhead": 26,
+    "SharpArrowhead": 116,
+    "FirmArrowhead": 481,
     "LieutenantsInsignia": 13,
-    "SergeantsInsignia": 86,
-    "RecruitsInsignia": 436,
-    "GoldenRavenInsignia": 31,
+    "SergeantsInsignia": 87,
+    "RecruitsInsignia": 439,
+    "GoldenRavenInsignia": 19,
     "SilverRavenInsignia": 22,
     "TreasureHoarderInsignia": 74,
-    "EnergyNectar": 4,
-    "ShimmeringNectar": 47,
-    "WhopperflowerNectar": 12,
-    "FamedHandguard": 1,
-    "KageuchiHandguard": 1,
+    "EnergyNectar": 18,
+    "ShimmeringNectar": 14,
+    "WhopperflowerNectar": 5,
+    "FamedHandguard": 6,
+    "KageuchiHandguard": 17,
+    "OldHandguard": 2,
     "SpectralNucleus": 10,
     "SpectralHeart": 13,
     "SpectralHusk": 43,
@@ -5188,15 +2310,21 @@
     "XenochromaticCrystal": 2,
     "TransoceanicChunk": 4,
     "TransoceanicPearl": 14,
-    "MeshingGear": 3,
-    "EtherealGlimmershard": 3,
-    "SymbioticChimericNucleus": 9,
-    "ChimericCore": 18,
-    "DvalinsPlume": 1,
-    "DvalinsClaw": 1,
-    "DvalinsSigh": 7,
+    "PrecisionDriveShaft": 2,
+    "ReinforcedDriveShaft": 2,
+    "BrokenDriveShaft": 13,
+    "EtherealCrystalscaleStone": 10,
+    "EtherealCrystal": 21,
+    "EtherealGlimmershard": 96,
+    "PrimeChimericNexus": 10,
+    "SymbioticChimericNucleus": 25,
+    "ChimericCore": 1,
+    "DvalinsPlume": 11,
+    "DvalinsClaw": 2,
+    "DvalinsSigh": 8,
     "TailOfBoreas": 10,
-    "SpiritLocketOfBoreas": 13,
+    "RingOfBoreas": 1,
+    "SpiritLocketOfBoreas": 10,
     "TuskOfMonocerosCaeli": 1,
     "ShardOfAFoulLegacy": 3,
     "ShadowOfTheWarrior": 5,
@@ -5207,11 +2335,13 @@
     "HellfireButterfly": 4,
     "AshenHeart": 4,
     "TearsOfTheCalamitousGod": 2,
+    "MaskOfTheVirtuousDoctor": 2,
+    "MadmansRestraint": 4,
+    "ElixirOfTheHeretic": 1,
     "HurricaneSeed": 19,
-    "LightningPrism": 7,
     "BasaltPillar": 16,
     "HoarfrostCore": 10,
-    "CleansingHeart": 1,
+    "CleansingHeart": 28,
     "JuvenileJade": 1,
     "CrystallineBloom": 3,
     "PerpetualHeart": 7,
@@ -5222,37 +2352,37 @@
     "DragonheirsFalseFin": 2,
     "RunicFang": 7,
     "MajesticHookedBeak": 9,
+    "SeveredTailOfTheSkyRoamer": 4,
     "AgnidusAgateGemstone": 1,
-    "AgnidusAgateFragment": 36,
-    "AgnidusAgateSliver": 56,
-    "VarunadaLazuriteChunk": 3,
-    "VarunadaLazuriteFragment": 23,
-    "VarunadaLazuriteSliver": 66,
+    "AgnidusAgateFragment": 29,
+    "AgnidusAgateSliver": 59,
+    "VarunadaLazuriteChunk": 18,
+    "VarunadaLazuriteFragment": 2,
+    "VarunadaLazuriteSliver": 1,
     "NagadusEmeraldFragment": 3,
-    "NagadusEmeraldSliver": 10,
+    "NagadusEmeraldSliver": 11,
     "VajradaAmethystGemstone": 2,
-    "VajradaAmethystChunk": 2,
-    "VajradaAmethystFragment": 31,
-    "VajradaAmethystSliver": 25,
-    "VayudaTurquoiseChunk": 1,
-    "VayudaTurquoiseFragment": 20,
-    "VayudaTurquoiseSliver": 17,
-    "ShivadaJadeGemstone": 2,
-    "ShivadaJadeChunk": 10,
-    "ShivadaJadeFragment": 1,
-    "ShivadaJadeSliver": 1,
+    "VajradaAmethystChunk": 1,
+    "VajradaAmethystFragment": 6,
+    "VajradaAmethystSliver": 6,
+    "VayudaTurquoiseChunk": 4,
+    "VayudaTurquoiseFragment": 24,
+    "VayudaTurquoiseSliver": 45,
+    "ShivadaJadeGemstone": 6,
+    "ShivadaJadeChunk": 1,
+    "ShivadaJadeFragment": 4,
+    "ShivadaJadeSliver": 5,
     "PrithivaTopazChunk": 9,
     "PrithivaTopazFragment": 35,
-    "PrithivaTopazSliver": 63,
-    "PhilosophiesOfFreedom": 13,
-    "GuideToFreedom": 2,
-    "TeachingsOfFreedom": 2,
-    "PhilosophiesOfResistance": 1,
+    "PrithivaTopazSliver": 64,
+    "PhilosophiesOfFreedom": 2,
+    "GuideToFreedom": 3,
+    "TeachingsOfFreedom": 7,
+    "PhilosophiesOfResistance": 3,
     "GuideToResistance": 7,
     "TeachingsOfResistance": 2,
-    "PhilosophiesOfBallad": 22,
-    "GuideToBallad": 6,
-    "TeachingsOfBallad": 5,
+    "PhilosophiesOfBallad": 24,
+    "GuideToBallad": 5,
     "PhilosophiesOfProsperity": 5,
     "GuideToProsperity": 76,
     "TeachingsOfProsperity": 66,
@@ -5260,18 +2390,19 @@
     "GuideToDiligence": 67,
     "TeachingsOfDiligence": 37,
     "PhilosophiesOfGold": 1,
-    "GuideToGold": 14,
+    "GuideToGold": 34,
     "TeachingsOfGold": 6,
-    "PhilosophiesOfTransience": 1,
-    "GuideToTransience": 5,
-    "TeachingsOfTransience": 41,
+    "PhilosophiesOfTransience": 7,
+    "GuideToTransience": 25,
+    "TeachingsOfTransience": 28,
     "PhilosophiesOfElegance": 14,
     "GuideToElegance": 41,
-    "TeachingsOfElegance": 1,
+    "TeachingsOfElegance": 7,
     "PhilosophiesOfLight": 2,
     "GuideToLight": 6,
-    "TeachingsOfLight": 1,
-    "GuideToAdmonition": 1,
+    "TeachingsOfLight": 3,
+    "PhilosophiesOfAdmonition": 2,
+    "GuideToAdmonition": 4,
     "TeachingsOfAdmonition": 5,
     "GuideToIngenuity": 4,
     "TeachingsOfIngenuity": 13,
@@ -5279,6 +2410,12 @@
     "GuideToEquity": 4,
     "GuideToJustice": 2,
     "GuideToOrder": 2,
+    "PhilosophiesOfCharity": 5,
+    "GuideToCharity": 1,
+    "PhilosophiesOfFortitude": 8,
+    "GuideToFortitude": 49,
+    "TeachingsOfFortitude": 1,
+    "TeachingsOfGlory": 3,
     "CrownOfInsight": 4,
     "FragmentOfDecarabiansEpic": 12,
     "DebrisOfDecarabiansCity": 6,
@@ -5286,7 +2423,7 @@
     "BorealWolfsBrokenFang": 6,
     "BorealWolfsCrackedTooth": 6,
     "BorealWolfsMilkTooth": 5,
-    "DreamOfTheDandelionGladiator": 6,
+    "DreamOfTheDandelionGladiator": 2,
     "ShacklesOfTheDandelionGladiator": 13,
     "ChainsOfTheDandelionGladiator": 17,
     "FettersOfTheDandelionGladiator": 5,
@@ -5297,9 +2434,13 @@
     "MistVeiledGoldElixir": 10,
     "MistVeiledMercuryElixir": 30,
     "MistVeiledLeadElixir": 27,
-    "BitOfAerosiderite": 7,
-    "PieceOfAerosiderite": 23,
-    "GrainOfAerosiderite": 36,
+    "ChunkOfAerosiderite": 4,
+    "BitOfAerosiderite": 9,
+    "PieceOfAerosiderite": 8,
+    "GrainOfAerosiderite": 12,
+    "JadeBranchOfADistantSea": 4,
+    "JeweledBranchOfADistantSea": 26,
+    "CoralBranchOfADistantSea": 20,
     "WineGobletOfThePristineSea": 3,
     "SublimationOfPureSacredDewdrop": 6,
     "ChapterOfAnAncientChord": 9,
@@ -5309,39 +2450,37 @@
     "OasisGardensKindness": 5,
     "CopperTalismanOfTheForestDew": 4,
     "IronTalismanOfTheForestDew": 5,
-    "MaskOfTheWickedLieutenant": 20,
-    "MaskOfTheTigersBite": 26,
-    "MaskOfTheOneHorned": 4,
+    "MaskOfTheWickedLieutenant": 1,
+    "MaskOfTheTigersBite": 7,
+    "MaskOfTheOneHorned": 15,
+    "MaskOfTheKijin": 4,
     "NarukamisWisdom": 1,
     "NarukamisJoy": 2,
-    "CoralBranchOfADistantSea": 20,
-    "JeweledBranchOfADistantSea": 26,
-    "JadeBranchOfADistantSea": 4,
-    "StrangeTooth": 1,
+    "StrangeTooth": 3,
     "NorthlanderBowBillet": 2,
-    "IronChunk": 2,
-    "WhiteIronChunk": 510,
-    "CrystalChunk": 397,
-    "MagicalCrystalChunk": 1,
+    "IronChunk": 26,
+    "WhiteIronChunk": 1,
+    "MagicalCrystalChunk": 6,
     "Starsilver": 6,
     "CondessenceCrystal": 5,
-    "Wolfhook": 108,
+    "RainbowdropCrystal": 7,
+    "Wolfhook": 103,
     "Valberry": 130,
     "Cecilia": 50,
     "WindwheelAster": 169,
-    "SmallLampGrass": 73,
-    "CallaLily": 145,
+    "SmallLampGrass": 2,
+    "CallaLily": 149,
     "DandelionSeed": 76,
     "JueyunChili": 13,
     "NoctilucousJade": 73,
     "SilkFlower": 81,
     "GlazeLily": 79,
-    "Qingxin": 137,
+    "Qingxin": 141,
     "Starconch": 65,
     "Violetgrass": 51,
-    "CorLapis": 1,
+    "CorLapis": 31,
     "Onikabuto": 59,
-    "SakuraBloom": 11,
+    "SakuraBloom": 12,
     "CrystalMarrow": 12,
     "Dendrobium": 70,
     "NakuWeed": 126,
@@ -5349,7 +2488,7 @@
     "SangoPearl": 52,
     "AmakumoFruit": 65,
     "FluorescentFungus": 89,
-    "RukkhashavaMushrooms": 2,
+    "RukkhashavaMushrooms": 22,
     "Padisarah": 29,
     "NilotpalaLotus": 7,
     "KalpalataLotus": 1,
@@ -5357,91 +2496,92 @@
     "SandGreasePupa": 3,
     "MourningFlower": 6,
     "Trishiraite": 6,
-    "Scarab": 164,
-    "RomaritimeFlower": 1111,
-    "LumidouceBell": 1,
-    "LakelightLily": 21,
-    "FrostfairyFlower": 1,
-    "Flockingweed": 21,
-    "Horsetail": 474,
-    "MistFlowerCorolla": 1,
+    "Scarab": 16,
+    "RomaritimeFlower": 10,
+    "LakelightLily": 3,
+    "PortableBearing": 3,
+    "WinterIcelea": 2,
+    "FrostfairyFlower": 18,
+    "Flockingweed": 70,
+    "GoldenFern": 15,
+    "Horsetail": 586,
+    "MistFlowerCorolla": 91,
     "FlamingFlowerStamen": 90,
-    "ElectroCrystal": 90,
-    "ButterflyWings": 1,
-    "Frog": 28,
+    "ElectroCrystal": 91,
+    "ButterflyWings": 168,
+    "Frog": 29,
     "LuminescentSpine": 1,
-    "LizardTail": 51,
-    "CrystalCore": 34,
-    "LoachPearl": 7,
+    "LizardTail": 52,
+    "CrystalCore": 60,
+    "LoachPearl": 8,
     "PluieLotus": 45,
-    "IcyPebble": 1,
-    "Mushroom": 60,
-    "SweetFlower": 111,
-    "Carrot": 201,
-    "Radish": 995,
+    "IcyPebble": 5,
+    "Lumifluorite": 2,
+    "Mushroom": 71,
+    "SweetFlower": 98,
+    "Carrot": 178,
+    "Radish": 1011,
     "Snapdragon": 557,
-    "Mint": 5,
-    "Wheat": 31,
-    "Cabbage": 201,
-    "Pinecone": 4,
-    "LotusHead": 518,
-    "Berry": 468,
-    "RawMeat": 403,
-    "BirdEgg": 513,
-    "Matsutake": 195,
-    "Fowl": 218,
-    "Crab": 25,
-    "Salt": 24,
-    "Onion": 14,
+    "Mint": 100,
+    "Wheat": 153,
+    "Cabbage": 209,
+    "Pinecone": 285,
+    "LotusHead": 607,
+    "Berry": 457,
+    "RawMeat": 232,
+    "BirdEgg": 451,
+    "Matsutake": 265,
+    "Fowl": 231,
+    "Crab": 20,
+    "Salt": 186,
+    "Onion": 114,
     "Pepper": 152,
-    "Milk": 8,
-    "Tomato": 7,
-    "Potato": 104,
-    "Fish": 3,
+    "Milk": 168,
+    "Tomato": 188,
+    "Potato": 62,
+    "Fish": 53,
     "Tofu": 265,
-    "Almond": 1,
+    "Almond": 186,
     "BambooShoot": 2,
     "Rice": 247,
-    "ShrimpMeat": 345,
-    "EelMeat": 2,
-    "GlabrousBeans": 1111,
-    "MysteriousMeat": 4,
-    "Rye": 71,
-    "Seagrass": 111,
-    "LavenderMelon": 1111,
-    "HarraFruit": 41,
-    "ZaytunPeach": 111,
-    "SumeruRose": 4,
-    "AjilenakhNut": 19,
-    "Marcotte": 40,
-    "RedBeet": 4,
-    "Glaciafruit": 1,
-    "SnowballFlower": 1,
-    "Rimecurrant": 4,
-    "CrabRoe": 111,
-    "Flour": 89,
+    "ShrimpMeat": 264,
+    "EelMeat": 4,
+    "GlabrousBeans": 100,
+    "Rye": 23,
+    "Seagrass": 163,
+    "LavenderMelon": 30,
+    "HarraFruit": 68,
+    "ZaytunPeach": 183,
+    "SumeruRose": 98,
+    "AjilenakhNut": 12,
+    "Marcotte": 49,
+    "MidsommarBerry": 6,
+    "RedBeet": 53,
+    "Glaciafruit": 63,
+    "SnowballFlower": 83,
+    "Rimecurrant": 94,
+    "CrabRoe": 30,
+    "Flour": 8,
     "Cream": 82,
     "SmokedFowl": 138,
-    "Butter": 54,
-    "Ham": 9,
-    "Sugar": 87,
+    "Ham": 2,
+    "Sugar": 38,
     "Cheese": 124,
     "Bacon": 104,
     "Sausage": 79,
     "Spice": 22,
-    "BirchWood": 29,
-    "CuihuaWood": 635,
+    "Smetana": 1,
+    "RyeFlour": 2,
+    "BirchWood": 7,
+    "CuihuaWood": 603,
     "PineWood": 6,
-    "SandbearerWood": 42,
-    "BambooSegment": 8,
-    "FragrantCedarWood": 17,
-    "FirWood": 136,
-    "YumemiruWood": 11,
+    "SandbearerWood": 19,
+    "BambooSegment": 4,
+    "FragrantCedarWood": 99,
+    "FirWood": 22,
+    "YumemiruWood": 16,
     "AraliaWood": 20,
     "OtogiWood": 28,
-    "AdhigamaWood": 6,
-    "MountainDateWood": 2,
-    "AthelWood": 14,
     "Pufferfish": 6,
     "VenomspineFish": 1,
     "Betta": 2,
@@ -5450,10 +2590,13 @@
     "FakeFlyBait": 9,
     "FalseWormBait": 10,
     "RedrotBait": 16,
-    "BlueDye": 25,
-    "YellowDye": 25,
-    "RedDye": 52,
-    "Fabric": 194,
-    "BluebeechWood": 18
+    "BlueDye": 4,
+    "YellowDye": 22,
+    "RedDye": 23,
+    "Fabric": 426,
+    "BluebeechWood": 21,
+    "AthelWood": 6,
+    "MountainDateWood": 2,
+    "AdhigamaWood": 6
   }
 }

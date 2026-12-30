@@ -234,8 +234,13 @@ class MapAligner:
             ry0 = max(0, int(lry - pad_y))
             rx1 = min(self.ref.width, int(lrx + ltw + pad_x))
             ry1 = min(self.ref.height, int(lry + lth + pad_y))
-            local_spans = ltw * np.linspace(0.86, 1.16, 7)
-            loc_score, loc_box = self._search_roi(sg, ih, iw, rx0, ry0, rx1, ry1, local_spans)
+            local_spans = ltw * np.array([0.86, 0.91, 0.96, 1.05, 1.11, 1.16])
+            loc_score, loc_box = self._search_roi(sg, ih, iw, rx0, ry0, rx1, ry1, [ltw])
+            if loc_box is not None and loc_score >= max(0.60, self.LOCK_THRESHOLD + 0.16):
+                return self._finalize_lock(loc_box, loc_score, x0, y0, iw, "local")
+            alt_score, alt_box = self._search_roi(sg, ih, iw, rx0, ry0, rx1, ry1, local_spans)
+            if alt_box is not None and alt_score > loc_score:
+                loc_score, loc_box = alt_score, alt_box
             if loc_box is not None and loc_score >= self.LOCK_THRESHOLD:
                 return self._finalize_lock(loc_box, loc_score, x0, y0, iw, "local")
 

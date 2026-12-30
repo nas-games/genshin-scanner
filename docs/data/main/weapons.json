@@ -65,7 +65,7 @@
     "ascension": 6,
     "refinement": 1,
     "locked": false,
-    "equipped_char_key": "Yoimiya",
+    "equipped_char_key": "Anastasya",
     "substat_key": "atk_",
     "passive_tags": [
       "na_ca_dmg"
@@ -229,6 +229,21 @@
     "passive_tags": [
       "na_ca_dmg"
     ]
+  },
+  {
+    "id": "wpn_4a84110a",
+    "key": "Emberwell",
+    "name": "Emberwell",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_EquipIcon_Sword_GlintstoneSword.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Odette",
+    "substat_key": "eleMas",
+    "passive_tags": []
   },
   {
     "id": "wpn_916b7ff1",
@@ -467,7 +482,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Diona",
+    "equipped_char_key": "Yoimiya",
     "substat_key": "enerRech_",
     "passive_tags": [
       "skill_dmg",
@@ -521,7 +536,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "Vesna",
+    "equipped_char_key": null,
     "substat_key": "atk_",
     "passive_tags": [
       "em_buff",
@@ -792,7 +807,7 @@
     "ascension": 6,
     "refinement": 4,
     "locked": false,
-    "equipped_char_key": "Anastasya",
+    "equipped_char_key": "Diona",
     "substat_key": "critRate_",
     "passive_tags": [
       "burst_dmg",
@@ -800,21 +815,6 @@
       "skill_dmg",
       "team_buff"
     ]
-  },
-  {
-    "id": "wpn_4a84110a",
-    "key": "Emberwell",
-    "name": "Emberwell",
-    "weapon_type": "Sword",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_EquipIcon_Sword_GlintstoneSword.png",
-    "level": 90,
-    "ascension": 6,
-    "refinement": 4,
-    "locked": false,
-    "equipped_char_key": "Odette",
-    "substat_key": "eleMas",
-    "passive_tags": []
   },
   {
     "id": "wpn_01c457b9",
@@ -1201,6 +1201,24 @@
     ]
   },
   {
+    "id": "wpn_436de9c7",
+    "key": "NewBough",
+    "name": "New Bough",
+    "weapon_type": "Sword",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_EquipIcon_Sword_SpikedStake.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 1,
+    "locked": false,
+    "equipped_char_key": "Vesna",
+    "substat_key": "critDMG_",
+    "passive_tags": [
+      "em_buff",
+      "skill_dmg"
+    ]
+  },
+  {
     "id": "wpn_48e81097",
     "key": "TheViridescentHunt",
     "name": "The Viridescent Hunt",
@@ -1248,24 +1266,6 @@
     "equipped_char_key": "KukiShinobu",
     "substat_key": "atk_",
     "passive_tags": []
-  },
-  {
-    "id": "wpn_436de9c7",
-    "key": "NewBough",
-    "name": "New Bough",
-    "weapon_type": "Sword",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_EquipIcon_Sword_SpikedStake.png",
-    "level": 20,
-    "ascension": 0,
-    "refinement": 1,
-    "locked": false,
-    "equipped_char_key": null,
-    "substat_key": "critDMG_",
-    "passive_tags": [
-      "em_buff",
-      "skill_dmg"
-    ]
   },
   {
     "id": "wpn_6c16e4dc",

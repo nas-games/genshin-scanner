@@ -30,6 +30,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from live_map.controller import LiveStateController  # noqa: E402
 from live_map.http_api import LiveMapHTTPServer, make_handler  # noqa: E402
+from live_map.layers import build_or_load_layered_reference  # noqa: E402
 from live_map.logging_setup import LOG_DIR, daily_log_path, normal_log_path  # noqa: E402
 from live_map.logging_setup import setup_logging  # noqa: E402
 from live_map.minimap import MinimapTracker  # noqa: E402
@@ -228,6 +229,7 @@ def main() -> int:
         maps_doc = load_maps_metadata()
         cfg = map_by_slug_or_id(maps_doc, args.map)
         ref = build_or_load_cv_reference(cfg, force_rebuild=True)
+        layered_ref = build_or_load_layered_reference(cfg, force_rebuild=True)
         print(
             json.dumps(
                 {
@@ -235,6 +237,7 @@ def main() -> int:
                     "map_slug": ref.slug,
                     "size": [ref.width, ref.height],
                     "scale": ref.scale,
+                    "layered_floors": len(layered_ref.floors) if layered_ref else 0,
                 }
             )
         )

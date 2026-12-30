@@ -184,6 +184,33 @@
       #teyvat-live-hud .tl-status.is-mmap { color: #f7db94; }
       #teyvat-live-hud .tl-status.is-paused .tl-dot { background: #fbbf24; }
       #teyvat-live-hud .tl-status.is-paused { color: #fbbf24; }
+      #teyvat-live-hud .tl-screen {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        background: rgba(15, 23, 42, 0.78);
+        color: #94a3b8;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      #teyvat-live-hud .tl-screen.is-world {
+        border-color: rgba(45, 212, 191, 0.42);
+        background: rgba(45, 212, 191, 0.12);
+        color: #99f6e4;
+      }
+      #teyvat-live-hud .tl-screen.is-map {
+        border-color: rgba(247, 219, 148, 0.45);
+        background: rgba(247, 219, 148, 0.12);
+        color: #f7db94;
+      }
+      #teyvat-live-hud .tl-screen.is-menu {
+        border-color: rgba(96, 165, 250, 0.48);
+        background: rgba(59, 130, 246, 0.16);
+        color: #bfdbfe;
+      }
       #teyvat-live-hud button {
         border: 1px solid rgba(148, 163, 184, 0.3);
         background: rgba(23, 34, 58, 0.9);
@@ -218,30 +245,25 @@
         pointer-events: none;
       }
       #teyvat-live-player {
-        position: absolute;
-        width: 38px;
-        height: 38px;
-        margin-left: -19px;
-        margin-top: -19px;
+        position: absolute !important;
+        width: 28px !important;
+        height: 28px !important;
+        margin-left: -14px !important;
+        margin-top: -14px !important;
+        padding: 0 !important;
         pointer-events: none;
         display: none;
-      }
-      #teyvat-live-player .tl-halo {
-        position: absolute;
-        inset: 0;
-        border-radius: 50%;
-        border: 2px solid rgba(45, 212, 191, 0.7);
-        background: rgba(45, 212, 191, 0.16);
-        box-shadow: 0 0 14px rgba(45, 212, 191, 0.55);
-      }
-      #teyvat-live-player .tl-arrow {
-        position: absolute;
-        left: 6px;
-        top: 6px;
-        width: 26px;
-        height: 26px;
+        transform-origin: 50% 50% !important;
         transition: transform 0.15s linear;
-        filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85));
+        filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 6px rgba(40, 224, 255, 0.55));
+      }
+      #teyvat-live-player svg {
+        display: block !important;
+        position: static !important;
+        width: 28px !important;
+        height: 28px !important;
+        margin: 0 !important;
+        transform: none !important;
       }
       #teyvat-live-crosshair {
         position: absolute;
@@ -335,6 +357,7 @@
     crosshairEl: null,
     hudStatusEl: null,
     hudStatusText: null,
+    hudScreenEl: null,
     btnFollow: null,
     btnTrail: null,
     followOn: typeof savedPrefs?.follow === 'boolean' ? savedPrefs.follow : false,
@@ -343,6 +366,7 @@
     lastPan: null,
     livePos: null,
     trail: [],
+    lastTrailFloorId: null,
     activeMapId: null,
     toastTimer: null,
     polling: false,
@@ -382,13 +406,16 @@
     hud.id = 'teyvat-live-hud';
     hud.innerHTML = `
       <span class="tl-status"><span class="tl-dot"></span><span class="tl-text">Connecting…</span></span>
+      <span class="tl-screen" title="Recognized game screen">—</span>
       <button type="button" data-act="follow">Follow: OFF</button>
       <button type="button" data-act="trail" class="is-on">Trail: ON</button>
+      <button type="button" data-act="clear-trail" title="Clear recorded red trail">Clear</button>
       <button type="button" data-act="relock" title="Force global minimap relock">Relock</button>
     `;
     document.body.appendChild(hud);
     state.hudStatusEl = hud.querySelector('.tl-status');
     state.hudStatusText = hud.querySelector('.tl-text');
+    state.hudScreenEl = hud.querySelector('.tl-screen');
     state.btnFollow = hud.querySelector('[data-act="follow"]');
     state.btnTrail = hud.querySelector('[data-act="trail"]');
     updateFollowBtn();
@@ -410,6 +437,12 @@
       savePrefs();
       renderOverlay();
     });
+    hud.querySelector('[data-act="clear-trail"]').addEventListener('click', () => {
+      state.trail = [];
+      state.lastTrailFloorId = null;
+      renderOverlay();
+      showToast('Trail cleared');
+    });
     hud.querySelector('[data-act="relock"]').addEventListener('click', async () => {
       await sendExt('SET_CONFIG', { relock: true });
       showToast('Forcing minimap relock…');
@@ -423,13 +456,13 @@
     el.id = 'teyvat-live-overlay';
     el.innerHTML = `
       <svg id="teyvat-live-svg" xmlns="http://www.w3.org/2000/svg">
-        <polyline id="teyvat-live-trail" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-opacity="0.78" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+        <path id="teyvat-live-trail" fill="none" stroke="#ef4444" stroke-width="3" stroke-opacity="0.88" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round" d=""></path>
       </svg>
       <div id="teyvat-live-player">
-        <div class="tl-halo"></div>
-        <div class="tl-arrow">
-          <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2 20 20l-8-4-8 4L12 2Z" fill="#2dd4bf" stroke="#07101c" stroke-width="2" stroke-linejoin="round"/></svg>
-        </div>
+        <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+          <path d="M14 2.5 23.5 24 14 19.2 4.5 24Z" fill="#26e6ff" stroke="#07101c" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M14 6.5 19.4 19.6 14 17 8.6 19.6Z" fill="#9ef7ff" opacity="0.72"/>
+        </svg>
       </div>
       <div id="teyvat-live-crosshair">
         <div class="tl-xhair-ring"></div>
@@ -442,7 +475,6 @@
     state.svgEl = el.querySelector('#teyvat-live-svg');
     state.trailPoly = el.querySelector('#teyvat-live-trail');
     state.playerEl = el.querySelector('#teyvat-live-player');
-    state.arrowEl = el.querySelector('.tl-arrow');
     state.crosshairEl = el.querySelector('#teyvat-live-crosshair');
     return el;
   }
@@ -468,23 +500,33 @@
         state.playerEl.style.left = `${pt.x}px`;
         state.playerEl.style.top = `${pt.y}px`;
         const hdg = typeof data.heading === 'number' ? data.heading : 0;
-        if (state.arrowEl) state.arrowEl.style.transform = `rotate(${hdg}deg)`;
+        state.playerEl.style.transform = `rotate(${hdg}deg)`;
       }
     } else {
       state.playerEl.style.display = 'none';
       if (state.crosshairEl) state.crosshairEl.style.display = 'none';
     }
 
-    if (state.showTrail && state.trail.length >= 2 && (!curMapId || Number(data?.map_id) === Number(curMapId))) {
-      const ptsStr = state.trail
-        .map(([y, x]) => {
-          const p = state.map.latLngToContainerPoint([y, x]);
-          return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
-        })
-        .join(' ');
-      state.trailPoly.setAttribute('points', ptsStr);
+    const showMapMatch = !data || !curMapId || Number(data.map_id) === Number(curMapId);
+    if (state.showTrail && state.trail.length >= 2 && showMapMatch) {
+      const cmds = [];
+      let segLen = 0;
+      for (let i = 0; i < state.trail.length; i += 1) {
+        const [y, x, isBreak] = state.trail[i];
+        const p = state.map.latLngToContainerPoint([y, x]);
+        const px = p.x.toFixed(1);
+        const py = p.y.toFixed(1);
+        if (i === 0 || isBreak) {
+          cmds.push(`M${px},${py}`);
+          segLen = 1;
+        } else {
+          cmds.push(`L${px},${py}`);
+          segLen += 1;
+        }
+      }
+      state.trailPoly.setAttribute('d', segLen >= 1 && cmds.length >= 2 ? cmds.join(' ') : '');
     } else {
-      state.trailPoly.setAttribute('points', '');
+      state.trailPoly.setAttribute('d', '');
     }
   }
 
@@ -547,12 +589,16 @@
       if (!resp?.ok || !resp.data?.available) {
         if (!state.offlineLogged) {
           state.offlineLogged = true;
-          console.warn('[Live Map Sync] Local server unreachable:', resp?.error || 'no response');
+          console.debug('[Live Map Sync] Local server unreachable:', resp?.error || 'no response');
         }
         state.livePos = null;
         state.hudStatusEl.className = 'tl-status';
         state.hudStatusText.textContent = 'Tracker Offline';
         state.hudStatusEl.title = resp?.error || 'Tracker offline';
+        if (state.hudScreenEl) {
+          state.hudScreenEl.className = 'tl-screen';
+          state.hudScreenEl.textContent = 'Offline';
+        }
         renderOverlay();
         return;
       }
@@ -573,7 +619,23 @@
       const scoreTxt = typeof data.score === 'number' ? data.score.toFixed(2) : '—';
       const fpsTxt = typeof data.fps === 'number' ? `${data.fps.toFixed(1)} fps` : '—';
       const detailTxt = data.reason ? `${data.status}/${data.reason}` : (data.status || 'unknown');
-      state.hudStatusEl.title = `${scoreTxt} · ${fpsTxt} · ${detailTxt}`;
+      const screenId = data.screen || (data.locked ? (data.mode === 'm_map' ? 'm_map' : 'open_world') : 'unlabeled');
+      const screenLabel = data.screen_label
+        || (data.locked ? (data.mode === 'm_map' ? 'World Map' : 'Open World') : 'Unlabeled');
+      state.hudStatusEl.title = `${scoreTxt} · ${fpsTxt} · ${detailTxt} · ${screenLabel}`;
+      if (state.hudScreenEl) {
+        let cls = 'tl-screen';
+        if (screenId === 'open_world' || screenId === 'open_world_layered') {
+          cls += ' is-world';
+        } else if (screenId === 'm_map') {
+          cls += ' is-map';
+        } else if (screenId !== 'loading' && screenId !== 'game_hidden' && screenId !== 'paused_ui' && screenId !== 'unlabeled' && screenId !== 'initializing') {
+          cls += ' is-menu';
+        }
+        state.hudScreenEl.className = cls;
+        state.hudScreenEl.textContent = screenLabel;
+        state.hudScreenEl.title = `Screen: ${screenLabel} (${screenId})`;
+      }
 
       if (data.map_loading) {
         state.hudStatusEl.className = 'tl-status is-paused';
@@ -586,13 +648,17 @@
 
         const prev = state.trail[state.trail.length - 1];
         const jump = prev ? Math.hypot(data.x - prev[1], data.y - prev[0]) : 0;
+        const curFloorId = data.floor_id ?? null;
+        const floorChanged = prev && curFloorId !== state.lastTrailFloorId;
         if (!isMMap) {
-          if (jump > 400) {
-            state.trail = [[data.y, data.x]];
+          if (jump > 140 || floorChanged) {
+            state.trail.push([data.y, data.x, true]);
+            if (state.trail.length > 750) state.trail.shift();
           } else if (!prev || jump >= 6) {
-            state.trail.push([data.y, data.x]);
-            if (state.trail.length > 150) state.trail.shift();
+            state.trail.push([data.y, data.x, false]);
+            if (state.trail.length > 750) state.trail.shift();
           }
+          state.lastTrailFloorId = curFloorId;
         }
 
         if (state.followOn && state.map && (!state.activeMapId || Number(data.map_id) === Number(state.activeMapId))) {
@@ -612,7 +678,7 @@
             ? 'Loading…'
             : data.reason === 'm_map_unconfirmed'
               ? 'Map (M)…'
-              : 'Paused (UI)')
+              : 'Paused')
           : data.status === 'game_hidden'
             ? 'Game Hidden'
             : 'Searching…';

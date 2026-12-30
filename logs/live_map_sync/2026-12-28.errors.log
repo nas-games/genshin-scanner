@@ -1,0 +1,32 @@
+2026-12-28 19:31:58,220 [ERROR] live_map_sync: Capture loop error: Windows graphics function failed (no error provided): BitBlt
+Traceback (most recent call last):
+  File "D:\GitHub\games\GenshinImpact\scripts\live_map\controller.py", line 271, in _loop
+    shot = sct.grab({
+        "left": int(pos["left"]),
+    ...<2 lines>...
+        "height": grab_sz,
+    })
+  File "D:\GitHub\games\GenshinImpact\.venv\Lib\site-packages\mss\base.py", line 312, in grab
+    img_data_and_maybe_size = self._impl.grab(monitor)
+  File "D:\GitHub\games\GenshinImpact\.venv\Lib\site-packages\mss\windows\gdi.py", line 380, in grab
+    gdi.BitBlt(memdc, 0, 0, width, height, srcdc, monitor["left"], monitor["top"], SRCCOPY | CAPTUREBLT)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GitHub\games\GenshinImpact\.venv\Lib\site-packages\mss\windows\gdi.py", line 127, in _errcheck
+    raise ScreenShotError(msg, details=details)
+mss.exception.ScreenShotError: Windows graphics function failed (no error provided): BitBlt
+2026-12-28 21:46:23,459 [ERROR] live_map_sync: Capture loop error: Windows graphics function failed (no error provided): BitBlt
+Traceback (most recent call last):
+  File "D:\GitHub\games\GenshinImpact\scripts\live_map\controller.py", line 271, in _loop
+    shot = sct.grab({
+        "left": int(pos["left"]),
+    ...<2 lines>...
+        "height": grab_sz,
+    })
+  File "D:\GitHub\games\GenshinImpact\.venv\Lib\site-packages\mss\base.py", line 312, in grab
+    img_data_and_maybe_size = self._impl.grab(monitor)
+  File "D:\GitHub\games\GenshinImpact\.venv\Lib\site-packages\mss\windows\gdi.py", line 380, in grab
+    gdi.BitBlt(memdc, 0, 0, width, height, srcdc, monitor["left"], monitor["top"], SRCCOPY | CAPTUREBLT)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GitHub\games\GenshinImpact\.venv\Lib\site-packages\mss\windows\gdi.py", line 127, in _errcheck
+    raise ScreenShotError(msg, details=details)
+mss.exception.ScreenShotError: Windows graphics function failed (no error provided): BitBlt

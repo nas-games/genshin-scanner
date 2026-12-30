@@ -6,7 +6,7 @@ function logWarnRateLimited(...args) {
   const now = Date.now();
   if (now - lastErrLogAt >= ERR_LOG_INTERVAL_MS) {
     lastErrLogAt = now;
-    console.warn('[Live Map Sync]', ...args);
+    console.debug('[Live Map Sync]', ...args);
   }
 }
 
@@ -84,6 +84,12 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     return false;
   }
 
-  promise.then(sendResponse);
+  promise.then((res) => {
+    try {
+      sendResponse(res);
+    } catch {
+      // Ignore sendResponse errors if sender tab closed mid-request
+    }
+  });
   return true; // keep message channel open for async response
 });

@@ -61,16 +61,16 @@
     "weapon_type": "Bow",
     "rarity": 5,
     "icon_url": "./assets/icons/UI_AvatarIcon_Anastasya.png",
-    "level": 86,
+    "level": 89,
     "ascension": 6,
     "constellation": 0,
     "talents": {
-      "auto": 6,
+      "auto": 8,
       "skill": 9,
       "burst": 8
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_6a562c5a",
+    "equipped_weapon_id": "wpn_8e904a20",
     "talent_upgrade": {
       "book_series": "Charity",
       "book_keys": [
@@ -182,7 +182,7 @@
       "burst": 10
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_578ddc22",
+    "equipped_weapon_id": "wpn_436de9c7",
     "talent_upgrade": {
       "book_series": "Glory",
       "book_keys": [
@@ -1113,7 +1113,7 @@
       "burst": 9
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_8e904a20",
+    "equipped_weapon_id": "wpn_a202b27d",
     "talent_upgrade": {
       "book_series": "Transience",
       "book_keys": [
@@ -1443,7 +1443,7 @@
       "burst": 9
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_a202b27d",
+    "equipped_weapon_id": "wpn_6a562c5a",
     "talent_upgrade": {
       "book_series": "Freedom",
       "book_keys": [

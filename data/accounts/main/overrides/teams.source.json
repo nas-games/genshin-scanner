@@ -196,7 +196,7 @@
           "art_12dbe336",
           "art_5de74395",
           "art_c6dcda98",
-          "art_0607b842"
+          "art_f88f057c"
         ],
         "slot_notes": "C2 with R1 Vivid Notions + 4pc Long Night's Oath + 38.0 CV ATK% Gladiator Sands."
       },
@@ -373,10 +373,9 @@
           "art_75237c89",
           "art_036269e5",
           "art_37f5b2a7",
-          "art_f119553a",
-          "art_19b9db58"
+          "art_f119553a"
         ],
-        "slot_notes": "Winter's Heavy Heart (4/4 Cryo+Electro stacks) + 4pc Disenchantment in Deep Shadow with EM Gladiator Sands (art_37f5b2a7, 9.7% ER), Dendro Goblet (art_f119553a, 7.4% CR, 10.5% ATK%, 11.0% ER%), and CR Circlet (art_19b9db58, assumed Lv.20)."
+        "slot_notes": "Winter's Heavy Heart (4/4 Cryo+Electro stacks) + 4pc Disenchantment in Deep Shadow with EM Gladiator Sands (art_37f5b2a7, 9.7% ER) and Dendro Goblet (art_f119553a, 7.4% CR, 10.5% ATK%, 11.0% ER%). Previous CR Circlet (art_19b9db58) was no longer in inventory after 2026-12-29 scan."
       },
       {
         "slot_index": 2,
@@ -443,7 +442,7 @@
   },
   {
     "id": "team_stellar_swirl_shield",
-    "name": "Stellar Swirl Comfort: Vesna + Odette + C6 Diona",
+    "name": "Stellar Swirl Comfort: Vesna + Odette + Anastasya + C6 Diona",
     "mode": "stygian",
     "abyss_pair_id": null,
     "archetype": "Stellar Swirl",
@@ -464,7 +463,7 @@
           "art_1d4b5af1",
           "art_9df43e75"
         ],
-        "slot_notes": "R1 New Bough (assumed Lv.90) + 4pc Scarlet Proof; protected from interruption by Diona's shield."
+        "slot_notes": "R1 New Bough (Lv.20->90: +55.1% CD, +18% ATK, +24% Stellar Glimmer DMG) + 4pc Scarlet Proof + VV CD% off-piece; 79.2% CR / 229.0% CD with Cryo Res."
       },
       {
         "slot_index": 2,
@@ -482,25 +481,25 @@
           "art_ccc17c64",
           "art_f58f5034"
         ],
-        "slot_notes": "R4 Emberwell + 4pc Heart of the Furnace + 82.4 CV CR Circlet."
+        "slot_notes": "R4 Emberwell (Lv.90) + 4pc Heart of the Furnace (+50% Stellar DMG) + 82.4 CV CR Circlet; 69.7% CR / 166.5% CD, 305 EM, 122.0% ER."
       },
       {
         "slot_index": 3,
-        "char_key": "TravelerCryo",
-        "role": "buffer",
-        "target_er": 135,
-        "assigned_weapon_id": "wpn_a3cf227e",
+        "char_key": "Anastasya",
+        "role": "off_field_dps",
+        "target_er": 120,
+        "assigned_weapon_id": "wpn_8e904a20",
         "artifact_set_goal": [
-          "TenacityOfTheMillelith"
+          "EpochalAdvent"
         ],
         "assigned_artifact_ids": [
-          "art_843c1848",
-          "art_99ed1463",
-          "art_82de486a",
+          "art_f263a212",
+          "art_d9539578",
+          "art_91b470c7",
           "art_b200dc89",
-          "art_bc2720a1"
+          "art_2b966332"
         ],
-        "slot_notes": "C6 (+40% Stellar DMG) + R5 Exaiphanes Blade + 4pc Tenacity (+20% ATK)."
+        "slot_notes": "R1 Amos' Bow (Lv.90, from Yoimiya) eliminates Breezeborne's 123.5% Stellar CR overcap -> 3,330 buffed ATK (maxing Stellar Swirl ATK scaling), 95.9% Stellar / 75.9% Cryo CR, 184.0% CD, 137.6% ER."
       },
       {
         "slot_index": 4,
@@ -515,19 +514,19 @@
           "art_fe6eee3b",
           "art_a844e73e",
           "art_781e87f0",
-          "art_ffc18351",
+          "art_9a5d13a9",
           "art_77ce86d1"
         ],
-        "slot_notes": "C6 (+200 EM inside Burst) + re-equipped R3 Breezeborne Refrain (assumed Lv.90: +36% team Stellar Glimmer DMG, +30% ER passive -> 157.8% effective ER) + 4pc Noblesse (+20% ATK) + Shield."
+        "slot_notes": "C6 (+200 EM inside Burst) + R4 Breezeborne Refrain (5-paw Hold E instantly stacks +37.5% team Stellar Glimmer DMG, +31.25% ER -> 155.8% ER) + 4pc Noblesse (+20% team ATK) + unequipped HP% Goblet (art_9a5d13a9, +16->20) -> 20,155 HP."
       }
     ],
     "rotation": [
-      "Diona Hold E -> (Sacrificial reset Hold E) -> Q (Shield, +200 EM & Noblesse +20% ATK)",
+      "Diona Hold E -> Q (instant 3-stack Breezeborne R4 +37.5% Stellar DMG, Shield, +200 EM & Noblesse +20% ATK)",
       "Odette E -> Q (Solo Dance Double & +50% Stellar Glimmer DMG)",
-      "Traveler (Cryo) E -> Q (Frostpierce Star & C6 +40% Stellar DMG)",
+      "Anastasya Tap E -> Q (Palestar Crown, Lv.2 Stellar Vortex & +12% Accolades CD)",
       "Vesna E -> N3C combo -> Windborne Sword x3 -> Q"
     ],
-    "notes": "Triple-Cryo Stellar Swirl shield variant trading Jean's 40% Cryo VV shred for Diona's interruption resistance, Cryo particle funneling, +200 EM, and +20% Noblesse ATK."
+    "notes": "Optimized Triple-Cryo Stellar Swirl shield team: moving Breezeborne R4 to Diona fixes Anastasya's 123.5% CR overcap, gives Anastasya Amos' Bow R1 (+729 buffed ATK), upgrades Vesna to New Bough R1 (+34% raw index), and equips Diona with 4pc NO + HP% Goblet (art_9a5d13a9)."
   },
   {
     "id": "team_varesa_peak",
@@ -550,7 +549,7 @@
           "art_12dbe336",
           "art_5de74395",
           "art_c6dcda98",
-          "art_0607b842"
+          "art_f88f057c"
         ],
         "slot_notes": "C2 + R1 Vivid Notions + 4pc Long Night's Oath + 38.0 CV ATK% Gladiator Sands + 39.0 CV Electro DMG% Goblet (~83.3% CR / ~203.3% Plunge CD with passive)."
       },

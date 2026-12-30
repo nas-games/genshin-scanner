@@ -33,6 +33,19 @@ def zoom_label(z: int) -> str:
     return ("N" if z < 0 else "P") + str(abs(z))
 
 
+def bgr_color_consistent(tmpl: Any, patch: Any, max_mad: float = 32.0, max_ch: float = 42.0) -> bool:
+    """Reject cross-biome BGR NCC false locks where mean color/brightness diverges sharply."""
+    import numpy as np
+
+    if tmpl.shape != patch.shape or tmpl.size == 0:
+        return False
+    mad = float(np.abs(tmpl.astype(np.float32) - patch.astype(np.float32)).mean())
+    if mad > max_mad:
+        return False
+    ch_diff = float(np.max(np.abs(tmpl.mean(axis=(0, 1)) - patch.mean(axis=(0, 1)))))
+    return ch_diff <= max_ch
+
+
 def cache_meta_status(meta_keys: Mapping[str, Any], map_version: str) -> str:
     """Classify cached npz metadata against expected `map_version`.
 

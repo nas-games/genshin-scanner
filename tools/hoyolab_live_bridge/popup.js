@@ -59,7 +59,9 @@
           ? 'Loading Screen'
           : data.reason === 'm_map_unconfirmed'
             ? 'Map (M)…'
-            : 'Paused (UI)';
+            : data.screen_label
+              ? `Paused · ${data.screen_label}`
+              : 'Paused · Unlabeled';
       } else if (data.status === 'game_hidden') {
         statusText.textContent = 'Game Hidden';
       } else {
@@ -82,6 +84,8 @@
       valMode.textContent = `${data.heading.toFixed(0)}° · Minimap`;
     } else if (data.mode === 'minimap') {
       valMode.textContent = 'Minimap';
+    } else if (data.screen_label) {
+      valMode.textContent = data.screen_label;
     } else {
       valMode.textContent = 'Paused';
     }

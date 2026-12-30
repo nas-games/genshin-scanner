@@ -9,7 +9,31 @@
     "icon_url": "./assets/icons/UI_ItemIcon_202.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 1673121
+    "count": 67811
+  },
+  {
+    "key": "Radish",
+    "id": 100014,
+    "name": "Radish",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100014.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 2564
+  },
+  {
+    "key": "IronChunk",
+    "id": 101001,
+    "name": "Iron Chunk",
+    "category": "EXCHANGE",
+    "type_text": "Forging Ore",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101001.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 2407
   },
   {
     "key": "SlimeCondensate",
@@ -21,31 +45,31 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112002.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 2169
+    "count": 2179
   },
   {
-    "key": "MagicalCrystalChunk",
-    "id": 101004,
-    "name": "Magical Crystal Chunk",
-    "category": "EXCHANGE",
-    "type_text": "Forging Ore",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101004.png",
+    "key": "InactivatedFungalNucleus",
+    "id": 112062,
+    "name": "Inactivated Fungal Nucleus",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112062.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 1815
+    "count": 1887
   },
   {
-    "key": "CrystalChunk",
-    "id": 101003,
-    "name": "Crystal Chunk",
-    "category": "EXCHANGE",
-    "type_text": "Forging Ore",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101003.png",
+    "key": "AccretedFragment",
+    "id": 112152,
+    "name": "Accreted Fragment",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112152.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 1740
+    "count": 1777
   },
   {
     "key": "LavenderMelon",
@@ -60,28 +84,28 @@
     "count": 1686
   },
   {
-    "key": "AccretedFragment",
-    "id": 112152,
-    "name": "Accreted Fragment",
+    "key": "EtherealCrystal",
+    "id": 112147,
+    "name": "Ethereal Crystal",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
     "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112152.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_112147.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 1638
+    "count": 1594
   },
   {
-    "key": "InactivatedFungalNucleus",
-    "id": 112062,
-    "name": "Inactivated Fungal Nucleus",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112062.png",
+    "key": "MagicalCrystalChunk",
+    "id": 101004,
+    "name": "Magical Crystal Chunk",
+    "category": "EXCHANGE",
+    "type_text": "Forging Ore",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101004.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 1537
+    "count": 1520
   },
   {
     "key": "Mushroom",
@@ -93,19 +117,7 @@
     "icon_url": "./assets/icons/UI_ItemIcon_100011.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 1502
-  },
-  {
-    "key": "WhiteIronChunk",
-    "id": 101002,
-    "name": "White Iron Chunk",
-    "category": "EXCHANGE",
-    "type_text": "Forging Ore",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101002.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1439
+    "count": 1503
   },
   {
     "key": "DamagedMask",
@@ -117,7 +129,19 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112005.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 1384
+    "count": 1400
+  },
+  {
+    "key": "WhiteIronChunk",
+    "id": 101002,
+    "name": "White Iron Chunk",
+    "category": "EXCHANGE",
+    "type_text": "Forging Ore",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101002.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 1346
   },
   {
     "key": "Mint",
@@ -129,91 +153,19 @@
     "icon_url": "./assets/icons/UI_ItemIcon_100016.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 1338
+    "count": 1345
   },
   {
-    "key": "Matsutake",
-    "id": 100063,
-    "name": "Matsutake",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100063.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1140
-  },
-  {
-    "key": "FluorescentFungus",
-    "id": 101209,
-    "name": "Fluorescent Fungus",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Inazuma)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101209.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1131
-  },
-  {
-    "key": "Ham",
-    "id": 110005,
-    "name": "Ham",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_110005.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1113
-  },
-  {
-    "key": "HerosWit",
-    "id": 104003,
-    "name": "Hero's Wit",
-    "category": "EXP_FRUIT",
-    "type_text": "Character EXP Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_104003.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1111
-  },
-  {
-    "key": "ScoopOfTaintedWater",
-    "id": 112087,
-    "name": "Scoop of Tainted Water",
+    "key": "RecruitsInsignia",
+    "id": 112032,
+    "name": "Recruit's Insignia",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112087.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1111
-  },
-  {
-    "key": "ElectroCrystal",
-    "id": 100054,
-    "name": "Electro Crystal",
-    "category": "EXCHANGE",
-    "type_text": "Material",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100054.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_112032.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 1111
-  },
-  {
-    "key": "SeaGanoderma",
-    "id": 101206,
-    "name": "Sea Ganoderma",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Inazuma)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101206.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1111
+    "count": 1213
   },
   {
     "key": "MistshroudManifestation",
@@ -225,7 +177,7 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112134.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 999
+    "count": 1059
   },
   {
     "key": "FadedRedSatin",
@@ -237,19 +189,19 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112065.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 996
+    "count": 1005
   },
   {
-    "key": "Cabbage",
-    "id": 100018,
-    "name": "Cabbage",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
+    "key": "TreasureHoarderInsignia",
+    "id": 112035,
+    "name": "Treasure Hoarder Insignia",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100018.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_112035.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 883
+    "count": 943
   },
   {
     "key": "HeavyHorn",
@@ -261,43 +213,19 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112014.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 882
+    "count": 905
   },
   {
-    "key": "FrostnightsGlimmer",
-    "id": 112128,
-    "name": "Frostnight's Glimmer",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112128.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 807
-  },
-  {
-    "key": "Berry",
-    "id": 100051,
-    "name": "Berry",
+    "key": "Cabbage",
+    "id": 100018,
+    "name": "Cabbage",
     "category": "EXCHANGE",
     "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100051.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_100018.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 786
-  },
-  {
-    "key": "CrystalCore",
-    "id": 100085,
-    "name": "Crystal Core",
-    "category": "EXCHANGE",
-    "type_text": "Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100085.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 770
+    "count": 867
   },
   {
     "key": "ChaosGear",
@@ -309,19 +237,31 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112047.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 766
+    "count": 786
   },
   {
-    "key": "RichRedBrocade",
-    "id": 112067,
-    "name": "Rich Red Brocade",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112067.png",
+    "key": "Berry",
+    "id": 100051,
+    "name": "Berry",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100051.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 712
+    "count": 761
+  },
+  {
+    "key": "CrystalCore",
+    "id": 100085,
+    "name": "Crystal Core",
+    "category": "EXCHANGE",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100085.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 760
   },
   {
     "key": "RawMeat",
@@ -333,7 +273,7 @@
     "icon_url": "./assets/icons/UI_ItemIcon_100061.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 705
+    "count": 716
   },
   {
     "key": "BrokenDriveShaft",
@@ -345,7 +285,7 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112122.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 693
+    "count": 701
   },
   {
     "key": "WhopperflowerNectar",
@@ -360,6 +300,30 @@
     "count": 691
   },
   {
+    "key": "PrithivaTopazSliver",
+    "id": 104171,
+    "name": "Prithiva Topaz Sliver",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_104171.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 671
+  },
+  {
+    "key": "RainbowdropCrystal",
+    "id": 101010,
+    "name": "Rainbowdrop Crystal",
+    "category": "EXCHANGE",
+    "type_text": "Forging Ore",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101258.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 646
+  },
+  {
     "key": "CuihuaWood",
     "id": 101302,
     "name": "Cuihua Wood",
@@ -369,7 +333,7 @@
     "icon_url": "./assets/icons/UI_ItemIcon_101302.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 624
+    "count": 627
   },
   {
     "key": "Pinecone",
@@ -381,19 +345,19 @@
     "icon_url": "./assets/icons/UI_ItemIcon_100020.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 623
+    "count": 627
   },
   {
-    "key": "Radish",
-    "id": 100014,
-    "name": "Radish",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100014.png",
+    "key": "FragileBoneShard",
+    "id": 112041,
+    "name": "Fragile Bone Shard",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112041.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 573
+    "count": 569
   },
   {
     "key": "DeadLeyLineBranch",
@@ -405,7 +369,7 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112020.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 545
+    "count": 548
   },
   {
     "key": "Horsetail",
@@ -417,19 +381,7 @@
     "icon_url": "./assets/icons/UI_ItemIcon_100032.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 530
-  },
-  {
-    "key": "AFlowerYetToBloom",
-    "id": 112077,
-    "name": "A Flower Yet to Bloom",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112077.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 528
+    "count": 539
   },
   {
     "key": "Fowl",
@@ -441,7 +393,19 @@
     "icon_url": "./assets/icons/UI_ItemIcon_100064.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 519
+    "count": 538
+  },
+  {
+    "key": "AFlowerYetToBloom",
+    "id": 112077,
+    "name": "A Flower Yet to Bloom",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112077.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 535
   },
   {
     "key": "Tomato",
@@ -453,7 +417,7 @@
     "icon_url": "./assets/icons/UI_ItemIcon_100079.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 509
+    "count": 510
   },
   {
     "key": "SmokedFowl",
@@ -528,6 +492,18 @@
     "count": 464
   },
   {
+    "key": "FungalSpores",
+    "id": 112059,
+    "name": "Fungal Spores",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_112059.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 454
+  },
+  {
     "key": "LightlessBone",
     "id": 112131,
     "name": "Lightless Bone",
@@ -564,16 +540,40 @@
     "count": 435
   },
   {
-    "key": "FungalSpores",
-    "id": 112059,
-    "name": "Fungal Spores",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
+    "key": "Wheat",
+    "id": 100017,
+    "name": "Wheat",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_112059.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_100017.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 435
+    "count": 433
+  },
+  {
+    "key": "SergeantsInsignia",
+    "id": 112033,
+    "name": "Sergeant's Insignia",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112033.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 432
+  },
+  {
+    "key": "SweetFlower",
+    "id": 100012,
+    "name": "Sweet Flower",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100012.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 432
   },
   {
     "key": "DormantFungalNucleus",
@@ -588,6 +588,18 @@
     "count": 428
   },
   {
+    "key": "JuvenileFang",
+    "id": 112101,
+    "name": "Juvenile Fang",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_112101.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 424
+  },
+  {
     "key": "SpectralHusk",
     "id": 112053,
     "name": "Spectral Husk",
@@ -600,40 +612,28 @@
     "count": 422
   },
   {
-    "key": "ConcealedClaw",
-    "id": 112056,
-    "name": "Concealed Claw",
+    "key": "AccretedMass",
+    "id": 112153,
+    "name": "Accreted Mass",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112056.png",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112153.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 421
+    "count": 419
   },
   {
-    "key": "SergeantsInsignia",
-    "id": 112033,
-    "name": "Sergeant's Insignia",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112033.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 420
-  },
-  {
-    "key": "Wheat",
-    "id": 100017,
-    "name": "Wheat",
+    "key": "Carrot",
+    "id": 100013,
+    "name": "Carrot",
     "category": "EXCHANGE",
     "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100017.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_100013.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 416
+    "count": 415
   },
   {
     "key": "FakeFlyBait",
@@ -669,7 +669,7 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112006.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 403
+    "count": 404
   },
   {
     "key": "Almond",
@@ -679,18 +679,6 @@
     "type_text": "Cooking Ingredient",
     "rarity": 1,
     "icon_url": "./assets/icons/UI_ItemIcon_100089.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 400
-  },
-  {
-    "key": "JuvenileFang",
-    "id": 112101,
-    "name": "Juvenile Fang",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_112101.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 400
@@ -708,30 +696,6 @@
     "count": 400
   },
   {
-    "key": "DismalPrism",
-    "id": 112050,
-    "name": "Dismal Prism",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112050.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 385
-  },
-  {
-    "key": "SumeruRose",
-    "id": 101219,
-    "name": "Sumeru Rose",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101219.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 376
-  },
-  {
     "key": "HarraFruit",
     "id": 101216,
     "name": "Harra Fruit",
@@ -741,7 +705,19 @@
     "icon_url": "./assets/icons/UI_ItemIcon_101216.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 362
+    "count": 372
+  },
+  {
+    "key": "GlabrousBeans",
+    "id": 100096,
+    "name": "Glabrous Beans",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100096.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 371
   },
   {
     "key": "ZaytunPeach",
@@ -756,18 +732,6 @@
     "count": 362
   },
   {
-    "key": "OldOperativesPocketWatch",
-    "id": 112092,
-    "name": "Old Operative's Pocket Watch",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112092.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 356
-  },
-  {
     "key": "Tofu",
     "id": 100088,
     "name": "Tofu",
@@ -777,31 +741,19 @@
     "icon_url": "./assets/icons/UI_ItemIcon_100088.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 350
+    "count": 358
   },
   {
-    "key": "EmberglowBait",
-    "id": 111034,
-    "name": "Emberglow Bait",
-    "category": "FISH_BAIT",
-    "type_text": "Bait",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_111034.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 347
-  },
-  {
-    "key": "Carrot",
-    "id": 100013,
-    "name": "Carrot",
+    "key": "Cream",
+    "id": 110002,
+    "name": "Cream",
     "category": "EXCHANGE",
     "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100013.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_110002.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 304
+    "count": 319
   },
   {
     "key": "Fish",
@@ -813,19 +765,7 @@
     "icon_url": "./assets/icons/UI_ItemIcon_100084.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 303
-  },
-  {
-    "key": "SweetFlower",
-    "id": 100012,
-    "name": "Sweet Flower",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100012.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 301
+    "count": 308
   },
   {
     "key": "Seagrass",
@@ -840,6 +780,46 @@
     "count": 293
   },
   {
+    "key": "FadedFlamingHilt",
+    "id": 112140,
+    "name": "Faded Flaming Hilt",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112140.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 285
+  },
+  {
+    "key": "TeachingsOfElegance",
+    "id": 104323,
+    "name": "Teachings of Elegance",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_104323.png",
+    "days_of_week": [
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Thundering Valley",
+    "count": 271
+  },
+  {
+    "key": "Ham",
+    "id": 110005,
+    "name": "Ham",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_110005.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 270
+  },
+  {
     "key": "BirchWood",
     "id": 101301,
     "name": "Birch Wood",
@@ -850,6 +830,30 @@
     "days_of_week": [],
     "domain_name": null,
     "count": 266
+  },
+  {
+    "key": "SlimeSecretions",
+    "id": 112003,
+    "name": "Slime Secretions",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112003.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 262
+  },
+  {
+    "key": "VarunadaLazuriteSliver",
+    "id": 104121,
+    "name": "Varunada Lazurite Sliver",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_104121.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 261
   },
   {
     "key": "FragrantCedarWood",
@@ -864,16 +868,16 @@
     "count": 259
   },
   {
-    "key": "SlimeSecretions",
-    "id": 112003,
-    "name": "Slime Secretions",
+    "key": "MistshroudPlate",
+    "id": 112135,
+    "name": "Mistshroud Plate",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112003.png",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112135.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 258
+    "count": 254
   },
   {
     "key": "ChaosStorage",
@@ -900,16 +904,40 @@
     "count": 253
   },
   {
-    "key": "Lakkaberry",
-    "id": 101264,
-    "name": "Lakkaberry",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101264.png",
+    "key": "EmberglowBait",
+    "id": 111034,
+    "name": "Emberglow Bait",
+    "category": "FISH_BAIT",
+    "type_text": "Bait",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_111034.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 244
+    "count": 247
+  },
+  {
+    "key": "AgnidusAgateSliver",
+    "id": 104111,
+    "name": "Agnidus Agate Sliver",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_104111.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 246
+  },
+  {
+    "key": "FlamingFlowerStamen",
+    "id": 100053,
+    "name": "Flaming Flower Stamen",
+    "category": "EXCHANGE",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100053.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 245
   },
   {
     "key": "LizardTail",
@@ -924,52 +952,16 @@
     "count": 244
   },
   {
-    "key": "MistshroudPlate",
-    "id": 112135,
-    "name": "Mistshroud Plate",
+    "key": "ChaosAxis",
+    "id": 112048,
+    "name": "Chaos Axis",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
     "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112135.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_112048.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 239
-  },
-  {
-    "key": "HuntersSacrificialKnife",
-    "id": 112029,
-    "name": "Hunter's Sacrificial Knife",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112029.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 239
-  },
-  {
-    "key": "BlackBronzeHorn",
-    "id": 112015,
-    "name": "Black Bronze Horn",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112015.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 238
-  },
-  {
-    "key": "VarunadaLazuriteSliver",
-    "id": 104121,
-    "name": "Varunada Lazurite Sliver",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_104121.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 237
+    "count": 235
   },
   {
     "key": "CypressWood",
@@ -984,16 +976,16 @@
     "count": 235
   },
   {
-    "key": "ChaosAxis",
-    "id": 112048,
-    "name": "Chaos Axis",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112048.png",
+    "key": "Rye",
+    "id": 100100,
+    "name": "Rye",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101268.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 230
+    "count": 233
   },
   {
     "key": "Onion",
@@ -1008,40 +1000,16 @@
     "count": 228
   },
   {
-    "key": "TrimmedRedSilk",
-    "id": 112066,
-    "name": "Trimmed Red Silk",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112066.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 217
-  },
-  {
-    "key": "Fabric",
-    "id": 101401,
-    "name": "Fabric",
-    "category": "EXCHANGE",
-    "type_text": "Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101401.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 216
-  },
-  {
-    "key": "Flour",
-    "id": 110001,
-    "name": "Flour",
+    "key": "Lakkaberry",
+    "id": 101264,
+    "name": "Lakkaberry",
     "category": "EXCHANGE",
     "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_110001.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101264.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 213
+    "count": 224
   },
   {
     "key": "Milk",
@@ -1053,19 +1021,19 @@
     "icon_url": "./assets/icons/UI_ItemIcon_100078.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 212
+    "count": 214
   },
   {
-    "key": "MeshingGear",
-    "id": 112083,
-    "name": "Meshing Gear",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
+    "key": "MistFlowerCorolla",
+    "id": 100052,
+    "name": "Mist Flower Corolla",
+    "category": "EXCHANGE",
+    "type_text": "Material",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_112083.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_100052.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 211
+    "count": 214
   },
   {
     "key": "BambooSegment",
@@ -1089,6 +1057,18 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112045.png",
     "days_of_week": [],
     "domain_name": null,
+    "count": 208
+  },
+  {
+    "key": "MechanicalSpurGear",
+    "id": 112084,
+    "name": "Mechanical Spur Gear",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112084.png",
+    "days_of_week": [],
+    "domain_name": null,
     "count": 206
   },
   {
@@ -1102,18 +1082,6 @@
     "days_of_week": [],
     "domain_name": null,
     "count": 203
-  },
-  {
-    "key": "MechanicalSpurGear",
-    "id": 112084,
-    "name": "Mechanical Spur Gear",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112084.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 202
   },
   {
     "key": "RyeFlour",
@@ -1137,7 +1105,7 @@
     "icon_url": "./assets/icons/UI_ItemIcon_110015.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 201
+    "count": 200
   },
   {
     "key": "DesiccatedShell",
@@ -1152,76 +1120,16 @@
     "count": 199
   },
   {
-    "key": "Grainfruit",
-    "id": 101243,
-    "name": "Grainfruit",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101243.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 198
-  },
-  {
-    "key": "Rye",
-    "id": 100100,
-    "name": "Rye",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101268.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 198
-  },
-  {
-    "key": "BerryBait",
-    "id": 111035,
-    "name": "Berry Bait",
+    "key": "FruitPasteBait",
+    "id": 111023,
+    "name": "Fruit Paste Bait",
     "category": "FISH_BAIT",
     "type_text": "Bait",
     "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_111035.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_111023.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 192
-  },
-  {
-    "key": "SproutNodeOfLife",
-    "id": 112156,
-    "name": "Sprout Node of Life",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112156.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 191
-  },
-  {
-    "key": "DeadLeyLineLeaves",
-    "id": 112021,
-    "name": "Dead Ley Line Leaves",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112021.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 189
-  },
-  {
-    "key": "RedrotBait",
-    "id": 111024,
-    "name": "Redrot Bait",
-    "category": "FISH_BAIT",
-    "type_text": "Bait",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_111024.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 188
+    "count": 194
   },
   {
     "key": "ReinforcedDriveShaft",
@@ -1233,7 +1141,7 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112123.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 188
+    "count": 190
   },
   {
     "key": "ShimmeringNectar",
@@ -1248,16 +1156,52 @@
     "count": 188
   },
   {
-    "key": "Sugar",
-    "id": 110006,
-    "name": "Sugar",
+    "key": "SproutNodeOfLife",
+    "id": 112156,
+    "name": "Sprout Node of Life",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112156.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 187
+  },
+  {
+    "key": "Grainfruit",
+    "id": 101243,
+    "name": "Grainfruit",
     "category": "EXCHANGE",
     "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_110006.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101243.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 188
+    "count": 187
+  },
+  {
+    "key": "EtherealGlimmershard",
+    "id": 112146,
+    "name": "Ethereal Glimmershard",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_112146.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 186
+  },
+  {
+    "key": "Flour",
+    "id": 110001,
+    "name": "Flour",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_110001.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 185
   },
   {
     "key": "MallowWood",
@@ -1272,52 +1216,40 @@
     "count": 185
   },
   {
-    "key": "LuminescentPollen",
-    "id": 112060,
-    "name": "Luminescent Pollen",
+    "key": "DeadLeyLineLeaves",
+    "id": 112021,
+    "name": "Dead Ley Line Leaves",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112060.png",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112021.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 184
+  },
+  {
+    "key": "Wolfhook",
+    "id": 100021,
+    "name": "Wolfhook",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Mondstadt)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100021.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 182
   },
   {
-    "key": "Bacon",
-    "id": 110010,
-    "name": "Bacon",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_110010.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 180
-  },
-  {
-    "key": "Glaciafruit",
-    "id": 101279,
-    "name": "Glaciafruit",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101279.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 180
-  },
-  {
-    "key": "RecruitsInsignia",
-    "id": 112032,
-    "name": "Recruit's Insignia",
+    "key": "HollowRootOfLife",
+    "id": 112155,
+    "name": "Hollow Root of Life",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_112032.png",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112155.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 176
+    "count": 181
   },
   {
     "key": "BlueDye",
@@ -1329,31 +1261,7 @@
     "icon_url": "./assets/icons/UI_ItemIcon_101404.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 174
-  },
-  {
-    "key": "ChaosDevice",
-    "id": 112023,
-    "name": "Chaos Device",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112023.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 172
-  },
-  {
-    "key": "SilverRavenInsignia",
-    "id": 112036,
-    "name": "Silver Raven Insignia",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112036.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 172
+    "count": 181
   },
   {
     "key": "Rimecurrant",
@@ -1365,64 +1273,88 @@
     "icon_url": "./assets/icons/UI_ItemIcon_101281.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 170
+    "count": 181
   },
   {
-    "key": "Spice",
-    "id": 110014,
-    "name": "Spice",
+    "key": "ElectroCrystal",
+    "id": 100054,
+    "name": "Electro Crystal",
+    "category": "EXCHANGE",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100054.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 180
+  },
+  {
+    "key": "Fabric",
+    "id": 101401,
+    "name": "Fabric",
+    "category": "EXCHANGE",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101401.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 178
+  },
+  {
+    "key": "IcyPebble",
+    "id": 101259,
+    "name": "Icy Pebble",
+    "category": "EXCHANGE",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101259.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 172
+  },
+  {
+    "key": "Sugar",
+    "id": 110006,
+    "name": "Sugar",
     "category": "EXCHANGE",
     "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_110014.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_110006.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 172
+  },
+  {
+    "key": "VarunadaLazuriteFragment",
+    "id": 104122,
+    "name": "Varunada Lazurite Fragment",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_104122.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 167
   },
   {
-    "key": "FrostlampFlower",
-    "id": 101261,
-    "name": "Frostlamp Flower",
+    "key": "SnowballFlower",
+    "id": 101280,
+    "name": "Snowball Flower",
     "category": "EXCHANGE",
-    "type_text": "Local Specialty (Nod-Krai)",
+    "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101261.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101280.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 163
+    "count": 164
   },
   {
-    "key": "OldHandguard",
-    "id": 112044,
-    "name": "Old Handguard",
+    "key": "FracturedLunarIron",
+    "id": 112143,
+    "name": "Fractured Lunar Iron",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_112044.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 163
-  },
-  {
-    "key": "NoctilucousJade",
-    "id": 100028,
-    "name": "Noctilucous Jade",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Liyue)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100028.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 162
-  },
-  {
-    "key": "RipplingHeartfeatherBass",
-    "id": 131030,
-    "name": "Rippling Heartfeather Bass",
-    "category": "EXCHANGE",
-    "type_text": "Fish",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_131030.png",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112143.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 158
@@ -1452,49 +1384,25 @@
     "count": 155
   },
   {
-    "key": "SeveredTailOfTheSkyRoamer",
-    "id": 113091,
-    "name": "Severed Tail of the Sky-Roamer",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Level-Up Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_113091.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 154
-  },
-  {
-    "key": "Wolfhook",
-    "id": 100021,
-    "name": "Wolfhook",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Mondstadt)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100021.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 152
-  },
-  {
-    "key": "VarunadaLazuriteFragment",
-    "id": 104122,
-    "name": "Varunada Lazurite Fragment",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104122.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 146
-  },
-  {
-    "key": "SnowballFlower",
-    "id": 101280,
-    "name": "Snowball Flower",
+    "key": "Bacon",
+    "id": 110010,
+    "name": "Bacon",
     "category": "EXCHANGE",
     "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101280.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_110010.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 150
+  },
+  {
+    "key": "ShivadaJadeSliver",
+    "id": 104161,
+    "name": "Shivada Jade Sliver",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_104161.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 145
@@ -1536,6 +1444,18 @@
     "count": 140
   },
   {
+    "key": "LuminescentPollen",
+    "id": 112060,
+    "name": "Luminescent Pollen",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112060.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 137
+  },
+  {
     "key": "TransoceanicPearl",
     "id": 112080,
     "name": "Transoceanic Pearl",
@@ -1546,6 +1466,18 @@
     "days_of_week": [],
     "domain_name": null,
     "count": 136
+  },
+  {
+    "key": "TreasuredFlower",
+    "id": 112078,
+    "name": "Treasured Flower",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112078.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 135
   },
   {
     "key": "ButterflyWings",
@@ -1560,28 +1492,16 @@
     "count": 135
   },
   {
-    "key": "TreasuredFlower",
-    "id": 112078,
-    "name": "Treasured Flower",
+    "key": "DiviningScroll",
+    "id": 112008,
+    "name": "Divining Scroll",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112078.png",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_112008.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 133
-  },
-  {
-    "key": "QuenepaBerry",
-    "id": 101249,
-    "name": "Quenepa Berry",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Natlan)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101249.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 131
   },
   {
     "key": "LumidouceBell",
@@ -1596,30 +1516,6 @@
     "count": 129
   },
   {
-    "key": "EtherealCrystal",
-    "id": 112147,
-    "name": "Ethereal Crystal",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112147.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 128
-  },
-  {
-    "key": "ShivadaJadeSliver",
-    "id": 104161,
-    "name": "Shivada Jade Sliver",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_104161.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 128
-  },
-  {
     "key": "Frog",
     "id": 100081,
     "name": "Frog",
@@ -1632,28 +1528,28 @@
     "count": 128
   },
   {
-    "key": "OtogiWood",
-    "id": 101312,
-    "name": "Otogi Wood",
-    "category": "WOOD",
-    "type_text": "Material",
+    "key": "Glaciafruit",
+    "id": 101279,
+    "name": "Glaciafruit",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101312.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101279.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 128
   },
   {
-    "key": "DropOfTaintedWater",
-    "id": 112086,
-    "name": "Drop of Tainted Water",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112086.png",
+    "key": "SilkFlower",
+    "id": 100029,
+    "name": "Silk Flower",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Liyue)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100029.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 124
+    "count": 126
   },
   {
     "key": "NagadusEmeraldSliver",
@@ -1663,6 +1559,18 @@
     "type_text": "Character Ascension Material",
     "rarity": 2,
     "icon_url": "./assets/icons/UI_ItemIcon_104131.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 125
+  },
+  {
+    "key": "DropOfTaintedWater",
+    "id": 112086,
+    "name": "Drop of Tainted Water",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112086.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 124
@@ -1680,6 +1588,30 @@
     "count": 123
   },
   {
+    "key": "OtogiWood",
+    "id": 101312,
+    "name": "Otogi Wood",
+    "category": "WOOD",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101312.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 123
+  },
+  {
+    "key": "PluieLotus",
+    "id": 101229,
+    "name": "Pluie Lotus",
+    "category": "EXCHANGE",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101229.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 123
+  },
+  {
     "key": "GlowingRemains",
     "id": 112132,
     "name": "Glowing Remains",
@@ -1692,25 +1624,25 @@
     "count": 122
   },
   {
-    "key": "SpinelgrainBait",
-    "id": 111033,
-    "name": "Spinelgrain Bait",
-    "category": "FISH_BAIT",
-    "type_text": "Bait",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_111033.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 121
-  },
-  {
-    "key": "DiviningScroll",
-    "id": 112008,
-    "name": "Divining Scroll",
+    "key": "SeasonedFang",
+    "id": 112102,
+    "name": "Seasoned Fang",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112102.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 122
+  },
+  {
+    "key": "Potato",
+    "id": 100080,
+    "name": "Potato",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_112008.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_100080.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 121
@@ -1740,40 +1672,44 @@
     "count": 120
   },
   {
-    "key": "LocusOfAClearWill",
-    "id": 112108,
-    "name": "Locus of a Clear Will",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112108.png",
+    "key": "SakuraBloom",
+    "id": 101202,
+    "name": "Sakura Bloom",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Inazuma)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101202.png",
     "days_of_week": [],
     "domain_name": null,
+    "count": 115
+  },
+  {
+    "key": "WineGobletOfThePristineSea",
+    "id": 114058,
+    "name": "Wine Goblet of the Pristine Sea",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Weapon Ascension Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_114058.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Curious Contraptions",
     "count": 114
   },
   {
-    "key": "MoonfallSilver",
-    "id": 101263,
-    "name": "Moonfall Silver",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Nod-Krai)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101263.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 112
-  },
-  {
-    "key": "DeathlyStatuette",
-    "id": 112019,
-    "name": "Deathly Statuette",
+    "key": "OldOperativesPocketWatch",
+    "id": 112092,
+    "name": "Old Operative's Pocket Watch",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_112019.png",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112092.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 111
+    "count": 113
   },
   {
     "key": "EnergyNectar",
@@ -1788,28 +1724,96 @@
     "count": 111
   },
   {
-    "key": "OperativesStandardPocketWatch",
-    "id": 112093,
-    "name": "Operative's Standard Pocket Watch",
+    "key": "NightWindsMysticPremonition",
+    "id": 114070,
+    "name": "Night-Wind's Mystic Premonition",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Weapon Ascension Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_114070.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Estimation",
+    "count": 111
+  },
+  {
+    "key": "DismalPrism",
+    "id": 112050,
+    "name": "Dismal Prism",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112093.png",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112050.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 111
   },
   {
-    "key": "Potato",
-    "id": 100080,
-    "name": "Potato",
+    "key": "NarukamisWisdom",
+    "id": 114029,
+    "name": "Narukami's Wisdom",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Weapon Ascension Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_114029.png",
+    "days_of_week": [
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Altar of Sands",
+    "count": 111
+  },
+  {
+    "key": "Cheese",
+    "id": 110009,
+    "name": "Cheese",
     "category": "EXCHANGE",
     "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100080.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_110009.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 109
+    "count": 111
+  },
+  {
+    "key": "SturdyBoneShard",
+    "id": 112042,
+    "name": "Sturdy Bone Shard",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112042.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 108
+  },
+  {
+    "key": "SeaGanoderma",
+    "id": 101206,
+    "name": "Sea Ganoderma",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Inazuma)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101206.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 108
+  },
+  {
+    "key": "SpinelgrainBait",
+    "id": 111033,
+    "name": "Spinelgrain Bait",
+    "category": "FISH_BAIT",
+    "type_text": "Bait",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_111033.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 107
   },
   {
     "key": "WhiteChestnutOakWood",
@@ -1824,18 +1828,6 @@
     "count": 107
   },
   {
-    "key": "GlazeLily",
-    "id": 100030,
-    "name": "Glaze Lily",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Liyue)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100030.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 106
-  },
-  {
     "key": "IgnitedSeedOfLife",
     "id": 112111,
     "name": "Ignited Seed of Life",
@@ -1848,16 +1840,28 @@
     "count": 105
   },
   {
-    "key": "SturdyBoneShard",
-    "id": 112042,
-    "name": "Sturdy Bone Shard",
+    "key": "GloomyStatuette",
+    "id": 112017,
+    "name": "Gloomy Statuette",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112042.png",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112017.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 103
+    "count": 105
+  },
+  {
+    "key": "VajradaAmethystFragment",
+    "id": 104142,
+    "name": "Vajrada Amethyst Fragment",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_104142.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 104
   },
   {
     "key": "SpectralHeart",
@@ -1872,30 +1876,6 @@
     "count": 103
   },
   {
-    "key": "TatteredWarrant",
-    "id": 112125,
-    "name": "Tattered Warrant",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_112125.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 102
-  },
-  {
-    "key": "AdventurersExperience",
-    "id": 104002,
-    "name": "Adventurer's Experience",
-    "category": "EXP_FRUIT",
-    "type_text": "Character EXP Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104002.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 101
-  },
-  {
     "key": "CrystalPrism",
     "id": 112051,
     "name": "Crystal Prism",
@@ -1903,18 +1883,6 @@
     "type_text": "Character and Weapon Enhancement Material",
     "rarity": 3,
     "icon_url": "./assets/icons/UI_ItemIcon_112051.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 101
-  },
-  {
-    "key": "ShrimpMeat",
-    "id": 100093,
-    "name": "Shrimp Meat",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100093.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 101
@@ -1932,13 +1900,13 @@
     "count": 101
   },
   {
-    "key": "Cheese",
-    "id": 110009,
-    "name": "Cheese",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_110009.png",
+    "key": "OperativesStandardPocketWatch",
+    "id": 112093,
+    "name": "Operative's Standard Pocket Watch",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112093.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 100
@@ -1956,34 +1924,6 @@
     "count": 99
   },
   {
-    "key": "TeachingsOfAdmonition",
-    "id": 104329,
-    "name": "Teachings of Admonition",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_104329.png",
-    "days_of_week": [
-      "Monday",
-      "Thursday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Full Moon",
-    "count": 94
-  },
-  {
-    "key": "YellowDye",
-    "id": 101403,
-    "name": "Yellow Dye",
-    "category": "EXCHANGE",
-    "type_text": "Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101403.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 94
-  },
-  {
     "key": "AshenAratikuWood",
     "id": 101324,
     "name": "Ashen Aratiku Wood",
@@ -1996,16 +1936,40 @@
     "count": 93
   },
   {
-    "key": "AccretedGrowth",
-    "id": 112154,
-    "name": "Accreted Growth",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_112154.png",
+    "key": "NocturnalBlossom",
+    "id": 101262,
+    "name": "Nocturnal Blossom",
+    "category": "EXCHANGE",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101262.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 92
+  },
+  {
+    "key": "FrostfairyFlower",
+    "id": 101275,
+    "name": "Frostfairy Flower",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Snezhnaya)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101275.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 90
+  },
+  {
+    "key": "ShivadaJadeFragment",
+    "id": 104162,
+    "name": "Shivada Jade Fragment",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_104162.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 87
   },
   {
     "key": "Medaka",
@@ -2020,25 +1984,13 @@
     "count": 86
   },
   {
-    "key": "EtherealGlimmershard",
-    "id": 112146,
-    "name": "Ethereal Glimmershard",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_112146.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 86
-  },
-  {
-    "key": "RedDye",
-    "id": 101402,
-    "name": "Red Dye",
+    "key": "Flockingweed",
+    "id": 101276,
+    "name": "Flockingweed",
     "category": "EXCHANGE",
-    "type_text": "Material",
+    "type_text": "Local Specialty (Snezhnaya)",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101402.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101276.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 86
@@ -2080,18 +2032,6 @@
     "count": 81
   },
   {
-    "key": "FrostfairyFlower",
-    "id": 101275,
-    "name": "Frostfairy Flower",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Snezhnaya)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101275.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 81
-  },
-  {
     "key": "FermentedJuice",
     "id": 100099,
     "name": "Fermented Juice",
@@ -2104,13 +2044,25 @@
     "count": 80
   },
   {
-    "key": "ShivadaJadeFragment",
-    "id": 104162,
-    "name": "Shivada Jade Fragment",
+    "key": "FracturedFlamingHilt",
+    "id": 112141,
+    "name": "Fractured Flaming Hilt",
     "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
+    "type_text": "Character and Weapon Enhancement Material",
     "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104162.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_112141.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 78
+  },
+  {
+    "key": "RedDye",
+    "id": 101402,
+    "name": "Red Dye",
+    "category": "EXCHANGE",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101402.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 78
@@ -2128,50 +2080,6 @@
     "count": 77
   },
   {
-    "key": "GuideToIngenuity",
-    "id": 104333,
-    "name": "Guide to Ingenuity",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104333.png",
-    "days_of_week": [
-      "Tuesday",
-      "Friday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Witticism",
-    "count": 74
-  },
-  {
-    "key": "TeachingsOfIngenuity",
-    "id": 104332,
-    "name": "Teachings of Ingenuity",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_104332.png",
-    "days_of_week": [
-      "Tuesday",
-      "Friday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Witticism",
-    "count": 74
-  },
-  {
-    "key": "Lumifluorite",
-    "id": 101282,
-    "name": "Lumifluorite",
-    "category": "EXCHANGE",
-    "type_text": "Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101282.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 73
-  },
-  {
     "key": "Marcotte",
     "id": 101231,
     "name": "Marcotte",
@@ -2181,35 +2089,31 @@
     "icon_url": "./assets/icons/UI_ItemIcon_101231.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 73
+    "count": 75
   },
   {
-    "key": "GuideToMoonlight",
-    "id": 104357,
-    "name": "Guide to Moonlight",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104357.png",
-    "days_of_week": [
-      "Monday",
-      "Thursday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Fallen City",
-    "count": 71
-  },
-  {
-    "key": "HollowRootOfLife",
-    "id": 112155,
-    "name": "Hollow Root of Life",
+    "key": "RichRedBrocade",
+    "id": 112067,
+    "name": "Rich Red Brocade",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112155.png",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112067.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 71
+    "count": 74
+  },
+  {
+    "key": "ShrimpMeat",
+    "id": 100093,
+    "name": "Shrimp Meat",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100093.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 74
   },
   {
     "key": "TeachingsOfPraxis",
@@ -2240,6 +2144,18 @@
     "count": 71
   },
   {
+    "key": "AgnidusAgateFragment",
+    "id": 104112,
+    "name": "Agnidus Agate Fragment",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_104112.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 69
+  },
+  {
     "key": "ChaosModule",
     "id": 112069,
     "name": "Chaos Module",
@@ -2250,18 +2166,6 @@
     "days_of_week": [],
     "domain_name": null,
     "count": 69
-  },
-  {
-    "key": "AgnidusAgateFragment",
-    "id": 104112,
-    "name": "Agnidus Agate Fragment",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104112.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 68
   },
   {
     "key": "SilverFirWood",
@@ -2283,18 +2187,6 @@
     "type_text": "Character Ascension Material",
     "rarity": 3,
     "icon_url": "./assets/icons/UI_ItemIcon_104132.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 66
-  },
-  {
-    "key": "PrithivaTopazSliver",
-    "id": 104171,
-    "name": "Prithiva Topaz Sliver",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_104171.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 66
@@ -2324,6 +2216,18 @@
     "count": 64
   },
   {
+    "key": "Rice",
+    "id": 100092,
+    "name": "Rice",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100092.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 64
+  },
+  {
     "key": "SpinelFruit",
     "id": 101245,
     "name": "Spinel Fruit",
@@ -2334,6 +2238,18 @@
     "days_of_week": [],
     "domain_name": null,
     "count": 64
+  },
+  {
+    "key": "LieutenantsInsignia",
+    "id": 112034,
+    "name": "Lieutenant's Insignia",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112034.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 63
   },
   {
     "key": "GuideToEquity",
@@ -2352,18 +2268,6 @@
     "count": 62
   },
   {
-    "key": "IronChunk",
-    "id": 101001,
-    "name": "Iron Chunk",
-    "category": "EXCHANGE",
-    "type_text": "Forging Ore",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101001.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 61
-  },
-  {
     "key": "Violetgrass",
     "id": 100034,
     "name": "Violetgrass",
@@ -2376,18 +2280,6 @@
     "count": 61
   },
   {
-    "key": "LieutenantsInsignia",
-    "id": 112034,
-    "name": "Lieutenant's Insignia",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112034.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 60
-  },
-  {
     "key": "ImmaculateWarrant",
     "id": 112126,
     "name": "Immaculate Warrant",
@@ -2397,7 +2289,7 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112126.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 59
+    "count": 60
   },
   {
     "key": "Trishiraite",
@@ -2436,6 +2328,30 @@
     "count": 56
   },
   {
+    "key": "OminousMask",
+    "id": 112007,
+    "name": "Ominous Mask",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112007.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 54
+  },
+  {
+    "key": "PrimeChimericNexus",
+    "id": 112151,
+    "name": "Prime Chimeric Nexus",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112151.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 54
+  },
+  {
     "key": "SturdyShell",
     "id": 112075,
     "name": "Sturdy Shell",
@@ -2460,18 +2376,6 @@
     "count": 54
   },
   {
-    "key": "OminousMask",
-    "id": 112007,
-    "name": "Ominous Mask",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112007.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 53
-  },
-  {
     "key": "ChenyuAdeptea",
     "id": 101242,
     "name": "Chenyu Adeptea",
@@ -2484,6 +2388,34 @@
     "count": 53
   },
   {
+    "key": "EtherwingMoth",
+    "id": 101272,
+    "name": "Etherwing Moth",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Mondstadt)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101272.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 53
+  },
+  {
+    "key": "TeachingsOfIngenuity",
+    "id": 104332,
+    "name": "Teachings of Ingenuity",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_104332.png",
+    "days_of_week": [
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Witticism",
+    "count": 52
+  },
+  {
     "key": "BerylConch",
     "id": 101232,
     "name": "Beryl Conch",
@@ -2491,18 +2423,6 @@
     "type_text": "Local Specialty (Fontaine)",
     "rarity": 1,
     "icon_url": "./assets/icons/UI_ItemIcon_101232.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 52
-  },
-  {
-    "key": "Valberry",
-    "id": 100022,
-    "name": "Valberry",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Mondstadt)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100022.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 52
@@ -2532,18 +2452,6 @@
     "count": 49
   },
   {
-    "key": "Flockingweed",
-    "id": 101276,
-    "name": "Flockingweed",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Snezhnaya)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101276.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 49
-  },
-  {
     "key": "SandGreasePupa",
     "id": 101222,
     "name": "Sand Grease Pupa",
@@ -2566,6 +2474,42 @@
     "days_of_week": [],
     "domain_name": null,
     "count": 49
+  },
+  {
+    "key": "MistshroudHelmet",
+    "id": 112136,
+    "name": "Mistshroud Helmet",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_112136.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 48
+  },
+  {
+    "key": "WindwheelAster",
+    "id": 100024,
+    "name": "Windwheel Aster",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Mondstadt)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100024.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 48
+  },
+  {
+    "key": "AizenMedaka",
+    "id": 131003,
+    "name": "Aizen Medaka",
+    "category": "EXCHANGE",
+    "type_text": "Fish",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_131003.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 47
   },
   {
     "key": "GuideToLight",
@@ -2600,6 +2544,42 @@
     "count": 47
   },
   {
+    "key": "Cecilia",
+    "id": 100023,
+    "name": "Cecilia",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Mondstadt)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100023.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 47
+  },
+  {
+    "key": "AgentsSacrificialKnife",
+    "id": 112030,
+    "name": "Agent's Sacrificial Knife",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112030.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 46
+  },
+  {
+    "key": "DepletedLunarIron",
+    "id": 112144,
+    "name": "Depleted Lunar Iron",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112144.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 46
+  },
+  {
     "key": "SandbearerWood",
     "id": 101304,
     "name": "Sandbearer Wood",
@@ -2612,16 +2592,40 @@
     "count": 46
   },
   {
-    "key": "WindrestFlower",
-    "id": 101271,
-    "name": "Windrest Flower",
+    "key": "Valberry",
+    "id": 100022,
+    "name": "Valberry",
     "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
+    "type_text": "Local Specialty (Mondstadt)",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101271.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_100022.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 46
+  },
+  {
+    "key": "ChaosOculus",
+    "id": 112049,
+    "name": "Chaos Oculus",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_112049.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 45
+  },
+  {
+    "key": "WeatheredArrowhead",
+    "id": 112013,
+    "name": "Weathered Arrowhead",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112013.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 45
   },
   {
     "key": "RomaritimeFlower",
@@ -2636,37 +2640,13 @@
     "count": 45
   },
   {
-    "key": "ChaosOculus",
-    "id": 112049,
-    "name": "Chaos Oculus",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_112049.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 44
-  },
-  {
-    "key": "MistshroudHelmet",
-    "id": 112136,
-    "name": "Mistshroud Helmet",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_112136.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 44
-  },
-  {
-    "key": "WeatheredArrowhead",
-    "id": 112013,
-    "name": "Weathered Arrowhead",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112013.png",
+    "key": "BluebeechWood",
+    "id": 101333,
+    "name": "Bluebeech Wood",
+    "category": "WOOD",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101333.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 44
@@ -2696,28 +2676,28 @@
     "count": 43
   },
   {
-    "key": "AgentsSacrificialKnife",
-    "id": 112030,
-    "name": "Agent's Sacrificial Knife",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112030.png",
+    "key": "WindrestFlower",
+    "id": 101271,
+    "name": "Windrest Flower",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101271.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 43
+  },
+  {
+    "key": "Padisarah",
+    "id": 101214,
+    "name": "Padisarah",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Sumeru)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101214.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 42
-  },
-  {
-    "key": "AizenMedaka",
-    "id": 131003,
-    "name": "Aizen Medaka",
-    "category": "EXCHANGE",
-    "type_text": "Fish",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_131003.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 41
   },
   {
     "key": "TeachingsOfGold",
@@ -2736,13 +2716,13 @@
     "count": 41
   },
   {
-    "key": "AmethystLump",
-    "id": 101008,
-    "name": "Amethyst Lump",
+    "key": "AjilenakhNut",
+    "id": 101221,
+    "name": "Ajilenakh Nut",
     "category": "EXCHANGE",
-    "type_text": "Forging Ore",
+    "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101008.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101221.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 41
@@ -2760,39 +2740,47 @@
     "count": 41
   },
   {
-    "key": "AccretedMass",
-    "id": 112153,
-    "name": "Accreted Mass",
+    "key": "AccretedGrowth",
+    "id": 112154,
+    "name": "Accreted Growth",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112153.png",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_112154.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 40
   },
   {
-    "key": "DepletedLunarIron",
-    "id": 112144,
-    "name": "Depleted Lunar Iron",
+    "key": "GuideToGold",
+    "id": 104317,
+    "name": "Guide to Gold",
     "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
+    "type_text": "Character Talent Material",
     "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112144.png",
-    "days_of_week": [],
-    "domain_name": null,
+    "icon_url": "./assets/icons/UI_ItemIcon_104317.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Circle of Embers",
     "count": 40
   },
   {
-    "key": "CoffeeBeans",
-    "id": 100098,
-    "name": "Coffee Beans",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100098.png",
-    "days_of_week": [],
-    "domain_name": null,
+    "key": "TeachingsOfFortitude",
+    "id": 104368,
+    "name": "Teachings of Fortitude",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_104368.png",
+    "days_of_week": [
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Hermitage",
     "count": 40
   },
   {
@@ -2844,37 +2832,25 @@
     "count": 39
   },
   {
-    "key": "AjilenakhNut",
-    "id": 101221,
-    "name": "Ajilenakh Nut",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101221.png",
+    "key": "SymbioticChimericNucleus",
+    "id": 112150,
+    "name": "Symbiotic Chimeric Nucleus",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112150.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 39
   },
   {
-    "key": "Dendrobium",
-    "id": 101204,
-    "name": "Dendrobium",
+    "key": "SaurianClawSucculent",
+    "id": 101250,
+    "name": "Saurian Claw Succulent",
     "category": "EXCHANGE",
-    "type_text": "Local Specialty (Inazuma)",
+    "type_text": "Local Specialty (Natlan)",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101204.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 39
-  },
-  {
-    "key": "PortableBearing",
-    "id": 101257,
-    "name": "Portable Bearing",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Nod-Krai)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101257.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101250.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 39
@@ -2892,52 +2868,44 @@
     "count": 39
   },
   {
-    "key": "AgnidusAgateSliver",
-    "id": 104111,
-    "name": "Agnidus Agate Sliver",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_104111.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 38
-  },
-  {
-    "key": "FlamingFlowerStamen",
-    "id": 100053,
-    "name": "Flaming Flower Stamen",
-    "category": "EXCHANGE",
-    "type_text": "Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100053.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 38
-  },
-  {
-    "key": "Scarab",
-    "id": 101225,
-    "name": "Scarab",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Sumeru)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101225.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 38
-  },
-  {
-    "key": "ChimericCore",
-    "id": 112149,
-    "name": "Chimeric Core",
+    "key": "AberrantCoreOfTheDeepShadow",
+    "id": 112138,
+    "name": "Aberrant Core of the Deep Shadow",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_112149.png",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112138.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 36
+    "count": 38
+  },
+  {
+    "key": "GuideToFortitude",
+    "id": 104369,
+    "name": "Guide to Fortitude",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_104369.png",
+    "days_of_week": [
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Hermitage",
+    "count": 38
+  },
+  {
+    "key": "TailOfBoreas",
+    "id": 113006,
+    "name": "Tail of Boreas",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Level-Up Material",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_ItemIcon_113006.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 35
   },
   {
     "key": "GuideToConflict",
@@ -3000,6 +2968,22 @@
     "count": 34
   },
   {
+    "key": "GuideToMoonlight",
+    "id": 104357,
+    "name": "Guide to Moonlight",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_104357.png",
+    "days_of_week": [
+      "Monday",
+      "Thursday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Fallen City",
+    "count": 34
+  },
+  {
     "key": "SpectralNucleus",
     "id": 112055,
     "name": "Spectral Nucleus",
@@ -3009,6 +2993,22 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112055.png",
     "days_of_week": [],
     "domain_name": null,
+    "count": 34
+  },
+  {
+    "key": "TeachingsOfAdmonition",
+    "id": 104329,
+    "name": "Teachings of Admonition",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_104329.png",
+    "days_of_week": [
+      "Monday",
+      "Thursday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Full Moon",
     "count": 34
   },
   {
@@ -3040,27 +3040,19 @@
     "count": 34
   },
   {
-    "key": "ShivadaJadeChunk",
-    "id": 104163,
-    "name": "Shivada Jade Chunk",
+    "key": "GuideToIngenuity",
+    "id": 104333,
+    "name": "Guide to Ingenuity",
     "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_104163.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 33
-  },
-  {
-    "key": "GlazeMedaka",
-    "id": 131001,
-    "name": "Glaze Medaka",
-    "category": "EXCHANGE",
-    "type_text": "Fish",
+    "type_text": "Character Talent Material",
     "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_131001.png",
-    "days_of_week": [],
-    "domain_name": null,
+    "icon_url": "./assets/icons/UI_ItemIcon_104333.png",
+    "days_of_week": [
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Witticism",
     "count": 33
   },
   {
@@ -3092,15 +3084,19 @@
     "count": 33
   },
   {
-    "key": "AthelWood",
-    "id": 101317,
-    "name": "Athel Wood",
-    "category": "WOOD",
-    "type_text": "Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101317.png",
-    "days_of_week": [],
-    "domain_name": null,
+    "key": "PhilosophiesOfBallad",
+    "id": 104309,
+    "name": "Philosophies of Ballad",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_104309.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Realm of Slumber",
     "count": 32
   },
   {
@@ -3123,6 +3119,18 @@
     "type_text": "Character and Weapon Enhancement Material",
     "rarity": 3,
     "icon_url": "./assets/icons/UI_ItemIcon_112018.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 31
+  },
+  {
+    "key": "RuinedHilt",
+    "id": 112098,
+    "name": "Ruined Hilt",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112098.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 31
@@ -3164,6 +3172,18 @@
     "count": 29
   },
   {
+    "key": "AkaiMaou",
+    "id": 131009,
+    "name": "Akai Maou",
+    "category": "EXCHANGE",
+    "type_text": "Fish",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_131009.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 29
+  },
+  {
     "key": "GoldenRavenInsignia",
     "id": 112037,
     "name": "Golden Raven Insignia",
@@ -3173,22 +3193,6 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112037.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 29
-  },
-  {
-    "key": "GuideToGlory",
-    "id": 104372,
-    "name": "Guide to Glory",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104372.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Shared Vision",
     "count": 29
   },
   {
@@ -3211,30 +3215,6 @@
     "type_text": "Local Specialty (Sumeru)",
     "rarity": 1,
     "icon_url": "./assets/icons/UI_ItemIcon_101217.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 29
-  },
-  {
-    "key": "Onikabuto",
-    "id": 101201,
-    "name": "Onikabuto",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Inazuma)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101201.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 29
-  },
-  {
-    "key": "Qingxin",
-    "id": 100031,
-    "name": "Qingxin",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Liyue)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100031.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 29
@@ -3264,18 +3244,6 @@
     "count": 28
   },
   {
-    "key": "RefreshingLakkaBait",
-    "id": 111036,
-    "name": "Refreshing Lakka Bait",
-    "category": "FISH_BAIT",
-    "type_text": "Bait",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_111036.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 28
-  },
-  {
     "key": "MountainDateWood",
     "id": 101316,
     "name": "Mountain Date Wood",
@@ -3288,19 +3256,75 @@
     "count": 28
   },
   {
-    "key": "TeachingsOfElegance",
-    "id": 104323,
-    "name": "Teachings of Elegance",
+    "key": "PhilanemoMushroom",
+    "id": 100025,
+    "name": "Philanemo Mushroom",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Mondstadt)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100025.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 28
+  },
+  {
+    "key": "QuenepaBerry",
+    "id": 101249,
+    "name": "Quenepa Berry",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Natlan)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101249.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 28
+  },
+  {
+    "key": "GuideToPraxis",
+    "id": 104336,
+    "name": "Guide to Praxis",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_104336.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Basket of Discipline",
+    "count": 27
+  },
+  {
+    "key": "TeachingsOfGlory",
+    "id": 104371,
+    "name": "Teachings of Glory",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character Talent Material",
     "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_104323.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_104371.png",
     "days_of_week": [
-      "Tuesday",
-      "Friday",
+      "Wednesday",
+      "Saturday",
       "Sunday"
     ],
-    "domain_name": "Domain of Mastery: Thundering Valley",
+    "domain_name": "Domain of Mastery: Shared Vision",
+    "count": 27
+  },
+  {
+    "key": "TeachingsOfVagrancy",
+    "id": 104362,
+    "name": "Teachings of Vagrancy",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_104362.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Overturned Roost",
     "count": 27
   },
   {
@@ -3311,18 +3335,6 @@
     "type_text": "Local Specialty (Liyue)",
     "rarity": 1,
     "icon_url": "./assets/icons/UI_ItemIcon_101241.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 27
-  },
-  {
-    "key": "Crab",
-    "id": 100073,
-    "name": "Crab",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100073.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 27
@@ -3404,6 +3416,22 @@
     "count": 25
   },
   {
+    "key": "GuideToVagrancy",
+    "id": 104363,
+    "name": "Guide to Vagrancy",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_104363.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Overturned Roost",
+    "count": 25
+  },
+  {
     "key": "LungedStickleback",
     "id": 131006,
     "name": "Lunged Stickleback",
@@ -3414,6 +3442,18 @@
     "days_of_week": [],
     "domain_name": null,
     "count": 25
+  },
+  {
+    "key": "DenialAndJudgment",
+    "id": 113062,
+    "name": "Denial and Judgment",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Level-Up Material",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_ItemIcon_113062.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 24
   },
   {
     "key": "PhilosophiesOfElegance",
@@ -3432,18 +3472,6 @@
     "count": 24
   },
   {
-    "key": "ArtificedDynamicGear",
-    "id": 112085,
-    "name": "Artificed Dynamic Gear",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112085.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 24
-  },
-  {
     "key": "NakuWeed",
     "id": 101205,
     "name": "Naku Weed",
@@ -3451,6 +3479,18 @@
     "type_text": "Local Specialty (Inazuma)",
     "rarity": 1,
     "icon_url": "./assets/icons/UI_ItemIcon_101205.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 24
+  },
+  {
+    "key": "Qingxin",
+    "id": 100031,
+    "name": "Qingxin",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Liyue)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100031.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 24
@@ -3466,6 +3506,38 @@
     "days_of_week": [],
     "domain_name": null,
     "count": 24
+  },
+  {
+    "key": "PhilosophiesOfIngenuity",
+    "id": 104334,
+    "name": "Philosophies of Ingenuity",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_104334.png",
+    "days_of_week": [
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Witticism",
+    "count": 23
+  },
+  {
+    "key": "PhilosophiesOfLight",
+    "id": 104328,
+    "name": "Philosophies of Light",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_104328.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Vine-Infested Ruins",
+    "count": 23
   },
   {
     "key": "PhilosophiesOfOrder",
@@ -3508,6 +3580,18 @@
     "count": 23
   },
   {
+    "key": "GlazeMedaka",
+    "id": 131001,
+    "name": "Glaze Medaka",
+    "category": "EXCHANGE",
+    "type_text": "Fish",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_131001.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 23
+  },
+  {
     "key": "GuideToJustice",
     "id": 104342,
     "name": "Guide to Justice",
@@ -3521,6 +3605,18 @@
       "Sunday"
     ],
     "domain_name": "Domain of Mastery: Admonishing Engraving",
+    "count": 23
+  },
+  {
+    "key": "TyrantsFang",
+    "id": 112103,
+    "name": "Tyrant's Fang",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112103.png",
+    "days_of_week": [],
+    "domain_name": null,
     "count": 23
   },
   {
@@ -3552,31 +3648,15 @@
     "count": 22
   },
   {
-    "key": "AkaiMaou",
-    "id": 131009,
-    "name": "Akai Maou",
-    "category": "EXCHANGE",
-    "type_text": "Fish",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_131009.png",
+    "key": "SealedScroll",
+    "id": 112009,
+    "name": "Sealed Scroll",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112009.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 22
-  },
-  {
-    "key": "ArtfulDeviceFragment",
-    "id": 114073,
-    "name": "Artful Device Fragment",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_114073.png",
-    "days_of_week": [
-      "Monday",
-      "Thursday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Radiant Splendor",
     "count": 22
   },
   {
@@ -3593,6 +3673,30 @@
       "Sunday"
     ],
     "domain_name": "Domain of Mastery: Shadowed Legacy",
+    "count": 22
+  },
+  {
+    "key": "Crab",
+    "id": 100073,
+    "name": "Crab",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100073.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 22
+  },
+  {
+    "key": "Onikabuto",
+    "id": 101201,
+    "name": "Onikabuto",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Inazuma)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101201.png",
+    "days_of_week": [],
+    "domain_name": null,
     "count": 22
   },
   {
@@ -3620,13 +3724,25 @@
     "count": 21
   },
   {
-    "key": "TyrantsFang",
-    "id": 112103,
-    "name": "Tyrant's Fang",
+    "key": "HoarfrostCore",
+    "id": 113010,
+    "name": "Hoarfrost Core",
     "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112103.png",
+    "type_text": "Character Level-Up Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_113010.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 21
+  },
+  {
+    "key": "VarunadaLazuriteChunk",
+    "id": 104123,
+    "name": "Varunada Lazurite Chunk",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_104123.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 21
@@ -3648,13 +3764,13 @@
     "count": 21
   },
   {
-    "key": "Cacahuatl",
-    "id": 101246,
-    "name": "Cacahuatl",
-    "category": "EXCHANGE",
-    "type_text": "Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101246.png",
+    "key": "VayudaTurquoiseSliver",
+    "id": 104151,
+    "name": "Vayuda Turquoise Sliver",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_104151.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 21
@@ -3720,6 +3836,34 @@
     "count": 20
   },
   {
+    "key": "BlackCrystalHorn",
+    "id": 112016,
+    "name": "Black Crystal Horn",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_112016.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 20
+  },
+  {
+    "key": "ArtfulDeviceFragment",
+    "id": 114073,
+    "name": "Artful Device Fragment",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Weapon Ascension Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_114073.png",
+    "days_of_week": [
+      "Monday",
+      "Thursday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Radiant Splendor",
+    "count": 20
+  },
+  {
     "key": "FeatheryFin",
     "id": 112095,
     "name": "Feathery Fin",
@@ -3730,30 +3874,6 @@
     "days_of_week": [],
     "domain_name": null,
     "count": 20
-  },
-  {
-    "key": "SealedScroll",
-    "id": 112009,
-    "name": "Sealed Scroll",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112009.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 20
-  },
-  {
-    "key": "BlackCrystalHorn",
-    "id": 112016,
-    "name": "Black Crystal Horn",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_112016.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 19
   },
   {
     "key": "StreamingAxeMarlin",
@@ -3796,6 +3916,22 @@
     "count": 19
   },
   {
+    "key": "TeachingsOfLight",
+    "id": 104326,
+    "name": "Teachings of Light",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_104326.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Vine-Infested Ruins",
+    "count": 19
+  },
+  {
     "key": "DvalinsClaw",
     "id": 113004,
     "name": "Dvalin's Claw",
@@ -3805,6 +3941,34 @@
     "icon_url": "./assets/icons/UI_ItemIcon_113004.png",
     "days_of_week": [],
     "domain_name": null,
+    "count": 18
+  },
+  {
+    "key": "JeweledFlamingHilt",
+    "id": 112142,
+    "name": "Jeweled Flaming Hilt",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_112142.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 18
+  },
+  {
+    "key": "PhilosophiesOfPraxis",
+    "id": 104337,
+    "name": "Philosophies of Praxis",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_104337.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Basket of Discipline",
     "count": 18
   },
   {
@@ -3821,34 +3985,6 @@
       "Sunday"
     ],
     "domain_name": "Domain of Mastery: Frozen Abyss",
-    "count": 18
-  },
-  {
-    "key": "FracturedFlamingHilt",
-    "id": 112141,
-    "name": "Fractured Flaming Hilt",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112141.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 18
-  },
-  {
-    "key": "NightWindsMysticPremonition",
-    "id": 114070,
-    "name": "Night-Wind's Mystic Premonition",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_114070.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Estimation",
     "count": 18
   },
   {
@@ -3871,18 +4007,6 @@
     "type_text": "Fish",
     "rarity": 3,
     "icon_url": "./assets/icons/UI_ItemIcon_131012.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 18
-  },
-  {
-    "key": "FracturedLunarIron",
-    "id": 112143,
-    "name": "Fractured Lunar Iron",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112143.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 18
@@ -3912,13 +4036,25 @@
     "count": 18
   },
   {
-    "key": "LindenWood",
-    "id": 101319,
-    "name": "Linden Wood",
-    "category": "WOOD",
-    "type_text": "Material",
+    "key": "FirmArrowhead",
+    "id": 112011,
+    "name": "Firm Arrowhead",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101319.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_112011.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 18
+  },
+  {
+    "key": "FluorescentFungus",
+    "id": 101209,
+    "name": "Fluorescent Fungus",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Inazuma)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101209.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 18
@@ -3943,18 +4079,6 @@
     "type_text": "Character and Weapon Enhancement Material",
     "rarity": 4,
     "icon_url": "./assets/icons/UI_ItemIcon_112070.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 17
-  },
-  {
-    "key": "VarunadaLazuriteChunk",
-    "id": 104123,
-    "name": "Varunada Lazurite Chunk",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_104123.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 17
@@ -3988,19 +4112,27 @@
     "count": 17
   },
   {
-    "key": "WineGobletOfThePristineSea",
-    "id": 114058,
-    "name": "Wine Goblet of the Pristine Sea",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_114058.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Curious Contraptions",
+    "key": "Lumifluorite",
+    "id": 101282,
+    "name": "Lumifluorite",
+    "category": "EXCHANGE",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101282.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 17
+  },
+  {
+    "key": "MidsommarBerry",
+    "id": 101265,
+    "name": "Midsommar Berry",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101265.png",
+    "days_of_week": [],
+    "domain_name": null,
     "count": 17
   },
   {
@@ -4011,6 +4143,18 @@
     "type_text": "Fish",
     "rarity": 3,
     "icon_url": "./assets/icons/UI_ItemIcon_131004.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 16
+  },
+  {
+    "key": "EtherealCrystalscaleStone",
+    "id": 112148,
+    "name": "Ethereal Crystalscale Stone",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112148.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 16
@@ -4032,6 +4176,42 @@
     "count": 16
   },
   {
+    "key": "SlimeConcentrate",
+    "id": 112004,
+    "name": "Slime Concentrate",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112004.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 16
+  },
+  {
+    "key": "SeveredTailOfTheSkyRoamer",
+    "id": 113091,
+    "name": "Severed Tail of the Sky-Roamer",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Level-Up Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_113091.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 15
+  },
+  {
+    "key": "UnblemishedLunarIron",
+    "id": 112145,
+    "name": "Unblemished Lunar Iron",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_112145.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 15
+  },
+  {
     "key": "FrostEtchedWarrant",
     "id": 112127,
     "name": "Frost-Etched Warrant",
@@ -4041,6 +4221,22 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112127.png",
     "days_of_week": [],
     "domain_name": null,
+    "count": 15
+  },
+  {
+    "key": "GuideToAdmonition",
+    "id": 104330,
+    "name": "Guide to Admonition",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_104330.png",
+    "days_of_week": [
+      "Monday",
+      "Thursday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Full Moon",
     "count": 15
   },
   {
@@ -4060,13 +4256,13 @@
     "count": 15
   },
   {
-    "key": "SlimeConcentrate",
-    "id": 112004,
-    "name": "Slime Concentrate",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
+    "key": "RipplingHeartfeatherBass",
+    "id": 131030,
+    "name": "Rippling Heartfeather Bass",
+    "category": "EXCHANGE",
+    "type_text": "Fish",
     "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112004.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_131030.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 15
@@ -4084,13 +4280,25 @@
     "count": 15
   },
   {
-    "key": "SakuraBloom",
-    "id": 101202,
-    "name": "Sakura Bloom",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Inazuma)",
+    "key": "LindenWood",
+    "id": 101319,
+    "name": "Linden Wood",
+    "category": "WOOD",
+    "type_text": "Material",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101202.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101319.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 15
+  },
+  {
+    "key": "SentrysWoodenWhistle",
+    "id": 112104,
+    "name": "Sentry's Wooden Whistle",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_112104.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 15
@@ -4108,18 +4316,6 @@
     "count": 14
   },
   {
-    "key": "MadmansRestraint",
-    "id": 113082,
-    "name": "Madman's Restraint",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Level-Up Material",
-    "rarity": 5,
-    "icon_url": "./assets/icons/UI_ItemIcon_113082.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 14
-  },
-  {
     "key": "TuskOfMonocerosCaeli",
     "id": 113013,
     "name": "Tusk of Monoceros Caeli",
@@ -4132,53 +4328,29 @@
     "count": 14
   },
   {
-    "key": "ConcealedUnguis",
-    "id": 112057,
-    "name": "Concealed Unguis",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112057.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 14
-  },
-  {
-    "key": "GuideToAdmonition",
-    "id": 104330,
-    "name": "Guide to Admonition",
+    "key": "GuideToBallad",
+    "id": 104308,
+    "name": "Guide to Ballad",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character Talent Material",
     "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104330.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_104308.png",
     "days_of_week": [
-      "Monday",
-      "Thursday",
+      "Wednesday",
+      "Saturday",
       "Sunday"
     ],
-    "domain_name": "Domain of Mastery: Full Moon",
+    "domain_name": "Domain of Mastery: Realm of Slumber",
     "count": 14
   },
   {
-    "key": "SweetFlowerMedaka",
-    "id": 131002,
-    "name": "Sweet-Flower Medaka",
-    "category": "EXCHANGE",
-    "type_text": "Fish",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_131002.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 14
-  },
-  {
-    "key": "SeasonedFang",
-    "id": 112102,
-    "name": "Seasoned Fang",
+    "key": "SilverRavenInsignia",
+    "id": 112036,
+    "name": "Silver Raven Insignia",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
     "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112102.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_112036.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 14
@@ -4191,18 +4363,6 @@
     "type_text": "Material",
     "rarity": 1,
     "icon_url": "./assets/icons/UI_ItemIcon_101330.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 14
-  },
-  {
-    "key": "MistFlowerCorolla",
-    "id": 100052,
-    "name": "Mist Flower Corolla",
-    "category": "EXCHANGE",
-    "type_text": "Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100052.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 14
@@ -4229,6 +4389,22 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112025.png",
     "days_of_week": [],
     "domain_name": null,
+    "count": 13
+  },
+  {
+    "key": "PhilosophiesOfCharity",
+    "id": 104367,
+    "name": "Philosophies of Charity",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_104367.png",
+    "days_of_week": [
+      "Monday",
+      "Thursday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Contemplation",
     "count": 13
   },
   {
@@ -4304,6 +4480,30 @@
     "count": 13
   },
   {
+    "key": "GoldenFern",
+    "id": 101277,
+    "name": "Golden Fern",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Snezhnaya)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101277.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 13
+  },
+  {
+    "key": "ElixirOfTheHeretic",
+    "id": 113083,
+    "name": "Elixir of the Heretic",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Level-Up Material",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_ItemIcon_113083.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 12
+  },
+  {
     "key": "MarkedShell",
     "id": 112076,
     "name": "Marked Shell",
@@ -4323,18 +4523,6 @@
     "type_text": "Character Level-Up Material",
     "rarity": 4,
     "icon_url": "./assets/icons/UI_ItemIcon_113085.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 12
-  },
-  {
-    "key": "RobustFungalNucleus",
-    "id": 112064,
-    "name": "Robust Fungal Nucleus",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_112064.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 12
@@ -4404,29 +4592,25 @@
     "count": 12
   },
   {
-    "key": "TeachingsOfGlory",
-    "id": 104371,
-    "name": "Teachings of Glory",
+    "key": "ChaosDevice",
+    "id": 112023,
+    "name": "Chaos Device",
     "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
+    "type_text": "Character and Weapon Enhancement Material",
     "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_104371.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Shared Vision",
+    "icon_url": "./assets/icons/UI_ItemIcon_112023.png",
+    "days_of_week": [],
+    "domain_name": null,
     "count": 12
   },
   {
-    "key": "BrilliantChrysanthemum",
-    "id": 101248,
-    "name": "Brilliant Chrysanthemum",
+    "key": "CrystalChunk",
+    "id": 101003,
+    "name": "Crystal Chunk",
     "category": "EXCHANGE",
-    "type_text": "Local Specialty (Natlan)",
+    "type_text": "Forging Ore",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101248.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101003.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 12
@@ -4444,13 +4628,97 @@
     "count": 12
   },
   {
-    "key": "ElixirOfTheHeretic",
-    "id": 113083,
-    "name": "Elixir of the Heretic",
+    "key": "MoonfallSilver",
+    "id": 101263,
+    "name": "Moonfall Silver",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Nod-Krai)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101263.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 12
+  },
+  {
+    "key": "OldHandguard",
+    "id": 112044,
+    "name": "Old Handguard",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_112044.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 12
+  },
+  {
+    "key": "TatteredWarrant",
+    "id": 112125,
+    "name": "Tattered Warrant",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_112125.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 12
+  },
+  {
+    "key": "MadmansRestraint",
+    "id": 113082,
+    "name": "Madman's Restraint",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character Level-Up Material",
     "rarity": 5,
-    "icon_url": "./assets/icons/UI_ItemIcon_113083.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_113082.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 11
+  },
+  {
+    "key": "BasaltPillar",
+    "id": 113009,
+    "name": "Basalt Pillar",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Level-Up Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_113009.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 11
+  },
+  {
+    "key": "DeathlyStatuette",
+    "id": 112019,
+    "name": "Deathly Statuette",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_112019.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 11
+  },
+  {
+    "key": "FossilizedBoneShard",
+    "id": 112043,
+    "name": "Fossilized Bone Shard",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_112043.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 11
+  },
+  {
+    "key": "HeartOfTheSecretSource",
+    "id": 112115,
+    "name": "Heart of the Secret Source",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_112115.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 11
@@ -4480,30 +4748,6 @@
     "count": 11
   },
   {
-    "key": "AberrantCoreOfTheDeepShadow",
-    "id": 112138,
-    "name": "Aberrant Core of the Deep Shadow",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112138.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 11
-  },
-  {
-    "key": "CommonAxeheadFish",
-    "id": 131046,
-    "name": "Common Axehead Fish",
-    "category": "EXCHANGE",
-    "type_text": "Fish",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_131046.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 11
-  },
-  {
     "key": "DuskSunfish",
     "id": 131042,
     "name": "Dusk Sunfish",
@@ -4513,46 +4757,6 @@
     "icon_url": "./assets/icons/UI_ItemIcon_131042.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 11
-  },
-  {
-    "key": "FrostnightsGlow",
-    "id": 112129,
-    "name": "Frostnight's Glow",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112129.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 11
-  },
-  {
-    "key": "VayudaTurquoiseFragment",
-    "id": 104152,
-    "name": "Vayuda Turquoise Fragment",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104152.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 11
-  },
-  {
-    "key": "NarukamisWisdom",
-    "id": 114029,
-    "name": "Narukami's Wisdom",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_114029.png",
-    "days_of_week": [
-      "Tuesday",
-      "Friday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Altar of Sands",
     "count": 11
   },
   {
@@ -4572,29 +4776,29 @@
     "count": 11
   },
   {
-    "key": "TeachingsOfLight",
-    "id": 104326,
-    "name": "Teachings of Light",
+    "key": "TeachingsOfJustice",
+    "id": 104341,
+    "name": "Teachings of Justice",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character Talent Material",
     "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_104326.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_104341.png",
     "days_of_week": [
-      "Wednesday",
-      "Saturday",
+      "Tuesday",
+      "Friday",
       "Sunday"
     ],
-    "domain_name": "Domain of Mastery: Vine-Infested Ruins",
+    "domain_name": "Domain of Mastery: Admonishing Engraving",
     "count": 11
   },
   {
-    "key": "Cream",
-    "id": 110002,
-    "name": "Cream",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_110002.png",
+    "key": "TransoceanicChunk",
+    "id": 112081,
+    "name": "Transoceanic Chunk",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112081.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 11
@@ -4612,25 +4816,13 @@
     "count": 11
   },
   {
-    "key": "IcyPebble",
-    "id": 101259,
-    "name": "Icy Pebble",
+    "key": "SumeruRose",
+    "id": 101219,
+    "name": "Sumeru Rose",
     "category": "EXCHANGE",
-    "type_text": "Material",
+    "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101259.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 11
-  },
-  {
-    "key": "LakelightLily",
-    "id": 101238,
-    "name": "Lakelight Lily",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Fontaine)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101238.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101219.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 11
@@ -4676,6 +4868,18 @@
     "count": 10
   },
   {
+    "key": "VajradaAmethystChunk",
+    "id": 104143,
+    "name": "Vajrada Amethyst Chunk",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_104143.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 10
+  },
+  {
     "key": "GuideToElysium",
     "id": 104360,
     "name": "Guide to Elysium",
@@ -4692,13 +4896,29 @@
     "count": 10
   },
   {
-    "key": "PrecisionDriveShaft",
-    "id": 112124,
-    "name": "Precision Drive Shaft",
+    "key": "IntoxicationOfTheCellaredSpiritualNectar",
+    "id": 114090,
+    "name": "Intoxication of the Cellared Spiritual Nectar",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Weapon Ascension Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_114090.png",
+    "days_of_week": [
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Chain Track",
+    "count": 10
+  },
+  {
+    "key": "ScoopOfTaintedWater",
+    "id": 112087,
+    "name": "Scoop of Tainted Water",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
     "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112124.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_112087.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 10
@@ -4728,13 +4948,13 @@
     "count": 10
   },
   {
-    "key": "LotusHead",
-    "id": 100026,
-    "name": "Lotus Head",
+    "key": "GlazeLily",
+    "id": 100030,
+    "name": "Glaze Lily",
     "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
+    "type_text": "Local Specialty (Liyue)",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100026.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_100030.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 10
@@ -4824,15 +5044,19 @@
     "count": 9
   },
   {
-    "key": "VajradaAmethystChunk",
-    "id": 104143,
-    "name": "Vajrada Amethyst Chunk",
+    "key": "ChainsOfTheDandelionGladiator",
+    "id": 114010,
+    "name": "Chains of the Dandelion Gladiator",
     "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_104143.png",
-    "days_of_week": [],
-    "domain_name": null,
+    "type_text": "Weapon Ascension Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_114010.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Ruins of Thirsting Capital",
     "count": 9
   },
   {
@@ -4860,6 +5084,22 @@
     "count": 9
   },
   {
+    "key": "MistVeiledMercuryElixir",
+    "id": 114018,
+    "name": "Mist Veiled Mercury Elixir",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Weapon Ascension Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_114018.png",
+    "days_of_week": [
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Thundering Ruins",
+    "count": 9
+  },
+  {
     "key": "SunsetCloudAngler",
     "id": 131026,
     "name": "Sunset Cloud Angler",
@@ -4872,31 +5112,35 @@
     "count": 9
   },
   {
-    "key": "TheFrostEmperorsRevival",
-    "id": 114093,
-    "name": "The Frost Emperor's Revival",
+    "key": "FettersOfTheDandelionGladiator",
+    "id": 114009,
+    "name": "Fetters of the Dandelion Gladiator",
     "category": "AVATAR_MATERIAL",
     "type_text": "Weapon Ascension Material",
     "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_114093.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_114009.png",
     "days_of_week": [
       "Wednesday",
       "Saturday",
       "Sunday"
     ],
-    "domain_name": "Domain of Forgery: Severed Steel",
+    "domain_name": "Domain of Forgery: Ruins of Thirsting Capital",
     "count": 9
   },
   {
-    "key": "NocturnalBlossom",
-    "id": 101262,
-    "name": "Nocturnal Blossom",
-    "category": "EXCHANGE",
-    "type_text": "Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101262.png",
-    "days_of_week": [],
-    "domain_name": null,
+    "key": "MistVeiledLeadElixir",
+    "id": 114017,
+    "name": "Mist Veiled Lead Elixir",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Weapon Ascension Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_114017.png",
+    "days_of_week": [
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Thundering Ruins",
     "count": 9
   },
   {
@@ -5052,22 +5296,6 @@
     "count": 8
   },
   {
-    "key": "TheFrostEmperorsCeremony",
-    "id": 114094,
-    "name": "The Frost Emperor's Ceremony",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_114094.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Severed Steel",
-    "count": 8
-  },
-  {
     "key": "UnyieldingDelusionOfTheFarNorthScions",
     "id": 114082,
     "name": "Unyielding Delusion of the Far-North Scions",
@@ -5100,18 +5328,6 @@
     "count": 8
   },
   {
-    "key": "FadedFlamingHilt",
-    "id": 112140,
-    "name": "Faded Flaming Hilt",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112140.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 8
-  },
-  {
     "key": "NightWindsMysticConsideration",
     "id": 114069,
     "name": "Night-Wind's Mystic Consideration",
@@ -5140,6 +5356,18 @@
     "count": 8
   },
   {
+    "key": "ChimericCore",
+    "id": 112149,
+    "name": "Chimeric Core",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_112149.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 8
+  },
+  {
     "key": "CondessenceCrystal",
     "id": 101009,
     "name": "Condessence Crystal",
@@ -5152,28 +5380,16 @@
     "count": 8
   },
   {
-    "key": "FirmArrowhead",
-    "id": 112011,
-    "name": "Firm Arrowhead",
+    "key": "CounterfeitResin",
+    "id": 113087,
+    "name": "Counterfeit Resin",
     "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_112011.png",
+    "type_text": "Character Level-Up Material",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_ItemIcon_113087.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 8
-  },
-  {
-    "key": "WindwheelAster",
-    "id": 100024,
-    "name": "Windwheel Aster",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Mondstadt)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100024.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 8
+    "count": 7
   },
   {
     "key": "LightlessMass",
@@ -5183,18 +5399,6 @@
     "type_text": "Character Level-Up Material",
     "rarity": 5,
     "icon_url": "./assets/icons/UI_ItemIcon_113056.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 7
-  },
-  {
-    "key": "CoiledCoreOfLife",
-    "id": 112157,
-    "name": "Coiled Core of Life",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_112157.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 7
@@ -5252,6 +5456,18 @@
     "count": 7
   },
   {
+    "key": "StormBeads",
+    "id": 113029,
+    "name": "Storm Beads",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Level-Up Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_113029.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 7
+  },
+  {
     "key": "Betta",
     "id": 131007,
     "name": "Betta",
@@ -5288,54 +5504,6 @@
     "count": 7
   },
   {
-    "key": "GuideToBallad",
-    "id": 104308,
-    "name": "Guide to Ballad",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104308.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Realm of Slumber",
-    "count": 7
-  },
-  {
-    "key": "GuideToPraxis",
-    "id": 104336,
-    "name": "Guide to Praxis",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104336.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Basket of Discipline",
-    "count": 7
-  },
-  {
-    "key": "IntoxicationOfTheCellaredSpiritualNectar",
-    "id": 114090,
-    "name": "Intoxication of the Cellared Spiritual Nectar",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_114090.png",
-    "days_of_week": [
-      "Tuesday",
-      "Friday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Chain Track",
-    "count": 7
-  },
-  {
     "key": "MaintenanceMekInitialConfiguration",
     "id": 131032,
     "name": "Maintenance Mek: Initial Configuration",
@@ -5364,25 +5532,61 @@
     "count": 7
   },
   {
-    "key": "GoldenFern",
-    "id": 101277,
-    "name": "Golden Fern",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Snezhnaya)",
+    "key": "AthelWood",
+    "id": 101317,
+    "name": "Athel Wood",
+    "category": "WOOD",
+    "type_text": "Material",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101277.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101317.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 7
   },
   {
-    "key": "RainbowdropCrystal",
-    "id": 101010,
-    "name": "Rainbowdrop Crystal",
+    "key": "BrilliantChrysanthemum",
+    "id": 101248,
+    "name": "Brilliant Chrysanthemum",
     "category": "EXCHANGE",
-    "type_text": "Forging Ore",
+    "type_text": "Local Specialty (Natlan)",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101258.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101248.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 7
+  },
+  {
+    "key": "Matsutake",
+    "id": 100063,
+    "name": "Matsutake",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100063.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 7
+  },
+  {
+    "key": "NoctilucousJade",
+    "id": 100028,
+    "name": "Noctilucous Jade",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Liyue)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100028.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 7
+  },
+  {
+    "key": "PortableBearing",
+    "id": 101257,
+    "name": "Portable Bearing",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Nod-Krai)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101257.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 7
@@ -5436,6 +5640,22 @@
     "count": 6
   },
   {
+    "key": "PhilosophiesOfGlory",
+    "id": 104373,
+    "name": "Philosophies of Glory",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_104373.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Shared Vision",
+    "count": 6
+  },
+  {
     "key": "RelicFromGuyun",
     "id": 114015,
     "name": "Relic from Guyun",
@@ -5449,6 +5669,18 @@
       "Sunday"
     ],
     "domain_name": "Domain of Forgery: Thundercloud Altar",
+    "count": 6
+  },
+  {
+    "key": "ShivadaJadeChunk",
+    "id": 104163,
+    "name": "Shivada Jade Chunk",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_104163.png",
+    "days_of_week": [],
+    "domain_name": null,
     "count": 6
   },
   {
@@ -5556,6 +5788,30 @@
     "count": 6
   },
   {
+    "key": "VajradaAmethystSliver",
+    "id": 104141,
+    "name": "Vajrada Amethyst Sliver",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_104141.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 6
+  },
+  {
+    "key": "WarriorsMetalWhistle",
+    "id": 112105,
+    "name": "Warrior's Metal Whistle",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112105.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 6
+  },
+  {
     "key": "Brightwood",
     "id": 101313,
     "name": "Brightwood",
@@ -5563,6 +5819,18 @@
     "type_text": "Material",
     "rarity": 1,
     "icon_url": "./assets/icons/UI_ItemIcon_101313.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 6
+  },
+  {
+    "key": "Cacahuatl",
+    "id": 101246,
+    "name": "Cacahuatl",
+    "category": "EXCHANGE",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101246.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 6
@@ -5611,18 +5879,6 @@
     "type_text": "Character Level-Up Material",
     "rarity": 5,
     "icon_url": "./assets/icons/UI_ItemIcon_113054.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 5
-  },
-  {
-    "key": "TailOfBoreas",
-    "id": 113006,
-    "name": "Tail of Boreas",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Level-Up Material",
-    "rarity": 5,
-    "icon_url": "./assets/icons/UI_ItemIcon_113006.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 5
@@ -5687,18 +5943,6 @@
     "type_text": "Fish",
     "rarity": 3,
     "icon_url": "./assets/icons/UI_ItemIcon_131021.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 5
-  },
-  {
-    "key": "EtherealCrystalscaleStone",
-    "id": 112148,
-    "name": "Ethereal Crystalscale Stone",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112148.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 5
@@ -5800,6 +6044,18 @@
     "count": 5
   },
   {
+    "key": "AscendedSampleKnight",
+    "id": 113073,
+    "name": "Ascended Sample: Knight",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Level-Up Material",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_ItemIcon_113073.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 4
+  },
+  {
     "key": "AshenHeart",
     "id": 113027,
     "name": "Ashen Heart",
@@ -5807,18 +6063,6 @@
     "type_text": "Character Level-Up Material",
     "rarity": 5,
     "icon_url": "./assets/icons/UI_ItemIcon_113027.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 4
-  },
-  {
-    "key": "CounterfeitResin",
-    "id": 113087,
-    "name": "Counterfeit Resin",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Level-Up Material",
-    "rarity": 5,
-    "icon_url": "./assets/icons/UI_ItemIcon_113087.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 4
@@ -5860,6 +6104,18 @@
     "count": 4
   },
   {
+    "key": "VarunadaLazuriteGemstone",
+    "id": 104124,
+    "name": "Varunada Lazurite Gemstone",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_ItemIcon_104124.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 4
+  },
+  {
     "key": "AlienLifeCore",
     "id": 112091,
     "name": "Alien Life Core",
@@ -5888,19 +6144,15 @@
     "count": 4
   },
   {
-    "key": "BlazingSacrificialHeartsResolve",
-    "id": 114063,
-    "name": "Blazing Sacrificial Heart's Resolve",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
+    "key": "BorderlandClaymoreBillet",
+    "id": 101118,
+    "name": "Borderland Claymore Billet",
+    "category": "EXCHANGE",
+    "type_text": "Material",
     "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_114063.png",
-    "days_of_week": [
-      "Monday",
-      "Thursday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Scrying Shadows",
+    "icon_url": "./assets/icons/UI_ItemIcon_101118.png",
+    "days_of_week": [],
+    "domain_name": null,
     "count": 4
   },
   {
@@ -5911,6 +6163,18 @@
     "type_text": "Character Level-Up Material",
     "rarity": 4,
     "icon_url": "./assets/icons/UI_ItemIcon_113059.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 4
+  },
+  {
+    "key": "NorthlanderClaymoreBillet",
+    "id": 101103,
+    "name": "Northlander Claymore Billet",
+    "category": "EXCHANGE",
+    "type_text": "Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_101103.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 4
@@ -5940,38 +6204,6 @@
     "count": 4
   },
   {
-    "key": "PhilosophiesOfBallad",
-    "id": 104309,
-    "name": "Philosophies of Ballad",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_104309.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Realm of Slumber",
-    "count": 4
-  },
-  {
-    "key": "PhilosophiesOfGlory",
-    "id": 104373,
-    "name": "Philosophies of Glory",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_104373.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Shared Vision",
-    "count": 4
-  },
-  {
     "key": "AzuregazeCrystalEye",
     "id": 131051,
     "name": "Azuregaze Crystal-Eye",
@@ -5979,6 +6211,18 @@
     "type_text": "Fish",
     "rarity": 3,
     "icon_url": "./assets/icons/UI_ItemIcon_131051.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 4
+  },
+  {
+    "key": "ConcealedUnguis",
+    "id": 112057,
+    "name": "Concealed Unguis",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112057.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 4
@@ -6013,6 +6257,18 @@
       "Sunday"
     ],
     "domain_name": "Domain of Mastery: Reign of Violet",
+    "count": 4
+  },
+  {
+    "key": "LocusOfAClearWill",
+    "id": 112108,
+    "name": "Locus of a Clear Will",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112108.png",
+    "days_of_week": [],
+    "domain_name": null,
     "count": 4
   },
   {
@@ -6060,13 +6316,13 @@
     "count": 4
   },
   {
-    "key": "Cecilia",
-    "id": 100023,
-    "name": "Cecilia",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Mondstadt)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100023.png",
+    "key": "SharpArrowhead",
+    "id": 112012,
+    "name": "Sharp Arrowhead",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112012.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 4
@@ -6084,16 +6340,16 @@
     "count": 4
   },
   {
-    "key": "AscendedSampleKnight",
-    "id": 113073,
-    "name": "Ascended Sample: Knight",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Level-Up Material",
-    "rarity": 5,
-    "icon_url": "./assets/icons/UI_ItemIcon_113073.png",
+    "key": "YellowDye",
+    "id": 101403,
+    "name": "Yellow Dye",
+    "category": "EXCHANGE",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101403.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 3
+    "count": 4
   },
   {
     "key": "TheCornerstoneOfStarsAndFlames",
@@ -6124,6 +6380,22 @@
     "count": 3
   },
   {
+    "key": "MaskOfTheOneHorned",
+    "id": 114035,
+    "name": "Mask of the One-Horned",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Weapon Ascension Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_114035.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Sand Burial",
+    "count": 3
+  },
+  {
     "key": "MidlanderPolearmBillet",
     "id": 101115,
     "name": "Midlander Polearm Billet",
@@ -6133,54 +6405,6 @@
     "icon_url": "./assets/icons/UI_ItemIcon_101115.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 3
-  },
-  {
-    "key": "NarukamisAffection",
-    "id": 114031,
-    "name": "Narukami's Affection",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_114031.png",
-    "days_of_week": [
-      "Tuesday",
-      "Friday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Altar of Sands",
-    "count": 3
-  },
-  {
-    "key": "PhilosophiesOfIngenuity",
-    "id": 104334,
-    "name": "Philosophies of Ingenuity",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_104334.png",
-    "days_of_week": [
-      "Tuesday",
-      "Friday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Witticism",
-    "count": 3
-  },
-  {
-    "key": "PhilosophiesOfLight",
-    "id": 104328,
-    "name": "Philosophies of Light",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_104328.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Vine-Infested Ruins",
     "count": 3
   },
   {
@@ -6216,6 +6440,18 @@
     "count": 3
   },
   {
+    "key": "ArtificedDynamicGear",
+    "id": 112085,
+    "name": "Artificed Dynamic Gear",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112085.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 3
+  },
+  {
     "key": "BlazingAxeheadFish",
     "id": 131048,
     "name": "Blazing Axehead Fish",
@@ -6228,19 +6464,19 @@
     "count": 3
   },
   {
-    "key": "GuideToFortitude",
-    "id": 104369,
-    "name": "Guide to Fortitude",
+    "key": "GuideToGlory",
+    "id": 104372,
+    "name": "Guide to Glory",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character Talent Material",
     "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104369.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_104372.png",
     "days_of_week": [
-      "Tuesday",
-      "Friday",
+      "Wednesday",
+      "Saturday",
       "Sunday"
     ],
-    "domain_name": "Domain of Mastery: Hermitage",
+    "domain_name": "Domain of Mastery: Shared Vision",
     "count": 3
   },
   {
@@ -6268,73 +6504,49 @@
     "count": 3
   },
   {
-    "key": "VajradaAmethystFragment",
-    "id": 104142,
-    "name": "Vajrada Amethyst Fragment",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104142.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 3
-  },
-  {
-    "key": "VajradaAmethystSliver",
-    "id": 104141,
-    "name": "Vajrada Amethyst Sliver",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_104141.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 3
-  },
-  {
-    "key": "VayudaTurquoiseSliver",
-    "id": 104151,
-    "name": "Vayuda Turquoise Sliver",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_104151.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 3
-  },
-  {
-    "key": "EtherwingMoth",
-    "id": 101272,
-    "name": "Etherwing Moth",
+    "key": "PineAmber",
+    "id": 101269,
+    "name": "Pine Amber",
     "category": "EXCHANGE",
-    "type_text": "Local Specialty (Mondstadt)",
+    "type_text": "Local Specialty (Nod-Krai)",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101272.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101269.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 3
   },
   {
-    "key": "PluieLotus",
-    "id": 101229,
-    "name": "Pluie Lotus",
-    "category": "EXCHANGE",
+    "key": "PineWood",
+    "id": 101303,
+    "name": "Pine Wood",
+    "category": "WOOD",
     "type_text": "Material",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101229.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101303.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 3
   },
   {
-    "key": "DenialAndJudgment",
-    "id": 113062,
-    "name": "Denial and Judgment",
+    "key": "WhiteBirchWood",
+    "id": 101332,
+    "name": "White Birch Wood",
+    "category": "WOOD",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101332.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 3
+  },
+  {
+    "key": "AscendedSampleQueen",
+    "id": 113075,
+    "name": "Ascended Sample: Queen",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character Level-Up Material",
     "rarity": 5,
-    "icon_url": "./assets/icons/UI_ItemIcon_113062.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_113075.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 2
@@ -6352,13 +6564,13 @@
     "count": 2
   },
   {
-    "key": "VarunadaLazuriteGemstone",
-    "id": 104124,
-    "name": "Varunada Lazurite Gemstone",
+    "key": "ProfanedSprout",
+    "id": 113089,
+    "name": "Profaned Sprout",
     "category": "AVATAR_MATERIAL",
-    "type_text": "Character Ascension Material",
+    "type_text": "Character Level-Up Material",
     "rarity": 5,
-    "icon_url": "./assets/icons/UI_ItemIcon_104124.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_113089.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 2
@@ -6388,25 +6600,29 @@
     "count": 2
   },
   {
-    "key": "BorderlandClaymoreBillet",
-    "id": 101118,
-    "name": "Borderland Claymore Billet",
-    "category": "EXCHANGE",
-    "type_text": "Material",
+    "key": "BlazingSacrificialHeartsResolve",
+    "id": 114063,
+    "name": "Blazing Sacrificial Heart's Resolve",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Weapon Ascension Material",
     "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_101118.png",
-    "days_of_week": [],
-    "domain_name": null,
+    "icon_url": "./assets/icons/UI_ItemIcon_114063.png",
+    "days_of_week": [
+      "Monday",
+      "Thursday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Scrying Shadows",
     "count": 2
   },
   {
-    "key": "CrystallineBloom",
-    "id": 113020,
-    "name": "Crystalline Bloom",
+    "key": "CoiledCoreOfLife",
+    "id": 112157,
+    "name": "Coiled Core of Life",
     "category": "AVATAR_MATERIAL",
-    "type_text": "Character Level-Up Material",
+    "type_text": "Character and Weapon Enhancement Material",
     "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_113020.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_112157.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 2
@@ -6464,13 +6680,13 @@
     "count": 2
   },
   {
-    "key": "NorthlanderClaymoreBillet",
-    "id": 101103,
-    "name": "Northlander Claymore Billet",
+    "key": "NorthlanderBowBillet",
+    "id": 101102,
+    "name": "Northlander Bow Billet",
     "category": "EXCHANGE",
     "type_text": "Material",
     "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_101103.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101102.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 2
@@ -6504,6 +6720,18 @@
     "count": 2
   },
   {
+    "key": "RobustFungalNucleus",
+    "id": 112064,
+    "name": "Robust Fungal Nucleus",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_112064.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 2
+  },
+  {
     "key": "SilverTalismanOfTheForestDew",
     "id": 114039,
     "name": "Silver Talisman of the Forest Dew",
@@ -6532,18 +6760,6 @@
     "count": 2
   },
   {
-    "key": "StormBeads",
-    "id": 113029,
-    "name": "Storm Beads",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Level-Up Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_113029.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 2
-  },
-  {
     "key": "VayudaTurquoiseChunk",
     "id": 104153,
     "name": "Vayuda Turquoise Chunk",
@@ -6551,6 +6767,18 @@
     "type_text": "Character Ascension Material",
     "rarity": 4,
     "icon_url": "./assets/icons/UI_ItemIcon_104153.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 2
+  },
+  {
+    "key": "BlackBronzeHorn",
+    "id": 112015,
+    "name": "Black Bronze Horn",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112015.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 2
@@ -6588,29 +6816,13 @@
     "count": 2
   },
   {
-    "key": "ChainsOfTheDandelionGladiator",
-    "id": 114010,
-    "name": "Chains of the Dandelion Gladiator",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_114010.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Ruins of Thirsting Capital",
-    "count": 2
-  },
-  {
-    "key": "CrystallineCystDust",
-    "id": 112061,
-    "name": "Crystalline Cyst Dust",
+    "key": "ForbiddenCurseScroll",
+    "id": 112010,
+    "name": "Forbidden Curse Scroll",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
     "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112061.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_112010.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 2
@@ -6625,6 +6837,22 @@
     "icon_url": "./assets/icons/UI_ItemIcon_131047.png",
     "days_of_week": [],
     "domain_name": null,
+    "count": 2
+  },
+  {
+    "key": "GuideToCharity",
+    "id": 104366,
+    "name": "Guide to Charity",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Talent Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_104366.png",
+    "days_of_week": [
+      "Monday",
+      "Thursday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Mastery: Contemplation",
     "count": 2
   },
   {
@@ -6660,22 +6888,6 @@
     "count": 2
   },
   {
-    "key": "GuideToVagrancy",
-    "id": 104363,
-    "name": "Guide to Vagrancy",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104363.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Overturned Roost",
-    "count": 2
-  },
-  {
     "key": "IronTalismanOfTheForestDew",
     "id": 114038,
     "name": "Iron Talisman of the Forest Dew",
@@ -6701,22 +6913,6 @@
     "icon_url": "./assets/icons/UI_ItemIcon_112027.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 2
-  },
-  {
-    "key": "MistVeiledMercuryElixir",
-    "id": 114018,
-    "name": "Mist Veiled Mercury Elixir",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_114018.png",
-    "days_of_week": [
-      "Tuesday",
-      "Friday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Thundering Ruins",
     "count": 2
   },
   {
@@ -6748,13 +6944,13 @@
     "count": 2
   },
   {
-    "key": "PrimeChimericNexus",
-    "id": 112151,
-    "name": "Prime Chimeric Nexus",
+    "key": "PrecisionDriveShaft",
+    "id": 112124,
+    "name": "Precision Drive Shaft",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
     "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112151.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_112124.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 2
@@ -6769,6 +6965,34 @@
     "icon_url": "./assets/icons/UI_ItemIcon_131025.png",
     "days_of_week": [],
     "domain_name": null,
+    "count": 2
+  },
+  {
+    "key": "SaurianCrownedWarriorsGoldenWhistle",
+    "id": 112106,
+    "name": "Saurian-Crowned Warrior's Golden Whistle",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112106.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 2
+  },
+  {
+    "key": "TheFrostEmperorsCeremony",
+    "id": 114094,
+    "name": "The Frost Emperor's Ceremony",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Weapon Ascension Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_114094.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Severed Steel",
     "count": 2
   },
   {
@@ -6800,6 +7024,18 @@
     "count": 2
   },
   {
+    "key": "ConcealedClaw",
+    "id": 112056,
+    "name": "Concealed Claw",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_112056.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 2
+  },
+  {
     "key": "DeliriousDecadenceOfTheSacredLord",
     "id": 114065,
     "name": "Delirious Decadence of the Sacred Lord",
@@ -6816,29 +7052,13 @@
     "count": 2
   },
   {
-    "key": "FettersOfTheDandelionGladiator",
-    "id": 114009,
-    "name": "Fetters of the Dandelion Gladiator",
+    "key": "HuntersSacrificialKnife",
+    "id": 112029,
+    "name": "Hunter's Sacrificial Knife",
     "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
+    "type_text": "Character and Weapon Enhancement Material",
     "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_114009.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Ruins of Thirsting Capital",
-    "count": 2
-  },
-  {
-    "key": "FruitPasteBait",
-    "id": 111023,
-    "name": "Fruit Paste Bait",
-    "category": "FISH_BAIT",
-    "type_text": "Bait",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_111023.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_112029.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 2
@@ -6872,29 +7092,13 @@
     "count": 2
   },
   {
-    "key": "MistVeiledLeadElixir",
-    "id": 114017,
-    "name": "Mist Veiled Lead Elixir",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
+    "key": "RefreshingLakkaBait",
+    "id": 111036,
+    "name": "Refreshing Lakka Bait",
+    "category": "FISH_BAIT",
+    "type_text": "Bait",
     "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_114017.png",
-    "days_of_week": [
-      "Tuesday",
-      "Friday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Thundering Ruins",
-    "count": 2
-  },
-  {
-    "key": "SharpArrowhead",
-    "id": 112012,
-    "name": "Sharp Arrowhead",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112012.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_111036.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 2
@@ -6916,92 +7120,16 @@
     "count": 2
   },
   {
-    "key": "TeachingsOfVagrancy",
-    "id": 104362,
-    "name": "Teachings of Vagrancy",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_104362.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Overturned Roost",
-    "count": 2
-  },
-  {
-    "key": "WarriorsMetalWhistle",
-    "id": 112105,
-    "name": "Warrior's Metal Whistle",
+    "key": "TrimmedRedSilk",
+    "id": 112066,
+    "name": "Trimmed Red Silk",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
     "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112105.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_112066.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 2
-  },
-  {
-    "key": "Honey",
-    "id": 110017,
-    "name": "Honey",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_110017.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 2
-  },
-  {
-    "key": "Rice",
-    "id": 100092,
-    "name": "Rice",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100092.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 2
-  },
-  {
-    "key": "SentrysWoodenWhistle",
-    "id": 112104,
-    "name": "Sentry's Wooden Whistle",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_112104.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 2
-  },
-  {
-    "key": "TreasureHoarderInsignia",
-    "id": 112035,
-    "name": "Treasure Hoarder Insignia",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_112035.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 2
-  },
-  {
-    "key": "AscendedSampleQueen",
-    "id": 113075,
-    "name": "Ascended Sample: Queen",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Level-Up Material",
-    "rarity": 5,
-    "icon_url": "./assets/icons/UI_ItemIcon_113075.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1
   },
   {
     "key": "BloodjadeBranch",
@@ -7056,34 +7184,6 @@
     "count": 1
   },
   {
-    "key": "ProfanedSprout",
-    "id": 113089,
-    "name": "Profaned Sprout",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Level-Up Material",
-    "rarity": 5,
-    "icon_url": "./assets/icons/UI_ItemIcon_113089.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1
-  },
-  {
-    "key": "RevelryOfTheCellaredSpiritualNectar",
-    "id": 114092,
-    "name": "Revelry of the Cellared Spiritual Nectar",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
-    "rarity": 5,
-    "icon_url": "./assets/icons/UI_ItemIcon_114092.png",
-    "days_of_week": [
-      "Tuesday",
-      "Friday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Chain Track",
-    "count": 1
-  },
-  {
     "key": "ShardOfAFoulLegacy",
     "id": 113014,
     "name": "Shard of a Foul Legacy",
@@ -7096,6 +7196,22 @@
     "count": 1
   },
   {
+    "key": "TheFrostEmperorsFarewell",
+    "id": 114096,
+    "name": "The Frost Emperor's Farewell",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Weapon Ascension Material",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_ItemIcon_114096.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Severed Steel",
+    "count": 1
+  },
+  {
     "key": "ArtificedSpareClockworkComponentCoppelia",
     "id": 113049,
     "name": "Artificed Spare Clockwork Component — Coppelia",
@@ -7103,18 +7219,6 @@
     "type_text": "Character Level-Up Material",
     "rarity": 4,
     "icon_url": "./assets/icons/UI_ItemIcon_113049.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1
-  },
-  {
-    "key": "BasaltPillar",
-    "id": 113009,
-    "name": "Basalt Pillar",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Level-Up Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_113009.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 1
@@ -7176,15 +7280,19 @@
     "count": 1
   },
   {
-    "key": "FossilizedBoneShard",
-    "id": 112043,
-    "name": "Fossilized Bone Shard",
+    "key": "ExhilarationOfTheCellaredSpiritualNectar",
+    "id": 114091,
+    "name": "Exhilaration of the Cellared Spiritual Nectar",
     "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
+    "type_text": "Weapon Ascension Material",
     "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_112043.png",
-    "days_of_week": [],
-    "domain_name": null,
+    "icon_url": "./assets/icons/UI_ItemIcon_114091.png",
+    "days_of_week": [
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Chain Track",
     "count": 1
   },
   {
@@ -7201,30 +7309,6 @@
       "Sunday"
     ],
     "domain_name": "Domain of Forgery: City of Reflections",
-    "count": 1
-  },
-  {
-    "key": "HeartOfTheSecretSource",
-    "id": 112115,
-    "name": "Heart of the Secret Source",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_112115.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1
-  },
-  {
-    "key": "HoarfrostCore",
-    "id": 113010,
-    "name": "Hoarfrost Core",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Level-Up Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_113010.png",
-    "days_of_week": [],
-    "domain_name": null,
     "count": 1
   },
   {
@@ -7253,18 +7337,6 @@
       "Sunday"
     ],
     "domain_name": "Domain of Forgery: Sunken Sands",
-    "count": 1
-  },
-  {
-    "key": "JeweledFlamingHilt",
-    "id": 112142,
-    "name": "Jeweled Flaming Hilt",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_112142.png",
-    "days_of_week": [],
-    "domain_name": null,
     "count": 1
   },
   {
@@ -7304,22 +7376,6 @@
     "count": 1
   },
   {
-    "key": "MaskOfTheOneHorned",
-    "id": 114035,
-    "name": "Mask of the One-Horned",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_114035.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Sand Burial",
-    "count": 1
-  },
-  {
     "key": "MistVeiledGoldElixir",
     "id": 114019,
     "name": "Mist Veiled Gold Elixir",
@@ -7336,6 +7392,22 @@
     "count": 1
   },
   {
+    "key": "NarukamisAffection",
+    "id": 114031,
+    "name": "Narukami's Affection",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Weapon Ascension Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_114031.png",
+    "days_of_week": [
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Altar of Sands",
+    "count": 1
+  },
+  {
     "key": "NightWindsMysticAugury",
     "id": 114071,
     "name": "Night-Wind's Mystic Augury",
@@ -7349,18 +7421,6 @@
       "Sunday"
     ],
     "domain_name": "Domain of Forgery: Estimation",
-    "count": 1
-  },
-  {
-    "key": "NorthlanderBowBillet",
-    "id": 101102,
-    "name": "Northlander Bow Billet",
-    "category": "EXCHANGE",
-    "type_text": "Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_101102.png",
-    "days_of_week": [],
-    "domain_name": null,
     "count": 1
   },
   {
@@ -7484,22 +7544,6 @@
     "count": 1
   },
   {
-    "key": "PhilosophiesOfPraxis",
-    "id": 104337,
-    "name": "Philosophies of Praxis",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_104337.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Basket of Discipline",
-    "count": 1
-  },
-  {
     "key": "PrecisionKuuvahkiStampingDie",
     "id": 113077,
     "name": "Precision Kuuvahki Stamping Die",
@@ -7548,15 +7592,19 @@
     "count": 1
   },
   {
-    "key": "UnblemishedLunarIron",
-    "id": 112145,
-    "name": "Unblemished Lunar Iron",
+    "key": "TheFrostEmperorsLament",
+    "id": 114095,
+    "name": "The Frost Emperor's Lament",
     "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
+    "type_text": "Weapon Ascension Material",
     "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_112145.png",
-    "days_of_week": [],
-    "domain_name": null,
+    "icon_url": "./assets/icons/UI_ItemIcon_114095.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Severed Steel",
     "count": 1
   },
   {
@@ -7584,6 +7632,30 @@
     "count": 1
   },
   {
+    "key": "CommonAxeheadFish",
+    "id": 131046,
+    "name": "Common Axehead Fish",
+    "category": "EXCHANGE",
+    "type_text": "Fish",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_131046.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 1
+  },
+  {
+    "key": "CrystallineCystDust",
+    "id": 112061,
+    "name": "Crystalline Cyst Dust",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_112061.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 1
+  },
+  {
     "key": "FamedHandguard",
     "id": 112046,
     "name": "Famed Handguard",
@@ -7591,18 +7663,6 @@
     "type_text": "Character and Weapon Enhancement Material",
     "rarity": 3,
     "icon_url": "./assets/icons/UI_ItemIcon_112046.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1
-  },
-  {
-    "key": "ForbiddenCurseScroll",
-    "id": 112010,
-    "name": "Forbidden Curse Scroll",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112010.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 1
@@ -7620,19 +7680,15 @@
     "count": 1
   },
   {
-    "key": "GuideToGold",
-    "id": 104317,
-    "name": "Guide to Gold",
+    "key": "FrostnightsGlow",
+    "id": 112129,
+    "name": "Frostnight's Glow",
     "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
+    "type_text": "Character and Weapon Enhancement Material",
     "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104317.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Circle of Embers",
+    "icon_url": "./assets/icons/UI_ItemIcon_112129.png",
+    "days_of_week": [],
+    "domain_name": null,
     "count": 1
   },
   {
@@ -7692,6 +7748,42 @@
     "count": 1
   },
   {
+    "key": "SweetFlowerMedaka",
+    "id": 131002,
+    "name": "Sweet-Flower Medaka",
+    "category": "EXCHANGE",
+    "type_text": "Fish",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_131002.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 1
+  },
+  {
+    "key": "VayudaTurquoiseFragment",
+    "id": 104152,
+    "name": "Vayuda Turquoise Fragment",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Ascension Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_104152.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 1
+  },
+  {
+    "key": "BerryBait",
+    "id": 111035,
+    "name": "Berry Bait",
+    "category": "FISH_BAIT",
+    "type_text": "Bait",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_111035.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 1
+  },
+  {
     "key": "BlazingSacrificialHeartsTerror",
     "id": 114061,
     "name": "Blazing Sacrificial Heart's Terror",
@@ -7724,25 +7816,13 @@
     "count": 1
   },
   {
-    "key": "FragileBoneShard",
-    "id": 112041,
-    "name": "Fragile Bone Shard",
+    "key": "FrostnightsGlimmer",
+    "id": 112128,
+    "name": "Frostnight's Glimmer",
     "category": "AVATAR_MATERIAL",
     "type_text": "Character and Weapon Enhancement Material",
     "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112041.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1
-  },
-  {
-    "key": "GloomyStatuette",
-    "id": 112017,
-    "name": "Gloomy Statuette",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112017.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_112128.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 1
@@ -7780,6 +7860,18 @@
     "count": 1
   },
   {
+    "key": "RedrotBait",
+    "id": 111024,
+    "name": "Redrot Bait",
+    "category": "FISH_BAIT",
+    "type_text": "Bait",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_111024.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 1
+  },
+  {
     "key": "RiseOfThePaleStarArmy",
     "id": 114085,
     "name": "Rise of the Pale Star Army",
@@ -7793,30 +7885,6 @@
       "Sunday"
     ],
     "domain_name": "Domain of Forgery: Cast Iron",
-    "count": 1
-  },
-  {
-    "key": "RuinedHilt",
-    "id": 112098,
-    "name": "Ruined Hilt",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112098.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1
-  },
-  {
-    "key": "SymbioticChimericNucleus",
-    "id": 112150,
-    "name": "Symbiotic Chimeric Nucleus",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112150.png",
-    "days_of_week": [],
-    "domain_name": null,
     "count": 1
   },
   {
@@ -7849,38 +7917,6 @@
       "Sunday"
     ],
     "domain_name": "Domain of Mastery: Sublime Turning",
-    "count": 1
-  },
-  {
-    "key": "TeachingsOfFortitude",
-    "id": 104368,
-    "name": "Teachings of Fortitude",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_104368.png",
-    "days_of_week": [
-      "Tuesday",
-      "Friday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Hermitage",
-    "count": 1
-  },
-  {
-    "key": "TeachingsOfJustice",
-    "id": 104341,
-    "name": "Teachings of Justice",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_104341.png",
-    "days_of_week": [
-      "Tuesday",
-      "Friday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Admonishing Engraving",
     "count": 1
   },
   {
@@ -7932,13 +7968,13 @@
     "count": 1
   },
   {
-    "key": "TransoceanicChunk",
-    "id": 112081,
-    "name": "Transoceanic Chunk",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 2,
-    "icon_url": "./assets/icons/UI_ItemIcon_112081.png",
+    "key": "AmethystLump",
+    "id": 101008,
+    "name": "Amethyst Lump",
+    "category": "EXCHANGE",
+    "type_text": "Forging Ore",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101008.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 1
@@ -7968,109 +8004,97 @@
     "count": 1
   },
   {
-    "key": "GlabrousBeans",
-    "id": 100096,
-    "name": "Glabrous Beans",
+    "key": "CoffeeBeans",
+    "id": 100098,
+    "name": "Coffee Beans",
     "category": "EXCHANGE",
     "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100096.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_100098.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 1
   },
   {
-    "key": "LuminescentSpine",
-    "id": 100082,
-    "name": "Luminescent Spine",
+    "key": "Dendrobium",
+    "id": 101204,
+    "name": "Dendrobium",
     "category": "EXCHANGE",
-    "type_text": "Material",
+    "type_text": "Local Specialty (Inazuma)",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100082.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101204.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 1
   },
   {
-    "key": "MidsommarBerry",
-    "id": 101265,
-    "name": "Midsommar Berry",
-    "category": "EXCHANGE",
-    "type_text": "Cooking Ingredient",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101265.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1
-  },
-  {
-    "key": "Padisarah",
-    "id": 101214,
-    "name": "Padisarah",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Sumeru)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101214.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1
-  },
-  {
-    "key": "PhilanemoMushroom",
-    "id": 100025,
-    "name": "Philanemo Mushroom",
-    "category": "EXCHANGE",
-    "type_text": "Local Specialty (Mondstadt)",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100025.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1
-  },
-  {
-    "key": "PineAmber",
-    "id": 101269,
-    "name": "Pine Amber",
+    "key": "FrostlampFlower",
+    "id": 101261,
+    "name": "Frostlamp Flower",
     "category": "EXCHANGE",
     "type_text": "Local Specialty (Nod-Krai)",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101269.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101261.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 1
   },
   {
-    "key": "PineWood",
-    "id": 101303,
-    "name": "Pine Wood",
-    "category": "WOOD",
-    "type_text": "Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101303.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 1
-  },
-  {
-    "key": "SaurianClawSucculent",
-    "id": 101250,
-    "name": "Saurian Claw Succulent",
+    "key": "LakelightLily",
+    "id": 101238,
+    "name": "Lakelight Lily",
     "category": "EXCHANGE",
-    "type_text": "Local Specialty (Natlan)",
+    "type_text": "Local Specialty (Fontaine)",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101250.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_101238.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 1
   },
   {
-    "key": "SilkFlower",
-    "id": 100029,
-    "name": "Silk Flower",
+    "key": "LotusHead",
+    "id": 100026,
+    "name": "Lotus Head",
     "category": "EXCHANGE",
-    "type_text": "Local Specialty (Liyue)",
+    "type_text": "Cooking Ingredient",
     "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_100029.png",
+    "icon_url": "./assets/icons/UI_ItemIcon_100026.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 1
+  },
+  {
+    "key": "MeshingGear",
+    "id": 112083,
+    "name": "Meshing Gear",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character and Weapon Enhancement Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_112083.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 1
+  },
+  {
+    "key": "Scarab",
+    "id": 101225,
+    "name": "Scarab",
+    "category": "EXCHANGE",
+    "type_text": "Local Specialty (Sumeru)",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_101225.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 1
+  },
+  {
+    "key": "Spice",
+    "id": 110014,
+    "name": "Spice",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_110014.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 1
@@ -8596,6 +8620,22 @@
     "count": 0
   },
   {
+    "key": "RevelryOfTheCellaredSpiritualNectar",
+    "id": 114092,
+    "name": "Revelry of the Cellared Spiritual Nectar",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Weapon Ascension Material",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_ItemIcon_114092.png",
+    "days_of_week": [
+      "Tuesday",
+      "Friday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Chain Track",
+    "count": 0
+  },
+  {
     "key": "SanctifyingElixir",
     "id": 105005,
     "name": "Sanctifying Elixir",
@@ -8645,22 +8685,6 @@
     "icon_url": "./assets/icons/UI_ItemIcon_121108.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 0
-  },
-  {
-    "key": "TheFrostEmperorsFarewell",
-    "id": 114096,
-    "name": "The Frost Emperor's Farewell",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
-    "rarity": 5,
-    "icon_url": "./assets/icons/UI_ItemIcon_114096.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Severed Steel",
     "count": 0
   },
   {
@@ -9020,6 +9044,18 @@
     "count": 0
   },
   {
+    "key": "CrystallineBloom",
+    "id": 113020,
+    "name": "Crystalline Bloom",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Character Level-Up Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_113020.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 0
+  },
+  {
     "key": "DandelionBookmark",
     "id": 200117,
     "name": "Dandelion Bookmark",
@@ -9101,22 +9137,6 @@
     "icon_url": "./assets/icons/UI_ItemIcon_121283.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 0
-  },
-  {
-    "key": "ExhilarationOfTheCellaredSpiritualNectar",
-    "id": 114091,
-    "name": "Exhilaration of the Cellared Spiritual Nectar",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_114091.png",
-    "days_of_week": [
-      "Tuesday",
-      "Friday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Chain Track",
     "count": 0
   },
   {
@@ -9227,6 +9247,18 @@
     "type_text": "Consumable",
     "rarity": 4,
     "icon_url": "./assets/icons/UI_ItemIcon_120912.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 0
+  },
+  {
+    "key": "HerosWit",
+    "id": 104003,
+    "name": "Hero's Wit",
+    "category": "EXP_FRUIT",
+    "type_text": "Character EXP Material",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_ItemIcon_104003.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 0
@@ -9509,22 +9541,6 @@
     "icon_url": "./assets/icons/UI_ItemIcon_113038.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 0
-  },
-  {
-    "key": "PhilosophiesOfCharity",
-    "id": 104367,
-    "name": "Philosophies of Charity",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_104367.png",
-    "days_of_week": [
-      "Monday",
-      "Thursday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Contemplation",
     "count": 0
   },
   {
@@ -9852,22 +9868,6 @@
     "count": 0
   },
   {
-    "key": "TheFrostEmperorsLament",
-    "id": 114095,
-    "name": "The Frost Emperor's Lament",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Weapon Ascension Material",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_ItemIcon_114095.png",
-    "days_of_week": [
-      "Wednesday",
-      "Saturday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Forgery: Severed Steel",
-    "count": 0
-  },
-  {
     "key": "ThunderclapFruitcore",
     "id": 113037,
     "name": "Thunderclap Fruitcore",
@@ -10007,6 +10007,18 @@
     "type_text": "System Access",
     "rarity": 3,
     "icon_url": "./assets/icons/UI_ItemIcon_102.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 0
+  },
+  {
+    "key": "AdventurersExperience",
+    "id": 104002,
+    "name": "Adventurer's Experience",
+    "category": "EXP_FRUIT",
+    "type_text": "Character EXP Material",
+    "rarity": 3,
+    "icon_url": "./assets/icons/UI_ItemIcon_104002.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 0
@@ -10181,22 +10193,6 @@
     "icon_url": "./assets/icons/UI_ItemIcon_307.png",
     "days_of_week": [],
     "domain_name": null,
-    "count": 0
-  },
-  {
-    "key": "GuideToCharity",
-    "id": 104366,
-    "name": "Guide to Charity",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character Talent Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_104366.png",
-    "days_of_week": [
-      "Monday",
-      "Thursday",
-      "Sunday"
-    ],
-    "domain_name": "Domain of Mastery: Contemplation",
     "count": 0
   },
   {
@@ -10448,18 +10444,6 @@
     "count": 0
   },
   {
-    "key": "SaurianCrownedWarriorsGoldenWhistle",
-    "id": 112106,
-    "name": "Saurian-Crowned Warrior's Golden Whistle",
-    "category": "AVATAR_MATERIAL",
-    "type_text": "Character and Weapon Enhancement Material",
-    "rarity": 3,
-    "icon_url": "./assets/icons/UI_ItemIcon_112106.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 0
-  },
-  {
     "key": "SecretSourceScoutSweeper",
     "id": 131045,
     "name": "Secret Source Scout Sweeper",
@@ -10616,6 +10600,22 @@
     "count": 0
   },
   {
+    "key": "TheFrostEmperorsRevival",
+    "id": 114093,
+    "name": "The Frost Emperor's Revival",
+    "category": "AVATAR_MATERIAL",
+    "type_text": "Weapon Ascension Material",
+    "rarity": 2,
+    "icon_url": "./assets/icons/UI_ItemIcon_114093.png",
+    "days_of_week": [
+      "Wednesday",
+      "Saturday",
+      "Sunday"
+    ],
+    "domain_name": "Domain of Forgery: Severed Steel",
+    "count": 0
+  },
+  {
     "key": "TileOfDecarabiansTower",
     "id": 114001,
     "name": "Tile of Decarabian's Tower",
@@ -10711,18 +10711,6 @@
     "type_text": "Crafted Item",
     "rarity": 1,
     "icon_url": "./assets/icons/UI_ItemIcon_111022.png",
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 0
-  },
-  {
-    "key": "BluebeechWood",
-    "id": 101333,
-    "name": "Bluebeech Wood",
-    "category": "WOOD",
-    "type_text": "Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101333.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 0
@@ -11016,6 +11004,18 @@
     "count": 0
   },
   {
+    "key": "Honey",
+    "id": 110017,
+    "name": "Honey",
+    "category": "EXCHANGE",
+    "type_text": "Cooking Ingredient",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_110017.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 0
+  },
+  {
     "key": "HuntingTrap",
     "id": 100225,
     "name": "Hunting Trap",
@@ -11155,6 +11155,18 @@
     "type_text": "Adventure Item",
     "rarity": 1,
     "icon_url": "./assets/icons/UI_ItemIcon_107016.png",
+    "days_of_week": [],
+    "domain_name": null,
+    "count": 0
+  },
+  {
+    "key": "LuminescentSpine",
+    "id": 100082,
+    "name": "Luminescent Spine",
+    "category": "EXCHANGE",
+    "type_text": "Material",
+    "rarity": 1,
+    "icon_url": "./assets/icons/UI_ItemIcon_100082.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 0
@@ -11515,18 +11527,6 @@
     "type_text": "Adventure Item",
     "rarity": 1,
     "icon_url": null,
-    "days_of_week": [],
-    "domain_name": null,
-    "count": 0
-  },
-  {
-    "key": "WhiteBirchWood",
-    "id": 101332,
-    "name": "White Birch Wood",
-    "category": "WOOD",
-    "type_text": "Material",
-    "rarity": 1,
-    "icon_url": "./assets/icons/UI_ItemIcon_101332.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 0

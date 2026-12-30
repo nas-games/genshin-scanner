@@ -4,6 +4,19 @@
     const msg = event.data;
     if (!msg || msg.source !== 'teyvat-live-page' || !msg.id) return;
 
+    if (!chrome.runtime || !chrome.runtime.id) {
+      window.postMessage(
+        {
+          source: 'teyvat-live-ext',
+          id: msg.id,
+          ok: false,
+          error: 'Extension reloaded — refresh tab',
+        },
+        window.location.origin,
+      );
+      return;
+    }
+
     try {
       chrome.runtime.sendMessage(
         { type: msg.type, payload: msg.payload || null },

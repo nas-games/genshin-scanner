@@ -1082,7 +1082,7 @@ class TestMapSystemAndOverlay(unittest.TestCase):
             self.assertTrue((ext_dir / fname).is_file(), msg=f"Missing extension file: {fname}")
         manifest = json.loads((ext_dir / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("manifest_version"), 3)
-        self.assertEqual(manifest.get("version"), "1.1.0.0")
+        self.assertEqual(manifest.get("version"), "1.1.3.4")
         self.assertEqual(manifest.get("minimum_chrome_version"), "111")
         self.assertEqual(manifest.get("action", {}).get("default_popup"), "popup.html")
         self.assertEqual(manifest.get("background", {}).get("service_worker"), "background.js")
@@ -1260,6 +1260,59 @@ class TestMapSystemAndOverlay(unittest.TestCase):
                     h.close()
                 logging_setup._MEM_LOG_HANDLER = None
                 logging_setup._DAILY_LOG_DIR = logging_setup.LOG_DIR
+
+    @unittest.skipUnless(HAS_CV, "OpenCV not installed")
+    def test_custom_layered_map_overrides_manifest(self) -> None:
+        import tempfile  # noqa: E402
+        import numpy as np  # noqa: E402
+        from PIL import Image  # noqa: E402
+        import live_map.layers as layers_mod  # noqa: E402
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            img_dir = td_path / "map-layers"
+            img_dir.mkdir(parents=True, exist_ok=True)
+            img_path = img_dir / "test_cavern.png"
+            arr = np.full((64, 64, 4), (40, 80, 120, 255), dtype=np.uint8)
+            Image.fromarray(arr, mode="RGBA").save(img_path)
+
+            manifest_path = td_path / "map-layers.json"
+            manifest_path.write_text(
+                json.dumps(
+                    {
+                        "version": 1,
+                        "layers": [
+                            {
+                                "map_id": 2,
+                                "floor_id": 900001,
+                                "group_id": 9000,
+                                "floor_name": "Test Cavern",
+                                "floor_short": "B2",
+                                "image": "map-layers/test_cavern.png",
+                                "l_x": -4600.0,
+                                "l_y": -6600.0,
+                                "r_x": -4344.0,
+                                "r_y": -6344.0,
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            orig_path = layers_mod.CUSTOM_LAYERS_PATH
+            try:
+                layers_mod.CUSTOM_LAYERS_PATH = manifest_path
+                sig, entries = layers_mod._custom_layers_for_map(2)
+                self.assertTrue(sig)
+                self.assertEqual(len(entries), 1)
+                loaded = layers_mod._load_custom_layer_tuples(entries, set(), 0.25)
+                self.assertEqual(len(loaded), 1)
+                self.assertEqual(loaded[0][2], "Test Cavern")
+                # Official floor with same name supersedes custom entry
+                superseded = layers_mod._load_custom_layer_tuples(entries, {"test cavern"}, 0.25)
+                self.assertEqual(len(superseded), 0)
+            finally:
+                layers_mod.CUSTOM_LAYERS_PATH = orig_path
 
 
 def main() -> int:
