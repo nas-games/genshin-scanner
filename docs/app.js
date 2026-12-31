@@ -376,12 +376,36 @@ if (typeof globalThis !== 'undefined') {
   globalThis.__teyvatMigrateLegacyStorage = migrateLegacyStorage;
 }
 
+function safeGetItem(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (err) {
+    console.warn('localStorage.getItem failed:', err);
+    return null;
+  }
+}
+
+function safeSetItem(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch (err) {
+    const msg = 'Unable to save draft to browser storage (quota exceeded or storage disabled). Changes remain active in memory for this session.';
+    if (typeof showToast === 'function') {
+      showToast(msg);
+    } else {
+      console.warn(msg, err);
+    }
+    return false;
+  }
+}
+
 function hasDraftEdits() {
-  return localStorage.getItem(getDraftKeys(state.accountSlug).teamsKey) !== null;
+  return safeGetItem(getDraftKeys(state.accountSlug).teamsKey) !== null;
 }
 
 function saveDraftTeams() {
-  localStorage.setItem(getDraftKeys(state.accountSlug).teamsKey, JSON.stringify(state.draftTeams));
+  safeSetItem(getDraftKeys(state.accountSlug).teamsKey, JSON.stringify(state.draftTeams));
   updateDraftBadge();
   updateNavCounts();
 }

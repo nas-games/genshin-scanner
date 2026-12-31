@@ -94,7 +94,8 @@
       fetch(`${base}/manifest.json`).then((r) => r.json()),
     ]);
     const materials = Array.isArray(materialsRaw) ? materialsRaw : (materialsRaw.materials || []);
-    const payload = { characters, weapons, artifacts, materials, manifest };
+    const charactersByKey = new Map(characters.map((c) => [c.key, c]));
+    const payload = { characters, charactersByKey, weapons, artifacts, materials, manifest };
     dataCache.set(slug, payload);
     return payload;
   }
@@ -485,14 +486,15 @@
 
   function renderWeaponDetailCard(w, showOwnerBtn = true) {
     const data = currentData();
-    const owner = w.equipped_char_key ? data.characters.find((c) => c.key === w.equipped_char_key) : null;
+    const owner = w.equipped_char_key ? data.charactersByKey.get(w.equipped_char_key) || null : null;
     const meta = weaponsMeta[w.key] || null;
     const lvKey = `${w.level}:${w.ascension}`;
     const exactStats = meta && meta.statsByLv ? meta.statsByLv[lvKey] : null;
     const subLabel = (meta && meta.substatText) || STAT_LABELS[w.substat_key] || w.substat_key || '—';
     const subVal = exactStats ? exactStats.subVal : '—';
     const baseAtk = exactStats ? exactStats.baseAtk : '—';
-    const ascStars = Array.from({ length: 6 }, (_, i) => `<span class="wpn-asc-star${i < w.ascension ? ' is-lit' : ''}">✦</span>`).join('');
+    const asc = Math.max(0, Math.min(6, Number(w.ascension) || 0));
+    const ascStars = Array.from({ length: 6 }, (_, i) => `<span class="wpn-asc-star${i < asc ? ' is-lit' : ''}" aria-hidden="true">✦</span>`).join('');
     const passiveHtml = renderWeaponPassiveHtml(meta, w.refinement);
 
     return `
@@ -517,7 +519,7 @@
           <div class="ig-wpn-top-row">
             <div class="ig-wpn-lv-group">
               <span class="ig-lv-pill">Lv. ${w.level}<span class="ig-lv-max">/${maxLvForAsc(w.ascension)}</span></span>
-              <span class="wpn-asc-stars" title="Ascension ${w.ascension}/6">${ascStars}</span>
+              <span class="wpn-asc-stars" role="img" aria-label="Ascension ${asc} of 6" title="Ascension ${asc}/6">${ascStars}</span>
             </div>
             <span class="wpn-lock-box${w.locked ? ' is-locked' : ''}" title="${w.locked ? 'Locked' : 'Unlocked'}">${w.locked ? '🔒' : '🔓'}</span>
           </div>
