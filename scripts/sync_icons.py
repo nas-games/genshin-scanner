@@ -25,7 +25,7 @@ def extract_filename(url: str) -> str | None:
     if not url or not isinstance(url, str):
         return None
     name = url.split("?")[0].rstrip("/").rsplit("/", 1)[-1]
-    return name if name.endswith(".png") else None
+    return name if name.lower().endswith(".png") and len(name) > 4 else None
 
 
 def _load_json(path: Path) -> Any:
@@ -43,8 +43,14 @@ def discover_target_data_dirs(account: str | None = None) -> list[Path]:
             for acc in accounts_doc.get("accounts") or []:
                 if isinstance(acc, dict) and acc.get("slug"):
                     registered_slugs.append(str(acc["slug"]))
-        except Exception:
-            registered_slugs = []
+        except json.JSONDecodeError as exc:
+            raise json.JSONDecodeError(
+                f"Failed to parse {ACCOUNTS_MANIFEST_PATH}: {exc.msg}",
+                exc.doc,
+                exc.pos,
+            ) from exc
+        except OSError as exc:
+            raise OSError(f"Failed to read {ACCOUNTS_MANIFEST_PATH}: {exc}") from exc
 
     if account:
         target_slug = account.strip()
@@ -112,11 +118,14 @@ def collect_target_urls(
     if include_all_ref:
         for ref_data in ref_tables.values():
             for entry in ref_data.values():
+                if not isinstance(entry, dict):
+                    continue
                 register(entry.get("icon_url"))
                 for slot_url in (entry.get("slot_icons") or {}).values():
                     register(slot_url)
                 for sp in entry.get("specialties") or []:
-                    register(sp.get("icon_url"))
+                    if isinstance(sp, dict):
+                        register(sp.get("icon_url"))
         return by_name
 
     data_dirs = discover_target_data_dirs(account=account)
