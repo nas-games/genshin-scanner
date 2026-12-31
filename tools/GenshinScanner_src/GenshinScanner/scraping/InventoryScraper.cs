@@ -84,20 +84,20 @@ namespace GenshinScanner
                 height: (int)(Navigation.GetHeight() * 0.380));
 
             double d = Navigation.GetDelay();
-            int minWait = (int)(70 * d);
-            int maxWait = Math.Max(minWait + 40, (int)(320 * d));
+            int minWait = (int)(35 * d);
+            int maxWait = Math.Max(minWait + 40, (int)(260 * d));
 
             using (Bitmap before = Navigation.CaptureRegion(probeRect))
             {
                 Navigation.SetCursor(item.Center().X, item.Center().Y + offsetY);
                 Navigation.Click();
-                if (!Navigation.WaitForCardUpdate(probeRect, before, minWait, maxWait))
+                if (!Navigation.WaitForCardUpdate(probeRect, before, minWait, maxWait, pollMs: 12))
                 {
                     // Retry once in case the game dropped the click or hovered mid-frame.
                     Navigation.SetCursor(item.Center().X, item.Center().Y + offsetY);
                     Navigation.Wait(15);
                     Navigation.Click();
-                    if (!Navigation.WaitForCardUpdate(probeRect, before, minWait, maxWait))
+                    if (!Navigation.WaitForCardUpdate(probeRect, before, minWait, maxWait, pollMs: 12))
                     {
                         Logger.Debug("Card probe unchanged after retry at ({0}, {1})", item.Center().X, item.Center().Y + offsetY);
                     }

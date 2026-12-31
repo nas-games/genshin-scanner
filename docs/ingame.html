@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>In-Game Archive — Characters, Weapons, Artifacts &amp; Inventory</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/logo.svg" />
+  <link rel="stylesheet" href="./ingame.css" />
+</head>
+<body data-element="Cryo" data-screen="characters">
+  <!-- Dynamic Elemental Starry Backdrop -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-glow"></div>
+    <div class="stars-layer stars-sm"></div>
+    <div class="stars-layer stars-lg"></div>
+    <div class="element-aura"></div>
+  </div>
+
+  <!-- Top HUD Bar (matches in-game character/inventory header) -->
+  <header class="hud-top">
+    <div class="hud-left">
+      <div class="hud-crest" id="hud-crest" aria-hidden="true"></div>
+      <div class="hud-title-wrap">
+        <span class="hud-breadcrumb" id="hud-breadcrumb">Cryo / Anastasya</span>
+        <span class="hud-sub" id="hud-sub">Loading archive…</span>
+      </div>
+    </div>
+
+    <!-- Center: Character Avatar Strip (visible on Characters screen) OR Screen Switcher (on Inventory screens) -->
+    <div class="hud-center" id="hud-center-chars">
+      <button class="keycap" id="btn-char-prev-key" type="button" title="Previous character (Q)">Q</button>
+      <div class="avatar-strip" id="avatar-strip" role="listbox" aria-label="Characters"></div>
+      <button class="keycap" id="btn-char-next-key" type="button" title="Next character (E)">E</button>
+    </div>
+
+    <div class="hud-center hud-inv-tabs" id="hud-center-inv" hidden>
+      <button class="inv-tab-btn" data-screen="characters" type="button">Characters</button>
+      <button class="inv-tab-btn" data-screen="weapons" type="button">Weapons</button>
+      <button class="inv-tab-btn" data-screen="artifacts" type="button">Artifacts</button>
+      <button class="inv-tab-btn" data-screen="devitems" type="button">Dev Items</button>
+      <button class="inv-tab-btn" data-screen="materials" type="button">Materials</button>
+    </div>
+
+    <div class="hud-right">
+      <select id="account-select" class="hud-select" aria-label="Switch account"></select>
+      <button class="hud-pill-btn" id="btn-open-compare" type="button" title="Compare side-by-side (C)">
+        <span class="pill-dot">⇄</span> Compare
+      </button>
+      <a class="hud-close-btn" href="./index.html" title="Back to Teyvat Archive Dashboard" aria-label="Back to Dashboard">✕</a>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="stage">
+    <!-- ==================== CHARACTERS SCREEN ==================== -->
+    <section id="screen-characters" class="screen screen-characters is-active" aria-label="Character Screen">
+      <!-- Left Vertical Navigation Menu (matches in-game W/S sidebar) -->
+      <nav class="char-side-nav" aria-label="Character Details Tabs">
+        <div class="ws-keys">
+          <button class="keycap keycap-sm" id="btn-tab-prev" type="button" title="Previous tab (W)">W</button>
+          <button class="keycap keycap-sm" id="btn-tab-next" type="button" title="Next tab (S)">S</button>
+        </div>
+        <ul class="char-menu" id="char-menu">
+          <li><button class="char-menu-btn is-active" data-ctab="attributes" type="button"><span class="diamond">◆</span> Attributes</button></li>
+          <li><button class="char-menu-btn" data-ctab="weapons" type="button"><span class="diamond">◆</span> Weapons</button></li>
+          <li><button class="char-menu-btn" data-ctab="artifacts" type="button"><span class="diamond">◆</span> Artifacts</button></li>
+          <li><button class="char-menu-btn" data-ctab="constellation" type="button"><span class="diamond">◆</span> Constellation</button></li>
+          <li><button class="char-menu-btn" data-ctab="talents" type="button"><span class="diamond">◆</span> Talents</button></li>
+          <li><button class="char-menu-btn" data-ctab="profile" type="button"><span class="diamond">◆</span> Profile</button></li>
+        </ul>
+
+        <!-- Quick Character Filter inside sidebar -->
+        <div class="char-mini-filter">
+          <input id="char-search" class="glass-input" type="search" placeholder="Find character…" aria-label="Find character" />
+          <div class="filter-chip-row" id="char-elem-chips" aria-label="Filter by element"></div>
+          <div class="filter-chip-row" id="char-rarity-chips" aria-label="Filter by rarity"></div>
+          <div class="filter-chip-row" id="char-const-chips" aria-label="Filter by constellation"></div>
+        </div>
+      </nav>
+
+      <!-- Center Character Showcase -->
+      <div class="char-center">
+        <button class="nav-chevron nav-chevron-left" id="btn-arrow-prev" type="button" aria-label="Previous character">‹</button>
+
+        <div class="char-showcase" id="char-showcase">
+          <div class="showcase-halo" aria-hidden="true"></div>
+          <div class="showcase-rings" aria-hidden="true"></div>
+          <div class="showcase-avatar-wrap">
+            <img id="showcase-img" class="showcase-img" alt="" />
+          </div>
+          <div class="showcase-reflection" aria-hidden="true">
+            <img id="showcase-reflect-img" alt="" />
+          </div>
+          <div class="showcase-caption">
+            <div class="showcase-stars" id="showcase-stars"></div>
+            <div class="showcase-badges" id="showcase-badges"></div>
+          </div>
+        </div>
+
+        <button class="nav-chevron nav-chevron-right" id="btn-arrow-next" type="button" aria-label="Next character">›</button>
+      </div>
+
+      <!-- Right Detail Panel (updates per left tab) -->
+      <aside class="char-right" id="char-right" aria-live="polite"></aside>
+
+      <!-- Bottom Quick-Switch Bar (matches in-game bottom-left/bottom-right bar) -->
+      <footer class="hud-bottom">
+        <div class="hud-bottom-left">
+          <button class="bottom-btn" data-screen="weapons" type="button">Weapons</button>
+          <button class="bottom-btn" data-screen="artifacts" type="button">Artifacts</button>
+          <button class="bottom-btn" data-screen="devitems" type="button">Dev Items</button>
+          <button class="bottom-btn" data-screen="materials" type="button">Materials</button>
+        </div>
+        <div class="hud-bottom-right">
+          <button class="bottom-cta" id="btn-compare-current" type="button">Compare Character</button>
+          <span class="manifest-stamp" id="manifest-stamp"></span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== INVENTORY SCREENS (Weapons / Artifacts / Dev Items / Materials) ==================== -->
+    <section id="screen-inventory" class="screen screen-inventory" hidden aria-label="Inventory Screen">
+      <div class="inv-shell">
+        <div class="inv-main">
+          <!-- Filter & Search Bar -->
+          <div class="inv-toolbar">
+            <input id="inv-search" class="inv-search" type="search" placeholder="Search items…" aria-label="Search inventory" />
+            <div class="inv-filters" id="inv-filters"></div>
+            <select id="inv-sort" class="inv-sort" aria-label="Sort items"></select>
+            <div class="inv-counter" id="inv-counter">0 / 0</div>
+          </div>
+
+          <!-- Card Grid -->
+          <div class="inv-grid-wrap">
+            <div class="inv-grid" id="inv-grid" role="grid"></div>
+            <div class="inv-empty" id="inv-empty" hidden>No items match your current filters.</div>
+          </div>
+        </div>
+
+        <!-- Warm Cream Right-Side In-Game Detail Card -->
+        <aside class="inv-detail-pane" id="inv-detail" aria-live="polite"></aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DETAILS MODAL (Attributes -> Details button) ==================== -->
+  <div class="modal-backdrop" id="modal-details" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-details-title">
+      <div class="modal-head">
+        <h2 id="modal-details-title">Stat Details</h2>
+        <button class="modal-close" data-close="modal-details" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-details-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SIDE-BY-SIDE COMPARE MODAL ==================== -->
+  <div class="modal-backdrop" id="modal-compare" hidden>
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="modal-compare-title">
+      <div class="modal-head">
+        <div class="compare-head-left">
+          <h2 id="modal-compare-title">Side-by-Side Compare</h2>
+          <div class="compare-mode-tabs" id="compare-mode-tabs">
+            <button class="cmp-tab is-active" data-cmode="characters" type="button">Characters</button>
+            <button class="cmp-tab" data-cmode="weapons" type="button">Weapons</button>
+            <button class="cmp-tab" data-cmode="artifacts" type="button">Artifacts</button>
+          </div>
+        </div>
+        <button class="modal-close" data-close="modal-compare" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="compare-pickers">
+          <div class="cmp-picker">
+            <label for="cmp-acct-a">Slot A Account</label>
+            <select id="cmp-acct-a" class="inv-sort"></select>
+            <label for="cmp-item-a">Item A</label>
+            <select id="cmp-item-a" class="inv-sort"></select>
+          </div>
+          <div class="cmp-vs">VS</div>
+          <div class="cmp-picker">
+            <label for="cmp-acct-b">Slot B Account</label>
+            <select id="cmp-acct-b" class="inv-sort"></select>
+            <label for="cmp-item-b">Item B</label>
+            <select id="cmp-item-b" class="inv-sort"></select>
+          </div>
+        </div>
+        <div class="compare-grid" id="compare-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./ingame.js"></script>
+</body>
+</html>

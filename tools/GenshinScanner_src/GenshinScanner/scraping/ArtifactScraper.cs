@@ -140,7 +140,7 @@ namespace GenshinScanner
 					for (int i = 0; i < scrollCount; i++)
 					{
 						Navigation.sim.Mouse.VerticalScroll(-1);
-						Navigation.Wait(8);
+						Navigation.Wait(3);
 					}
 					Navigation.SystemWait(Navigation.Speed.Fast);
 					++page;
@@ -174,7 +174,7 @@ namespace GenshinScanner
 					for (int i = 0; i < scrollCount; i++)
 					{
 						Navigation.sim.Mouse.VerticalScroll(-1);
-						Navigation.Wait(8);
+						Navigation.Wait(3);
 					}
 					Navigation.SystemWait(Navigation.Speed.Fast);
 					++page;
@@ -194,7 +194,7 @@ namespace GenshinScanner
 								for (int i = 0; i < 10; i++)
 								{
 									Navigation.sim.Mouse.VerticalScroll(-1);
-									Navigation.Wait(8);
+									Navigation.Wait(3);
 								}
 								Navigation.SystemWait(Navigation.Speed.Fast);
 								(rectangles, cols, rows) = GetPageOfItems(page, acceptLess: artifactCount - cardsQueued <= fullPage);

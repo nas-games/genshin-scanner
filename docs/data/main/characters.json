@@ -548,7 +548,7 @@
     "element": "Electro",
     "weapon_type": "Catalyst",
     "rarity": 5,
-    "icon_url": null,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Mitya.png",
     "level": 90,
     "ascension": 6,
     "constellation": 0,
@@ -1984,7 +1984,7 @@
         "Stellar-Conduct"
       ],
       "default_er_target": 160.0,
-      "notes": "C3 Electro Polearm Stellar-Conduct healer and buffer with Song of the Vigil."
+      "notes": "Electro Polearm Stellar-Conduct healer and buffer with Song of the Vigil."
     }
   },
   {
@@ -2085,7 +2085,7 @@
     "element": "Electro",
     "weapon_type": "Sword",
     "rarity": 4,
-    "icon_url": null,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Valeriy.png",
     "level": 50,
     "ascension": 3,
     "constellation": 0,

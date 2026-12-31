@@ -629,7 +629,7 @@
       "name": "Mitya",
       "type": "character",
       "rarity": 5,
-      "icon_url": null
+      "icon_url": "./assets/icons/UI_AvatarIcon_Mitya.png"
     },
     {
       "key": "Mona",
@@ -888,7 +888,7 @@
       "name": "Valeriy",
       "type": "character",
       "rarity": 4,
-      "icon_url": null
+      "icon_url": "./assets/icons/UI_AvatarIcon_Valeriy.png"
     },
     {
       "key": "Varesa",

@@ -1,57 +1,113 @@
 [
   {
-    "key": "Barbara",
-    "name": "Barbara",
-    "element": "Hydro",
-    "weapon_type": "Catalyst",
+    "key": "Alyosha",
+    "name": "Alyosha",
+    "element": "Electro",
+    "weapon_type": "Polearm",
     "rarity": 4,
-    "icon_url": "./assets/icons/UI_AvatarIcon_Barbara.png",
-    "level": 90,
-    "ascension": 6,
-    "constellation": 6,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Alyosha.png",
+    "level": 80,
+    "ascension": 5,
+    "constellation": 5,
     "talents": {
-      "auto": 8,
-      "skill": 10,
-      "burst": 10
+      "auto": 2,
+      "skill": 3,
+      "burst": 5
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_2ed2642f",
+    "equipped_weapon_id": "wpn_3007b5f5",
     "talent_upgrade": {
-      "book_series": "Freedom",
+      "book_series": "Fortitude",
       "book_keys": [
-        "TeachingsOfFreedom",
-        "GuideToFreedom",
-        "PhilosophiesOfFreedom"
+        "TeachingsOfFortitude",
+        "GuideToFortitude",
+        "PhilosophiesOfFortitude"
       ],
       "book_days": [
-        "Monday",
-        "Thursday",
+        "Tuesday",
+        "Friday",
         "Sunday"
       ],
-      "domain_name": "Domain of Mastery: Frosted Altar",
+      "domain_name": "Domain of Mastery: Hermitage",
       "boss_drop": {
-        "key": "RingOfBoreas",
-        "name": "Ring of Boreas"
+        "key": "ElixirOfTheHeretic",
+        "name": "Elixir of the Heretic"
       }
     },
     "team_meta": {
       "primary_role": "healer",
       "roles": [
         "healer",
-        "driver"
+        "buffer"
       ],
       "scaling_stats": [
-        "HP"
+        "ATK",
+        "ER"
       ],
-      "burst_cost": 80,
-      "off_field_app": false,
+      "burst_cost": 70,
+      "off_field_app": true,
       "archetypes": [
-        "Bloom",
-        "Freeze",
-        "Taser"
+        "Stellar-Conduct"
       ],
-      "default_er_target": 140.0,
-      "notes": "C6 with 4pc Ocean-Hued Clam."
+      "default_er_target": 160.0,
+      "notes": "Electro Polearm Stellar-Conduct healer and buffer with Song of the Vigil."
+    }
+  },
+  {
+    "key": "Anastasya",
+    "name": "Anastasya",
+    "element": "Cryo",
+    "weapon_type": "Bow",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Anastasya.png",
+    "level": 85,
+    "ascension": 6,
+    "constellation": 0,
+    "talents": {
+      "auto": 6,
+      "skill": 6,
+      "burst": 6
+    },
+    "build_status": "built",
+    "equipped_weapon_id": "wpn_a381ea3c",
+    "talent_upgrade": {
+      "book_series": "Charity",
+      "book_keys": [
+        "TeachingsOfCharity",
+        "GuideToCharity",
+        "PhilosophiesOfCharity"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Contemplation",
+      "boss_drop": {
+        "key": "MaskOfTheVirtuousDoctor",
+        "name": "Mask of the Virtuous Doctor"
+      }
+    },
+    "team_meta": {
+      "primary_role": "hybrid",
+      "roles": [
+        "off_field_dps",
+        "buffer",
+        "on_field_dps"
+      ],
+      "scaling_stats": [
+        "ATK",
+        "EM"
+      ],
+      "burst_cost": 50,
+      "off_field_app": true,
+      "archetypes": [
+        "Stellar Swirl",
+        "Stellar-Conduct",
+        "Freeze"
+      ],
+      "default_er_target": 120.0,
+      "notes": "Cryo Bow Archon (Tsaritsa): off-field Stellar Glimmer buffer/sub-DPS (Tap E) or on-field spear DPS (Hold E)."
     }
   },
   {
@@ -112,114 +168,49 @@
     }
   },
   {
-    "key": "Alyosha",
-    "name": "Alyosha",
-    "element": "Electro",
-    "weapon_type": "Polearm",
+    "key": "Sucrose",
+    "name": "Sucrose",
+    "element": "Anemo",
+    "weapon_type": "Catalyst",
     "rarity": 4,
-    "icon_url": "./assets/icons/UI_AvatarIcon_Alyosha.png",
-    "level": 80,
-    "ascension": 5,
-    "constellation": 5,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Sucrose.png",
+    "level": 90,
+    "ascension": 6,
+    "constellation": 3,
     "talents": {
-      "auto": 2,
-      "skill": 3,
-      "burst": 5
+      "auto": 7,
+      "skill": 8,
+      "burst": 7
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_3007b5f5",
+    "equipped_weapon_id": "wpn_431570c3",
     "talent_upgrade": {
-      "book_series": "Fortitude",
+      "book_series": "Freedom",
       "book_keys": [
-        "TeachingsOfFortitude",
-        "GuideToFortitude",
-        "PhilosophiesOfFortitude"
-      ],
-      "book_days": [
-        "Tuesday",
-        "Friday",
-        "Sunday"
-      ],
-      "domain_name": "Domain of Mastery: Hermitage",
-      "boss_drop": {
-        "key": "ElixirOfTheHeretic",
-        "name": "Elixir of the Heretic"
-      }
-    },
-    "team_meta": {
-      "primary_role": "healer",
-      "roles": [
-        "healer",
-        "buffer"
-      ],
-      "scaling_stats": [
-        "ATK",
-        "ER"
-      ],
-      "burst_cost": 70,
-      "off_field_app": true,
-      "archetypes": [
-        "Stellar-Conduct"
-      ],
-      "default_er_target": 160.0,
-      "notes": "C3 Electro Polearm Stellar-Conduct healer and buffer with Song of the Vigil."
-    }
-  },
-  {
-    "key": "Anastasya",
-    "name": "Anastasya",
-    "element": "Cryo",
-    "weapon_type": "Bow",
-    "rarity": 5,
-    "icon_url": "./assets/icons/UI_AvatarIcon_Anastasya.png",
-    "level": 80,
-    "ascension": 5,
-    "constellation": 0,
-    "talents": {
-      "auto": 6,
-      "skill": 6,
-      "burst": 6
-    },
-    "build_status": "built",
-    "equipped_weapon_id": "wpn_a381ea3c",
-    "talent_upgrade": {
-      "book_series": "Charity",
-      "book_keys": [
-        "TeachingsOfCharity",
-        "GuideToCharity",
-        "PhilosophiesOfCharity"
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
       ],
       "book_days": [
         "Monday",
         "Thursday",
         "Sunday"
       ],
-      "domain_name": "Domain of Mastery: Contemplation",
+      "domain_name": "Domain of Mastery: Frosted Altar",
       "boss_drop": {
-        "key": "MaskOfTheVirtuousDoctor",
-        "name": "Mask of the Virtuous Doctor"
+        "key": "SpiritLocketOfBoreas",
+        "name": "Spirit Locket of Boreas"
       }
     },
     "team_meta": {
       "primary_role": "hybrid",
-      "roles": [
-        "off_field_dps",
-        "buffer",
-        "on_field_dps"
-      ],
+      "roles": [],
       "scaling_stats": [
-        "ATK",
-        "EM"
+        "ATK"
       ],
-      "burst_cost": 50,
-      "off_field_app": true,
-      "archetypes": [
-        "Stellar Swirl",
-        "Stellar-Conduct",
-        "Freeze"
-      ],
-      "default_er_target": 120.0,
-      "notes": "Cryo Bow Archon (Tsaritsa): off-field Stellar Glimmer buffer/sub-DPS (Tap E) or on-field spear DPS (Hold E)."
+      "burst_cost": 80,
+      "off_field_app": false,
+      "archetypes": []
     }
   },
   {
@@ -284,7 +275,7 @@
       "burst": 1
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_8377b0ed",
+    "equipped_weapon_id": "wpn_a3cf227e",
     "talent_upgrade": null,
     "team_meta": {
       "primary_role": "buffer",
@@ -410,6 +401,61 @@
     }
   },
   {
+    "key": "Barbara",
+    "name": "Barbara",
+    "element": "Hydro",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_AvatarIcon_Barbara.png",
+    "level": 90,
+    "ascension": 6,
+    "constellation": 6,
+    "talents": {
+      "auto": 8,
+      "skill": 10,
+      "burst": 10
+    },
+    "build_status": "built",
+    "equipped_weapon_id": "wpn_2ed2642f",
+    "talent_upgrade": {
+      "book_series": "Freedom",
+      "book_keys": [
+        "TeachingsOfFreedom",
+        "GuideToFreedom",
+        "PhilosophiesOfFreedom"
+      ],
+      "book_days": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "domain_name": "Domain of Mastery: Frosted Altar",
+      "boss_drop": {
+        "key": "RingOfBoreas",
+        "name": "Ring of Boreas"
+      }
+    },
+    "team_meta": {
+      "primary_role": "healer",
+      "roles": [
+        "healer",
+        "driver"
+      ],
+      "scaling_stats": [
+        "HP"
+      ],
+      "burst_cost": 80,
+      "off_field_app": false,
+      "archetypes": [
+        "Bloom",
+        "Freeze",
+        "Taser"
+      ],
+      "default_er_target": 140.0,
+      "notes": "C6 with 4pc Ocean-Hued Clam."
+    }
+  },
+  {
     "key": "Yanfei",
     "name": "Yanfei",
     "element": "Pyro",
@@ -497,52 +543,6 @@
         "ATK"
       ],
       "burst_cost": 60,
-      "off_field_app": false,
-      "archetypes": []
-    }
-  },
-  {
-    "key": "Sucrose",
-    "name": "Sucrose",
-    "element": "Anemo",
-    "weapon_type": "Catalyst",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_AvatarIcon_Sucrose.png",
-    "level": 90,
-    "ascension": 6,
-    "constellation": 3,
-    "talents": {
-      "auto": 7,
-      "skill": 8,
-      "burst": 7
-    },
-    "build_status": "built",
-    "equipped_weapon_id": "wpn_431570c3",
-    "talent_upgrade": {
-      "book_series": "Freedom",
-      "book_keys": [
-        "TeachingsOfFreedom",
-        "GuideToFreedom",
-        "PhilosophiesOfFreedom"
-      ],
-      "book_days": [
-        "Monday",
-        "Thursday",
-        "Sunday"
-      ],
-      "domain_name": "Domain of Mastery: Frosted Altar",
-      "boss_drop": {
-        "key": "SpiritLocketOfBoreas",
-        "name": "Spirit Locket of Boreas"
-      }
-    },
-    "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
-      "scaling_stats": [
-        "ATK"
-      ],
-      "burst_cost": 80,
       "off_field_app": false,
       "archetypes": []
     }

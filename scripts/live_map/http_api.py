@@ -5,10 +5,12 @@ from __future__ import annotations
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import logging
+import mimetypes
+from pathlib import Path
 import re
 import sys
 from typing import Any
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from .logging_setup import daily_log_path, get_log_dir, get_memory_handler, normal_log_path
 
@@ -18,6 +20,20 @@ MAX_BODY_BYTES = 65536
 _LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 _LOCAL_ORIGIN_RE = re.compile(r"^http://(127\.0\.0\.1|localhost)(:\d+)?$", re.IGNORECASE)
 _HOYOLAB_ORIGIN = "https://act.hoyolab.com"
+_DEFAULT_DOCS_DIR = Path(__file__).resolve().parents[2] / "docs"
+_EXTRA_MIME_TYPES = {
+    ".js": "application/javascript; charset=utf-8",
+    ".mjs": "application/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".html": "text/html; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".webp": "image/webp",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".ico": "image/x-icon",
+}
 
 
 class LiveMapHTTPServer(ThreadingHTTPServer):
@@ -51,16 +67,22 @@ def _is_allowed_origin(origin: str) -> bool:
     return bool(_LOCAL_ORIGIN_RE.match(origin))
 
 
-def make_handler(controller: Any, bind_host: str = "127.0.0.1") -> type[BaseHTTPRequestHandler]:
-    """Build a request handler bound to duck-typed controller (get_snapshot/configure/health)."""
+def make_handler(
+    controller: Any,
+    bind_host: str = "127.0.0.1",
+    docs_dir: Path | str | None = None,
+) -> type[BaseHTTPRequestHandler]:
+    """Build a request handler serving Live Map Sync API + static docs/ web app."""
     allowed_hosts = set(_LOOPBACK_HOSTS)
     if bind_host:
         allowed_hosts.add(bind_host.strip().lower())
+    docs_root = Path(docs_dir).resolve() if docs_dir is not None else _DEFAULT_DOCS_DIR.resolve()
+    has_docs = docs_root.is_dir()
 
     class LiveMapRequestHandler(BaseHTTPRequestHandler):
         def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
             first = str(args[0]) if args else ""
-            if "/api/live-pos" in first or "/api/live-logs" in first:
+            if "/api/live-pos" in first or "/api/live-logs" in first or "/assets/" in first:
                 return
             logger.debug("HTTP %s", format % args)
 
@@ -93,6 +115,34 @@ def make_handler(controller: Any, bind_host: str = "127.0.0.1") -> type[BaseHTTP
             self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
             self.wfile.write(raw)
+
+        def _serve_static(self, url_path: str) -> bool:
+            if not has_docs:
+                return False
+            rel = unquote(url_path).lstrip("/")
+            if not rel:
+                rel = "index.html"
+            try:
+                target = (docs_root / rel).resolve()
+            except (OSError, ValueError):
+                self._send_json(400, {"error": "Invalid path"})
+                return True
+            if target != docs_root and docs_root not in target.parents:
+                self._send_json(403, {"error": "Forbidden path"})
+                return True
+            if target.is_dir():
+                target = target / "index.html"
+            if not target.is_file():
+                return False
+            ext = target.suffix.lower()
+            ctype = _EXTRA_MIME_TYPES.get(ext) or mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+            data = target.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return True
 
         def do_OPTIONS(self) -> None:  # noqa: N802
             if not self._check_host():
@@ -140,7 +190,7 @@ def make_handler(controller: Any, bind_host: str = "127.0.0.1") -> type[BaseHTTP
                     },
                 )
                 return
-            if path in ("/", "/index.html"):
+            if path == "/api/status":
                 self._send_json(
                     200,
                     {
@@ -150,10 +200,35 @@ def make_handler(controller: Any, bind_host: str = "127.0.0.1") -> type[BaseHTTP
                             "/api/live-health",
                             "/api/live-logs",
                             "/api/live-config",
+                            "/api/status",
                         ],
+                        "web_pages": ["/index.html", "/ingame.html"],
                         "status": controller.get_snapshot(),
                     },
                 )
+                return
+            if path in ("/", "/index.html"):
+                accept = (self.headers.get("Accept") or "").lower()
+                if has_docs and "text/html" in accept or (has_docs and "application/json" not in accept):
+                    if self._serve_static(path):
+                        return
+                self._send_json(
+                    200,
+                    {
+                        "service": "teyvat-live-map-sync",
+                        "endpoints": [
+                            "/api/live-pos",
+                            "/api/live-health",
+                            "/api/live-logs",
+                            "/api/live-config",
+                            "/api/status",
+                        ],
+                        "web_pages": ["/index.html", "/ingame.html"],
+                        "status": controller.get_snapshot(),
+                    },
+                )
+                return
+            if self._serve_static(path):
                 return
             self._send_json(404, {"error": "Not found"})
 

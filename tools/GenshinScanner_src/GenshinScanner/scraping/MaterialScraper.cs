@@ -63,24 +63,80 @@ namespace GenshinScanner
 				inventory.Materials.Add(new Material("Mora", ScanMora()));
 			}
 
+			MaterialIconMatcher.EnsureInitialized();
 			int scrollCount = 0;
+			int iconHits = 0;
+			int ocrFallbacks = 0;
 			HashSet<string> seenNames = new HashSet<string>(inventory.Materials.Select(m => m.name));
+			HashSet<ulong> seenPlateHashes = new HashSet<ulong>();
 			object materialsLock = new object();
 			List<Task> pendingWorkers = new List<Task>();
-			SemaphoreSlim workerGate = new SemaphoreSlim(3, 3);
+			// Option 4: use 6 of the 8 pre-initialized Tesseract engines for parallel OCR
+			SemaphoreSlim workerGate = new SemaphoreSlim(6, 6);
 			Inventory targetInventory = inventory;
 
-			void QueueMaterialQuantity(Rectangle rect, string itemName, Bitmap itemNameplate)
-			{
-				int bottom = Math.Min(Navigation.GetHeight(), rect.Bottom + 18);
-				var region = new RECT(
-					Left: rect.X,
-					Top: (int)(rect.Y + (0.8 * rect.Height)),
-					Right: rect.Right,
-					Bottom: bottom);
-				Bitmap qtyBmp = Navigation.CaptureRegion(region);
-				Bitmap plateBmp = itemNameplate;
+			// Option 2: cache page-1 grid rectangles across pages 2..N-1 (re-detect on LastPage)
+			List<Rectangle> cachedRects = null;
+			int cachedCols = 0, cachedRows = 0;
 
+			// Option 1 helper: fast 32x8 grayscale perceptual hash of nameplate crop (<1ms)
+			ulong ComputeNameplateHash(Bitmap plate)
+			{
+				ulong hash = 14695981039346656037UL; // FNV-1a offset basis
+				using (Bitmap tiny = GenshinProcesor.ResizeImage(plate, 32, 8))
+				{
+					for (int y = 0; y < tiny.Height; y++)
+					{
+						for (int x = 0; x < tiny.Width; x++)
+						{
+							Color c = tiny.GetPixel(x, y);
+							byte bucket = (byte)((int)(c.R * 0.299 + c.G * 0.587 + c.B * 0.114) >> 4); // 4-bit quantized
+							hash ^= bucket;
+							hash *= 1099511628211UL;
+						}
+					}
+				}
+				return hash;
+			}
+
+			Bitmap CropQuantityFromPage(Bitmap pageBmp, Rectangle rect, int pillTop, int pillBottom)
+			{
+				int top, bottom;
+				if (pillTop > 0 && pillBottom > pillTop)
+				{
+					top = Math.Max(0, pillTop - 16);
+					bottom = Math.Min(pageBmp.Height, pillBottom + 2);
+				}
+				else
+				{
+					top = Math.Max(0, (int)(rect.Y + (0.8 * rect.Height)));
+					bottom = Math.Min(pageBmp.Height, rect.Bottom + 48);
+				}
+				int x = Math.Max(0, rect.X);
+				int right = Math.Min(pageBmp.Width, rect.Right);
+				int cw = Math.Max(1, right - x);
+				int ch = Math.Max(1, bottom - top);
+				Rectangle crop = new Rectangle(x, top, cw, ch);
+				return pageBmp.Clone(crop, pageBmp.PixelFormat);
+			}
+
+			Bitmap CaptureNameplateBitmap()
+			{
+				var refWidth = 1280.0;
+				var refHeight = 800.0;
+				var width = Navigation.GetWidth();
+				var height = Navigation.GetHeight();
+				var reference = new Rectangle(872, 80, 327, 37);
+				var region = new RECT(
+					Left: (int)(reference.Left / refWidth * width),
+					Top: (int)(reference.Top / refHeight * height),
+					Right: (int)(reference.Right / refWidth * width),
+					Bottom: (int)(reference.Bottom / refHeight * height));
+				return Navigation.CaptureRegion(region);
+			}
+
+			void QueueKnownMaterial(Bitmap qtyBmp, string itemName, Bitmap plateBmp)
+			{
 				workerGate.Wait();
 				Task t = Task.Run(() =>
 				{
@@ -102,7 +158,8 @@ namespace GenshinScanner
 							targetInventory.Materials.Add(mat);
 						}
 						UserInterface.ResetCharacterDisplay();
-						UserInterface.SetMaterial(plateBmp, qtyBmp, itemName, count);
+						if (plateBmp != null)
+							UserInterface.SetMaterial(plateBmp, qtyBmp, itemName, count);
 					}
 					catch (Exception ex)
 					{
@@ -119,55 +176,167 @@ namespace GenshinScanner
 				pendingWorkers.Add(t);
 			}
 
+			// Option 1: fully parallel nameplate + quantity worker for fallback cards
+			void QueueFallbackCard(Bitmap qtyBmp, Bitmap plateBmp, InventoryPage pageKind)
+			{
+				workerGate.Wait();
+				Task t = Task.Run(() =>
+				{
+					try
+					{
+						string itemName = ParseMaterialNameFromBitmap(plateBmp, pageKind);
+						if (string.IsNullOrEmpty(itemName)) return;
+
+						lock (materialsLock)
+						{
+							if (seenNames.Contains(itemName)) return;
+							seenNames.Add(itemName);
+						}
+
+						int count = ParseQuantityFromBitmap(qtyBmp);
+						if (count == 0)
+						{
+							UserInterface.AddError($"Failed to parse quantity for {itemName}");
+							SaveInventoryBitmap(qtyBmp, $"{itemName}_Quantity.png");
+						}
+						else if (Properties.Settings.Default.LogScreenshots)
+						{
+							SaveInventoryBitmap(qtyBmp, $"{itemName}_Quantity.png");
+						}
+						var mat = new Material(itemName, count);
+						lock (materialsLock)
+						{
+							targetInventory.Materials.Add(mat);
+						}
+						UserInterface.ResetCharacterDisplay();
+						UserInterface.SetMaterial(plateBmp, qtyBmp, itemName, count);
+					}
+					catch (Exception ex)
+					{
+						Logger.Error(ex, "Error processing fallback material card");
+					}
+					finally
+					{
+						qtyBmp.Dispose();
+						plateBmp.Dispose();
+						workerGate.Release();
+					}
+				});
+				pendingWorkers.Add(t);
+			}
+
 			List<Rectangle> rectangles;
 			int page = 1;
+			InventoryPage currentKind = inventoryPage;
 
 			try
 			{
-				// Keep scanning while not repeating any items names
 				while (true)
 				{
 					int rows, cols;
-					// Find all items on the screen
-					(rectangles, cols, rows) = GetPageOfItems(page, acceptLess: true);
-
-					// Remove last row. Sometimes the bottom of a page of items is caught which results
-					// in a faded quantity that can't be parsed.
-					var r = rectangles.Take(rectangles.Count() - cols).ToList();
-
-					Logger.Debug("Scanning material page {0}", page);
-					Logger.Debug("Located {0} possible item locations on page.", rectangles.Count);
-
-					foreach (var rectangle in r)
+					if (cachedRects == null)
 					{
-						ClickItemAndWaitForCard(rectangle);
+						(rectangles, cols, rows) = GetPageOfItems(page, acceptLess: true);
+						cachedRects = rectangles;
+						cachedCols = cols;
+						cachedRows = rows;
+					}
+					else
+					{
+						rectangles = cachedRects;
+						cols = cachedCols;
+						rows = cachedRows;
+					}
 
-						string itemName = ScanMaterialName(out Bitmap nameplate);
+					// Remove last row (may be partially clipped/faded before scrolling)
+					var r = rectangles.Take(rectangles.Count() - cols).ToList();
+					Logger.Debug("Scanning material page {0} ({1} cards, iconMatcher={2})", page, r.Count, MaterialIconMatcher.IsReady);
 
-						// Check if repeat material has been found
-						if (seenNames.Contains(itemName))
+					// Option 5: capture the entire page ONCE and match icons locally (pill-anchored!)
+					using (Bitmap pageBmp = Navigation.CaptureWindow())
+					{
+						foreach (var rectangle in r)
 						{
-							Logger.Debug("Repeat material found. Scrolling until end");
-							nameplate.Dispose();
-							goto LastPage;
-						}
-						else if (!string.IsNullOrEmpty(itemName))
-						{
-							seenNames.Add(itemName);
-							// Offload quantity OCR to parallel worker (worker disposes nameplate & quantity bitmaps)
-							QueueMaterialQuantity(rectangle, itemName, nameplate);
-						}
-						else
-						{
-							nameplate.Dispose();
+							int pillTop, pillBottom;
+							MaterialIconMatcher.TryFindCreamPill(pageBmp, rectangle, out pillTop, out pillBottom);
+							string matchedName = MaterialIconMatcher.MatchCard(pageBmp, rectangle, pillTop, pillBottom);
+							if (matchedName != null)
+							{
+								iconHits++;
+								bool isRepeat;
+								lock (materialsLock)
+								{
+									isRepeat = seenNames.Contains(matchedName);
+									if (!isRepeat) seenNames.Add(matchedName);
+								}
+								if (isRepeat)
+								{
+									Logger.Debug("Repeat material (icon) '{0}' found. Scrolling to end.", matchedName);
+									goto LastPage;
+								}
+								Bitmap qtyBmp = CropQuantityFromPage(pageBmp, rectangle, pillTop, pillBottom);
+								QueueKnownMaterial(qtyBmp, matchedName, null);
+								continue;
+							}
+
+							// Fallback (Option 1 + Option 3): click card, hash nameplate, offload OCR
+							ocrFallbacks++;
+							ClickItemAndWaitForCard(rectangle);
+							Bitmap nameplate = CaptureNameplateBitmap();
+							ulong plateHash = ComputeNameplateHash(nameplate);
+
+							bool hashSeen;
+							lock (materialsLock)
+							{
+								hashSeen = seenPlateHashes.Contains(plateHash);
+							}
+
+							if (hashSeen)
+							{
+								string itemName = ParseMaterialNameFromBitmap(nameplate, currentKind);
+								bool isRepeat;
+								lock (materialsLock)
+								{
+									isRepeat = !string.IsNullOrEmpty(itemName) && seenNames.Contains(itemName);
+								}
+								if (isRepeat)
+								{
+									Logger.Debug("Repeat material (hash+OCR) '{0}' found. Scrolling to end.", itemName);
+									nameplate.Dispose();
+									goto LastPage;
+								}
+								if (!string.IsNullOrEmpty(itemName))
+								{
+									lock (materialsLock) { seenNames.Add(itemName); }
+									Bitmap qtyBmp = CropQuantityFromPage(pageBmp, rectangle, pillTop, pillBottom);
+									QueueKnownMaterial(qtyBmp, itemName, nameplate);
+								}
+								else
+								{
+									nameplate.Dispose();
+								}
+							}
+							else
+							{
+								lock (materialsLock) { seenPlateHashes.Add(plateHash); }
+								Bitmap qtyBmp = CropQuantityFromPage(pageBmp, rectangle, pillTop, pillBottom);
+								QueueFallbackCard(qtyBmp, nameplate, currentKind);
+							}
 						}
 					}
 
+					if (r.Count == 0)
+					{
+						Logger.Warn("No material cards located on page {0}; aborting tab scan.", page);
+						return;
+					}
+
+					// Drain fallback name-OCR tasks before repeat check on scrolled pages would matter
 					Navigation.SetCursor(r.Last().Center().X, r.Last().Center().Y);
 					Navigation.Click();
-					Navigation.Wait(40);
+					Navigation.Wait(35);
 
-					Logger.Debug("Finished page of materials. Scrolling...");
+					Logger.Debug("Finished page {0} of materials. Scrolling...", page);
 
 					// 2560x1600 material card row pitch (~9.67 notches/row): 39, 39, 38 notches for 4-row advance
 					int scrollNotches = (int)Math.Floor(9.67 * Math.Max(1, rows - 1)) + (scrollCount % 3 != 2 ? 1 : 0);
@@ -182,48 +351,74 @@ namespace GenshinScanner
 				}
 
 			LastPage:
-				// scroll down as much as possible
+				// Ensure any pending fallback nameplate OCR completes before walking LastPage backwards
+				if (pendingWorkers.Count > 0)
+				{
+					Task.WaitAll(pendingWorkers.ToArray());
+					pendingWorkers.Clear();
+				}
+
 				for (int i = 0; i < 20; i++)
 				{
 					Navigation.sim.Mouse.VerticalScroll(-1);
 					Navigation.SystemWait(Navigation.Speed.InventoryScroll);
 				}
 
-				Navigation.Wait(350);
+				Navigation.Wait(300);
 
 				(rectangles, _, _) = GetPageOfItems(page, acceptLess: true);
 				bool passby = true;
-				for (int i = rectangles.Count - 1; i >= 0; i--) // Click through backwards to short-circuit after new materials
+				using (Bitmap lastPageBmp = Navigation.CaptureWindow())
 				{
-					Rectangle rectangle = rectangles[i];
-					ClickItemAndWaitForCard(rectangle);
-
-					string itemName = ScanMaterialName(out Bitmap nameplate);
-
-					if (seenNames.Contains(itemName) && passby)
+					for (int i = rectangles.Count - 1; i >= 0; i--)
 					{
-						nameplate.Dispose();
-						continue;
-					}
+						Rectangle rectangle = rectangles[i];
+						int pillTop, pillBottom;
+						MaterialIconMatcher.TryFindCreamPill(lastPageBmp, rectangle, out pillTop, out pillBottom);
+						string itemName = MaterialIconMatcher.MatchCard(lastPageBmp, rectangle, pillTop, pillBottom);
+						Bitmap nameplate = null;
 
-					if (!seenNames.Contains(itemName))
-					{
-						if (!string.IsNullOrEmpty(itemName))
+						if (itemName != null)
 						{
-							seenNames.Add(itemName);
-							QueueMaterialQuantity(rectangle, itemName, nameplate);
-							passby = false; // New material found so break on next old material
+							iconHits++;
 						}
 						else
 						{
-							nameplate.Dispose();
+							ocrFallbacks++;
+							ClickItemAndWaitForCard(rectangle);
+							nameplate = CaptureNameplateBitmap();
+							itemName = ParseMaterialNameFromBitmap(nameplate, currentKind);
 						}
-					}
-					else
-					{
-						Logger.Debug("Last material scanned, {0}.", itemName);
-						nameplate.Dispose();
-						break;
+
+						bool alreadySeen;
+						lock (materialsLock)
+						{
+							alreadySeen = !string.IsNullOrEmpty(itemName) && seenNames.Contains(itemName);
+						}
+
+						if (alreadySeen && passby)
+						{
+							nameplate?.Dispose();
+							continue;
+						}
+
+						if (!alreadySeen && !string.IsNullOrEmpty(itemName))
+						{
+							lock (materialsLock) { seenNames.Add(itemName); }
+							Bitmap qtyBmp = CropQuantityFromPage(lastPageBmp, rectangle, pillTop, pillBottom);
+							QueueKnownMaterial(qtyBmp, itemName, nameplate);
+							passby = false;
+						}
+						else if (alreadySeen)
+						{
+							Logger.Debug("Last material scanned, {0}.", itemName);
+							nameplate?.Dispose();
+							break;
+						}
+						else
+						{
+							nameplate?.Dispose();
+						}
 					}
 				}
 			}
@@ -232,6 +427,7 @@ namespace GenshinScanner
 				if (pendingWorkers.Count > 0)
 					Task.WaitAll(pendingWorkers.ToArray());
 				workerGate.Dispose();
+				Logger.Info("Material scan summary ({0}): iconHits={1}, ocrFallbacks={2}", currentKind, iconHits, ocrFallbacks);
 			}
 		}
 
@@ -279,6 +475,26 @@ namespace GenshinScanner
 			}
 		}
 
+		private static string ParseMaterialNameFromBitmap(Bitmap bm, InventoryPage pageKind)
+		{
+			using (Bitmap gamma = GenshinProcesor.WithGamma(bm, 0.2, 0.2, 0.2))
+			using (Bitmap n = GenshinProcesor.ConvertToGrayscale(gamma))
+			{
+				GenshinProcesor.SetInvert(n);
+
+				string text = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.Auto);
+				text = Regex.Replace(text, @"[\W\s]", string.Empty).ToLower();
+
+				if (pageKind == InventoryPage.CharacterDevelopmentItems)
+					return GenshinProcesor.FindClosestDevelopmentName(text);
+
+				if (pageKind == InventoryPage.Materials)
+					return GenshinProcesor.FindClosestMaterialName(text);
+
+				return null;
+			}
+		}
+
 		public string ScanMaterialName(out Bitmap nameplate)
 		{
 			// Grab item name on right
@@ -300,23 +516,7 @@ namespace GenshinScanner
 			using (Bitmap bm = Navigation.CaptureRegion(region))
 			{
 				nameplate = (Bitmap)bm.Clone();
-
-				using (Bitmap gamma = GenshinProcesor.WithGamma(bm, 0.2, 0.2, 0.2))
-				using (Bitmap n = GenshinProcesor.ConvertToGrayscale(gamma))
-				{
-					GenshinProcesor.SetInvert(n);
-
-					string text = GenshinProcesor.AnalyzeText(n, Tesseract.PageSegMode.Auto);
-					text = Regex.Replace(text, @"[\W\s]", string.Empty).ToLower();
-
-					if (inventoryPage == InventoryPage.CharacterDevelopmentItems)
-						return GenshinProcesor.FindClosestDevelopmentName(text);
-
-					if (inventoryPage == InventoryPage.Materials)
-						return GenshinProcesor.FindClosestMaterialName(text);
-
-					return null;
-				}
+				return ParseMaterialNameFromBitmap(bm, inventoryPage);
 			}
 		}
 

@@ -9,7 +9,7 @@
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
-    "astral_mark": false,
+    "astral_mark": true,
     "elixir_crafted": false,
     "equipped_char_key": "Alyosha",
     "substats": [
@@ -249,7 +249,7 @@
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
-    "astral_mark": false,
+    "astral_mark": true,
     "elixir_crafted": false,
     "equipped_char_key": "Fischl",
     "substats": [
@@ -329,7 +329,7 @@
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
-    "astral_mark": false,
+    "astral_mark": true,
     "elixir_crafted": false,
     "equipped_char_key": "Yanfei",
     "substats": [
@@ -1049,7 +1049,7 @@
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
-    "astral_mark": false,
+    "astral_mark": true,
     "elixir_crafted": false,
     "equipped_char_key": "Fischl",
     "substats": [
@@ -1448,8 +1448,8 @@
     "icon_url": "./assets/icons/UI_RelicIcon_14004_3.png",
     "level": 12,
     "main_stat_key": "critRate_",
-    "locked": false,
-    "astral_mark": false,
+    "locked": true,
+    "astral_mark": true,
     "elixir_crafted": false,
     "equipped_char_key": "Fischl",
     "substats": [

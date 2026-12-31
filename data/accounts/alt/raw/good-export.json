@@ -14,13 +14,22 @@
       "id": 0
     },
     {
+      "key": "ExaiphanesBlade",
+      "level": 90,
+      "ascension": 6,
+      "refinement": 5,
+      "location": "TravelerCryo",
+      "lock": false,
+      "id": 1
+    },
+    {
       "key": "SkywardPride",
       "level": 60,
       "ascension": 4,
       "refinement": 1,
       "location": "Diluc",
       "lock": false,
-      "id": 1
+      "id": 2
     },
     {
       "key": "FavoniusWarbow",
@@ -29,7 +38,7 @@
       "refinement": 3,
       "location": "Aloy",
       "lock": false,
-      "id": 2
+      "id": 3
     },
     {
       "key": "EyeOfPerception",
@@ -38,7 +47,7 @@
       "refinement": 2,
       "location": "Yanfei",
       "lock": false,
-      "id": 3
+      "id": 4
     },
     {
       "key": "MappaMare",
@@ -47,7 +56,7 @@
       "refinement": 5,
       "location": "Barbara",
       "lock": false,
-      "id": 4
+      "id": 5
     },
     {
       "key": "TheWidsith",
@@ -56,7 +65,7 @@
       "refinement": 5,
       "location": "Lisa",
       "lock": false,
-      "id": 5
+      "id": 6
     },
     {
       "key": "FavoniusCodex",
@@ -65,7 +74,7 @@
       "refinement": 2,
       "location": "Mona",
       "lock": false,
-      "id": 6
+      "id": 7
     },
     {
       "key": "DragonspineSpear",
@@ -74,7 +83,7 @@
       "refinement": 1,
       "location": "Rosaria",
       "lock": false,
-      "id": 7
+      "id": 8
     },
     {
       "key": "Whiteblind",
@@ -83,7 +92,7 @@
       "refinement": 5,
       "location": "Noelle",
       "lock": false,
-      "id": 8
+      "id": 9
     },
     {
       "key": "TheBell",
@@ -92,7 +101,7 @@
       "refinement": 3,
       "location": "Xinyan",
       "lock": false,
-      "id": 9
+      "id": 10
     },
     {
       "key": "FavoniusGreatsword",
@@ -101,7 +110,7 @@
       "refinement": 2,
       "location": "Sayu",
       "lock": false,
-      "id": 10
+      "id": 11
     },
     {
       "key": "ToukabouShigure",
@@ -110,25 +119,25 @@
       "refinement": 5,
       "location": "Kirara",
       "lock": false,
-      "id": 11
+      "id": 12
     },
     {
       "key": "PrototypeRancour",
       "level": 90,
       "ascension": 6,
       "refinement": 5,
-      "location": "TravelerCryo",
+      "location": "",
       "lock": false,
-      "id": 12
+      "id": 13
     },
     {
       "key": "SacrificialFragments",
       "level": 89,
       "ascension": 6,
-      "refinement": 4,
+      "refinement": 5,
       "location": "Sucrose",
       "lock": false,
-      "id": 13
+      "id": 14
     },
     {
       "key": "LuxuriousSeaLord",
@@ -137,7 +146,7 @@
       "refinement": 5,
       "location": "",
       "lock": false,
-      "id": 14
+      "id": 15
     },
     {
       "key": "DragonsBane",
@@ -146,16 +155,16 @@
       "refinement": 1,
       "location": "Xiangling",
       "lock": false,
-      "id": 15
+      "id": 16
     },
     {
       "key": "FadingTwilight",
-      "level": 50,
+      "level": 58,
       "ascension": 3,
       "refinement": 5,
       "location": "Anastasya",
       "lock": false,
-      "id": 16
+      "id": 17
     },
     {
       "key": "TheStringless",
@@ -164,7 +173,7 @@
       "refinement": 3,
       "location": "Amber",
       "lock": false,
-      "id": 17
+      "id": 18
     },
     {
       "key": "SnowTombedStarsilver",
@@ -173,7 +182,7 @@
       "refinement": 1,
       "location": "Chongyun",
       "lock": false,
-      "id": 18
+      "id": 19
     },
     {
       "key": "WavebreakersFin",
@@ -182,7 +191,7 @@
       "refinement": 1,
       "location": "Alyosha",
       "lock": false,
-      "id": 19
+      "id": 20
     },
     {
       "key": "PrototypeStarglitter",
@@ -191,7 +200,7 @@
       "refinement": 5,
       "location": "YunJin",
       "lock": false,
-      "id": 20
+      "id": 21
     },
     {
       "key": "KagotsurubeIsshin",
@@ -200,7 +209,7 @@
       "refinement": 1,
       "location": "Kaeya",
       "lock": false,
-      "id": 21
+      "id": 22
     },
     {
       "key": "Rust",
@@ -209,7 +218,7 @@
       "refinement": 2,
       "location": "KujouSara",
       "lock": false,
-      "id": 22
+      "id": 23
     },
     {
       "key": "SacrificialBow",
@@ -218,7 +227,7 @@
       "refinement": 3,
       "location": "Diona",
       "lock": false,
-      "id": 23
+      "id": 24
     },
     {
       "key": "FavoniusLance",
@@ -227,7 +236,7 @@
       "refinement": 1,
       "location": "Zhongli",
       "lock": false,
-      "id": 24
+      "id": 25
     },
     {
       "key": "Rainslasher",
@@ -236,7 +245,7 @@
       "refinement": 3,
       "location": "",
       "lock": false,
-      "id": 25
+      "id": 26
     },
     {
       "key": "SacrificialGreatsword",
@@ -245,7 +254,7 @@
       "refinement": 2,
       "location": "Beidou",
       "lock": false,
-      "id": 26
+      "id": 27
     },
     {
       "key": "LionsRoar",
@@ -254,7 +263,7 @@
       "refinement": 4,
       "location": "Keqing",
       "lock": false,
-      "id": 27
+      "id": 28
     },
     {
       "key": "SacrificialSword",
@@ -263,7 +272,7 @@
       "refinement": 5,
       "location": "Xingqiu",
       "lock": false,
-      "id": 28
+      "id": 29
     },
     {
       "key": "TheFlute",
@@ -272,7 +281,7 @@
       "refinement": 2,
       "location": "KukiShinobu",
       "lock": false,
-      "id": 29
+      "id": 30
     },
     {
       "key": "FavoniusSword",
@@ -281,7 +290,7 @@
       "refinement": 3,
       "location": "Bennett",
       "lock": false,
-      "id": 30
+      "id": 31
     },
     {
       "key": "BalladOfTheBoundlessBlue",
@@ -290,7 +299,7 @@
       "refinement": 1,
       "location": "Nahida",
       "lock": false,
-      "id": 31
+      "id": 32
     },
     {
       "key": "FavoniusLance",
@@ -299,7 +308,7 @@
       "refinement": 1,
       "location": "",
       "lock": false,
-      "id": 32
+      "id": 33
     }
   ],
   "artifacts": [
@@ -571,7 +580,7 @@
       ],
       "location": "Fischl",
       "lock": true,
-      "astralMark": false,
+      "astralMark": true,
       "elixirCrafted": false,
       "id": 7
     },
@@ -843,7 +852,7 @@
       ],
       "location": "Yanfei",
       "lock": true,
-      "astralMark": false,
+      "astralMark": true,
       "elixirCrafted": false,
       "id": 15
     },
@@ -945,7 +954,7 @@
       ],
       "location": "Fischl",
       "lock": true,
-      "astralMark": false,
+      "astralMark": true,
       "elixirCrafted": false,
       "id": 18
     },
@@ -1047,7 +1056,7 @@
       ],
       "location": "Alyosha",
       "lock": true,
-      "astralMark": false,
+      "astralMark": true,
       "elixirCrafted": false,
       "id": 21
     },
@@ -1590,8 +1599,8 @@
         }
       ],
       "location": "Fischl",
-      "lock": false,
-      "astralMark": false,
+      "lock": true,
+      "astralMark": true,
       "elixirCrafted": false,
       "id": 37
     },
@@ -1768,14 +1777,25 @@
   ],
   "characters": [
     {
-      "key": "Barbara",
-      "level": 90,
-      "constellation": 6,
+      "key": "Alyosha",
+      "level": 80,
+      "constellation": 5,
+      "ascension": 5,
+      "talent": {
+        "auto": 2,
+        "skill": 3,
+        "burst": 5
+      }
+    },
+    {
+      "key": "Anastasya",
+      "level": 85,
+      "constellation": 0,
       "ascension": 6,
       "talent": {
-        "auto": 8,
-        "skill": 10,
-        "burst": 10
+        "auto": 6,
+        "skill": 6,
+        "burst": 6
       }
     },
     {
@@ -1790,25 +1810,14 @@
       }
     },
     {
-      "key": "Alyosha",
-      "level": 80,
-      "constellation": 5,
-      "ascension": 5,
+      "key": "Sucrose",
+      "level": 90,
+      "constellation": 3,
+      "ascension": 6,
       "talent": {
-        "auto": 2,
-        "skill": 3,
-        "burst": 5
-      }
-    },
-    {
-      "key": "Anastasya",
-      "level": 80,
-      "constellation": 0,
-      "ascension": 5,
-      "talent": {
-        "auto": 6,
-        "skill": 6,
-        "burst": 6
+        "auto": 7,
+        "skill": 8,
+        "burst": 7
       }
     },
     {
@@ -1856,6 +1865,17 @@
       }
     },
     {
+      "key": "Barbara",
+      "level": 90,
+      "constellation": 6,
+      "ascension": 6,
+      "talent": {
+        "auto": 8,
+        "skill": 10,
+        "burst": 10
+      }
+    },
+    {
       "key": "Yanfei",
       "level": 90,
       "constellation": 4,
@@ -1875,17 +1895,6 @@
         "auto": 1,
         "skill": 1,
         "burst": 1
-      }
-    },
-    {
-      "key": "Sucrose",
-      "level": 90,
-      "constellation": 3,
-      "ascension": 6,
-      "talent": {
-        "auto": 7,
-        "skill": 8,
-        "burst": 7
       }
     },
     {
@@ -2220,31 +2229,30 @@
     }
   ],
   "materials": {
-    "Mora": 9980,
+    "Mora": 59386,
+    "AdventurersExperience": 56,
     "DandelionBookmark": 4,
-    "HerosWit": 3,
-    "AdventurersExperience": 268,
     "BlackCrystalHorn": 18,
-    "BlackBronzeHorn": 233,
     "HeavyHorn": 533,
+    "BlackBronzeHorn": 233,
     "LeyLineSprout": 28,
     "DeadLeyLineLeaves": 54,
+    "ChaosCore": 3,
+    "ChaosCircuit": 3,
+    "ChaosDevice": 10,
     "DeadLeyLineBranch": 372,
-    "ChaosCore": 2,
-    "ChaosCircuit": 2,
-    "ChaosDevice": 4,
-    "MistGrassWick": 10,
     "MistGrass": 25,
-    "MistGrassPollen": 103,
+    "MistGrassWick": 10,
     "InspectorsSacrificialKnife": 3,
     "AgentsSacrificialKnife": 2,
     "FossilizedBoneShard": 7,
+    "MistGrassPollen": 103,
     "SturdyBoneShard": 38,
-    "FragileBoneShard": 228,
     "ChaosOculus": 16,
     "ChaosAxis": 87,
     "ChaosGear": 305,
-    "PolarizingPrism": 11,
+    "PolarizingPrism": 1,
+    "FragileBoneShard": 228,
     "CrystalPrism": 31,
     "DismalPrism": 116,
     "ConcealedTalon": 33,
@@ -2252,26 +2260,26 @@
     "ConcealedClaw": 2,
     "DeathlyStatuette": 5,
     "DarkStatuette": 17,
-    "GloomyStatuette": 58,
     "RobustFungalNucleus": 12,
+    "GloomyStatuette": 58,
     "DormantFungalNucleus": 28,
     "InactivatedFungalNucleus": 95,
     "ChaosBolt": 2,
     "ChaosModule": 4,
     "ChaosStorage": 16,
-    "RadiantPrism": 1,
     "TurbidPrism": 2,
-    "DamagedPrism": 1,
+    "RadiantPrism": 1,
     "TreasuredFlower": 1,
     "AFlowerYetToBloom": 6,
+    "DamagedPrism": 1,
     "RadiantExoskeleton": 1,
     "GlowingRemains": 2,
-    "LightlessBone": 6,
     "AberrantCoreOfTheDeepShadow": 4,
     "FracturedEyeOfTheDeepShadow": 10,
-    "AccretedGrowth": 14,
-    "AccretedMass": 67,
-    "AccretedFragment": 220,
+    "AccretedGrowth": 19,
+    "AccretedMass": 78,
+    "LightlessBone": 6,
+    "AccretedFragment": 262,
     "CoiledCoreOfLife": 1,
     "SproutNodeOfLife": 6,
     "HollowRootOfLife": 15,
@@ -2288,96 +2296,94 @@
     "FirmArrowhead": 481,
     "LieutenantsInsignia": 13,
     "SergeantsInsignia": 87,
-    "RecruitsInsignia": 439,
     "GoldenRavenInsignia": 19,
     "SilverRavenInsignia": 22,
     "TreasureHoarderInsignia": 74,
+    "RecruitsInsignia": 439,
     "EnergyNectar": 18,
     "ShimmeringNectar": 14,
     "WhopperflowerNectar": 5,
     "FamedHandguard": 6,
-    "KageuchiHandguard": 17,
     "OldHandguard": 2,
+    "KageuchiHandguard": 17,
     "SpectralNucleus": 10,
     "SpectralHeart": 13,
-    "SpectralHusk": 43,
     "CrystallineCystDust": 3,
     "LuminescentPollen": 13,
-    "FungalSpores": 47,
+    "SpectralHusk": 43,
     "RichRedBrocade": 4,
     "TrimmedRedSilk": 20,
     "FadedRedSatin": 78,
     "XenochromaticCrystal": 2,
+    "FungalSpores": 47,
     "TransoceanicChunk": 4,
-    "TransoceanicPearl": 14,
     "PrecisionDriveShaft": 2,
-    "ReinforcedDriveShaft": 2,
-    "BrokenDriveShaft": 13,
+    "ReinforcedDriveShaft": 3,
+    "BrokenDriveShaft": 16,
     "EtherealCrystalscaleStone": 10,
-    "EtherealCrystal": 21,
-    "EtherealGlimmershard": 96,
-    "PrimeChimericNexus": 10,
-    "SymbioticChimericNucleus": 25,
+    "TransoceanicPearl": 14,
+    "EtherealCrystal": 25,
+    "EtherealGlimmershard": 103,
+    "SymbioticChimericNucleus": 30,
     "ChimericCore": 1,
     "DvalinsPlume": 11,
     "DvalinsClaw": 2,
-    "DvalinsSigh": 8,
+    "PrimeChimericNexus": 24,
     "TailOfBoreas": 10,
     "RingOfBoreas": 1,
+    "DvalinsSigh": 8,
     "SpiritLocketOfBoreas": 10,
     "TuskOfMonocerosCaeli": 1,
     "ShardOfAFoulLegacy": 3,
     "ShadowOfTheWarrior": 5,
     "DragonLordsCrown": 4,
-    "BloodjadeBranch": 2,
     "GildedScale": 3,
     "MoltenMoment": 8,
+    "BloodjadeBranch": 2,
     "HellfireButterfly": 4,
-    "AshenHeart": 4,
     "TearsOfTheCalamitousGod": 2,
-    "MaskOfTheVirtuousDoctor": 2,
+    "AshenHeart": 4,
     "MadmansRestraint": 4,
-    "ElixirOfTheHeretic": 1,
+    "MaskOfTheVirtuousDoctor": 2,
     "HurricaneSeed": 19,
     "BasaltPillar": 16,
-    "HoarfrostCore": 10,
+    "ElixirOfTheHeretic": 1,
     "CleansingHeart": 28,
-    "JuvenileJade": 1,
+    "HoarfrostCore": 10,
     "CrystallineBloom": 3,
     "PerpetualHeart": 7,
     "SmolderingPearl": 26,
+    "JuvenileJade": 1,
     "DewOfRepudiation": 2,
     "StormBeads": 3,
     "RiftbornRegalia": 2,
-    "DragonheirsFalseFin": 2,
     "RunicFang": 7,
     "MajesticHookedBeak": 9,
-    "SeveredTailOfTheSkyRoamer": 4,
+    "SeveredTailOfTheSkyRoamer": 21,
+    "DragonheirsFalseFin": 2,
     "AgnidusAgateGemstone": 1,
     "AgnidusAgateFragment": 29,
-    "AgnidusAgateSliver": 59,
+    "AgnidusAgateSliver": 60,
     "VarunadaLazuriteChunk": 18,
     "VarunadaLazuriteFragment": 2,
     "VarunadaLazuriteSliver": 1,
     "NagadusEmeraldFragment": 3,
-    "NagadusEmeraldSliver": 11,
-    "VajradaAmethystGemstone": 2,
+    "NagadusEmeraldSliver": 12,
+    "VajradaAmethystGemstone": 6,
     "VajradaAmethystChunk": 1,
-    "VajradaAmethystFragment": 6,
-    "VajradaAmethystSliver": 6,
+    "VajradaAmethystFragment": 7,
+    "VayudaTurquoiseFragment": 30,
     "VayudaTurquoiseChunk": 4,
-    "VayudaTurquoiseFragment": 24,
-    "VayudaTurquoiseSliver": 45,
-    "ShivadaJadeGemstone": 6,
+    "VajradaAmethystSliver": 11,
     "ShivadaJadeChunk": 1,
     "ShivadaJadeFragment": 4,
     "ShivadaJadeSliver": 5,
-    "PrithivaTopazChunk": 9,
-    "PrithivaTopazFragment": 35,
-    "PrithivaTopazSliver": 64,
-    "PhilosophiesOfFreedom": 2,
-    "GuideToFreedom": 3,
-    "TeachingsOfFreedom": 7,
+    "PrithivaTopazFragment": 56,
+    "PrithivaTopazSliver": 1,
+    "VayudaTurquoiseSliver": 49,
+    "PhilosophiesOfFreedom": 3,
+    "TeachingsOfFreedom": 13,
+    "GuideToFreedom": 10,
     "PhilosophiesOfResistance": 3,
     "GuideToResistance": 7,
     "TeachingsOfResistance": 2,
@@ -2391,7 +2397,7 @@
     "TeachingsOfDiligence": 37,
     "PhilosophiesOfGold": 1,
     "GuideToGold": 34,
-    "TeachingsOfGold": 6,
+    "TeachingsOfGold": 9,
     "PhilosophiesOfTransience": 7,
     "GuideToTransience": 25,
     "TeachingsOfTransience": 28,
@@ -2412,34 +2418,37 @@
     "GuideToOrder": 2,
     "PhilosophiesOfCharity": 5,
     "GuideToCharity": 1,
+    "TeachingsOfCharity": 1,
     "PhilosophiesOfFortitude": 8,
     "GuideToFortitude": 49,
-    "TeachingsOfFortitude": 1,
     "TeachingsOfGlory": 3,
-    "CrownOfInsight": 4,
+    "CrownOfInsight": 5,
     "FragmentOfDecarabiansEpic": 12,
     "DebrisOfDecarabiansCity": 6,
     "TileOfDecarabiansTower": 3,
+    "TeachingsOfFortitude": 1,
     "BorealWolfsBrokenFang": 6,
     "BorealWolfsCrackedTooth": 6,
     "BorealWolfsMilkTooth": 5,
     "DreamOfTheDandelionGladiator": 2,
     "ShacklesOfTheDandelionGladiator": 13,
-    "ChainsOfTheDandelionGladiator": 17,
     "FettersOfTheDandelionGladiator": 5,
     "DivineBodyFromGuyun": 2,
+    "ChainsOfTheDandelionGladiator": 17,
     "RelicFromGuyun": 5,
-    "LustrousStoneFromGuyun": 6,
     "LuminousSandsFromGuyun": 6,
     "MistVeiledGoldElixir": 10,
     "MistVeiledMercuryElixir": 30,
     "MistVeiledLeadElixir": 27,
     "ChunkOfAerosiderite": 4,
-    "BitOfAerosiderite": 9,
+    "LustrousStoneFromGuyun": 6,
     "PieceOfAerosiderite": 8,
     "GrainOfAerosiderite": 12,
+    "BitOfAerosiderite": 9,
     "JadeBranchOfADistantSea": 4,
     "JeweledBranchOfADistantSea": 26,
+    "NarukamisJoy": 2,
+    "NarukamisWisdom": 1,
     "CoralBranchOfADistantSea": 20,
     "WineGobletOfThePristineSea": 3,
     "SublimationOfPureSacredDewdrop": 6,
@@ -2454,16 +2463,15 @@
     "MaskOfTheTigersBite": 7,
     "MaskOfTheOneHorned": 15,
     "MaskOfTheKijin": 4,
-    "NarukamisWisdom": 1,
-    "NarukamisJoy": 2,
-    "StrangeTooth": 3,
     "NorthlanderBowBillet": 2,
-    "IronChunk": 26,
-    "WhiteIronChunk": 1,
+    "IronChunk": 40,
+    "StrangeTooth": 3,
+    "CrystalChunk": 27,
     "MagicalCrystalChunk": 6,
     "Starsilver": 6,
     "CondessenceCrystal": 5,
-    "RainbowdropCrystal": 7,
+    "RainbowdropCrystal": 3,
+    "WhiteIronChunk": 14,
     "Wolfhook": 103,
     "Valberry": 130,
     "Cecilia": 50,
@@ -2480,10 +2488,10 @@
     "Violetgrass": 51,
     "CorLapis": 31,
     "Onikabuto": 59,
-    "SakuraBloom": 12,
     "CrystalMarrow": 12,
     "Dendrobium": 70,
     "NakuWeed": 126,
+    "SakuraBloom": 12,
     "SeaGanoderma": 145,
     "SangoPearl": 52,
     "AmakumoFruit": 65,
@@ -2499,12 +2507,12 @@
     "Scarab": 16,
     "RomaritimeFlower": 10,
     "LakelightLily": 3,
-    "PortableBearing": 3,
     "WinterIcelea": 2,
-    "FrostfairyFlower": 18,
+    "PortableBearing": 3,
     "Flockingweed": 70,
     "GoldenFern": 15,
     "Horsetail": 586,
+    "FrostfairyFlower": 19,
     "MistFlowerCorolla": 91,
     "FlamingFlowerStamen": 90,
     "ElectroCrystal": 91,
@@ -2512,34 +2520,34 @@
     "Frog": 29,
     "LuminescentSpine": 1,
     "LizardTail": 52,
-    "CrystalCore": 60,
-    "LoachPearl": 8,
-    "PluieLotus": 45,
     "IcyPebble": 5,
     "Lumifluorite": 2,
+    "PluieLotus": 45,
+    "LoachPearl": 8,
     "Mushroom": 71,
+    "CrystalCore": 66,
     "SweetFlower": 98,
-    "Carrot": 178,
-    "Radish": 1011,
+    "Carrot": 182,
+    "Radish": 1017,
     "Snapdragon": 557,
     "Mint": 100,
-    "Wheat": 153,
-    "Cabbage": 209,
+    "Cabbage": 219,
     "Pinecone": 285,
-    "LotusHead": 607,
+    "Wheat": 168,
+    "LotusHead": 637,
     "Berry": 457,
-    "RawMeat": 232,
+    "RawMeat": 248,
     "BirdEgg": 451,
-    "Matsutake": 265,
-    "Fowl": 231,
+    "Matsutake": 287,
+    "Fowl": 237,
     "Crab": 20,
-    "Salt": 186,
+    "Salt": 188,
     "Onion": 114,
     "Pepper": 152,
+    "Tomato": 189,
     "Milk": 168,
-    "Tomato": 188,
-    "Potato": 62,
-    "Fish": 53,
+    "Potato": 63,
+    "Fish": 59,
     "Tofu": 265,
     "Almond": 186,
     "BambooShoot": 2,
@@ -2557,31 +2565,30 @@
     "Marcotte": 49,
     "MidsommarBerry": 6,
     "RedBeet": 53,
-    "Glaciafruit": 63,
-    "SnowballFlower": 83,
-    "Rimecurrant": 94,
+    "Glaciafruit": 73,
+    "SnowballFlower": 94,
+    "Rimecurrant": 106,
     "CrabRoe": 30,
-    "Flour": 8,
+    "Flour": 107,
     "Cream": 82,
     "SmokedFowl": 138,
-    "Ham": 2,
-    "Sugar": 38,
+    "Butter": 20,
+    "Sugar": 88,
+    "Jam": 10,
+    "Ham": 101,
     "Cheese": 124,
-    "Bacon": 104,
     "Sausage": 79,
+    "Bacon": 104,
     "Spice": 22,
-    "Smetana": 1,
+    "Smetana": 21,
     "RyeFlour": 2,
     "BirchWood": 7,
-    "CuihuaWood": 603,
     "PineWood": 6,
     "SandbearerWood": 19,
     "BambooSegment": 4,
-    "FragrantCedarWood": 99,
+    "CuihuaWood": 603,
+    "FragrantCedarWood": 100,
     "FirWood": 22,
-    "YumemiruWood": 16,
-    "AraliaWood": 20,
-    "OtogiWood": 28,
     "Pufferfish": 6,
     "VenomspineFish": 1,
     "Betta": 2,
@@ -2597,6 +2604,9 @@
     "BluebeechWood": 21,
     "AthelWood": 6,
     "MountainDateWood": 2,
-    "AdhigamaWood": 6
+    "AdhigamaWood": 6,
+    "OtogiWood": 28,
+    "AraliaWood": 20,
+    "YumemiruWood": 16
   }
 }

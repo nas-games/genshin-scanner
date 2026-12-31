@@ -27,6 +27,8 @@ namespace GenshinScanner
             int weaponCount = count == 0 ? ScanItemCount() : count;
             int page = 0;
             var (rectangles, cols, rows) = GetPageOfItems(page);
+            var cachedRects = rectangles;
+            int cachedCols = cols, cachedRows = rows;
             int fullPage = cols * rows;
             int totalRows = (int)Math.Ceiling(weaponCount / (decimal)cols);
             int cardsQueued = 0;
@@ -82,7 +84,7 @@ namespace GenshinScanner
                     for (int i = 0; i < scrollCount; i++)
                     {
                         Navigation.sim.Mouse.VerticalScroll(-1);
-                        Navigation.Wait(8);
+                        Navigation.Wait(3);
                     }
                     Navigation.SystemWait(Navigation.Speed.Fast);
                 }
@@ -93,12 +95,16 @@ namespace GenshinScanner
                     for (int i = 0; i < scrollCount; i++)
                     {
                         Navigation.sim.Mouse.VerticalScroll(-1);
-                        Navigation.Wait(8);
+                        Navigation.Wait(3);
                     }
                     Navigation.SystemWait(Navigation.Speed.Fast);
                 }
                 ++page;
-                (rectangles, cols, rows) = GetPageOfItems(page, acceptLess: weaponCount - cardsQueued <= fullPage);
+                // Reuse cached page-1 grid on interior pages; only re-detect on final partial page
+                if (weaponCount - cardsQueued <= fullPage)
+                    (rectangles, cols, rows) = GetPageOfItems(page, acceptLess: true);
+                else
+                    (rectangles, cols, rows) = (cachedRects, cachedCols, cachedRows);
             }
 
             void SelectLevelSorting()

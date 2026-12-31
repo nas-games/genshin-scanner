@@ -311,7 +311,7 @@
       "rarity": 5,
       "pity": 45,
       "outcome": "won_50_50",
-      "icon_url": null,
+      "icon_url": "./assets/icons/UI_AvatarIcon_Mitya.png",
       "date": "2026-11-24"
     },
     {
@@ -371,7 +371,7 @@
       "rarity": 4,
       "pity": 10,
       "outcome": "featured",
-      "icon_url": null,
+      "icon_url": "./assets/icons/UI_AvatarIcon_Valeriy.png",
       "date": "2026-11-07"
     },
     {

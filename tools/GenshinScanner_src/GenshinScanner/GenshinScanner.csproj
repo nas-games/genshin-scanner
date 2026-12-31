@@ -86,6 +86,7 @@
     <Compile Include="game\Character.cs" />
     <Compile Include="data\DatabaseManager.cs" />
     <Compile Include="scraping\InventoryScraper.cs" />
+    <Compile Include="scraping\MaterialIconMatcher.cs" />
     <Compile Include="Settings.cs" />
     <Compile Include="scraping\MaterialScraper.cs" />
     <Compile Include="scraping\CharacterScraper.cs" />

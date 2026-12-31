@@ -1,5 +1,23 @@
 [
   {
+    "id": "wpn_a3cf227e",
+    "key": "ExaiphanesBlade",
+    "name": "Exaiphanes Blade",
+    "weapon_type": "Sword",
+    "rarity": 5,
+    "icon_url": "./assets/icons/UI_EquipIcon_Sword_WeaponQuestSnezhnaya.png",
+    "level": 90,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "TravelerCryo",
+    "substat_key": "critRate_",
+    "passive_tags": [
+      "crit_buff",
+      "energy_support"
+    ]
+  },
+  {
     "id": "wpn_d7686a18",
     "key": "ElegyForTheEnd",
     "name": "Elegy for the End",
@@ -63,7 +81,7 @@
     "ascension": 6,
     "refinement": 5,
     "locked": false,
-    "equipped_char_key": "TravelerCryo",
+    "equipped_char_key": null,
     "substat_key": "physical_dmg_",
     "passive_tags": [
       "na_ca_dmg"
@@ -119,6 +137,24 @@
     ]
   },
   {
+    "id": "wpn_431570c3",
+    "key": "SacrificialFragments",
+    "name": "Sacrificial Fragments",
+    "weapon_type": "Catalyst",
+    "rarity": 4,
+    "icon_url": "./assets/icons/UI_EquipIcon_Catalyst_Fossil.png",
+    "level": 89,
+    "ascension": 6,
+    "refinement": 5,
+    "locked": false,
+    "equipped_char_key": "Sucrose",
+    "substat_key": "eleMas",
+    "passive_tags": [
+      "skill_dmg",
+      "skill_reset"
+    ]
+  },
+  {
     "id": "wpn_7fc6a7fe",
     "key": "LuxuriousSeaLord",
     "name": "Luxurious Sea-Lord",
@@ -142,7 +178,7 @@
     "weapon_type": "Bow",
     "rarity": 4,
     "icon_url": "./assets/icons/UI_EquipIcon_Bow_Fallensun.png",
-    "level": 50,
+    "level": 58,
     "ascension": 3,
     "refinement": 5,
     "locked": false,
@@ -181,24 +217,6 @@
     "locked": false,
     "equipped_char_key": "Xingqiu",
     "substat_key": "enerRech_",
-    "passive_tags": [
-      "skill_dmg",
-      "skill_reset"
-    ]
-  },
-  {
-    "id": "wpn_431570c3",
-    "key": "SacrificialFragments",
-    "name": "Sacrificial Fragments",
-    "weapon_type": "Catalyst",
-    "rarity": 4,
-    "icon_url": "./assets/icons/UI_EquipIcon_Catalyst_Fossil.png",
-    "level": 89,
-    "ascension": 6,
-    "refinement": 4,
-    "locked": false,
-    "equipped_char_key": "Sucrose",
-    "substat_key": "eleMas",
     "passive_tags": [
       "skill_dmg",
       "skill_reset"

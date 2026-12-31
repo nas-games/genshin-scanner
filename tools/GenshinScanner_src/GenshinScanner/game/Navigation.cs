@@ -194,44 +194,85 @@ namespace GenshinScanner
 			SystemWait(Speed.UI);
 		}
 
+		private static void ClickAndWaitForRegion(int xOffset, int yOffset, Rectangle probeRect, int minWaitMs, int maxWaitMs, int settleMs = 80, int pollMs = 30)
+		{
+			double d = GetDelay();
+			int minW = (int)(minWaitMs * d);
+			int maxW = Math.Max(minW + 150, (int)(maxWaitMs * d));
+			int settleW = (int)(settleMs * d);
+
+			using (Bitmap before = CaptureRegion(probeRect))
+			{
+				SetCursor(xOffset, yOffset);
+				Click();
+				// First wait for the panel animation to begin/change
+				WaitForCardUpdate(probeRect, before, minW, maxW, pollMs);
+			}
+
+			// Then wait briefly until the animation stops moving (2 consecutive stable polls)
+			if (settleW > 0)
+			{
+				int elapsed = 0;
+				int maxSettle = Math.Max(settleW * 3, 250);
+				Bitmap prev = CaptureRegion(probeRect);
+				try
+				{
+					while (elapsed < maxSettle)
+					{
+						Wait(settleW);
+						elapsed += settleW;
+						Bitmap cur = CaptureRegion(probeRect);
+						bool changed = !GenshinProcesor.CompareBitmapsFast(prev, cur);
+						prev.Dispose();
+						prev = cur;
+						if (!changed) break;
+					}
+				}
+				finally
+				{
+					prev.Dispose();
+				}
+			}
+		}
+
 		public static void SelectCharacterAttributes()
 		{
 			int xOffset = (int)(170 / 1280.0 * GetWidth());
 			int yOffset = (int)(105 / 800.0 * GetHeight());
-
-			SetCursor(xOffset, yOffset);
-			Click();
-			SystemWait(Speed.CharacterUI);
+			Rectangle probe = new Rectangle(
+				(int)(0.70 * GetWidth()), (int)(0.12 * GetHeight()),
+				(int)(0.26 * GetWidth()), (int)(0.50 * GetHeight()));
+			ClickAndWaitForRegion(xOffset, yOffset, probe, minWaitMs: 350, maxWaitMs: 2000, settleMs: 60);
 		}
 
 		public static void SelectCharacterConstellation()
 		{
 			int xOffset = (int)(170 / 1280.0 * GetWidth());
 			int yOffset = (int)(245 / 800.0 * GetHeight());
-
-			SetCursor(xOffset, yOffset);
-			Click();
-			SystemWait(Speed.CharacterUI);
+			Rectangle probe = new Rectangle(
+				(int)(0.70 * GetWidth()), (int)(0.12 * GetHeight()),
+				(int)(0.26 * GetWidth()), (int)(0.50 * GetHeight()));
+			ClickAndWaitForRegion(xOffset, yOffset, probe, minWaitMs: 550, maxWaitMs: 2000, settleMs: 80);
 		}
 
 		public static void SelectCharacterTalents()
 		{
 			int xOffset = (int)(135 / 1280.0 * GetWidth());
 			int yOffset = (int)(290 / 800.0 * GetHeight());
-
-			SetCursor(xOffset, yOffset);
-			Click();
-			SystemWait(Speed.CharacterUI);
+			Rectangle probe = new Rectangle(
+				(int)(0.70 * GetWidth()), (int)(0.12 * GetHeight()),
+				(int)(0.26 * GetWidth()), (int)(0.50 * GetHeight()));
+			ClickAndWaitForRegion(xOffset, yOffset, probe, minWaitMs: 550, maxWaitMs: 2000, settleMs: 80);
 		}
 
 		public static void SelectNextCharacter()
 		{
 			int xOffset = (int)(1230 / 1280.0 * GetWidth());
 			int yOffset = (int)(400 / 800.0 * GetHeight());
-
-			SetCursor(xOffset, yOffset);
-			Click();
-			SystemWait(Speed.SelectNextCharacter);
+			Rectangle probe = new Rectangle(
+				(int)(0.03 * GetWidth()), (int)(0.02 * GetHeight()),
+				(int)(0.24 * GetWidth()), (int)(0.08 * GetHeight()));
+			ClickAndWaitForRegion(xOffset, yOffset, probe, minWaitMs: 450, maxWaitMs: 1200, settleMs: 60);
 		}
 
 		public static void CharacterScreen()

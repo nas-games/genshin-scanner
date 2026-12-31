@@ -1,0 +1,2966 @@
+{
+  "Odette": [
+    {
+      "index": 1,
+      "name": "\"On This Danceless Morn, She Gazes at Her Reflection\"",
+      "effect": "After unleashing the special Elemental Skill {LINK#N11500002}<color=#FFD780FF>Adagio: Coda at Dawn's Tolling</color>{/LINK}, at the dance duet's end Odette will deal an additional instance of <color=#99FFFFFF>Cryo AoE DMG</color> to nearby opponents that is considered:\n<color=#FFD780FF>Radiance: Stellar-Conduct</color> or when not in a Radiance state: Stellar-Conduct reaction DMG at 300% of Odette's ATK;\n<color=#FFD780FF>Radiance: Stellar Swirl</color>: Stellar Swirl reaction DMG at 450% of Odette's ATK.\n\nAdditionally, the Ascension Talent \"Spring Rite of the Chosen One\" is also enhanced: now, when the {LINK#N11500001}<color=#FFD780FF>Solo Dance Double</color>{/LINK} is summoned, Odette also gains 2 stacks of {LINK#N11500003}<color=#FFD780FF>Marvelous Splendor</color>{/LINK}. When Odette is off-field, the rate at which <color=#FFD780FF>Marvelous Splendor</color> is removed is sped up to 2 stacks per second.",
+      "icon": "UI_Talent_S_Odette_01"
+    },
+    {
+      "index": 2,
+      "name": "\"I Must See the Snow Swan's Unseen Dream for Myself, She Thought\"",
+      "effect": "The Ascension Talent \"Spring Rite of the Chosen One\" is enhanced as follows: every stack of {LINK#N11500003}<color=#FFD780FF>Marvelous Splendor</color>{/LINK} active also increases the character's ATK by 7%.\nAdditionally, if Odette is in the {LINK#N11500004}<color=#FFD780FF>Radiance: Stellar Glimmer</color>{/LINK} state when there is a {LINK#N11500001}<color=#FFD780FF>Solo Dance Double</color>{/LINK} on the field, opponents near the <color=#FFD780FF>Dance Double</color> will also have their corresponding Elemental RES lowered by 20%.\n·<color=#FFD780FF>Radiance: Stellar-Conduct</color>: <color=#99FFFFFF>Cryo</color> and <color=#FFACFFFF>Electro</color>.\n·<color=#FFD780FF>Radiance: Stellar Swirl</color>: <color=#99FFFFFF>Cryo</color> and <color=#80FFD7FF>Anemo</color>.",
+      "icon": "UI_Talent_S_Odette_02"
+    },
+    {
+      "index": 3,
+      "name": "\"I'll Chase the Shouting Wind Along, Climbing Alone As I Go\"",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11502}Adagio: Phantom Night Dancers{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Odette_01"
+    },
+    {
+      "index": 4,
+      "name": "\"Up, Up the Long, Delirious, Burning Blue\"",
+      "effect": "The Elemental Burst <color=#FFD780FF>Presto: Bluebird Finale</color> is enhanced as follows: when Odette obtains <color=#FFD780FF>Snow Swan's Dream</color>, Stellar Glimmer reaction DMG dealt by other nearby party members is increased by 50% of <color=#FFD780FF>Snow Swan Dream</color>'s effects.\n\nAdditionally, when a party member deals Stellar Glimmer reaction DMG to an opponent, Odette will also join in with a coordinated attack, dealing an instance of <color=#99FFFFFF>AoE Cryo DMG</color>. This effect, which can trigger once every 3.5s, will be considered:\n·<color=#FFD780FF>Radiance: Stellar-Conduct</color> or when not in a Radiance state: Stellar-Conduct reaction DMG at 66% of Odette's ATK.\n·<color=#FFD780FF>Radiance: Stellar Swirl</color>: Stellar Swirl reaction DMG at 99% of Odette's ATK.",
+      "icon": "UI_Talent_S_Odette_03"
+    },
+    {
+      "index": 5,
+      "name": "\"Oh! I Have Slipped the Surly Bonds of Earth\"",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11505}Presto: Bluebird Finale{/LINK} </color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Odette_02"
+    },
+    {
+      "index": 6,
+      "name": "\"Put Out My Hand, and Touched the Face of the Divine\"",
+      "effect": "The Ascension Talent \"Spring Rite of the Chosen One\" is enhanced as follows: When Odette grants {LINK#N11500003}<color=#FFD780FF>Marvelous Splendor</color>{/LINK} to all nearby party members, her own Marvelous Splendor stacks will no longer decrease.\nAdditionally, characters affected by <color=#FFD780FF>Marvelous Splendor</color> have their Stellar Glimmer reaction DMG dealt to opponents {LINK#N11190007}<color=#FFD780FF>elevated</color>{/LINK} by 25%, and Stellar Glimmer reaction DMG dealt by Odette is elevated by an additional 20%.",
+      "icon": "UI_Talent_S_Odette_04"
+    }
+  ],
+  "Anastasya": [
+    {
+      "index": 1,
+      "name": "To Years Past, To Hearts Still Alight",
+      "effect": "Enhances the Ascension Passive \"The Radiant Reign of Night\": Accolades now additionally grant Cryo characters +15% ATK and characters of other elements +60 Elemental Mastery alongside their CRIT DMG bonus.\nWhen a character is Sealed, the equal division of Accolades no longer removes their own Accolades. If Anastasya herself is Sealed, the Accolades distributed among the other party members provide 300% of their original bonuses.",
+      "icon": "UI_Talent_S_Anastasya_01"
+    },
+    {
+      "index": 2,
+      "name": "To Winter, All Who Taste Its Bite",
+      "effect": "After casting Elemental Skill \"Polestar's Divine Judgment\", grants bonuses based on her active Blessing:\n• Love: Increases nearby party members' Stellar Glimmer reaction CRIT DMG by 50% for 30s.\n• Honor: Amplifies her Normal Attacks, Elemental Burst, and special Skill DMG to 130% of their original values.\nRegardless of active Blessing, all party members gain 5% Stellar Glimmer Elevation.",
+      "icon": "UI_Talent_S_Anastasya_02"
+    },
+    {
+      "index": 3,
+      "name": "To White Nights, Set Our Grief Afire",
+      "effect": "Increases the Level of Elemental Burst \"To the New World\" by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Anastasya_01"
+    },
+    {
+      "index": 4,
+      "name": "To Tyrants, Sing The Rebel's Choir",
+      "effect": "Increases the CRIT DMG, ATK, and Elemental Mastery bonuses provided by Accolades to 130% of their original values.",
+      "icon": "UI_Talent_S_Anastasya_03"
+    },
+    {
+      "index": 5,
+      "name": "March On, Till Rot's Last Ember Dies",
+      "effect": "Increases the Level of Elemental Skill \"Polestar's Divine Judgment\" by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Anastasya_02"
+    },
+    {
+      "index": 6,
+      "name": "Look Up, a Dawn Unstained Shall Rise",
+      "effect": "After casting Elemental Skill \"Polestar's Divine Judgment\", gains an enhanced trigger once every 15s (lasting up to 30s) based on her active Blessing:\n• Love: The next time another party member is switched onto the field, triggers an effect equivalent to Palestar Edict: Triumph dealing 200% of its original DMG, and Elevates party members' Stellar Glimmer Reaction DMG by 10%.\n• Honor: The next time her Elemental Skill is tapped, triggers an effect equivalent to the third attack of Palestar Edict: Doom dealing 250% of its original DMG (inheriting all party members' Accolades if other members are unsealed), and Elevates Anastasya's own Stellar Glimmer Reaction DMG by 20%.",
+      "icon": "UI_Talent_S_Anastasya_04"
+    }
+  ],
+  "Prune": [
+    {
+      "index": 1,
+      "name": "With a Vow to Rescue, the Journey Begins",
+      "effect": "After the {LINK#N11320001}<color=#FFD780FF>Banehunter Oathhammer</color>{/LINK} that has undergone Elemental Conversion hits an opponent, Prune will regain 2 Energy. This effect can occur once every 1.8s.",
+      "icon": "UI_Talent_S_Prune_01"
+    },
+    {
+      "index": 2,
+      "name": "Useful for Cleaning Messy Baggage, Elemental Powers Are Indeed",
+      "effect": "During the Elemental Burst <color=#FFD780FF>{LINK#S11325}The Bell Tolls! The Hunt Is On!{/LINK}</color>, when the Witchlure Bell is in Hunter-Seeker mode, Prune gains the Hunt the Witch effect: Prune's ATK increases by 10%, and when the Witchlure Bell and the {LINK#N11320001}<color=#FFD780FF>Banehunter Oathhammer</color>{/LINK} that has undergone Elemental Conversion hits an opponent, it further increases her ATK by 5%. Prune's ATK can be increased by up to 40% in this way.\nThe original instance of the above effect will be removed if \"The Bell Tolls! The Hunt Is On!\" is used again during this time.",
+      "icon": "UI_Talent_S_Prune_02"
+    },
+    {
+      "index": 3,
+      "name": "The Caravan Exits the Mountain Pass, the Scenery Once More Changed",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11325}The Bell Tolls! The Hunt Is On!{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Prune_01"
+    },
+    {
+      "index": 4,
+      "name": "Looking Back Following the Wind, One's Shadow Still Halved",
+      "effect": "After the {LINK#N11320001}<color=#FFD780FF>Banehunter Oathhammer</color>{/LINK} that has undergone Elemental Conversion hits an opponent, it will ricochet and land on a nearby opponent, dealing 80% ATK as DMG of the corresponding Elemental Type.",
+      "icon": "UI_Talent_S_Prune_03"
+    },
+    {
+      "index": 5,
+      "name": "100 Defeats? No Problem, Tomorrow, We Go Again",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11322}Ring-A-Ding-Ding! Hexhunter Chime{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Prune_02"
+    },
+    {
+      "index": 6,
+      "name": "And That's the Story! Share It With Your Friends!",
+      "effect": "The duration of the Witchlure Bell's Hunter-Seeker mode from the Elemental Burst <color=#FFD780FF>{LINK#S11325}The Bell Tolls! The Hunt Is On!{/LINK}</color> is extended by 4s.\nAdditionally, after party members affected by Tolling Rally trigger any Elemental Reaction, they will cause Prune and the other current active character(s) affected by Tolling Rally to gain 350 ATK for 5s.",
+      "icon": "UI_Talent_S_Prune_04"
+    }
+  ],
+  "Vesna": [
+    {
+      "index": 1,
+      "name": "Winter's Farewell Feast",
+      "effect": "When in the <color=#FFD780FF>{LINK#N11430001}Armed for Action{/LINK}</color> mode, Vesna can unleash <color=#FFD780FF>{LINK#N11430003}Windborne Sword{/LINK}</color> at the highest level 4 times instead of 3. Also, each time she enters the <color=#FFD780FF>Armed for Action</color> mode, she will not consume <color=#FFD780FF>{LINK#N11430002}Sword Essence{/LINK}</color> the first time she uses <color=#FFD780FF>Windborne Sword</color> at the highest level.\nAdditionally, Vesna deals 20% increased Stellar Swirl reaction DMG when in the <color=#FFD780FF>Armed for Action</color> mode.",
+      "icon": "UI_Talent_S_Vesna_01"
+    },
+    {
+      "index": 2,
+      "name": "Kolo of Spring's Arrival",
+      "effect": "The Ascension Talent <color=#FFD780FF>{LINK#P1432101}Rite of Spring's Procession{/LINK}</color> is enhanced: Vesna gains the maximum number of <color=#FFD780FF>Disciplinary Action</color> stacks when she enters <color=#FFD780FF>{LINK#N11430001}Armed for Action{/LINK}</color> mode. Vesna's ATK is increased by 40% when she has maximum <color=#FFD780FF>Disciplinary Action</color> stacks.\nYou must unlock the Ascension Talent \"Rite of Spring's Procession\" to gain access to the above effects.",
+      "icon": "UI_Talent_S_Vesna_02"
+    },
+    {
+      "index": 3,
+      "name": "Winter's Last Offering",
+      "effect": "Increases the Level of the Elemental Skill <color=#FFD780FF>{LINK#S11432}The Art of Victory{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Vesna_01"
+    },
+    {
+      "index": 4,
+      "name": "Glory to Our Forebears",
+      "effect": "The Ascension Talent <color=#FFD780FF>{LINK#P1432201}Truth Prevails{/LINK}</color> is enhanced: Its ATK and Elemental Mastery bonuses increase to 3 times their original values.",
+      "icon": "UI_Talent_S_Vesna_03"
+    },
+    {
+      "index": 5,
+      "name": "The Nobleborn's Charge",
+      "effect": "Increases the Level of the Elemental Burst <color=#FFD780FF>{LINK#S11435}For the Tsaritsa!{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Vesna_02"
+    },
+    {
+      "index": 6,
+      "name": "Unwavering Ardor",
+      "effect": "Tapping on Normal Attack or Elemental Skill in the 5s after Vesna uses <color=#FFD780FF>{LINK#N11430003}Windborne Sword{/LINK}</color> at its highest level will unleash the secret Vila ability <color=#FFD780FF>Windborne Sword: Transpose</color>, dealing <color=#80FFD7FF>Anemo DMG</color> at 150% of Vesna's ATK as well as summoning <color=#FFD780FF>{LINK#N11430004}Spirit Blades{/LINK}</color> which deal an additional instance of <color=#80FFD7FF>Anemo DMG</color> at 200% of Vesna's ATK. If Vesna is in the <color=#FFD780FF>{LINK#N11430001}Armed for Action{/LINK}</color> mode, she will also summon a wind pinion to perform Coordinated Attacks against opponents.\nAdditionally, Vesna's Stellar Swirl reaction DMG dealt is {LINK#N11190007}<color=#FFD780FF>elevated</color>{/LINK} by 20%.",
+      "icon": "UI_Talent_S_Vesna_04"
+    }
+  ],
+  "Linnea": [
+    {
+      "index": 1,
+      "name": "Provisional Classification",
+      "effect": "When unleashing Elemental Skill <color=#FFD780FF>{LINK#S11302}Countermeasure: Lumi's Battle Cry!{/LINK}</color>, or when triggering Moondrift Harmony, Linnea gains 6 stacks of the <color=#FFD780FF>Field Catalog</color> effect for 10s. Max 18 stacks. When nearby party members deal Lunar-Crystallize Reaction DMG, consume 1 stack of Field Catalog to increase the DMG dealt. The increase in DMG is equal to 75% of Linnea's DEF.\nAdditionally, when Lumi uses <color=#FFD780FF>Million Ton Crush</color> in her <color=#FFD780FF>{LINK#N11300001}Ultimate Power Form{/LINK}</color>, Linnea can consume up to 5 stacks of Field Catalog. Each stack will increase the DMG dealt by 150% of Linnea's DEF.",
+      "icon": "UI_Talent_S_Linnea_01"
+    },
+    {
+      "index": 2,
+      "name": "Tidings of Joy and Sorrow",
+      "effect": "Within 8s after triggering Moondrift Harmony, all <color=#80C0FFFF>Hydro</color> and <color=#FFE699FF>Geo</color> party members have their CRIT DMG increased by 40%. Additionally, when Lumi uses <color=#FFD780FF>Million Ton Crush</color> in her <color=#FFD780FF>{LINK#N11300001}Ultimate Power Form{/LINK}</color>, the CRIT DMG of that attack increases by an additional 150%. \n\n<color=#FFD780FF>Moonsign: Ascendant Gleam</color>: When Lumi uses <color=#FFD780FF>Heavy Overdrive Hammer</color> in her <color=#FFD780FF>{LINK#N11300001}Super Power Form{/LINK}</color>, or when she uses <color=#FFD780FF>Million Ton Crush</color> in her Ultimate Power Form, an instance of Moondrift Harmony will be triggered. For this instance of Moondrift Harmony, all <color=#80C0FFFF>Hydro</color> and <color=#FFE699FF>Geo</color> characters in the party will be considered to have applied their Elements in the reaction.",
+      "icon": "UI_Talent_S_Linnea_02"
+    },
+    {
+      "index": 3,
+      "name": "Eventful Log Page",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11302}Countermeasure: Lumi's Battle Cry!{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Linnea_01"
+    },
+    {
+      "index": 4,
+      "name": "Expert Instinct",
+      "effect": "Within 5s after Moondrift Harmony is triggered, increase the DEF of Linnea and your current active character by 25% respectively. When Linnea is on field, the DEF-increasing effect can be stacked.",
+      "icon": "UI_Talent_S_Linnea_03"
+    },
+    {
+      "index": 5,
+      "name": "Fairyland's Farewell Gift",
+      "effect": "Elemental Burst <color=#FFD780FF>{LINK#S11305}Memo: Survival Guide in Extreme Conditions{/LINK}</color> increases by 3 Levels.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Linnea_02"
+    },
+    {
+      "index": 6,
+      "name": "Golden Beagle's Dream",
+      "effect": "The effects of the Constellation, <color=#FFD780FF>Provisional Classification</color>, are enhanced: When unleashing Elemental Skill <color=#FFD780FF>{LINK#S11302}Countermeasure: Lumi's Battle Cry!{/LINK}</color>, or when triggering Moondrift Harmony, Linnea will directly gain the maximum number of <color=#FFD780FF>Field Catalog</color> stacks. When consuming <color=#FFD780FF>Field Catalog</color>, consume twice the original number of stacks, such that the increase in DMG will be boosted to 150% of the original value.\n\n<color=#FFD780FF>Moonsign: Ascendant Gleam</color>: Lunar-Crystallize Reaction DMG dealt by nearby party members is {LINK#N11190007}<color=#FFD780FF>elevated</color>{/LINK} by 25%.",
+      "icon": "UI_Talent_S_Linnea_04"
+    }
+  ],
+  "Xilonen": [
+    {
+      "index": 1,
+      "name": "Sabbatical Phrase",
+      "effect": "Xilonen's Nightsoul point and Phlogiston consumption in her Nightsoul's Blessing state is decreased by 30%, and her Nightsoul point time limit is extended by 45%.\nAdditionally, when Xilonen's Source Samples are active, she can also increase nearby active characters' interruption resistance.",
+      "icon": "UI_Talent_S_Xilonen_01"
+    },
+    {
+      "index": 2,
+      "name": "Chiucue Mix",
+      "effect": "Xilonen's <color=#FFE699FF>Geo</color> Source Samples will always remain active. Additionally, when her Source Samples activate, all nearby party members will gain effects corresponding to the active Source Sample that matches their Elemental Type:\n·<color=#FFE699FF>Geo</color>: DMG dealt +50%.\n·<color=#FF9999FF>Pyro</color>: ATK +45%.\n·<color=#80C0FFFF>Hydro</color>: Max HP +45%.\n·<color=#99FFFFFF>Cryo</color>: CRIT DMG +60%.\n·<color=#FFACFFFF>Electro</color>: Restore 25 Energy, decrease Elemental Burst CD by 6s.",
+      "icon": "UI_Talent_S_Xilonen_02"
+    },
+    {
+      "index": 3,
+      "name": "Tonalpohualli's Loop",
+      "effect": "Increases the Level of <color=#FFD780FF>Yohual's Scratch</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Xilonen_01"
+    },
+    {
+      "index": 4,
+      "name": "Suchitl's Trance",
+      "effect": "After Xilonen uses <color=#FFD780FF>Yohual's Scratch</color>, she will grant all nearby party members the Blooming Blessing effect for 15s.\nCharacters with Blooming Blessing deal 65% of Xilonen's DEF as increased Normal, Charged, and Plunging Attack DMG. This effect will be removed after triggering 6 times or when the duration ends.\nWhen you hit more than one opponent, trigger counts will be consumed based on the number of opponents hit. The counts for each party member with Blooming Blessing are counted independently.",
+      "icon": "UI_Talent_S_Xilonen_03"
+    },
+    {
+      "index": 5,
+      "name": "Tlaltecuhtli's Crossfade",
+      "effect": "Increases the Level of <color=#FFD780FF>Ocelotlicue Point!</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Xilonen_02"
+    },
+    {
+      "index": 6,
+      "name": "Imperishable Night Carnival",
+      "effect": "When Xilonen is in the Nightsoul's Blessing state, when she sprints, leaps, or uses Normal or Plunging Attacks, she will gain Imperishable Night's Blessing, ignoring the limitations of her Nightsoul's Blessing state and increasing the DMG dealt by her Normal and Plunging Attacks for 5s.\nDuring this time:\n·Her Nightsoul's Blessing time limit countdown will be paused. Xilonen's Nightsoul points, Phlogiston, and Stamina will not decrease, and when her Nightsoul points reach the maximum, her Nightsoul's Blessing state will not end either.\n·Xilonen deals 300% of her DEF as increased Normal and Plunging Attack DMG while in the Nightsoul's Blessing state.\n·She heals nearby party members for 120% of her DEF every 1.5s.\nShe can gain 1 Imperishable Night's Blessing once every 15s.",
+      "icon": "UI_Talent_S_Xilonen_04"
+    }
+  ],
+  "YumemizukiMizuki": [
+    {
+      "index": 1,
+      "name": "In Mist-Like Waters",
+      "effect": "When Yumemizuki Mizuki is in the Dreamdrifter state, she will continuously apply the \"Twenty-Three Nights' Awaiting\" effect to nearby opponents for 3s every 3.5s. When an opponent has a Swirl or Stellar Swirl reaction triggered against them by Anemo DMG while the aforementioned effect is active, the effect will be canceled, and this Swirl or Stellar Swirl instance deals DMG against this opponent increased by 1,100% and 550% of Mizuki's Elemental Mastery, respectively.",
+      "icon": "UI_Talent_S_Mizuki_01"
+    },
+    {
+      "index": 2,
+      "name": "Your Echo I Meet in Dreams",
+      "effect": "When Yumemizuki Mizuki enters the Dreamdrifter state, every Elemental Mastery point she has will increase all nearby party members' <color=#FF9999FF>Pyro</color>, <color=#80C0FFFF>Hydro</color>, <color=#99FFFFFF>Cryo</color>, and <color=#FFACFFFF>Electro</color> DMG Bonuses by 0.04% until the Dreamdrifter state ends.",
+      "icon": "UI_Talent_S_Mizuki_02"
+    },
+    {
+      "index": 3,
+      "name": "Till Dawn's Moon Ends Night",
+      "effect": "Increases the Level of <color=#FFD780FF>Aisa Utamakura Pilgrimage</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Mizuki_01"
+    },
+    {
+      "index": 4,
+      "name": "Buds Warm Lucid Springs",
+      "effect": "Picking up a <color=#FFD780FF>Yumemi Style Special Snack</color> from the Elemental Burst <color=#FFD780FF>Anraku Secret Spring Therapy</color> will both deal DMG and heal, and will restore 5 Energy to Yumemizuki Mizuki. Energy can be restored this way 4 times per <color=#FFD780FF>Anraku Secret Spring Therapy</color> duration.",
+      "icon": "UI_Talent_S_Mizuki_03"
+    },
+    {
+      "index": 5,
+      "name": "As Setting Moon Brings Year's End",
+      "effect": "Increases the Level of <color=#FFD780FF>Anraku Secret Spring Therapy</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Mizuki_02"
+    },
+    {
+      "index": 6,
+      "name": "The Heart Lingers Long",
+      "effect": "While Yumemizuki Mizuki is in the Dreamdrifter state, Swirl reaction DMG dealt by nearby party members can score CRIT Hits, with CRIT Rate fixed at 30%, and CRIT DMG fixed at 100%. Any Stellar Swirl reaction DMG dealt by these characters will also have its CRIT Rate and CRIT DMG increased by 10% and 20%, respectively.",
+      "icon": "UI_Talent_S_Mizuki_04"
+    }
+  ],
+  "Jean": [
+    {
+      "index": 1,
+      "name": "Spiraling Tempest",
+      "effect": "Increases the pulling speed of <color=#FFD780FF>Gale Blade</color> after holding for more than 1s, and increases the DMG dealt by 40%.",
+      "icon": "UI_Talent_S_Qin_01"
+    },
+    {
+      "index": 2,
+      "name": "People's Aegis",
+      "effect": "When Jean picks up an Elemental Orb/Particle, all party members have their Movement SPD and ATK SPD increased by 15% for 15s.",
+      "icon": "UI_Talent_S_Qin_02"
+    },
+    {
+      "index": 3,
+      "name": "When the West Wind Arises",
+      "effect": "Increases the Level of <color=#FFD780FF>Dandelion Breeze</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Qin_02"
+    },
+    {
+      "index": 4,
+      "name": "Lands of Dandelion",
+      "effect": "Within the Field created by <color=#FFD780FF>Dandelion Breeze</color>, all opponents have their <color=#80FFD7FF>Anemo RES</color> decreased by 40%.",
+      "icon": "UI_Talent_S_Qin_03"
+    },
+    {
+      "index": 5,
+      "name": "Outbursting Gust",
+      "effect": "Increases the Level of <color=#FFD780FF>Gale Blade</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Qin_01"
+    },
+    {
+      "index": 6,
+      "name": "Lion's Fang, Fair Protector of Mondstadt",
+      "effect": "Incoming DMG is decreased by 35% within the Field created by <color=#FFD780FF>Dandelion Breeze</color>. Upon leaving the Dandelion Field, this effect lasts for 3 attacks or 10s.",
+      "icon": "UI_Talent_S_Qin_04"
+    }
+  ],
+  "Escoffier": [
+    {
+      "index": 1,
+      "name": "Pre-Dinner Dance for Your Taste Buds",
+      "effect": "When 4 party members are <color=#80C0FFFF>Hydro</color> or <color=#99FFFFFF>Cryo</color>, all nearby party members will have their <color=#99FFFFFF>Cryo DMG</color> CRIT DMG increased by 60% for 15s after Escoffier uses her Elemental Skill <color=#FFD780FF>{LINK#S11122}Low-Temperature Cooking{/LINK}</color> or Elemental Burst <color=#FFD780FF>{LINK#S11125}Scoring Cuts{/LINK}</color>.\nYou must first unlock the Ascension Talent \"Inspiration-Immersed Seasoning.\"",
+      "icon": "UI_Talent_S_Escoffier_01"
+    },
+    {
+      "index": 2,
+      "name": "Fresh, Fragrant Stew Is an Art",
+      "effect": "When Escoffier activates her Cooking Mek in its {LINK#N11120001}<color=#FFD780FF>Cold Storage Mode</color>{/LINK}, she will gain the \"Freshly-Prepped Delicacy\" effect for 15s. During this time, Escoffier will gain 5 Cold Dish stacks. When nearby active characters apart from Escoffier deal <color=#99FFFFFF>Cryo DMG</color> with a Normal, Charged, or Plunging Attack, or an Elemental Skill or Elemental Burst, they will expend 1 Cold Dish stack to increase their DMG dealt by 240% of Escoffier's ATK.\nIf you hit multiple opponents with a single instance of <color=#99FFFFFF>Cryo DMG</color>, Cold Dish stacks will be consumed based on the number of opponents hit.",
+      "icon": "UI_Talent_S_Escoffier_02"
+    },
+    {
+      "index": 3,
+      "name": "The Bakery Magic of Caramel Browning",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11122}Low-Temperature Cooking{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Escoffier_01"
+    },
+    {
+      "index": 4,
+      "name": "Secret Rosemary Recipe",
+      "effect": "{LINK#P1122101}<color=#FFD780FF>Rehab Diet</color>{/LINK} lasts 6 more seconds. While it is active, you have a chance of healing 100% extra HP and restoring 2 Energy to Escoffier when you trigger healing through <color=#FFD780FF>Rehab Diet</color>. This chance corresponds to Escoffier's CRIT Rate. You can trigger this effect 7 times during any one <color=#FFD780FF>Rehab Diet</color>'s duration.\nYou must first unlock the Ascension Talent \"Better to Salivate Than Medicate.\"",
+      "icon": "UI_Talent_S_Escoffier_03"
+    },
+    {
+      "index": 5,
+      "name": "Symphony of a Thousand Sauces",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11125}Scoring Cuts{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Escoffier_02"
+    },
+    {
+      "index": 6,
+      "name": "Tea Parties Bursting With Color",
+      "effect": "{LINK#N11120001}<color=#FFD780FF>Cooking Mek: Cold Storage Mode</color>{/LINK} is enhanced:\n· When your party's active character's Normal, Charged, or Plunging Attacks hit opponents, Cooking Mek: Cold Storage Mode will fire off another Special-Grade Frosty Parfait, dealing 500% of Escoffier's ATK as <color=#99FFFFFF>AoE Cryo DMG</color>. This DMG is considered Elemental Skill DMG.\nThis effect can be triggered once every 0.5s, and this effect can be triggered 6 times within the duration of one Cooking Mek: Cold Storage Mode.",
+      "icon": "UI_Talent_S_Escoffier_04"
+    }
+  ],
+  "TravelerCryo": [
+    {
+      "index": 1,
+      "name": "Somber Freeze",
+      "effect": "The Traveler regenerates 5 Elemental Energy when they deal Stellar Glimmer DMG. This effect can trigger once every 0.5s.",
+      "icon": "UI_Talent_S_PlayerIce_01"
+    },
+    {
+      "index": 2,
+      "name": "Frostfall Reverberation",
+      "effect": "The active character's Elemental Mastery is increased by 60 for 5s when an opponent is hit by an <color=#FFD780FF>ice crystal</color> fired by the Elemental Skill <color=#FFD780FF>{LINK#S10127}Ice Fog Piercer{/LINK}</color>.\nAdditionally, when a character affected by the aforementioned effect triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG, the Elemental Mastery boost described above will be increased to 120 for its duration.",
+      "icon": "UI_Talent_S_PlayerIce_02"
+    },
+    {
+      "index": 3,
+      "name": "Glacial Shard",
+      "effect": "Increases the Level of the Elemental Burst <color=#FFD780FF>{LINK#S10128}Frostbound Javelin{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_PlayerIce_01"
+    },
+    {
+      "index": 4,
+      "name": "Enduring Ice",
+      "effect": "The duration of the <color=#FFD780FF>Frostpierce Star</color> created by the Elemental Skill <color=#FFD780FF>{LINK#S10127}Ice Fog Piercer{/LINK}</color> is increased by 25%.",
+      "icon": "UI_Talent_S_PlayerIce_03"
+    },
+    {
+      "index": 5,
+      "name": "Bittercold Fog",
+      "effect": "Increases the Level of the Elemental Skill <color=#FFD780FF>{LINK#S10127}Ice Fog Piercer{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_PlayerIce_02"
+    },
+    {
+      "index": 6,
+      "name": "Brumal Grimfrost",
+      "effect": "Every stack of {LINK#N10050002}<color=#FFD780FF>Frostglow</color>{/LINK} consumed when using the Elemental Burst <color=#FFD780FF>{LINK#S10128}Frostbound Javelin{/LINK}</color> increases Stellar Glimmer reaction DMG dealt by other party members by 5% for 15s. A maximum 40% increase can be obtained in this way.",
+      "icon": "UI_Talent_S_PlayerIce_04"
+    }
+  ],
+  "Mitya": [
+    {
+      "index": 1,
+      "name": "The Observer Seeking What Is Missing",
+      "effect": "The maximum number of <color=#FFD780FF>{LINK#N11360001}Gradient Beacons{/LINK}</color> Mitya can carry is increased to 5. Using the Elemental Skill <color=#FFD780FF>Principle: Variable Detection</color> additionally creates 1 <color=#FFD780FF>Gradient Beacon</color>.\nWhile the <color=#FFD780FF>{LINK#N11360002}Detection Core{/LINK}</color> is present, your own active character's CRIT DMG is increased by 40%.\nAdditionally, Mitya regenerates 10 Elemental Energy when a <color=#FFD780FF>Gradient Beacon</color> is created. This effect can be triggered once every 8s.",
+      "icon": "UI_Talent_S_Mitya_01"
+    },
+    {
+      "index": 2,
+      "name": "The Matter That Slumbers Beyond Inertness",
+      "effect": "While the <color=#FFD780FF>{LINK#N11360002}Detection Core{/LINK}</color> is present, all opponents within the <color=#FFD780FF>Polestar Field</color> have their <color=#99FFFFFF>Cryo RES</color> and <color=#FFACFFFF>Electro RES</color> decreased by 20%.\nAdditionally, if the <color=#FFD780FF>Detection Core</color> created is:\n·Steady State: All nearby party members gain 123 Elemental Mastery;\n·Overloaded: Your own active character gains 234 Elemental Mastery.",
+      "icon": "UI_Talent_S_Mitya_02"
+    },
+    {
+      "index": 3,
+      "name": "The Knotted String of Invariant Topology",
+      "effect": "Increases the Level of the Elemental Skill {LINK#S11362}<color=#FFD780FF>Principle: Variable Detection</color>{/LINK} by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Mitya_01"
+    },
+    {
+      "index": 4,
+      "name": "The Isotopes Born of Decay",
+      "effect": "<color=#FFD780FF>{LINK#N11360002}Detection Cores{/LINK}</color> created by Mitya himself deals 1 instance of <color=#FFACFFFF>AoE Electro DMG</color> equal to 300% of Mitya's Elemental Mastery to nearby opponents for every 5 <color=#FFD780FF>{LINK#N11360001}Gradient Beacons{/LINK}</color> consumed while it is on the field. This DMG is considered Stellar-Conduct reaction DMG.",
+      "icon": "UI_Talent_S_Mitya_03"
+    },
+    {
+      "index": 5,
+      "name": "The Periodic Law That Orders All",
+      "effect": "Increases the Level of Normal Attack: {LINK#S11361}<color=#FFD780FF>Chain Reaction</color>{/LINK} by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Mitya_02"
+    },
+    {
+      "index": 6,
+      "name": "Elemental Transition at the Gate of Reason",
+      "effect": "<color=#FFD780FF>{LINK#N11360002}Detection Core{/LINK}</color> is enhanced. If the <color=#FFD780FF>Detection Core</color>:\n · Is in the Steady State: <color=#FFD780FF>Detection Core</color> deals 115% of its original DMG.\n· Is Overloaded: There is a 34% chance to create 1 new <color=#FFD780FF>{LINK#N11360001}Gradient Beacon{/LINK}</color> whenever Mitya consumes a <color=#FFD780FF>Gradient Beacon</color> with the <color=#FFD780FF>{LINK#N11360002}Detection Core{/LINK}</color>.\nAdditionally, Stellar-Conduct reaction DMG dealt by all nearby party members is <color=#FFD780FF>{LINK#N11190007}Elevated{/LINK}</color> by 20%.",
+      "icon": "UI_Talent_S_Mitya_04"
+    }
+  ],
+  "Varesa": [
+    {
+      "index": 1,
+      "name": "Undying Passion",
+      "effect": "The effects of the Ascension Talent \"Tag-Team Triple Jump!\" are enhanced:\nWhen performing the Special Plunging Attack \"Thunderous Tornado Eruption,\" Varesa will also gain \"Rainbow Crash\" for 5s.\nWhen \"Rainbow Crash\" is in effect, Varesa's Plunging Attack ground impact DMG is increased by 180% of her ATK, whether she is in the Fiery Passion state or not. You must first unlock the Ascension Talent \"Tag-Team Triple Jump!\" to access the above effect.\n\nAdditionally, when Varesa is in the Sudden Onrush mode of her Nightsoul's Blessing, she consumes 30% less Nightsoul points or Phlogiston.",
+      "icon": "UI_Talent_S_Varesa_01"
+    },
+    {
+      "index": 2,
+      "name": "Beyond the Edge of Light",
+      "effect": "Varesa will enter Apex Drive after using a Plunging Attack, regardless of whether she is in the Fiery Passion state or not.\nWhen Apex Drive is active, Varesa's interruption resistance will also further increase.\nAdditionally, Varesa will restore 11.5 Energy when her Plunging Attack ground impact hits an opponent.",
+      "icon": "UI_Talent_S_Varesa_02"
+    },
+    {
+      "index": 3,
+      "name": "Unbowed Resolve",
+      "effect": "Increases the Level of <color=#FFD780FF>Guardian Vent!</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Varesa_01"
+    },
+    {
+      "index": 4,
+      "name": "The Courage to Press On",
+      "effect": "Varesa will receive various buffs based on her state when using her Elemental Burst <color=#FFD780FF>Guardian Vent!</color> If Varesa:\n· Has neither Fiery Passion nor Apex Drive active, she will gain Diligent Refinement for 15s, which will increase her Plunging Attack ground impact DMG by 500% of her ATK, with a maximum increase of 20,000 DMG. This effect will be canceled once the ground impact hits an opponent, or if its duration ends.\n· If she has either Fiery Passion or Apex Drive active, this instance of her Elemental Burst <color=#FFD780FF>Guardian Vent!</color> deals 100% increased DMG.",
+      "icon": "UI_Talent_S_Varesa_03"
+    },
+    {
+      "index": 5,
+      "name": "Thoughts Floating on the Warm Breeze",
+      "effect": "Increases the Level of <color=#FFD780FF>Normal Attack: By the Horns</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Varesa_02"
+    },
+    {
+      "index": 6,
+      "name": "A Hero of Justice's Triumph",
+      "effect": "Varesa restores 30 Energy when she enters Apex Drive.\nHer Plunging Attacks and Elemental Burst <color=#FFD780FF>Guardian Vent!</color> gain 10% CRIT Rate and 100% CRIT DMG.\nAdditionally, when Varesa uses the Hold version of her Elemental Skill <color=#FFD780FF>Riding the Night-Rainbow</color>, or Taps her Elemental Skill while in the Sudden Onrush mode, she will restore Nightsoul points up to her maximum.",
+      "icon": "UI_Talent_S_Varesa_04"
+    }
+  ],
+  "Clorinde": [
+    {
+      "index": 1,
+      "name": "\"From This Day, I Pass the Candle's Shadow-Veil\"",
+      "effect": "While <color=#FFD780FF>Hunter's Vigil</color>'s Night Vigil state is active, when <color=#FFACFFFF>Electro DMG</color> from Clorinde's Normal Attacks hit opponents, they will trigger 2 coordinated attacks from a Nightvigil Shade summoned near the hit opponent, each dealing 30% of Clorinde's ATK as <color=#FFACFFFF>Electro DMG</color>.\nThis effect can occur once every 1.2s. DMG dealt this way is considered Normal Attack DMG.",
+      "icon": "UI_Talent_S_Clorinde_01"
+    },
+    {
+      "index": 2,
+      "name": "\"Now, As We Face the Perils of the Long Night\"",
+      "effect": "Enhance the Ascension Talent \"Dark-Shattering Flame\": After a nearby party member triggers an <color=#FFACFFFF>Electro-related reaction</color> against an opponent, <color=#FFACFFFF>Electro DMG</color> dealt by Clorinde's Normal Attacks and <color=#FFD780FF>Last Lightfall</color> will be increased by 30% of Clorinde's ATK for 15s. Max 3 stacks. Each stack is counted independently. When you have 3 stacks, Clorinde's interruption resistance will be increased. The Maximum DMG increase achievable this way for the above attacks is 2,700.\nYou must first unlock the Ascension Talent \"Dark-Shattering Flame.\"",
+      "icon": "UI_Talent_S_Clorinde_02"
+    },
+    {
+      "index": 3,
+      "name": "\"I Pledge to Remember the Oath of Daylight\"",
+      "effect": "Increases the Level of <color=#FFD780FF>Hunter's Vigil</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Clorinde_02"
+    },
+    {
+      "index": 4,
+      "name": "\"To Enshrine Tears, Life, and Love\"",
+      "effect": "When <color=#FFD780FF>Last Lightfall</color> deals DMG to opponent(s), DMG dealt is increased based on Clorinde's Bond of Life percentage. Every 1% of her current Bond of Life will increase <color=#FFD780FF>Last Lightfall</color> DMG by 2%. The maximum <color=#FFD780FF>Last Lightfall</color> DMG increase achievable this way is 200%.",
+      "icon": "UI_Talent_S_Clorinde_03"
+    },
+    {
+      "index": 5,
+      "name": "\"Holding Dawn's Coming as My Votive\"",
+      "effect": "Increases the Level of <color=#FFD780FF>Last Lightfall</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Clorinde_01"
+    },
+    {
+      "index": 6,
+      "name": "\"And So Shall I Never Despair\"",
+      "effect": "For 12s after <color=#FFD780FF>Hunter's Vigil</color> is used, Clorinde's CRIT Rate will be increased by 10%, and her CRIT DMG by 70%.\nAdditionally, while Night Vigil is active, a Glimbright Shade will appear under specific circumstances, executing an attack that deals 200% of Clorinde's ATK as <color=#FFACFFFF>Electro DMG</color>. DMG dealt this way is considered Normal Attack DMG.\nThe Glimbright Shade will appear under the following circumstances:\n· When Clorinde is about to be hit by an attack.\n· When Clorinde uses Impale the Night: Pact.\n1 Glimbright Shade can be summoned in the aforementioned ways every 1s. 6 Shades can be summoned per single Night Vigil duration.\nIn addition, while Night Vigil is active, the DMG Clorinde receives is decreased by 80% and her interruption resistance is increased. This effect will disappear after the Night Vigil state ends or 1s after she summons 6 Glimbright Shades.",
+      "icon": "UI_Talent_S_Clorinde_04"
+    }
+  ],
+  "Lauma": [
+    {
+      "index": 1,
+      "name": "\"O Lips, Weave Me Songs and Psalms\"",
+      "effect": "After Lauma uses her Elemental Skill <color=#FFD780FF>{LINK#S11192}Runo: Dawnless Rest of Karsikko{/LINK}</color> or her Elemental Burst <color=#FFD780FF>{LINK#S11195}Runo: All Hearts Become the Beating Moon{/LINK}</color>, she will gain Threads of Life for 20s.\nDuring this time, when nearby party members trigger Lunar-Bloom reactions, nearby active characters will recover HP equal to 500% of Lauma's Elemental Mastery. This effect can be triggered once every 1.9s.\nAdditionally, the Stamina cost for Lauma's Spirit Envoy Form will be reduced by 40%, and its Max Duration will be extended by 5s.",
+      "icon": "UI_Talent_S_Lauma_01"
+    },
+    {
+      "index": 2,
+      "name": "\"Twine Warnings and Tales From the North\"",
+      "effect": "The Elemental Burst <color=#FFD780FF>{LINK#S11195}Runo: All Hearts Become the Beating Moon{/LINK}</color> is enhanced:\n· {LINK#N11190003}<color=#FFD780FF>Pale Hymn</color>{/LINK} effects are increased: All nearby party members' Bloom, Hyperbloom, and Burgeon DMG is further increased by 500% of Lauma's Elemental Mastery, and their Lunar-Bloom DMG is further increased by 400% of Lauma's Elemental Mastery.\n\n<color=#FFD780FF>Moonsign: Ascendant Gleam</color>: All nearby party members' Lunar-Bloom DMG is increased by 40%.",
+      "icon": "UI_Talent_S_Lauma_02"
+    },
+    {
+      "index": 3,
+      "name": "\"Seek Not to Tread the Sly Fox's Path\"",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11195}Runo: All Hearts Become the Beating Moon{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Lauma_01"
+    },
+    {
+      "index": 4,
+      "name": "\"Nor Yearn for the Great Bear's Might\"",
+      "effect": "When attacks from the {LINK#N11190001}<color=#FFD780FF>Frostgrove Sanctuary</color>{/LINK} summoned by her Elemental Skill <color=#FFD780FF>{LINK#S11192}Runo: Dawnless Rest of Karsikko{/LINK}</color> hit opponents, Lauma will regain 4 Elemental Energy. This effect can be triggered once every 5s.",
+      "icon": "UI_Talent_S_Lauma_03"
+    },
+    {
+      "index": 5,
+      "name": "\"If Truth May Be Subject to Witness\"",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11192}Runo: Dawnless Rest of Karsikko{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Lauma_02"
+    },
+    {
+      "index": 6,
+      "name": "\"I Offer Blood and Tears to the Moonlight\"",
+      "effect": "When the {LINK#N11190001}<color=#FFD780FF>Frostgrove Sanctuary</color>{/LINK} attacks opponents, it will deal 1 additional instance of <color=#99FF88FF>AoE Dendro DMG</color> equal to 185% of Lauma's Elemental Mastery. This DMG is considered Lunar-Bloom DMG. This instance of DMG will not consume any {LINK#N11190003}<color=#FFD780FF>Pale Hymn</color>{/LINK} stacks and will provide Lauma with 2 stacks of Pale Hymn, as well as refreshing the duration of Pale Hymn stacks gained in this manner.\nThis effect can occur up to 8 times during each Frostgrove Sanctuary. When using the Elemental Skill <color=#FFD780FF>{LINK#S11192}Runo: Dawnless Rest of Karsikko{/LINK}</color>, all Pale Hymn stacks gained in this manner will be removed.\n\nAdditionally, when Lauma uses a Normal Attack while she has Pale Hymn stacks, she will consume 1 stack to convert this to deal <color=#99FF88FF>Dendro DMG</color> equal to 150% of her Elemental Mastery. This DMG is considered Lunar-Bloom DMG.\n\n<color=#FFD780FF>Moonsign: Ascendant Gleam</color>: All nearby party members' Lunar-Bloom DMG is {LINK#N11190007}<color=#FFD780FF>elevated</color>{/LINK} by 25%.",
+      "icon": "UI_Talent_S_Lauma_04"
+    }
+  ],
+  "Tighnari": [
+    {
+      "index": 1,
+      "name": "Beginnings Determined at the Roots",
+      "effect": "Tighnari's Charged Attack CRIT Rate is increased by 15%.",
+      "icon": "UI_Talent_S_Tighnari_01"
+    },
+    {
+      "index": 2,
+      "name": "Origins Known From the Stem",
+      "effect": "When there are opponents within the Vijnana-Khanda Field created by <color=#FFD780FF>Vijnana-Phala Mine</color>, Tighnari gains 20% <color=#99FF88FF>Dendro DMG Bonus</color>.\nThe effect will last up to 6s if the field's duration ends or if it no longer has opponents within it.",
+      "icon": "UI_Talent_S_Tighnari_02"
+    },
+    {
+      "index": 3,
+      "name": "Fortunes Read Amongst the Branches",
+      "effect": "Increases the Level of <color=#FFD780FF>Fashioner's Tanglevine Shaft</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Tighnari_01"
+    },
+    {
+      "index": 4,
+      "name": "Withering Glimpsed in the Leaves",
+      "effect": "When <color=#FFD780FF>Fashioner's Tanglevine Shaft</color> is unleashed, all nearby party members gain 60 Elemental Mastery for 8s. If the Fashioner's Tanglevine Shaft triggers a Burning, Bloom, Lunar-Bloom, Quicken, or Spread reaction, their Elemental Mastery will be further increased by 60. This latter case will also refresh the buff state's duration.",
+      "icon": "UI_Talent_S_Tighnari_03"
+    },
+    {
+      "index": 5,
+      "name": "Comprehension Amidst the Flowers",
+      "effect": "Increases the Level of <color=#FFD780FF>Vijnana-Phala Mine</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Tighnari_02"
+    },
+    {
+      "index": 6,
+      "name": "Karma Adjudged From the Leaden Fruit",
+      "effect": "<color=#FFD780FF>Wreath Arrow</color>'s charging time is decreased by 0.9s, and will produce 1 additional Clusterbloom Arrow upon hit. This arrow deals 150% of Tighnari's ATK as DMG.",
+      "icon": "UI_Talent_S_Tighnari_04"
+    }
+  ],
+  "Columbina": [
+    {
+      "index": 1,
+      "name": "Radiance Over Blossoms and Peaks",
+      "effect": "Unleashing her Elemental Skill <color=#FFD780FF>Eternal Tides</color> will immediately trigger an effect equivalent to the effect of {LINK#N11250001}<color=#FFD780FF>Gravity Interference</color>{/LINK}. This effect can be triggered once every 15s.\n<color=#FFD780FF>Moonsign: Ascendant Gleam</color>\nWhen Gravity Interference is triggered, if the Lunar reaction type that has accumulated the most Gravity for Columbina is:\n· <color=#FFD780FF>Lunar-Charged</color>: Your current active character will recover 6 Energy.\n· <color=#FFD780FF>Lunar-Bloom</color>: Your active character's interruption resistance will be increased for 8s.\n· <color=#FFD780FF>Lunar-Crystallize</color>: Summons a <color=#FFD780FF>Rainsea Shield</color>. The Rainsea Shield's DMG absorption is based on 12% of Columbina's Max HP, and it will absorb <color=#80C0FFFF>Hydro DMG</color> with 250% effectiveness for 8s.\n\nAll nearby party members' Lunar Reaction DMG is {LINK#N11190007}<color=#FFD780FF>elevated</color>{/LINK} by 1.5%.",
+      "icon": "UI_Talent_S_Columbina_01"
+    },
+    {
+      "index": 2,
+      "name": "Not in Lone Splendor",
+      "effect": "Rate of accumulating {LINK#N11250001}<color=#FFD780FF>Gravity</color>{/LINK} increases by 34%. \nWhen <color=#FFD780FF>Gravity Interference</color> is triggered, Columbina will receive the <color=#FFD780FF>Lunar Brilliance</color> effect, which increases her Max HP by 40% for 8s.\n<color=#FFD780FF>Moonsign: Ascendant Gleam</color>:\nWhen <color=#FFD780FF>Lunar Brilliance</color> is active, if, during the current trigger of <color=#FFD780FF>Gravity Interference</color>, the Lunar reaction type that has accumulated the most Gravity for Columbina is:\n· <color=#FFD780FF>Lunar-Charged</color>: ATK of your current active character increases. Increase in ATK is equal to 1% of Columbina's Max HP.\n· <color=#FFD780FF>Lunar-Bloom</color>: Elemental Mastery of your current active character increases. Increase in Elemental Mastery is equal to 0.35% of Columbina's Max HP.\n· <color=#FFD780FF>Lunar-Crystallize</color>: DEF of your current active character increases. Increase in DEF is equal to 1% of Columbina's Max HP.\n\nAll nearby party members' Lunar Reaction DMG is {LINK#N11190007}<color=#FFD780FF>elevated</color>{/LINK} by 7%.",
+      "icon": "UI_Talent_S_Columbina_02"
+    },
+    {
+      "index": 3,
+      "name": "Dreamlike Glow Across Tranquil Waters",
+      "effect": "Increases the Level of Elemental Skill <color=#FFD780FF>{LINK#S11252}Eternal Tides{/LINK}</color> by 3.\nMaximum upgrade level is 15.\n\nAll nearby party members' Lunar Reaction DMG is {LINK#N11190007}<color=#FFD780FF>elevated</color>{/LINK} by 1.5%.",
+      "icon": "UI_Talent_U_Columbina_01"
+    },
+    {
+      "index": 4,
+      "name": "Cloudveiled Ridges in Floral Mists",
+      "effect": "When {LINK#N11250001}<color=#FFD780FF>Gravity Interference</color>{/LINK} is triggered, 4 Elemental Energy will be restored to Columbina;\nAdditionally, if the Lunar reaction type that accumulates the most <color=#FFD780FF>Gravity</color> for Columbina is Lunar-Charged, Lunar-Bloom, or Lunar-Crystallize, the Lunar Reaction DMG dealt by this instance of Gravity Interference is increased by 12.5%/2.5%/12.5% of Columbina's Max HP respectively. This effect can be triggered at most once every 15s.\n\nAll nearby party members' Lunar Reaction DMG is {LINK#N11190007}<color=#FFD780FF>elevated</color>{/LINK} by 1.5%.",
+      "icon": "UI_Talent_S_Columbina_03"
+    },
+    {
+      "index": 5,
+      "name": "Silence Tending One Lone Song",
+      "effect": "Increases the Level of Elemental Burst <color=#FFD780FF>{LINK#S11255}Moonlit Melancholy{/LINK}</color> by 3.\nMaximum upgrade level is 15.\n\nAll nearby party members' Lunar Reaction DMG is {LINK#N11190007}<color=#FFD780FF>elevated</color>{/LINK} by 1.5%.",
+      "icon": "UI_Talent_U_Columbina_02"
+    },
+    {
+      "index": 6,
+      "name": "Through Darkness Led by Moonlight",
+      "effect": "For 8s after characters in the {LINK#N11250002}<color=#FFD780FF>Lunar Domain</color>{/LINK} trigger a Lunar reaction, based on the elements involved in the reaction, the CRIT DMG of the corresponding Elemental DMG done by all party members is increased by 80%. The CRIT DMG-increasing effects for the same Elemental Type do not stack.\n\nAll nearby party members' Lunar Reaction DMG is {LINK#N11190007}<color=#FFD780FF>elevated</color>{/LINK} by 7%.",
+      "icon": "UI_Talent_S_Columbina_04"
+    }
+  ],
+  "Mualani": [
+    {
+      "index": 1,
+      "name": "The Leisurely \"Meztli\"...",
+      "effect": "The DMG dealt by the first Sharky's Surging Bite after Mualani enters Nightsoul's Blessing and the Shark Missiles it triggers is increased by 66% of Mualani's Max HP. This instance of increased DMG is subject to the diminishing DMG rules of <color=#FFD780FF>Surfshark Wavebreaker</color>.\nIn addition, while out of combat, Mualani's Nightsoul's Blessing state consumes 30% less Phlogiston and Nightsoul points.",
+      "icon": "UI_Talent_S_Mualani_01"
+    },
+    {
+      "index": 2,
+      "name": "Mualani, Going All Out!",
+      "effect": "Mualani gains 2 of <color=#FFD780FF>Surfshark Wavebreaker</color>'s Wave Momentum stacks when she enters Nightsoul's Blessing state. She will gain 1 stack when obtaining a Puffer.\nIn addition, whenever Mualani obtains 2 Puffers within a single instance of the Nightsoul's Blessing state, she will recover an additional 12 Nightsoul points over 2s. You must first unlock the Ascension Talent \"Heat-Resistant Freshwater Floater.\"",
+      "icon": "UI_Talent_S_Mualani_02"
+    },
+    {
+      "index": 3,
+      "name": "Surfing Atop Joyous Seas",
+      "effect": "Increases the Level of <color=#FFD780FF>Surfshark Wavebreaker</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Mualani_01"
+    },
+    {
+      "index": 4,
+      "name": "Sharky Eats Puffies",
+      "effect": "Mualani regenerates 8 Energy when obtaining a Puffer. You must first unlock the Ascension Talent \"Heat-Resistant Freshwater Floater.\"\nAdditionally, <color=#FFD780FF>Boomsharka-laka</color> deals 75% increased DMG.",
+      "icon": "UI_Talent_S_Mualani_03"
+    },
+    {
+      "index": 5,
+      "name": "Same Style of Surfboard on Sale!",
+      "effect": "Increases the Level of <color=#FFD780FF>Boomsharka-laka</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Mualani_02"
+    },
+    {
+      "index": 6,
+      "name": "Spirit of the Springs' People",
+      "effect": "The DMG increase from the Constellation \"The Leisurely 'Meztli'...\" is no longer limited to being triggered once every Nightsoul's Blessing.",
+      "icon": "UI_Talent_S_Mualani_04"
+    }
+  ],
+  "Mona": [
+    {
+      "index": 1,
+      "name": "Prophecy of Submersion",
+      "effect": "When any of your own party members hits an opponent affected by an Omen, the effects of <color=#80C0FFFF>Hydro-related Elemental Reactions</color> are enhanced for 8s:\n· Electro-Charged DMG increases by 15%, Lunar-Charged DMG increases by 15%, Vaporize DMG increases by 15%, Hydro Swirl DMG increases by 15%, Lunar-Crystallize DMG increases by 15%.\n· Frozen duration is extended by 15%.",
+      "icon": "UI_Talent_S_Mona_01"
+    },
+    {
+      "index": 2,
+      "name": "Lunar Chain",
+      "effect": "When a Normal Attack hits, there is a 20% chance that it will be automatically followed by a Charged Attack.\nThis effect can only occur once every 5s.",
+      "icon": "UI_Talent_S_Mona_02"
+    },
+    {
+      "index": 3,
+      "name": "Restless Revolution",
+      "effect": "Increases the Level of <color=#FFD780FF>Stellaris Phantasm</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Mona_01"
+    },
+    {
+      "index": 4,
+      "name": "Prophecy of Oblivion",
+      "effect": "When any party member attacks an opponent affected by an Omen, their CRIT Rate is increased by 15%.",
+      "icon": "UI_Talent_S_Mona_03"
+    },
+    {
+      "index": 5,
+      "name": "Mockery of Fortuna",
+      "effect": "Increases the Level of <color=#FFD780FF>Mirror Reflection of Doom</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Mona_02"
+    },
+    {
+      "index": 6,
+      "name": "Rhetorics of Calamitas",
+      "effect": "Upon entering <color=#FFD780FF>Illusory Torrent</color>, Mona gains a 60% increase to the DMG of her next Charged Attack per second of movement.\nA maximum DMG Bonus of 180% can be achieved in this manner. The effect lasts for no more than 8s.",
+      "icon": "UI_Talent_S_Mona_04"
+    }
+  ],
+  "Nicole": [
+    {
+      "index": 1,
+      "name": "\"Do Not Be Afraid, Child Who Is Loved\"",
+      "effect": "When the current active character of your own in the party hits an opponent, an additional special \"Arcane Projection: Unity\" will be summoned to perform a Coordinated Attack against the opponent, dealing AoE Elemental DMG of the character's corresponding Elemental Type at 600% of their ATK. This DMG will be considered as having been dealt by the corresponding character.\nThis effect can trigger once every 6s.",
+      "icon": "UI_Talent_S_Nicole_01"
+    },
+    {
+      "index": 2,
+      "name": "\"I Will Guide You and Show You the Path You Should Tread\"",
+      "effect": "Enhances the effects of the Elemental Skill <color=#FFD780FF>{LINK#S11312}Revelation: Uncreated Light{/LINK}</color>: {LINK#N11310001}<color=#FFD780FF>Grace of Kenosis</color>{/LINK} increases ATK by an additional 300 (which does not count toward this effect's ATK Bonus limit), while {LINK#N11310002}<color=#FFD780FF>Guidance of Theosis</color>{/LINK} decreases nearby opponents' Elemental RES based on the corresponding character's Elemental Type by 25%. This effect does not stack for the same Element.\nAdditionally, when Nicole unleashes her Elemental Skill <color=#FFD780FF>Revelation: Uncreated Light</color>, nearby active party members will also gain a Shield of Blazing Light.",
+      "icon": "UI_Talent_S_Nicole_02"
+    },
+    {
+      "index": 3,
+      "name": "\"A Lamp by Your Side, A Light to Shine the Way\"",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11312}Revelation: Uncreated Light{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Nicole_01"
+    },
+    {
+      "index": 4,
+      "name": "\"Whether Left or Right, No Matter Which Way You Turn\"",
+      "effect": "When nearby party members have their {LINK#N11310001}<color=#FFD780FF>Grace of Kenosis</color>{/LINK} upgraded to {LINK#N11310002}<color=#FFD780FF>Guidance of Theosis</color>{/LINK}, Nicole also bestows upon them the Pathfinder's Blessing effect for 20s. Each character can gain this effect once every 16s.\nThe Normal Attack, Charged Attack, Plunging Attack, Elemental Skill, and Elemental Burst DMG of characters with Pathfinder's Blessing is increased by 70% of Nicole's ATK. This effect will be removed once it has taken effect 8 times or when its duration is over.\nWhen multiple opponents are hit at once, instances of Pathfinder's Blessing are consumed equal to the number of opponents hit. Each character's Pathfinder's Blessing is counted independently.",
+      "icon": "UI_Talent_S_Nicole_03"
+    },
+    {
+      "index": 5,
+      "name": "\"You Will Hear My Voice Beside You\"",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11315}Revelation: Ladder of Divine Ascent{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Nicole_02"
+    },
+    {
+      "index": 6,
+      "name": "\"This Is the Path, Walk It Without Delay\"",
+      "effect": "When Nicole's {LINK#N11310001}<color=#FFD780FF>Grace of Kenosis</color>{/LINK} is upgraded to {LINK#N11310002}<color=#FFD780FF>Guidance of Theosis</color>{/LINK}, all nearby party members' <color=#FFD780FF>Grace of Kenosis</color> will also be upgraded to <color=#FFD780FF>Guidance of Theosis</color>. Once upgraded, <color=#FFD780FF>Guidance of Theosis</color> will no longer revert to <color=#FFD780FF>Grace of Kenosis</color>.\nAdditionally, DMG dealt by characters with <color=#FFD780FF>Guidance of Theosis</color> will ignore 40% of opponents' DEF.",
+      "icon": "UI_Talent_S_Nicole_04"
+    }
+  ],
+  "Mavuika": [
+    {
+      "index": 1,
+      "name": "The Night-Lord's Explication",
+      "effect": "Mavuika's maximum Nightsoul points are increased to 120, and she gains Fighting Spirit 25% more efficiently.\nAdditionally, she gains 40% ATK for 8s after gaining Fighting Spirit.",
+      "icon": "UI_Talent_S_Mavuika_01"
+    },
+    {
+      "index": 2,
+      "name": "The Ashen Price",
+      "effect": "When in the Nightsoul's Blessing State, Mavuika's Base ATK is increased by 200, and she obtains the following effects based on All-Fire Armaments' form:\n· Ring of Searing Radiance: Nearby opponents' DEF is decreased by 20%.\n· Flamestrider: Mavuika's Normal Attacks, Charged Attacks, and her Sunfell Slice from the Elemental Burst <color=#FFD780FF>Hour of Burning Skies</color> deal 60%, 90%, and 120% of her ATK as increased DMG respectively.",
+      "icon": "UI_Talent_S_Mavuika_02"
+    },
+    {
+      "index": 3,
+      "name": "The Burning Sun",
+      "effect": "Increases the Level of <color=#FFD780FF>Hour of Burning Skies</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Mavuika_01"
+    },
+    {
+      "index": 4,
+      "name": "The Leader's Resolve",
+      "effect": "Enhances the effects of the Ascension Talent \"Kiongozi\":\nThe DMG increase gained after using the Elemental Burst <color=#FFD780FF>Hour of Burning Skies</color> will not decay over time, and an additional 10% DMG Bonus will be gained.\nYou must first unlock the Ascension Talent \"Kiongozi.\"",
+      "icon": "UI_Talent_S_Mavuika_03"
+    },
+    {
+      "index": 5,
+      "name": "The Meaning of Truth",
+      "effect": "Increases the Level of <color=#FFD780FF>The Named Moment</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Mavuika_02"
+    },
+    {
+      "index": 6,
+      "name": "\"Humanity's Name\" Unfettered",
+      "effect": "The All-Fire Armaments from the Elemental Skill <color=#FFD780FF>The Named Moment</color> receive all-round improvements:\n· Ring of Searing Radiance: When the Ring's attacks hit opponents, a Flamestrider will crash into the struck opponent, dealing 200% of ATK as Nightsoul-aligned <color=#FF9999FF>AoE Pyro DMG</color>.\n· Flamestrider: When Mavuika is riding the Flamestrider, she will also summon a Scorching Ring of Searing Radiance to follow her, which will decrease nearby opponents' DEF by 20% and deal 500% of ATK as Nightsoul-aligned <color=#FF9999FF>AoE Pyro DMG</color> to nearby opponents once every 3s. Mavuika's terrain-crossing abilities will also be further improved.\n\nAdditionally, when Mavuika is riding her Flamestrider and is not in combat, when her Nightsoul points drop to 5, she will gain 80 Nightsoul points. This effect can trigger once every 15s.",
+      "icon": "UI_Talent_S_Mavuika_04"
+    }
+  ],
+  "Yoimiya": [
+    {
+      "index": 1,
+      "name": "Agate Ryuukin",
+      "effect": "The Aurous Blaze created by <color=#FFD780FF>Ryuukin Saxifrage</color> lasts for an extra 4s.\nAdditionally, when an opponent affected by Aurous Blaze is defeated within its duration, Yoimiya's ATK is increased by 20% for 20s.",
+      "icon": "UI_Talent_S_Yoimiya_01"
+    },
+    {
+      "index": 2,
+      "name": "A Procession of Bonfires",
+      "effect": "When Yoimiya's <color=#FF9999FF>Pyro DMG</color> scores a CRIT Hit, Yoimiya will gain a 25% <color=#FF9999FF>Pyro DMG Bonus</color> for 6s.\nThis effect can be triggered even when Yoimiya is not the active character.",
+      "icon": "UI_Talent_S_Yoimiya_02"
+    },
+    {
+      "index": 3,
+      "name": "Trickster's Flare",
+      "effect": "Increases the Level of <color=#FFD780FF>Niwabi Fire-Dance</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Yoimiya_01"
+    },
+    {
+      "index": 4,
+      "name": "Pyrotechnic Professional",
+      "effect": "When Yoimiya's own Aurous Blaze triggers an explosion, <color=#FFD780FF>Niwabi Fire-Dance</color>'s CD is decreased by 1.2s.",
+      "icon": "UI_Talent_S_Yoimiya_03"
+    },
+    {
+      "index": 5,
+      "name": "A Summer Festival's Eve",
+      "effect": "Increases the Level of <color=#FFD780FF>Ryuukin Saxifrage</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Yoimiya_02"
+    },
+    {
+      "index": 6,
+      "name": "Naganohara Meteor Swarm",
+      "effect": "During <color=#FFD780FF>Niwabi Fire-Dance</color>, Yoimiya's Normal Attacks have a 50% chance of firing an extra Blazing Arrow that deals 60% of its original DMG. This DMG is considered Normal Attack DMG.",
+      "icon": "UI_Talent_S_Yoimiya_04"
+    }
+  ],
+  "Diluc": [
+    {
+      "index": 1,
+      "name": "Conviction",
+      "effect": "Diluc deals 15% more DMG to opponents whose HP is above 50%.",
+      "icon": "UI_Talent_S_Diluc_01"
+    },
+    {
+      "index": 2,
+      "name": "Searing Ember",
+      "effect": "When Diluc takes DMG, his ATK increases by 10% and his ATK SPD increases by 5%. Lasts for 10s.\nThis effect can stack up to 3 times and can only occur once every 1.5s.",
+      "icon": "UI_Talent_S_Diluc_02"
+    },
+    {
+      "index": 3,
+      "name": "Fire and Steel",
+      "effect": "Increases the Level of <color=#FFD780FF>Searing Onslaught</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Diluc_01"
+    },
+    {
+      "index": 4,
+      "name": "Flowing Flame",
+      "effect": "Casting <color=#FFD780FF>Searing Onslaught</color> in rhythm greatly increases damage dealt.\n2s after casting <color=#FFD780FF>Searing Onslaught</color>, casting the next Searing Onslaught in the combo deals 40% additional DMG. This effect lasts for 2s.",
+      "icon": "UI_Talent_S_Diluc_03"
+    },
+    {
+      "index": 5,
+      "name": "Phoenix, Harbinger of Dawn",
+      "effect": "Increases the Level of <color=#FFD780FF>Dawn</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Diluc_02"
+    },
+    {
+      "index": 6,
+      "name": "Flaming Sword, Nemesis of the Dark",
+      "effect": "After casting <color=#FFD780FF>Searing Onslaught</color>, the next 2 Normal Attacks within the next 6s will have their DMG and ATK SPD increased by 30%.\nAdditionally, Searing Onslaught will not interrupt the Normal Attack combo.",
+      "icon": "UI_Talent_S_Diluc_04"
+    }
+  ],
+  "Noelle": [
+    {
+      "index": 1,
+      "name": "I Got Your Back",
+      "effect": "While <color=#FFD780FF>Sweeping Time</color> and <color=#FFD780FF>Breastplate</color> are both in effect, the chance of Breastplate's healing effects activating is increased to 100%.",
+      "icon": "UI_Talent_S_Noel_01"
+    },
+    {
+      "index": 2,
+      "name": "Combat Maid",
+      "effect": "Decreases the Stamina Consumption of Noelle's Charged Attacks by 20% and increases her Charged Attack DMG by 15%.",
+      "icon": "UI_Talent_S_Noel_02"
+    },
+    {
+      "index": 3,
+      "name": "Invulnerable Maid",
+      "effect": "Increases the Level of <color=#FFD780FF>Breastplate</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Noel_01"
+    },
+    {
+      "index": 4,
+      "name": "To Be Cleaned",
+      "effect": "When <color=#FFD780FF>Breastplate</color>'s duration expires or it is destroyed by DMG, it will deal 400% of Noelle's ATK as <color=#FFE699FF>Geo DMG</color> to surrounding opponents.",
+      "icon": "UI_Talent_S_Noel_03"
+    },
+    {
+      "index": 5,
+      "name": "Favonius Sweeper Master",
+      "effect": "Increases the Level of <color=#FFD780FF>Sweeping Time</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Noel_02"
+    },
+    {
+      "index": 6,
+      "name": "Must Be Spotless",
+      "effect": "<color=#FFD780FF>Sweeping Time</color> increases Noelle's ATK by an additional 50% of her DEF.\nAdditionally, every opponent defeated during the skill's duration adds 1s to the duration, up to 10s.",
+      "icon": "UI_Talent_S_Noel_04"
+    }
+  ],
+  "Ningguang": [
+    {
+      "index": 1,
+      "name": "Piercing Fragments",
+      "effect": "When a Normal Attack hits, it deals AoE DMG.",
+      "icon": "UI_Talent_S_Ningguang_01"
+    },
+    {
+      "index": 2,
+      "name": "Shock Effect",
+      "effect": "When <color=#FFD780FF>Jade Screen</color> is shattered, its CD will reset.\nCan occur once every 6s.",
+      "icon": "UI_Talent_S_Ningguang_05"
+    },
+    {
+      "index": 3,
+      "name": "Majesty Be the Array of Stars",
+      "effect": "Increases the Level of <color=#FFD780FF>Starshatter</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Ningguang_02"
+    },
+    {
+      "index": 4,
+      "name": "Exquisite be the Jade, Outshining All Beneath",
+      "effect": "<color=#FFD780FF>Jade Screen</color> increases nearby characters' Elemental RES by 10%.",
+      "icon": "UI_Talent_S_Ningguang_03"
+    },
+    {
+      "index": 5,
+      "name": "Invincible Be the Jade Screen",
+      "effect": "Increases the Level of <color=#FFD780FF>Jade Screen</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Ningguang_01"
+    },
+    {
+      "index": 6,
+      "name": "Grandeur Be the Seven Stars",
+      "effect": "When <color=#FFD780FF>Starshatter</color> is used, Ningguang gains 7 Star Jades.",
+      "icon": "UI_Talent_S_Ningguang_04"
+    }
+  ],
+  "Jahoda": [
+    {
+      "index": 1,
+      "name": "One More Flask!",
+      "effect": "When a <color=#FFD780FF>Fluffy Meowball</color> fired by the {LINK#N11240001}<color=#FFD780FF>Purr-loined Treasure Flask</color>{/LINK} from the Elemental Skill <color=#FFD780FF>Savvy Strategy: Splitting the Spoils</color> hits an enemy, there is a 50% chance for it to bounce, dealing the corresponding Elemental DMG to nearby opponents.",
+      "icon": "UI_Talent_S_Jahoda_03"
+    },
+    {
+      "index": 2,
+      "name": "Rogue's Quick Thinking",
+      "effect": "<color=#FFD780FF>Moonsign: Ascendant Gleam</color>: In the Ascension Talent {LINK#P1242101}<color=#FFD780FF>\"Plan to Get Paid,\"</color>{/LINK} Jahoda can secretly track, in addition to the element with the highest number of characters, the element with the next highest number of characters among the remaining types. This allows up to two elemental effects to be active at once. You must first unlock the Ascension Talent \"Plan to Get Paid.\"",
+      "icon": "UI_Talent_S_Jahoda_02"
+    },
+    {
+      "index": 3,
+      "name": "Desperate Gamble",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11245}Hidden Aces: Seven Tools of the Hunter{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Jahoda_01"
+    },
+    {
+      "index": 4,
+      "name": "Wild Berry Amid the Dust",
+      "effect": "When a {LINK#N11240002}<color=#FFD780FF>Purrsonal Coordinated Assistance Robot</color>{/LINK} from the Elemental Burst <color=#FFD780FF>Hidden Aces: Seven Tools of the Hunter</color> undergoes an Elemental Conversion, Jahoda will recover 4 Elemental Energy.",
+      "icon": "UI_Talent_S_Jahoda_01"
+    },
+    {
+      "index": 5,
+      "name": "The Greatest Treasure",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11242}Savvy Strategy: Splitting the Spoils{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Jahoda_02"
+    },
+    {
+      "index": 6,
+      "name": "The Littlest Luck",
+      "effect": "<color=#FFD780FF>Moonsign: Ascendant Gleam</color>: After the {LINK#N11240001}<color=#FFD780FF>Purr-loined Treasure Flask</color>{/LINK} from the Elemental Skill <color=#FFD780FF>Savvy Strategy: Splitting the Spoils</color> is full, nearby Moonsign characters in your party have their CRIT Rate increased by 5% and CRIT DMG increased by 40% for 20s.",
+      "icon": "UI_Talent_S_Jahoda_04"
+    }
+  ],
+  "Ifa": [
+    {
+      "index": 1,
+      "name": "Vitiferous Elixir's Concoction",
+      "effect": "When {LINK#N11130001}<color=#FFD780FF>Supporting Fire</color>{/LINK} hits an opponent, it will restore 6 Energy for Ifa. One such Energy restoration can be triggered once every 8s.",
+      "icon": "UI_Talent_S_Ifa_01"
+    },
+    {
+      "index": 2,
+      "name": "Guiding Spirit of Ballistic Prayer",
+      "effect": "When Ifa is in the Nightsoul's Blessing state, every Nightsoul point the party has above a total of 60 will grant Ifa 4 additional {LINK#N11130002}<color=#FFD780FF>Rescue Essentials</color>{/LINK} points.\nAdditionally, Ifa's Rescue Essentials limit is increased by 50.\nYou must first unlock the Ascension Talent {LINK#P1132101}<color=#FFD780FF>Field Medic's Vision</color>{/LINK}.",
+      "icon": "UI_Talent_S_Ifa_02"
+    },
+    {
+      "index": 3,
+      "name": "Rebuttal in Negotiations With the Night",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11132}Airborne Disease Prevention{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Ifa_01"
+    },
+    {
+      "index": 4,
+      "name": "Decayed Vessel's Permutation",
+      "effect": "The restraining wind current created by the Elemental Burst <color=#FFD780FF>{LINK#S11135}Compound Sedation Field{/LINK}</color> has its duration extended to 3s.\nAdditionally, Ifa gains 100 Elemental Mastery for 15s after using his Elemental Burst <color=#FFD780FF>Compound Sedation Field</color>.",
+      "icon": "UI_Talent_S_Ifa_03"
+    },
+    {
+      "index": 5,
+      "name": "Vow of Universal Coexistence",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11135}Compound Sedation Field{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Ifa_02"
+    },
+    {
+      "index": 6,
+      "name": "Oath on a Feathered Knot",
+      "effect": "When Ifa uses the Hold version of his {LINK#N11130001}<color=#FFD780FF>Supporting Fire</color>{/LINK}, there is a 50% chance that he will fire an additional Tonicshot that deals 120% of Ifa's ATK as Anemo DMG. This DMG is considered Normal Attack DMG.\nAdditionally, when he is not in combat, Ifa will consume 20% less Nightsoul points and Phlogiston in his Nightsoul's Blessing state.",
+      "icon": "UI_Talent_S_Ifa_04"
+    }
+  ],
+  "Diona": [
+    {
+      "index": 1,
+      "name": "A Lingering Flavor",
+      "effect": "Regenerates 15 Energy for Diona after the effects of <color=#FFD780FF>Signature Mix</color> end.",
+      "icon": "UI_Talent_S_Diona_01"
+    },
+    {
+      "index": 2,
+      "name": "Shaken, Not Purred",
+      "effect": "Increases <color=#FFD780FF>Icy Paws</color>' DMG by 15%, and increases its shield's DMG Absorption by 15%.\nAdditionally, when paws hit their targets, creates a shield for other nearby characters on the field with 50% of the <color=#FFD780FF>Icy Paws</color> shield's DMG Absorption for 5s.",
+      "icon": "UI_Talent_S_Diona_02"
+    },
+    {
+      "index": 3,
+      "name": "A—Another Round?",
+      "effect": "Increases the Level of <color=#FFD780FF>Signature Mix</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Diona_01"
+    },
+    {
+      "index": 4,
+      "name": "Wine Industry Slayer",
+      "effect": "Within the radius of <color=#FFD780FF>Signature Mix</color>, Diona's charge time for aimed shots is reduced by 60%",
+      "icon": "UI_Talent_S_Diona_03"
+    },
+    {
+      "index": 5,
+      "name": "Double Shot, on the Rocks",
+      "effect": "Increases the Level of <color=#FFD780FF>Icy Paws</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Diona_02"
+    },
+    {
+      "index": 6,
+      "name": "Cat's Tail Closing Time",
+      "effect": "Characters within <color=#FFD780FF>Signature Mix</color>'s radius will gain the following effects based on their HP amounts:\n·Increases Incoming Healing Bonus by 30% when HP falls below or is equal to 50%.\n·Elemental Mastery increased by 200 when HP is above 50%.",
+      "icon": "UI_Talent_S_Diona_04"
+    }
+  ],
+  "Iansan": [
+    {
+      "index": 1,
+      "name": "Starting's Never Easy",
+      "effect": "When Iansan is in combat and is in the Nightsoul's Blessing state, she will restore 15 Elemental Energy for every 6 Nightsoul points she consumes. This effect can trigger once every 18s.",
+      "icon": "UI_Talent_S_Iansan_01"
+    },
+    {
+      "index": 2,
+      "name": "Laziness is the Enemy!",
+      "effect": "When using the Elemental Burst <color=#FFD780FF>The Three Principles of Power</color>, Iansan will also gain the Precise Movement effect from her Ascension Talent \"Enhanced Resistance Training\" for 15s. Additionally, if Iansan is off-field while Precise Movement is active, she will also increase your current active character's ATK by 30%. You must first unlock the Ascension Talent \"Enhanced Resistance Training\" to access the above effect.",
+      "icon": "UI_Talent_S_Iansan_02"
+    },
+    {
+      "index": 3,
+      "name": "Scientific Diet Planning",
+      "effect": "Increases the Level of <color=#FFD780FF>Thunderbolt Rush</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Iansan_01"
+    },
+    {
+      "index": 4,
+      "name": "Slow and Steady Wins the Race",
+      "effect": "When the Kinetic Energy Scale is present, Iansan will gain 2 stacks of Surging Force after your current active character (excluding herself) uses their Elemental Burst. The stacks last until the Scale leaves the field, and Surging Force can be gained once per Scale summoning. Whenever Iansan restores Nightsoul points via the Scale, she will consume 1 Surging Force stack and restore 4 additional Nightsoul points.\nAdditionally, if her Nightsoul restoration from the Scale overflows, Iansan will gain 50% of the overflow the next time she restores Nightsoul points via the Scale.",
+      "icon": "UI_Talent_S_Iansan_03"
+    },
+    {
+      "index": 5,
+      "name": "We Can Push It Further!",
+      "effect": "Increases the Level of <color=#FFD780FF>The Three Principles of Power</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Iansan_02"
+    },
+    {
+      "index": 6,
+      "name": "Teachings of the Collective of Plenty",
+      "effect": "The Kinetic Energy Scale's duration is increased by 3s.\nAdditionally, when Iansan triggers Nightsoul point restoration, if there is any overflow, she will gain the Extreme Force effect, which increases the DMG dealt by your current active character by 25% for 3s.",
+      "icon": "UI_Talent_S_Iansan_04"
+    }
+  ],
+  "Ororon": [
+    {
+      "index": 1,
+      "name": "Trails Amidst the Forest Fog",
+      "effect": "The Elemental Skill <color=#FFD780FF>Night's Sling</color>'s <color=#FFD780FF>Spirit Orb</color> can bounce 2 additional times.\nAdditionally, after the <color=#FFD780FF>Spirit Orb</color> hits an opponent, it will apply the Nighttide effect to them for 12s. Opponents affected by Nighttide take 50% increased DMG from Hypersense triggered by the Ascension Talent, \"Nightshade Synesthesia.\" You must first unlock the Ascension Talent \"Nightshade Synesthesia.\"",
+      "icon": "UI_Talent_S_Olorun_01"
+    },
+    {
+      "index": 2,
+      "name": "King Bee of the Hidden Honeyed Wine",
+      "effect": "After using his Elemental Burst, <color=#FFD780FF>Dark Voices Echo</color>, Ororon will obtain the Spiritual Supersense effect for 9s.\n\n<color=#FFD780FF>Spiritual Supersense</color>\nGain 8% <color=#FFACFFFF>Electro DMG Bonus</color>.\nAdditionally, during this time, every additional opponent hit by the Elemental Burst <color=#FFD780FF>Dark Voices Echo</color> or <color=#FFD780FF>Supersonic Oculus</color> will grant Ororon a further 8% <color=#FFACFFFF>Electro DMG Bonus</color>. The maximum that can be gained this way is 32% <color=#FFACFFFF>Electro DMG Bonus</color>.",
+      "icon": "UI_Talent_S_Olorun_02"
+    },
+    {
+      "index": 3,
+      "name": "Roosting Bat's Spiritcage",
+      "effect": "Increases the Level of <color=#FFD780FF>Dark Voices Echo</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Olorun_01"
+    },
+    {
+      "index": 4,
+      "name": "As the Mysteries of the Night Wind",
+      "effect": "The <color=#FFD780FF>Supersonic Oculus</color> summoned by the Elemental Burst <color=#FFD780FF>Dark Voices Echo</color> rotates 25% faster.\nAdditionally, Ororon will restore 8 Energy to himself after using <color=#FFD780FF>Dark Voices Echo</color>.",
+      "icon": "UI_Talent_S_Olorun_03"
+    },
+    {
+      "index": 5,
+      "name": "A Gift For the Soul",
+      "effect": "Increases the Level of <color=#FFD780FF>Night's Sling</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Olorun_02"
+    },
+    {
+      "index": 6,
+      "name": "Ode to Deep Springs",
+      "effect": "After triggering Hypersense through the Ascension Talent, Nightshade Synesthesia, your current active character's ATK is increased by 10% for 9s. Max 3 stacks, each stack is counted independently.\nAdditionally, when you use the Elemental Burst <color=#FFD780FF>Dark Voices Echo</color>, you will trigger one instance of an effect equivalent to Hypersense, dealing 200% of its original DMG.\nYou must first unlock the Ascension Talent \"Nightshade Synesthesia.\"",
+      "icon": "UI_Talent_S_Olorun_04"
+    }
+  ],
+  "Fischl": [
+    {
+      "index": 1,
+      "name": "Gaze of the Deep",
+      "effect": "Even when Oz is not present in combat, he can still watch over Fischl through his raven eyes. When Fischl performs a Normal Attack against an opponent, Oz fires a coordinated attack, dealing DMG equal to 22% of Fischl's ATK.",
+      "icon": "UI_Talent_S_Fischl_01"
+    },
+    {
+      "index": 2,
+      "name": "Devourer of All Sins",
+      "effect": "When <color=#FFD780FF>Nightrider</color> is used, it deals an additional 200% ATK as DMG, and its AoE is increased by 50%.",
+      "icon": "UI_Talent_S_Fischl_02"
+    },
+    {
+      "index": 3,
+      "name": "Wings of Nightmare",
+      "effect": "Increases the Level of <color=#FFD780FF>Nightrider</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Fischl_01"
+    },
+    {
+      "index": 4,
+      "name": "Her Pilgrimage of Bleak",
+      "effect": "When <color=#FFD780FF>Midnight Phantasmagoria</color> is used, it deals 222% of ATK as <color=#FFACFFFF>Electro DMG</color> to surrounding opponents.\nWhen the skill duration ends, Fischl regenerates 20% of her HP.",
+      "icon": "UI_Talent_S_Fischl_03"
+    },
+    {
+      "index": 5,
+      "name": "Against the Fleeing Light",
+      "effect": "Increases the Level of <color=#FFD780FF>Midnight Phantasmagoria</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Fischl_02"
+    },
+    {
+      "index": 6,
+      "name": "Evernight Raven",
+      "effect": "Extends the duration of Oz's presence on the field by 2s. Additionally, Oz performs coordinated attacks with your active character when present, dealing 30% of Fischl's ATK as <color=#FFACFFFF>Electro DMG</color>.",
+      "icon": "UI_Talent_S_Fischl_04"
+    }
+  ],
+  "Aino": [
+    {
+      "index": 1,
+      "name": "The Theory of Ash—Field Equilibrium",
+      "effect": "After Aino uses her Elemental Skill <color=#FFD780FF>{LINK#S11212}Musecatcher{/LINK}</color> or her Elemental Burst <color=#FFD780FF>{LINK#S11215}Precision Hydronic Cooler{/LINK}</color>, her Elemental Mastery will be increased by 80. The Elemental Mastery of other nearby active party members will be increased by 80 for 15s.\n\nThe Elemental Mastery-increasing effects of this Constellation do not stack.",
+      "icon": "UI_Talent_S_Aino_03"
+    },
+    {
+      "index": 2,
+      "name": "The Principle of Transference in Gear Differentials",
+      "effect": "If Aino is off-field while the <color=#FFD780FF>Focused Hydronic Cooling Zone</color> of her Elemental Burst <color=#FFD780FF>{LINK#S11215}Precision Hydronic Cooler{/LINK}</color> is active, when your active party member hits a nearby opponent with an attack, the <color=#FFD780FF>Cool Your Jets Ducky</color> will fire an additional water ball at that opponent, dealing <color=#80C0FFFF>AoE Hydro DMG</color> equal to 25% of Aino's ATK and 100% of her Elemental Mastery. This DMG is considered Elemental Burst DMG. This effect can be triggered once every 5s.",
+      "icon": "UI_Talent_S_Aino_02"
+    },
+    {
+      "index": 3,
+      "name": "Cake and the Art of Mechanism Repair",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11215}Precision Hydronic Cooler{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Aino_01"
+    },
+    {
+      "index": 4,
+      "name": "Butter and Cats and the Law of Energy Supply",
+      "effect": "When the Elemental Skill <color=#FFD780FF>{LINK#S11212}Musecatcher{/LINK}</color> hits an opponent, it will restore 10 Elemental Energy for Aino. Energy can be restored to her in this manner once every 10s.",
+      "icon": "UI_Talent_S_Aino_01"
+    },
+    {
+      "index": 5,
+      "name": "Perpetual Turbine of Metal and Light",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11212}Musecatcher{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Aino_02"
+    },
+    {
+      "index": 6,
+      "name": "The Burden of Creative Genius",
+      "effect": "For the next 15s after using the Elemental Burst <color=#FFD780FF>{LINK#S11215}Precision Hydronic Cooler{/LINK}</color>, DMG from nearby active characters' Electro-Charged, Bloom, Lunar-Charged, Lunar-Bloom, and Lunar-Crystallize reactions is increased by 15%.\n<color=#FFD780FF>Moonsign: Ascendant Gleam</color>: DMG from the aforementioned reactions will be further increased by 20%.",
+      "icon": "UI_Talent_S_Aino_04"
+    }
+  ],
+  "Barbara": [
+    {
+      "index": 1,
+      "name": "Gleeful Songs",
+      "effect": "Barbara regenerates 1 Energy every 10s.",
+      "icon": "UI_Talent_S_Barbara_01"
+    },
+    {
+      "index": 2,
+      "name": "Vitality Burst",
+      "effect": "Decreases the CD of <color=#FFD780FF>Let the Show Begin♪</color> by 15%.\nDuring the ability's duration, your active character gains a 15% <color=#80C0FFFF>Hydro DMG Bonus</color>.",
+      "icon": "UI_Talent_S_Barbara_02"
+    },
+    {
+      "index": 3,
+      "name": "Star of Tomorrow",
+      "effect": "Increases the Level of <color=#FFD780FF>Shining Miracle♪</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Barbara_02"
+    },
+    {
+      "index": 4,
+      "name": "Attentiveness Be My Power",
+      "effect": "Every opponent Barbara hits with her Charged Attack regenerates 1 Energy for her.\nA maximum of 5 energy can be regenerated in this manner with any one Charged Attack.",
+      "icon": "UI_Talent_S_Barbara_03"
+    },
+    {
+      "index": 5,
+      "name": "The Purest Companionship",
+      "effect": "Increases the Level of <color=#FFD780FF>Let the Show Begin♪</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Barbara_01"
+    },
+    {
+      "index": 6,
+      "name": "Dedicating Everything to You",
+      "effect": "When Barbara is in the party but not on the field, and one of your own party members falls:\n·Automatically revives the fallen character.\n·Fully restores the revived character's HP to 100%.\nThis effect can only occur once every 15 mins.",
+      "icon": "UI_Talent_S_Barbara_04"
+    }
+  ],
+  "Bennett": [
+    {
+      "index": 1,
+      "name": "Grand Expectation",
+      "effect": "<color=#FFD780FF>Fantastic Voyage</color>'s ATK increase no longer has an HP restriction, and gains an additional 20% of Bennett's Base ATK.",
+      "icon": "UI_Talent_S_Bennett_01"
+    },
+    {
+      "index": 2,
+      "name": "Impasse Conqueror",
+      "effect": "When Bennett's HP falls below 70%, his Energy Recharge is increased by 30%.",
+      "icon": "UI_Talent_S_Bennett_02"
+    },
+    {
+      "index": 3,
+      "name": "Unstoppable Fervor",
+      "effect": "Increases the Level of <color=#FFD780FF>Passion Overload</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Bennett_01"
+    },
+    {
+      "index": 4,
+      "name": "Unexpected Odyssey",
+      "effect": "Using a Normal Attack as the second attack of <color=#FFD780FF>Passion Overload</color>'s Charge Level 1 will perform a follow-up attack.\nThis additional attack does 135% of the second attack's DMG.",
+      "icon": "UI_Talent_S_Bennett_03"
+    },
+    {
+      "index": 5,
+      "name": "True Explorer",
+      "effect": "Increases the Level of <color=#FFD780FF>Fantastic Voyage</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Bennett_02"
+    },
+    {
+      "index": 6,
+      "name": "Fire Ventures With Me",
+      "effect": "Sword, Claymore, or Polearm-wielding characters inside <color=#FFD780FF>Fantastic Voyage</color>'s radius gain a 15% <color=#FF9999FF>Pyro DMG Bonus</color> and their weapons are infused with <color=#FF9999FF>Pyro</color>.",
+      "icon": "UI_Talent_S_Bennett_04"
+    }
+  ],
+  "Kachina": [
+    {
+      "index": 1,
+      "name": "Shards Are Gems Too",
+      "effect": "When Kachina mounts or dismounts <color=#FFD780FF>Turbo Twirly</color>, she will absorb nearby Elemental Shards created by Crystallize.\nAdditionally, when a party member picks up such a Shard, or triggers Lunar-Crystallize reactions, 3 Energy will be restored to Kachina. Energy can be restored this way once every 5s.",
+      "icon": "UI_Talent_S_Kachina_01"
+    },
+    {
+      "index": 2,
+      "name": "Never Leave Home Without... Turbo Twirly",
+      "effect": "When Kachina uses <color=#FFD780FF>\"Time to Get Serious!\"</color>, she will regain 20 Nightsoul points. If there is no <color=#FFD780FF>Turbo Twirly</color> belonging to her on the field, she will enter Nightsoul's Blessing and summon one.",
+      "icon": "UI_Talent_S_Kachina_02"
+    },
+    {
+      "index": 3,
+      "name": "Improved Stabilizer",
+      "effect": "Increases the Level of <color=#FFD780FF>Go, Go Turbo Twirly!</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Kachina_01"
+    },
+    {
+      "index": 4,
+      "name": "More Foes, More Caution",
+      "effect": "When there are 1/2/3/4 (or more) opponents within the Turbo Drill Field created by <color=#FFD780FF>\"Time to Get Serious!\"</color>, the active character within the field gains 8%/12%/16%/20% increased DEF.",
+      "icon": "UI_Talent_S_Kachina_03"
+    },
+    {
+      "index": 5,
+      "name": "All I've Collected Till Now",
+      "effect": "Increases the Level of <color=#FFD780FF>Time to Get Serious!</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Kachina_02"
+    },
+    {
+      "index": 6,
+      "name": "This Time, I've Gotta Win",
+      "effect": "When your active character's Shield is replaced or destroyed for any reason, Kachina will deal 200% of her DEF as <color=#FFE699FF>AoE Geo DMG</color>. This effect can be triggered once every 5s.",
+      "icon": "UI_Talent_S_Kachina_04"
+    }
+  ],
+  "Xiangling": [
+    {
+      "index": 1,
+      "name": "Crispy Outside, Tender Inside",
+      "effect": "Opponents hit by Guoba's attacks have their <color=#FF9999FF>Pyro RES</color> reduced by 15% for 6s.",
+      "icon": "UI_Talent_S_Xiangling_01"
+    },
+    {
+      "index": 2,
+      "name": "Oil Meets Fire",
+      "effect": "The last attack in a Normal Attack sequence applies the Implode status onto the opponent for 2s. An explosion will occur once this duration ends, dealing 75% of Xiangling's ATK as <color=#FF9999FF>AoE Pyro DMG</color>.",
+      "icon": "UI_Talent_S_Xiangling_02"
+    },
+    {
+      "index": 3,
+      "name": "Deepfry",
+      "effect": "Increases the Level of <color=#FFD780FF>Pyronado</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Xiangling_02"
+    },
+    {
+      "index": 4,
+      "name": "Slowbake",
+      "effect": "<color=#FFD780FF>Pyronado</color>'s duration is increased by 40%.",
+      "icon": "UI_Talent_S_Xiangling_03"
+    },
+    {
+      "index": 5,
+      "name": "Guoba Mad",
+      "effect": "Increases the Level of <color=#FFD780FF>Guoba Attack</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Xiangling_01"
+    },
+    {
+      "index": 6,
+      "name": "Condensed Pyronado",
+      "effect": "For the duration of <color=#FFD780FF>Pyronado</color>, all party members receive a 15% <color=#FF9999FF>Pyro DMG Bonus</color>.",
+      "icon": "UI_Talent_S_Xiangling_04"
+    }
+  ],
+  "Alyosha": [
+    {
+      "index": 1,
+      "name": "Frostvale Thunderclap",
+      "effect": "Alyosha regenerates 15 Elemental Energy when nearby party members trigger an <color=#FFACFFFF>Electro-related reaction</color> on an opponent. This effect can trigger once every 18s.",
+      "icon": "UI_Talent_S_Alyosha_01"
+    },
+    {
+      "index": 2,
+      "name": "Howl From Afar",
+      "effect": "The duration of the Elemental Burst <color=#FFD780FF>Hunter's Advance</color> is extended by 6s.\nAdditionally, each time {LINK#N11480002}<color=#FFD780FF>Tugarin</color>{/LINK} attacks the opponent, he will also apply the {LINK#N11480001}<color=#FFD780FF>Hunter's Mark</color>{/LINK} to a target. This effect does not activate existing <color=#FFD780FF>Hunter's Marks</color>.",
+      "icon": "UI_Talent_S_Alyosha_02"
+    },
+    {
+      "index": 3,
+      "name": "Friendly Call",
+      "effect": "Increases the Level of the Elemental Skill <color=#FFD780FF>Thunderbolt Strike</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Alyosha_01"
+    },
+    {
+      "index": 4,
+      "name": "Harvest the Spoils",
+      "effect": "When {LINK#N11480002}<color=#FFD780FF>Tugarin</color>{/LINK} attacks, he will also restore 60% of Alyosha's ATK as HP to the nearby party member with the lowest HP by percentage.",
+      "icon": "UI_Talent_S_Alyosha_03"
+    },
+    {
+      "index": 5,
+      "name": "When the Nightbird Falls Silent",
+      "effect": "Increases the Level of the Elemental Burst <color=#FFD780FF>Hunter's Advance</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Alyosha_02"
+    },
+    {
+      "index": 6,
+      "name": "Standard Reclaimed",
+      "effect": "The <color=#FFD780FF>Hunter's Precision</color> effect obtained from activating a {LINK#N11480001}<color=#FFD780FF>Hunter's Mark</color>{/LINK} can now stack, max 2 stacks. When the stack count reaches 2, characters affected by <color=#FFD780FF>Hunter's Precision</color> will also have their Elemental Mastery increased by 100 if they are on the field.",
+      "icon": "UI_Talent_S_Alyosha_04"
+    }
+  ],
+  "LanYan": [
+    {
+      "index": 1,
+      "name": "\"As One Might Stride Betwixt the Clouds\"",
+      "effect": "After triggering the Elemental Absorption from the Ascension Talent \"Four Sealing Divination Charms,\" this instance of Lan Yan's Elemental Skill <color=#FFD780FF>Swallow-Wisp Pinion Dance</color> will produce another Feathermoon Ring when they are thrown at opponents.\nYou must first unlock the Ascension Talent \"Four Sealing Divination Charms.\"",
+      "icon": "UI_Talent_S_Lanyan_01"
+    },
+    {
+      "index": 2,
+      "name": "\"Dance Vestments Billow Like Rainbow Jade\"",
+      "effect": "While the <color=#FFD780FF>Swallow-Wisp Shield</color> is active, when your active party member's Normal Attacks deal DMG, 40% of the Shield's DMG absorption will be restored, up to its original maximum absorption. This effect can occur once every 2s.",
+      "icon": "UI_Talent_S_Lanyan_02"
+    },
+    {
+      "index": 3,
+      "name": "\"On White Wings Pierce Through Cloud and Fog\"",
+      "effect": "Increases the Level of <color=#FFD780FF>Swallow-Wisp Pinion Dance</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Lanyan_01"
+    },
+    {
+      "index": 4,
+      "name": "\"With Drakefalcon's Blood-Pearls Adorned\"",
+      "effect": "After Lan Yan uses her Elemental Burst <color=#FFD780FF>Lustrous Moonrise</color>, the Elemental Mastery of all nearby party members increases by 60 for 12s.",
+      "icon": "UI_Talent_S_Lanyan_03"
+    },
+    {
+      "index": 5,
+      "name": "\"Having Met You, My Heart is Gladdened\"",
+      "effect": "Increases the Level of <color=#FFD780FF>Lustrous Moonrise</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Lanyan_02"
+    },
+    {
+      "index": 6,
+      "name": "\"Let Us Away on Sylphic Wing, the Silvered Ornaments to Ring\"",
+      "effect": "<color=#FFD780FF>Swallow-Wisp Pinion Dance</color> gains 1 additional charge.",
+      "icon": "UI_Talent_S_Lanyan_04"
+    }
+  ],
+  "Amber": [
+    {
+      "index": 1,
+      "name": "One Arrow to Rule Them All",
+      "effect": "Fires 2 arrows per <color=#FFD780FF>Aimed Shot</color>. The second arrow deals 20% of the first arrow's DMG.",
+      "icon": "UI_Talent_S_Ambor_01"
+    },
+    {
+      "index": 2,
+      "name": "Bunny Triggered",
+      "effect": "Baron Bunny, new and improved! Hitting Baron Bunny's foot with a fully-charged Aimed Shot manually detonates it.\nExplosion via manual detonation deals 200% additional DMG.",
+      "icon": "UI_Talent_S_Ambor_02"
+    },
+    {
+      "index": 3,
+      "name": "It Burns!",
+      "effect": "Increases the Level of <color=#FFD780FF>Fiery Rain</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Ambor_02"
+    },
+    {
+      "index": 4,
+      "name": "It's Not Just Any Doll...",
+      "effect": "Decreases <color=#FFD780FF>Explosive Puppet</color>'s CD by 20%. Adds 1 additional charge.",
+      "icon": "UI_Talent_S_Ambor_03"
+    },
+    {
+      "index": 5,
+      "name": "It's Baron Bunny!",
+      "effect": "Increases the Level of <color=#FFD780FF>Explosive Puppet</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Ambor_01"
+    },
+    {
+      "index": 6,
+      "name": "Wildfire",
+      "effect": "<color=#FFD780FF>Fiery Rain</color> increases all party members' Movement SPD by 15% and ATK by 15% for 10s.",
+      "icon": "UI_Talent_S_Ambor_04"
+    }
+  ],
+  "Valeriy": [
+    {
+      "index": 1,
+      "name": "The Cadence of Suppressive Fire",
+      "effect": "Valeriy regenerates 6 Elemental Energy after performing the special Charged Attack <color=#FFD780FF>{LINK#N11370001}Direct-Fire Mortar: Point-Blank Bombardment{/LINK}</color>. For every 10 <color=#FFD780FF>{LINK#N11370003}Impact Momentum{/LINK}</color> consumed beyond 40 when performing this special Charged Attack, he regenerates an additional 1.5 Elemental Energy. Each time he performs <color=#FFD780FF>Direct-Fire Mortar: Point-Blank Bombardment</color>, he can regenerate up to 15 Elemental Energy in this way. This effect can trigger once every 15s.\nAdditionally, each time Valeriy enters combat, the first time he uses his Elemental Skill <color=#FFD780FF>{LINK#S30602}Active Defense: Bastion Charge{/LINK}</color>, he gains an additional amount of <color=#FFD780FF>Impact Momentum</color> equal to 150% of the amount normally gained.",
+      "icon": "UI_Talent_S_Valeriy_01"
+    },
+    {
+      "index": 2,
+      "name": "Ranks That Charge as One",
+      "effect": "All nearby party members gain 100 Elemental Mastery for 18s after Valeriy uses his Elemental Skill <color=#FFD780FF>{LINK#S30602}Active Defense: Bastion Charge{/LINK}</color>.\nAdditionally, while protected by a Supercharged Shield, if Valeriy is already at maximum <color=#FFD780FF>{LINK#N11370003}Impact Momentum{/LINK}</color>, any further <color=#FFD780FF>Impact Momentum</color> he would gain is instead converted into increased DMG Absorption for the shield. Each point of excess <color=#FFD780FF>Impact Momentum</color> increases the Supercharged Shield's DMG Absorption by an amount equal to 8% of Valeriy's ATK. Up to 20 excess <color=#FFD780FF>Impact Momentum</color> can be converted in this way.",
+      "icon": "UI_Talent_S_Valeriy_02"
+    },
+    {
+      "index": 3,
+      "name": "Vigilance at Close Quarters",
+      "effect": "Increases the Level of Normal Attack <color=#FFD780FF>{LINK#S30601}Guard Tactics: Sword and Shield{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Valeriy_01"
+    },
+    {
+      "index": 4,
+      "name": "Fortitude Unshaken by Attrition",
+      "effect": "<color=#FFD780FF>{LINK#N11370003}Impact Momentum{/LINK}</color>'s limit is increased by 30, and its charging efficiency is increased by 30%.\nAdditionally, the Ascension Talent <color=#FFD780FF>{LINK#P1372101}Advance With the Creeping Barrage{/LINK}</color> is enhanced: The maximum amount of <color=#FFD780FF>Impact Momentum</color> that can be gained from this Talent after using the Elemental Burst is 104. You must unlock the Ascension Talent <color=#FFD780FF>Advance With the Creeping Barrage</color> to gain access to this effect.",
+      "icon": "UI_Talent_S_Valeriy_03"
+    },
+    {
+      "index": 5,
+      "name": "Resolve to Divide and Destroy",
+      "effect": "Increases the Level of the Elemental Skill <color=#FFD780FF>{LINK#S30602}Active Defense: Bastion Charge{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Valeriy_02"
+    },
+    {
+      "index": 6,
+      "name": "The Strength to Breach Enemy Lines",
+      "effect": "The special Charged Attack <color=#FFD780FF>{LINK#N11370001}Direct-Fire Mortar: Point-Blank Bombardment{/LINK}</color> and <color=#FFD780FF>Thunderburst Shells</color> from Elemental Burst <color=#FFD780FF>{LINK#S30605}Focused Fire: Lightning Salvo{/LINK}</color> are enhanced: Their DMG is increased by 100%, and opponents they hit have the CRIT Rate of <color=#FFACFFFF>Electro DMG</color> they take increased by 10% for 7s. If the <color=#FFACFFFF>Electro DMG</color> taken is Stellar-Conduct reaction DMG, that DMG instance's CRIT DMG is also increased by 40%.",
+      "icon": "UI_Talent_S_Valeriy_04"
+    }
+  ],
+  "Beidou": [
+    {
+      "index": 1,
+      "name": "Sea Beast's Scourge",
+      "effect": "When <color=#FFD780FF>Stormbreaker</color> is used:\nCreates a shield that absorbs up to 16% of Beidou's Max HP for 15s.\nThis shield absorbs <color=#FFACFFFF>Electro DMG</color> 250% more effectively.",
+      "icon": "UI_Talent_S_Beidou_02"
+    },
+    {
+      "index": 2,
+      "name": "Upon the Turbulent Sea, the Thunder Arises",
+      "effect": "<color=#FFD780FF>Stormbreaker</color>'s arc lightning can jump to 2 additional targets.",
+      "icon": "UI_Talent_S_Beidou_01"
+    },
+    {
+      "index": 3,
+      "name": "Summoner of Storm",
+      "effect": "Increases the Level of <color=#FFD780FF>Tidecaller</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Beidou_01"
+    },
+    {
+      "index": 4,
+      "name": "Stunning Revenge",
+      "effect": "Upon being attacked, Beidou's Normal Attacks gain an additional instance of 20% <color=#FFACFFFF>Electro DMG</color> for 10s.",
+      "icon": "UI_Talent_S_Beidou_03"
+    },
+    {
+      "index": 5,
+      "name": "Crimson Tidewalker",
+      "effect": "Increases the Level of <color=#FFD780FF>Stormbreaker</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Beidou_02"
+    },
+    {
+      "index": 6,
+      "name": "Bane of Evil",
+      "effect": "During the duration of <color=#FFD780FF>Stormbreaker</color>, the <color=#FFACFFFF>Electro RES</color> of surrounding opponents is decreased by 15%.",
+      "icon": "UI_Talent_S_Beidou_04"
+    }
+  ],
+  "Kirara": [
+    {
+      "index": 1,
+      "name": "Material Circulation",
+      "effect": "Every 8,000 Max HP Kirara possesses will cause her to create 1 extra <color=#FFD780FF>Cat Grass Cardamom</color> when she uses <color=#FFD780FF>Secret Art: Surprise Dispatch</color>. A maximum of 4 extra can be created this way.",
+      "icon": "UI_Talent_S_Momoka_01"
+    },
+    {
+      "index": 2,
+      "name": "Perfectly Packaged",
+      "effect": "When Kirara is in the Urgent Neko Parcel state of <color=#FFD780FF>Meow-teor Kick</color>, she will grant other party members she crashes into Critical Transport Shields.\nThe DMG absorption of Critical Transport Shield is 40% of the maximum absorption <color=#FFD780FF>Meow-teor Kick</color>'s normal Shields of Safe Transport are capable of, and will absorb <color=#99FF88FF>Dendro DMG</color> with 250% effectiveness.\nCritical Transport Shields last 12s and can be triggered once on each character every 10s.",
+      "icon": "UI_Talent_S_Momoka_02"
+    },
+    {
+      "index": 3,
+      "name": "Universal Recognition",
+      "effect": "Increases the Level of <color=#FFD780FF>Meow-teor Kick</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Momoka_01"
+    },
+    {
+      "index": 4,
+      "name": "Steed of Skanda",
+      "effect": "After active character(s) protected by <color=#FFD780FF>Shields of Safe Transport</color> or <color=#FFD780FF>Critical Transport Shields</color> hit opponents with Normal, Charged, or Plunging Attacks, Kirara will perform a coordinated attack with them using <color=#FFD780FF>Small Cat Grass Cardamoms</color>, dealing 200% of her ATK as <color=#99FF88FF>Dendro DMG</color>. DMG dealt this way is considered Elemental Burst DMG. This effect can be triggered once every 3.8s. This CD is shared between all party members.",
+      "icon": "UI_Talent_S_Momoka_04"
+    },
+    {
+      "index": 5,
+      "name": "A Thousand Miles in a Day",
+      "effect": "Increases the Level of <color=#FFD780FF>Secret Art: Surprise Dispatch</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Momoka_02"
+    },
+    {
+      "index": 6,
+      "name": "Countless Sights to See",
+      "effect": "All nearby party members gain a 12% All Elemental DMG Bonus for 15s after Kirara uses her Elemental Skill or Burst.",
+      "icon": "UI_Talent_S_Momoka_03"
+    }
+  ],
+  "Chevreuse": [
+    {
+      "index": 1,
+      "name": "Stable Front Line's Resolve",
+      "effect": "When the active character with the \"Coordinated Tactics\" status (not including Chevreuse herself) triggers the Overloaded reaction, they will recover 6 Energy. This effect can be triggered once every 10s.\nYou must first unlock the Ascension Talent \"Vanguard's Coordinated Tactics.\"",
+      "icon": "UI_Talent_S_Chevreuse_01"
+    },
+    {
+      "index": 2,
+      "name": "Sniper Induced Explosion",
+      "effect": "After Holding <color=#FFD780FF>Short-Range Rapid Interdiction Fire</color> and hitting a target, 2 chain explosions will be triggered near the location where said target is hit. Each explosion deals <color=#FF9999FF>Pyro DMG</color> equal to 120% of Chevreuse's ATK. This effect can be triggered up to once every 10s, and DMG dealt this way is considered Elemental Skill DMG.",
+      "icon": "UI_Talent_S_Chevreuse_02"
+    },
+    {
+      "index": 3,
+      "name": "Practiced Field Stripping Technique",
+      "effect": "Increases the Level of <color=#FFD780FF>Short-Range Rapid Interdiction Fire</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Chevreuse_01"
+    },
+    {
+      "index": 4,
+      "name": "The Secret to Rapid-Fire Multishots",
+      "effect": "After using <color=#FFD780FF>Ring of Bursting Grenades</color>, the Hold mode of <color=#FFD780FF>Short-Range Rapid Interdiction Fire</color> will not go on cooldown when Chevreuse uses it. This effect is removed after Short-Range Rapid Interdiction Fire has been fired twice using Hold or after 6s.",
+      "icon": "UI_Talent_S_Chevreuse_03"
+    },
+    {
+      "index": 5,
+      "name": "Enhanced Incendiary Firepower",
+      "effect": "Increases the Level of <color=#FFD780FF>Ring of Bursting Grenades</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Chevreuse_02"
+    },
+    {
+      "index": 6,
+      "name": "In Pursuit of Ending Evil",
+      "effect": "After 12s of the healing effect from <color=#FFD780FF>Short-Range Rapid Interdiction Fire</color>, all nearby party members recover HP equivalent to 10% of Chevreuse's Max HP once.\nAfter a party member is healed by Short-Range Rapid Interdiction Fire, they gain a 20% <color=#FF9999FF>Pyro DMG Bonus</color> and <color=#FFACFFFF>Electro DMG Bonus</color> for 8s. Max 3 stacks. Each stack's duration is counted independently.",
+      "icon": "UI_Talent_S_Chevreuse_04"
+    }
+  ],
+  "Freminet": [
+    {
+      "index": 1,
+      "name": "Dreams of the Foamy Deep",
+      "effect": "The CRIT Rate of <color=#FFD780FF>Pressurized Floe: Shattering Pressure</color> will be increased by 15%.",
+      "icon": "UI_Talent_S_Freminet_01"
+    },
+    {
+      "index": 2,
+      "name": "Penguins and the Land of Plenty",
+      "effect": "Unleashing <color=#FFD780FF>Pressurized Floe: Shattering Pressure</color> will restore 2 Energy to Freminet. If a Pressure Level 4 Shattering Pressure is unleashed, this will restore 3 Energy.",
+      "icon": "UI_Talent_S_Freminet_02"
+    },
+    {
+      "index": 3,
+      "name": "Song of the Eddies and Bleached Sands",
+      "effect": "Increases the Level of <color=#FFD780FF>Normal Attack: Flowing Eddies</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Freminet_01"
+    },
+    {
+      "index": 4,
+      "name": "Dance of the Snowy Moon and Flute",
+      "effect": "After Freminet triggers Frozen, Shatter, Superconduct, or Stellar-Conduct against opponents, his ATK will be increased by 9% for 6s. Max 2 stacks. This can be triggered once every 0.3s.",
+      "icon": "UI_Talent_S_Freminet_03"
+    },
+    {
+      "index": 5,
+      "name": "Nights of Hearth and Happiness",
+      "effect": "Increases the Level of <color=#FFD780FF>Pressurized Floe</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Freminet_02"
+    },
+    {
+      "index": 6,
+      "name": "Moment of Waking and Resolve",
+      "effect": "After Freminet triggers Frozen, Shatter, Superconduct, or Stellar-Conduct against opponents, his CRIT DMG will be increased by 12% for 6s. Max 3 stacks. This can be triggered once every 0.3s.",
+      "icon": "UI_Talent_S_Freminet_04"
+    }
+  ],
+  "Lisa": [
+    {
+      "index": 1,
+      "name": "Infinite Circuit",
+      "effect": "Lisa regenerates 2 Energy for every opponent hit while holding <color=#FFD780FF>Violet Arc</color>.\nA maximum of 10 Energy can be regenerated in this manner at any one time.",
+      "icon": "UI_Talent_S_Lisa_01"
+    },
+    {
+      "index": 2,
+      "name": "Electromagnetic Field",
+      "effect": "Holding <color=#FFD780FF>Violet Arc</color> has the following effects:\n·Increases DEF by 25%.\n·Increases Lisa's resistance to interruption.",
+      "icon": "UI_Talent_S_Lisa_02"
+    },
+    {
+      "index": 3,
+      "name": "Resonant Thunder",
+      "effect": "Increases the Level of <color=#FFD780FF>Lightning Rose</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Lisa_02"
+    },
+    {
+      "index": 4,
+      "name": "Plasma Eruption",
+      "effect": "<color=#FFD780FF>Lightning Rose</color> now unleashes 1-3 lightning bolts when it attacks.",
+      "icon": "UI_Talent_S_Lisa_03"
+    },
+    {
+      "index": 5,
+      "name": "Electrocute",
+      "effect": "Increases the Level of <color=#FFD780FF>Violet Arc</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Lisa_01"
+    },
+    {
+      "index": 6,
+      "name": "Pulsating Witch",
+      "effect": "When Lisa takes the field, she applies 3 stacks of <color=#FFD780FF>Violet Arc</color>'s Conductive status onto nearby opponents.\nThis effect can only occur once every 5s.",
+      "icon": "UI_Talent_S_Lisa_04"
+    }
+  ],
+  "Kaveh": [
+    {
+      "index": 1,
+      "name": "Sublime Salutations",
+      "effect": "Within 3s after using <color=#FFD780FF>Artistic Ingenuity</color>, Kaveh's <color=#99FF88FF>Dendro RES</color> and Incoming Healing Bonus will be increased by 50% and 25% respectively.",
+      "icon": "UI_Talent_S_Kaveh_01"
+    },
+    {
+      "index": 2,
+      "name": "Grace of Royal Roads",
+      "effect": "Kaveh's Normal Attack SPD increases by 15% during <color=#FFD780FF>Painted Dome</color>.",
+      "icon": "UI_Talent_S_Kaveh_02"
+    },
+    {
+      "index": 3,
+      "name": "Profferings of Dur Untash",
+      "effect": "Increases the Level of <color=#FFD780FF>Painted Dome</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Kaveh_02"
+    },
+    {
+      "index": 4,
+      "name": "Feast of Apadana",
+      "effect": "Dendro Cores created from Bloom and Lunar-Bloom reactions Kaveh triggers will deal 60% more DMG when they burst.",
+      "icon": "UI_Talent_S_Kaveh_03"
+    },
+    {
+      "index": 5,
+      "name": "Treasures of Bonkhanak",
+      "effect": "Increases the Level of <color=#FFD780FF>Artistic Ingenuity</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Kaveh_01"
+    },
+    {
+      "index": 6,
+      "name": "Pairidaeza's Dreams",
+      "effect": "When Kaveh's Normal, Charged, or Plunging Attacks hit opponents during <color=#FFD780FF>Painted Dome</color>, they will unleash Pairidaeza's Light upon the opponent's position, dealing 61.8% of Kaveh's ATK as <color=#99FF88FF>AoE Dendro DMG</color> and causing all Dendro Cores within that AoE to burst. This effect can be triggered once every 3s.",
+      "icon": "UI_Talent_S_Kaveh_04"
+    }
+  ],
+  "Sucrose": [
+    {
+      "index": 1,
+      "name": "Clustered Vacuum Field",
+      "effect": "<color=#FFD780FF>Astable Anemohypostasis Creation - 6308</color> gains 1 additional charge.",
+      "icon": "UI_Talent_S_Sucrose_01"
+    },
+    {
+      "index": 2,
+      "name": "Beth: Unbound Form",
+      "effect": "The duration of <color=#FFD780FF>Forbidden Creation - Isomer 75 / Type II</color> is increased by 2s.",
+      "icon": "UI_Talent_S_Sucrose_02"
+    },
+    {
+      "index": 3,
+      "name": "Flawless Alchemistress",
+      "effect": "Increases the Level of <color=#FFD780FF>Astable Anemohypostasis Creation - 6308</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Sucrose_01"
+    },
+    {
+      "index": 4,
+      "name": "Alchemania",
+      "effect": "Sucrose will reduce the CD of <color=#FFD780FF>Astable Anemohypostasis Creation - 6308</color> by 1-7s for every 7 Normal or Charged Attack hits she scores against opponents.\nOne hit may be counted every 0.1s.",
+      "icon": "UI_Talent_S_Sucrose_03"
+    },
+    {
+      "index": 5,
+      "name": "Caution: Standard Flask",
+      "effect": "Increases the Level of <color=#FFD780FF>Forbidden Creation - Isomer 75 / Type II</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Sucrose_02"
+    },
+    {
+      "index": 6,
+      "name": "Chaotic Entropy",
+      "effect": "If <color=#FFD780FF>Forbidden Creation - Isomer 75 / Type II</color> triggers an Elemental Absorption, all party members gain a 20% Elemental DMG Bonus for the corresponding absorbed element during its duration.",
+      "icon": "UI_Talent_S_Sucrose_04"
+    }
+  ],
+  "Keqing": [
+    {
+      "index": 1,
+      "name": "Thundering Might",
+      "effect": "Recasting <color=#FFD780FF>Stellar Restoration</color> while a Lightning Stiletto is present causes Keqing to deal 50% of her ATK as <color=#FFACFFFF>AoE Electro DMG</color> at the start point and terminus of her Blink.",
+      "icon": "UI_Talent_S_Keqing_01"
+    },
+    {
+      "index": 2,
+      "name": "Keen Extraction",
+      "effect": "When Keqing's Normal and Charged Attacks hit opponents affected by <color=#FFACFFFF>Electro</color>, they have a 50% chance of producing an Elemental Particle.\nThis effect can only occur once every 5s.",
+      "icon": "UI_Talent_S_Keqing_02"
+    },
+    {
+      "index": 3,
+      "name": "Foreseen Reformation",
+      "effect": "Increases the Level of <color=#FFD780FF>Starward Sword</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Keqing_01"
+    },
+    {
+      "index": 4,
+      "name": "Attunement",
+      "effect": "For 10s after Keqing triggers an <color=#FFACFFFF>Electro-related Elemental Reaction</color>, her ATK is increased by 25%.",
+      "icon": "UI_Talent_S_Keqing_03"
+    },
+    {
+      "index": 5,
+      "name": "Beckoning Stars",
+      "effect": "Increases the Level of <color=#FFD780FF>Stellar Restoration</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Keqing_02"
+    },
+    {
+      "index": 6,
+      "name": "Tenacious Star",
+      "effect": "When initiating a Normal Attack, a Charged Attack, Elemental Skill or Elemental Burst, Keqing gains a 6% <color=#FFACFFFF>Electro DMG Bonus</color> for 8s.\nEffects triggered by Normal Attacks, Charged Attacks, Elemental Skills and Elemental Bursts are considered independent entities.",
+      "icon": "UI_Talent_S_Keqing_04"
+    }
+  ],
+  "Illuga": [
+    {
+      "index": 1,
+      "name": "Vigilant Sentinel",
+      "effect": "After Illuga triggers a <color=#FFE699FF>Geo-related Reaction</color> on the field, he will regain 12 Elemental Energy. This effect can be triggered at most once every 15s.",
+      "icon": "UI_Talent_S_Illuga_01"
+    },
+    {
+      "index": 2,
+      "name": "Elk With Fanged Antlers",
+      "effect": "When Elemental Burst {LINK#S11275}<color=#FFD780FF>Shadowless Reflection</color>{/LINK}'s Haunted Night's Oriole-Song effect is active, for every 7 stacks of {LINK#N11270001}<color=#FFD780FF>Nightingale's Song</color>{/LINK} consumed, Illuga will summon Aedon, dealing a single instance of <color=#FFE699FF>Geo DMG</color> to 1 nearby opponent. The DMG dealt is based on 400% of Illuga's Elemental Mastery and 200% of his DEF. This DMG is considered Elemental Burst DMG.",
+      "icon": "UI_Talent_S_Illuga_02"
+    },
+    {
+      "index": 3,
+      "name": "Earthshaking Maw",
+      "effect": "Increases the Level of Elemental Burst <color=#FFD780FF>{LINK#S11275}Shadowless Reflection{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Illuga_01"
+    },
+    {
+      "index": 4,
+      "name": "Solarhunting Wolf",
+      "effect": "When Elemental Burst <color=#FFD780FF>{LINK#S11275}Shadowless Reflection{/LINK}</color>'s Haunted Night's Oriole-Song effect is active, nearby active party members will have their DEF increased by 200.",
+      "icon": "UI_Talent_S_Illuga_03"
+    },
+    {
+      "index": 5,
+      "name": "Hurricane Steed",
+      "effect": "Increases the Level of Elemental Skill <color=#FFD780FF>{LINK#S11272}Dawnbearing Songbird{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Illuga_02"
+    },
+    {
+      "index": 6,
+      "name": "Nightmare Orioles",
+      "effect": "Enhances the Lightkeeper's Oath effect of the Ascension Talent <color=#FFD780FF>{LINK#P1272101}Torchforger's Covenant{/LINK}</color>: For <color=#FFE699FF>Geo DMG</color> dealt to opponents, CRIT Rate is increased by 10%, CRIT DMG is increased by 30%.\n\n<color=#FFD780FF>Moonsign: Ascendant Gleam:</color>\nWhen characters are affected by Lightkeeper's Oath, Elemental Mastery is increased by 80.\nYou must first unlock the Ascension Talent \"<color=#FFD780FF>Torchforger's Covenant</color>.\"",
+      "icon": "UI_Talent_S_Illuga_04"
+    }
+  ],
+  "YunJin": [
+    {
+      "index": 1,
+      "name": "Thespian Gallop",
+      "effect": "<color=#FFD780FF>Opening Flourish's</color> CD is decreased by 18%.",
+      "icon": "UI_Talent_S_Yunjin_01"
+    },
+    {
+      "index": 2,
+      "name": "Myriad Mise-En-Scène",
+      "effect": "After <color=#FFD780FF>Cliffbreaker's Banner</color> is unleashed, all nearby party members' Normal Attack DMG is increased by 15% for 12s.",
+      "icon": "UI_Talent_S_Yunjin_02"
+    },
+    {
+      "index": 3,
+      "name": "Seafaring General",
+      "effect": "Increases the Level of <color=#FFD780FF>Cliffbreaker's Banner</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Yunjin_01"
+    },
+    {
+      "index": 4,
+      "name": "Flower and a Fighter",
+      "effect": "When Yun Jin triggers Crystallize or Lunar-Crystallize reactions, her DEF is increased by 20% for 12s.",
+      "icon": "UI_Talent_S_Yunjin_03"
+    },
+    {
+      "index": 5,
+      "name": "Famed Throughout the Land",
+      "effect": "Increases the Level of <color=#FFD780FF>Opening Flourish</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Yunjin_02"
+    },
+    {
+      "index": 6,
+      "name": "Decorous Harmony",
+      "effect": "Characters under the effects of the <color=#FFD780FF>Flying Cloud Flag Formation</color> have their Normal ATK SPD increased by 12%.",
+      "icon": "UI_Talent_S_Yunjin_04"
+    }
+  ],
+  "Gorou": [
+    {
+      "index": 1,
+      "name": "Rushing Hound: Swift as the Wind",
+      "effect": "When characters (other than Gorou) within the AoE of Gorou's <color=#FFD780FF>General's War Banner</color> or <color=#FFD780FF>General's Glory</color> deal Geo DMG to opponents, the CD of Gorou's <color=#FFD780FF>Inuzaka All-Round Defense</color> is decreased by 2s.\nThis effect can occur once every 10s.",
+      "icon": "UI_Talent_S_Gorou_01"
+    },
+    {
+      "index": 2,
+      "name": "Sitting Hound: Steady as a Clock",
+      "effect": "While <color=#FFD780FF>General's Glory</color> is in effect, its duration is extended by 1s when a nearby active character obtains an Elemental Shard from a Crystallize reaction, or triggers a Lunar-Crystallize reaction. \nThis effect can occur once every 0.1s. Max extension is 3s.",
+      "icon": "UI_Talent_S_Gorou_02"
+    },
+    {
+      "index": 3,
+      "name": "Mauling Hound: Fierce as Fire",
+      "effect": "Increases the Level of <color=#FFD780FF>Inuzaka All-Round Defense</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Gorou_01"
+    },
+    {
+      "index": 4,
+      "name": "Lapping Hound: Warm as Water",
+      "effect": "When <color=#FFD780FF>General's Glory</color> is in the \"Impregnable\" or \"Crunch\" states, it will also heal active characters within its AoE by 50% of Gorou's own DEF every 1.5s.",
+      "icon": "UI_Talent_S_Gorou_03"
+    },
+    {
+      "index": 5,
+      "name": "Striking Hound: Thunderous Force",
+      "effect": "Increases the Level of <color=#FFD780FF>Juuga: Forward Unto Victory</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Gorou_02"
+    },
+    {
+      "index": 6,
+      "name": "Valiant Hound: Mountainous Fealty",
+      "effect": "For 12s after using <color=#FFD780FF>Inuzaka All-Round Defense</color> or <color=#FFD780FF>Juuga: Forward Unto Victory</color>, increases the CRIT DMG of all nearby party members' <color=#FFE699FF>Geo DMG</color> based on the buff level of the skill's field at the time of use:\n· \"Standing Firm\": +10%\n· \"Impregnable\": +20%\n· \"Crunch\": +40%\n\nThis effect cannot stack and will take reference from the last instance of the effect that is triggered.",
+      "icon": "UI_Talent_S_Gorou_04"
+    }
+  ],
+  "Lynette": [
+    {
+      "index": 1,
+      "name": "A Cold Blade Like a Shadow",
+      "effect": "When <color=#FFD780FF>Enigmatic Feint</color>'s Enigma Thrust hits an opponent with Shadowsign, a vortex will be created at that opponent's position that will pull nearby opponents in.",
+      "icon": "UI_Talent_S_Linette_01"
+    },
+    {
+      "index": 2,
+      "name": "Endless Mysteries",
+      "effect": "Whenever the Bogglecat Box summoned by <color=#FFD780FF>Magic Trick: Astonishing Shift</color> fires a Vivid Shot, it will fire an extra Vivid Shot.",
+      "icon": "UI_Talent_S_Linette_02"
+    },
+    {
+      "index": 3,
+      "name": "Cognition-Inverting Gaze",
+      "effect": "Increases the Level of <color=#FFD780FF>Magic Trick: Astonishing Shift</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Linette_01"
+    },
+    {
+      "index": 4,
+      "name": "Tacit Coordination",
+      "effect": "Increases <color=#FFD780FF>Enigmatic Feint</color>'s charges by 1.",
+      "icon": "UI_Talent_S_Linette_03"
+    },
+    {
+      "index": 5,
+      "name": "Obscuring Ambiguity",
+      "effect": "Increases the Level of <color=#FFD780FF>Enigmatic Feint</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Linette_02"
+    },
+    {
+      "index": 6,
+      "name": "Watchful Eye",
+      "effect": "When Lynette uses <color=#FFD780FF>Enigmatic Feint</color>'s Enigma Thrust, she will gain an <color=#80FFD7FF>Anemo Infusion</color> and 20% <color=#80FFD7FF>Anemo DMG Bonus</color> for 6s.",
+      "icon": "UI_Talent_S_Linette_04"
+    }
+  ],
+  "Faruzan": [
+    {
+      "index": 1,
+      "name": "Truth by Any Means",
+      "effect": "Faruzan can fire off a maximum of 2 Hurricane Arrows using fully charged Aimed Shots while under the effect of a single Manifest Gale created by <color=#FFD780FF>Wind Realm of Nasamjnin</color>.",
+      "icon": "UI_Talent_S_Faruzan_01"
+    },
+    {
+      "index": 2,
+      "name": "Overzealous Intellect",
+      "effect": "The duration of the Dazzling Polyhedron created by <color=#FFD780FF>The Wind's Secret Ways</color> is increased by 6s.",
+      "icon": "UI_Talent_S_Faruzan_02"
+    },
+    {
+      "index": 3,
+      "name": "Spirit-Orchard Stroll",
+      "effect": "Increases the Level of <color=#FFD780FF>Wind Realm of Nasamjnin</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Faruzan_01"
+    },
+    {
+      "index": 4,
+      "name": "Divine Comprehension",
+      "effect": "The vortex created by <color=#FFD780FF>Pressurized Collapses</color> will restore Energy to Faruzan based on the number of opponents hit: If it hits 1 opponent, it will restore 2 Energy for Faruzan. Each additional opponent hit will restore 0.5 more Energy for Faruzan.\nA maximum of 4 Energy can be restored to her per vortex.",
+      "icon": "UI_Talent_S_Faruzan_03"
+    },
+    {
+      "index": 5,
+      "name": "Wonderland of Rumination",
+      "effect": "Increases the Level of <color=#FFD780FF>The Wind's Secret Ways</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Faruzan_02"
+    },
+    {
+      "index": 6,
+      "name": "The Wondrous Path of Truth",
+      "effect": "Characters affected by <color=#FFD780FF>The Wind's Secret Ways</color>' Prayerful Wind's Benefit have 40% increased CRIT DMG when they deal <color=#80FFD7FF>Anemo DMG</color>. When the active character deals DMG while affected by Prayerful Wind's Benefit, they will apply Pressurized Collapse to the opponent damaged. This effect can be triggered once every 3s. This CD is shared between all party members.",
+      "icon": "UI_Talent_S_Faruzan_04"
+    }
+  ],
+  "ShikanoinHeizou": [
+    {
+      "index": 1,
+      "name": "Named Juvenile Casebook",
+      "effect": "For 5s after Shikanoin Heizou takes the field, his Normal Attack SPD is increased by 15%. He also gains 1 Declension stack for <color=#FFD780FF>Heartstopper Strike</color>. This effect can be triggered once every 10s.",
+      "icon": "UI_Talent_S_Heizo_01"
+    },
+    {
+      "index": 2,
+      "name": "Investigative Collection",
+      "effect": "The pull effect of the Arresting Windtunnel created by <color=#FFD780FF>Windmuster Kick</color> is enhanced, and its duration is increased to 1s.",
+      "icon": "UI_Talent_S_Heizo_02"
+    },
+    {
+      "index": 3,
+      "name": "Esoteric Puzzle Book",
+      "effect": "Increases the Level of <color=#FFD780FF>Heartstopper Strike</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Heizo_01"
+    },
+    {
+      "index": 4,
+      "name": "Tome of Lies",
+      "effect": "The first Windmuster Iris explosion in each <color=#FFD780FF>Windmuster Kick</color> will regenerate 9 Elemental Energy for Shikanoin Heizou. Every subsequent explosion in that Windmuster Kick will each regenerate an additional 1.5 Energy for Heizou.\nOne <color=#FFD780FF>Windmuster Kick</color> can regenerate a total of 13.5 Energy for Heizou in this manner.",
+      "icon": "UI_Talent_S_Heizo_03"
+    },
+    {
+      "index": 5,
+      "name": "Secret Archive",
+      "effect": "Increases the Level of <color=#FFD780FF>Windmuster Kick</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Heizo_02"
+    },
+    {
+      "index": 6,
+      "name": "Curious Casefiles",
+      "effect": "Each Declension stack will increase the CRIT Rate of the <color=#FFD780FF>Heartstopper Strike</color> unleashed by 4%. When Heizou possesses Conviction, this Heartstopper Strike's CRIT DMG is increased by 32%.",
+      "icon": "UI_Talent_S_Heizo_04"
+    }
+  ],
+  "Sayu": [
+    {
+      "index": 1,
+      "name": "Multi-Task no Jutsu",
+      "effect": "The Muji-Muji Daruma created by <color=#FFD780FF>Yoohoo Art: Mujina Flurry</color> will ignore HP limits and can simultaneously attack nearby opponents and heal characters.",
+      "icon": "UI_Talent_S_Sayu_01"
+    },
+    {
+      "index": 2,
+      "name": "Egress Prep",
+      "effect": "#<color=#FFD780FF>Yoohoo Art: Fuuin Dash</color> gains the following effects:\n·DMG of Fuufuu Whirlwind Kick in {LAYOUT_MOBILE#Tapping}{LAYOUT_PC#Press}{LAYOUT_PS#Press} Mode increased by 3.3%.\n·Every 0.5s in the Fuufuu Windwheel state will increase the DMG of this Fuufuu Whirlwind Kick by 3.3%. The maximum DMG increase possible through this method is 66%.",
+      "icon": "UI_Talent_S_Sayu_02"
+    },
+    {
+      "index": 3,
+      "name": "Eh, the Bunshin Can Handle It",
+      "effect": "Increases the Level of <color=#FFD780FF>Yoohoo Art: Mujina Flurry</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Sayu_02"
+    },
+    {
+      "index": 4,
+      "name": "Skiving: New and Improved",
+      "effect": "Sayu recovers 1.2 Energy when she triggers a Swirl or Stellar Swirl reaction while on-field.\nThis effect occurs once every 2s.",
+      "icon": "UI_Talent_S_Sayu_03"
+    },
+    {
+      "index": 5,
+      "name": "Speed Comes First",
+      "effect": "Increases the Level of <color=#FFD780FF>Yoohoo Art: Fuuin Dash</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Sayu_01"
+    },
+    {
+      "index": 6,
+      "name": "Sleep O'Clock",
+      "effect": "The Muji-Muji Daruma created by Sayu's <color=#FFD780FF>Yoohoo Art: Mujina Flurry</color> will now also benefit from her Elemental Mastery. Each point of Sayu's Elemental Mastery will produce the following effects:\n·Increases the damage dealt by the Muji-Muji Daruma's attacks by 0.2% ATK. A maximum DMG increase of 400% ATK can be gained via this method.\n·Increases the HP restored by the Muji-Muji Daruma by 3. A maximum of 6,000 additional HP can be restored in this manner.",
+      "icon": "UI_Talent_S_Sayu_04"
+    }
+  ],
+  "Charlotte": [
+    {
+      "index": 1,
+      "name": "A Need to Verify Facts",
+      "effect": "After <color=#FFD780FF>Still Photo: Comprehensive Confirmation</color> heals a character, it will mark them with Verification, which will heal them once every 2s for 80% of Charlotte's ATK. This effect lasts 6s.",
+      "icon": "UI_Talent_S_Charlotte_01"
+    },
+    {
+      "index": 2,
+      "name": "A Duty to Pursue Truth",
+      "effect": "When using <color=#FFD780FF>Framing: Freezing Point Composition</color>, when Monsieur Verite hits 1/2/3 (or more) opponents, Charlotte's own ATK will be increased by 10%/20%/30% for 12s.",
+      "icon": "UI_Talent_S_Charlotte_02"
+    },
+    {
+      "index": 3,
+      "name": "An Imperative to Independence",
+      "effect": "Increases the Level of <color=#FFD780FF>Still Photo: Comprehensive Confirmation</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Charlotte_01"
+    },
+    {
+      "index": 4,
+      "name": "A Responsibility to Oversee",
+      "effect": "When <color=#FFD780FF>Still Photo: Comprehensive Confirmation</color> hits an opponent marked by Snappy Silhouette or Focused Impression, it will deal 10% more DMG and restore 2 Energy to Charlotte. This restoration can be triggered 5 times every 20s.",
+      "icon": "UI_Talent_S_Charlotte_03"
+    },
+    {
+      "index": 5,
+      "name": "A Principle of Conscience",
+      "effect": "Increases the Level of <color=#FFD780FF>Framing: Freezing Point Composition</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Charlotte_02"
+    },
+    {
+      "index": 6,
+      "name": "A Summation of Interest",
+      "effect": "When the active character's Normal and Charged Attacks hit an opponent marked by <color=#FFD780FF>Framing: Freezing Point Composition</color>'s Focused Impression, Monsieur Verite will initiate a coordinated attack that deals 180% of Charlotte's ATK as <color=#99FFFFFF>AoE Cryo DMG</color> and heals active character(s) within the AoE for 42% of Charlotte's ATK. This effect can be triggered once every 6s and both DMG and healing dealt in this way will be considered as having been done by Charlotte's Elemental Burst.",
+      "icon": "UI_Talent_S_Charlotte_04"
+    }
+  ],
+  "Mika": [
+    {
+      "index": 1,
+      "name": "Factor Confluence",
+      "effect": "The Soulwind state of <color=#FFD780FF>Starfrost Swirl</color> can decrease the healing interval between instances caused by <color=#FFD780FF>Skyfeather Song</color>'s Eagleplume state. This decrease percentage is equal to the ATK SPD increase provided by Soulwind.",
+      "icon": "UI_Talent_S_Mika_01"
+    },
+    {
+      "index": 2,
+      "name": "Companion's Ingress",
+      "effect": "When <color=#FFD780FF>Starfrost Swirl</color>'s Flowfrost Arrow first hits an opponent, or its Rimestar Flare hits an opponent, 1 Detector stack from the Ascension Talent \"Suppressive Barrage\" will be generated.\nYou must first unlock the Ascension Talent \"Suppressive Barrage.\"",
+      "icon": "UI_Talent_S_Mika_02"
+    },
+    {
+      "index": 3,
+      "name": "Reconnaissance Experience",
+      "effect": "Increases the Level of <color=#FFD780FF>Skyfeather Song</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Mika_01"
+    },
+    {
+      "index": 4,
+      "name": "Sunfrost Encomium",
+      "effect": "When Mika's own <color=#FFD780FF>Skyfeather Song</color>'s Eagleplume state heals party members, this will restore 3 Energy to Mika. This form of Energy restoration can occur 5 times during the Eagleplume state created by 1 use of Skyfeather Song.",
+      "icon": "UI_Talent_S_Mika_03"
+    },
+    {
+      "index": 5,
+      "name": "Signal Arrow",
+      "effect": "Increases the Level of <color=#FFD780FF>Starfrost Swirl</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Mika_02"
+    },
+    {
+      "index": 6,
+      "name": "Companion's Counsel",
+      "effect": "The maximum number of Detector stacks that <color=#FFD780FF>Starfrost Swirl</color>'s Soulwind can gain is increased by 1. You must first unlock the Ascension Talent \"Suppressive Barrage.\".\nAdditionally, active characters affected by Soulwind will deal 60% more Physical CRIT DMG.",
+      "icon": "UI_Talent_S_Mika_04"
+    }
+  ],
+  "Layla": [
+    {
+      "index": 1,
+      "name": "Fortress of Fantasy",
+      "effect": "The Shield Absorption of the Curtain of Slumber generated by <color=#FFD780FF>Nights of Formal Focus</color> is increased by 20%.\nAdditionally, when unleashing Nights of Formal Focus, she will generate a shield for any nearby party members who are not being protected by a Curtain of Slumber. This shield will have 35% of the absorption of a Curtain of Slumber, will last for 12s, and will absorb <color=#99FFFFFF>Cryo DMG</color> with 250% effectiveness.",
+      "icon": "UI_Talent_S_Layla_01"
+    },
+    {
+      "index": 2,
+      "name": "Light's Remit",
+      "effect": "When Shooting Stars from <color=#FFD780FF>Nights of Formal Focus</color> strike opponents, they will each restore 1 Energy to Layla. Each Shooting Star can restore Energy to her in this manner once.",
+      "icon": "UI_Talent_S_Layla_02"
+    },
+    {
+      "index": 3,
+      "name": "Secrets of the Night",
+      "effect": "Increases the Level of <color=#FFD780FF>Nights of Formal Focus</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Layla_01"
+    },
+    {
+      "index": 4,
+      "name": "Starry Illumination",
+      "effect": "When <color=#FFD780FF>Nights of Formal Focus</color> starts to fire off Shooting Stars, it will grant all nearby party members the Dawn Star effect, causing their Normal and Charged Attack DMG to increase based on 5% of Layla's Max HP.\nDawn Star can last up to 3s and will be removed 0.05s after dealing Normal or Charged Attack DMG.",
+      "icon": "UI_Talent_S_Layla_03"
+    },
+    {
+      "index": 5,
+      "name": "Stream of Consciousness",
+      "effect": "Increases the Level of <color=#FFD780FF>Dream of the Star-Stream Shaker</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Layla_02"
+    },
+    {
+      "index": 6,
+      "name": "Radiant Soulfire",
+      "effect": "Shooting Stars from <color=#FFD780FF>Nights of Formal Focus</color> deal 40% increased DMG, and Starlight Slugs from <color=#FFD780FF>Dream of the Star-Stream Shaker</color> deal 40% increased DMG.\nAdditionally, the interval between the creation of Night Stars via Nights of Formal Focus is decreased by 20%.",
+      "icon": "UI_Talent_S_Layla_04"
+    }
+  ],
+  "Rosaria": [
+    {
+      "index": 1,
+      "name": "Unholy Revelation",
+      "effect": "When Rosaria deals a CRIT Hit, her ATK SPD increases by 10% and her Normal Attack DMG increases by 10% for 4s.",
+      "icon": "UI_Talent_S_Rosaria_01"
+    },
+    {
+      "index": 2,
+      "name": "Land Without Promise",
+      "effect": "The duration of the Ice Lance created by <color=#FFD780FF>Rites of Termination</color> is increased by 4s.",
+      "icon": "UI_Talent_S_Rosaria_02"
+    },
+    {
+      "index": 3,
+      "name": "The Wages of Sin",
+      "effect": "Increases the Level of <color=#FFD780FF>Ravaging Confession</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Rosaria_01"
+    },
+    {
+      "index": 4,
+      "name": "Painful Grace",
+      "effect": "<color=#FFD780FF>Ravaging Confession</color>'s CRIT Hits regenerate 5 Energy for Rosaria.\nCan only be triggered once each time Ravaging Confession is cast.",
+      "icon": "UI_Talent_S_Rosaria_03"
+    },
+    {
+      "index": 5,
+      "name": "Last Rites",
+      "effect": "Increases the Level of <color=#FFD780FF>Rites of Termination</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Rosaria_02"
+    },
+    {
+      "index": 6,
+      "name": "Divine Retribution",
+      "effect": "<color=#FFD780FF>Rites of Termination</color>'s attack decreases opponents' Physical RES by 20% for 10s.",
+      "icon": "UI_Talent_S_Rosaria_04"
+    }
+  ],
+  "Chongyun": [
+    {
+      "index": 1,
+      "name": "Ice Unleashed",
+      "effect": "The last attack of Chongyun's Normal Attack combo releases 3 ice blades. Each blade deals 50% of Chongyun's ATK as <color=#99FFFFFF>Cryo DMG</color> to all opponents in its path.",
+      "icon": "UI_Talent_S_Chongyun_01"
+    },
+    {
+      "index": 2,
+      "name": "Atmospheric Revolution",
+      "effect": "Elemental Skills and Elemental Bursts cast within the Frost Field created by <color=#FFD780FF>Spirit Blade: Chonghua's Layered Frost</color> have their CD time decreased by 15%.",
+      "icon": "UI_Talent_S_Chongyun_02"
+    },
+    {
+      "index": 3,
+      "name": "Cloudburst",
+      "effect": "Increases the Level of <color=#FFD780FF>Spirit Blade: Cloud-Parting Star</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Chongyun_01"
+    },
+    {
+      "index": 4,
+      "name": "Frozen Skies",
+      "effect": "Chongyun regenerates 1 Energy every time he hits an opponent affected by <color=#99FFFFFF>Cryo</color>.\nThis effect can only occur once every 2s.",
+      "icon": "UI_Talent_S_Chongyun_03"
+    },
+    {
+      "index": 5,
+      "name": "The True Path",
+      "effect": "Increases the Level of <color=#FFD780FF>Spirit Blade: Chonghua's Layered Frost</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Chongyun_02"
+    },
+    {
+      "index": 6,
+      "name": "Rally of Four Blades",
+      "effect": "<color=#FFD780FF>Spirit Blade: Cloud-Parting Star</color> deals 15% more DMG to opponents with a lower percentage of their Max HP remaining than Chongyun.\nThis skill will also summon 1 additional spirit blade.",
+      "icon": "UI_Talent_S_Chongyun_04"
+    }
+  ],
+  "Kaeya": [
+    {
+      "index": 1,
+      "name": "Excellent Blood",
+      "effect": "The CRIT Rate of Kaeya's Normal and Charge Attacks against opponents affected by <color=#99FFFFFF>Cryo</color> is increased by 15%.",
+      "icon": "UI_Talent_S_Kaeya_01"
+    },
+    {
+      "index": 2,
+      "name": "Never-Ending Performance",
+      "effect": "While <color=#FFD780FF>Glacial Waltz</color> is in effect, for each opponent defeated, its duration is increased by 2.5s, up to a maximum of 15s.",
+      "icon": "UI_Talent_S_Kaeya_02"
+    },
+    {
+      "index": 3,
+      "name": "Dance of Frost",
+      "effect": "Increases the Level of <color=#FFD780FF>Frostgnaw</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Kaeya_01"
+    },
+    {
+      "index": 4,
+      "name": "Frozen Kiss",
+      "effect": "Triggers automatically when Kaeya's HP falls below 20%:\nCreates a shield that absorbs damage equal to 30% of Kaeya's Max HP. Lasts for 20s.\nThis shield absorbs <color=#99FFFFFF>Cryo DMG</color> with 250% efficiency.\nCan only occur once every 60s.",
+      "icon": "UI_Talent_S_Kaeya_03"
+    },
+    {
+      "index": 5,
+      "name": "Frostbiting Embrace",
+      "effect": "Increases the Level of <color=#FFD780FF>Glacial Waltz</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Kaeya_02"
+    },
+    {
+      "index": 6,
+      "name": "Glacial Whirlwind",
+      "effect": "<color=#FFD780FF>Glacial Waltz</color> will generate 1 additional icicle, and will regenerate 15 Energy when cast.",
+      "icon": "UI_Talent_S_Kaeya_04"
+    }
+  ],
+  "Sethos": [
+    {
+      "index": 1,
+      "name": "Sealed Shrine's Spiritsong",
+      "effect": "The CRIT Rate of <color=#FFD780FF>Shadowpiercing Shot</color> is increased by 15%.",
+      "icon": "UI_Talent_S_Sethos_01"
+    },
+    {
+      "index": 2,
+      "name": "Papyrus Scripture of Silent Secrets",
+      "effect": "When any of the following conditions are met, Sethos gains a 15% <color=#FFACFFFF>Electro DMG Bonus</color> for 10s that may stack twice, with each stack duration counted independently:\n· Consuming Elemental Energy through Aimed Shots. You must first unlock the Ascension Talent \"Black Kite's Enigma\" to trigger this condition.\n· Regaining Elemental Energy by triggering Elemental Reactions using <color=#FFD780FF>Ancient Rite: The Thundering Sands</color>.\n· Using <color=#FFD780FF>Secret Rite: Twilight Shadowpiercer</color>.",
+      "icon": "UI_Talent_S_Sethos_02"
+    },
+    {
+      "index": 3,
+      "name": "Ode to the Moonrise Sage",
+      "effect": "Increases the Level of <color=#FFD780FF>Normal Attack: Royal Reed Archery</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Sethos_01"
+    },
+    {
+      "index": 4,
+      "name": "Beneficent Plumage",
+      "effect": "When a <color=#FFD780FF>Shadowpiercing Shot</color> or <color=#FFD780FF>Dusk Bolt</color> strikes 2 or more opponents, all nearby party members gain 80 Elemental Mastery for 10s.",
+      "icon": "UI_Talent_S_Sethos_03"
+    },
+    {
+      "index": 5,
+      "name": "Record of the Desolate God's Burning Sands",
+      "effect": "Increases the Level of <color=#FFD780FF>Secret Rite: Twilight Shadowpiercer</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Sethos_02"
+    },
+    {
+      "index": 6,
+      "name": "Pylon of the Sojourning Sun Temple",
+      "effect": "After <color=#FFD780FF>Shadowpiercing Shot</color> strikes an opponent, the Elemental Energy consumed by the Ascension Talent \"Black Kite's Enigma\" will be returned. This effect can be triggered up to once every 15s. You must first unlock the Ascension Talent \"Black Kite's Enigma.\"",
+      "icon": "UI_Talent_S_Sethos_04"
+    }
+  ],
+  "Dori": [
+    {
+      "index": 1,
+      "name": "Additional Investment",
+      "effect": "The number of After-Sales Service Rounds created by <color=#FFD780FF>Troubleshooter Shots</color> is increased by 1.",
+      "icon": "UI_Talent_S_Dori_01"
+    },
+    {
+      "index": 2,
+      "name": "Special Franchise",
+      "effect": "When you are in combat and the <color=#FFD780FF>Jinni</color> heals the character it is connected to, it will fire a Jinni Toop from that character's position that deals 50% of Dori's ATK DMG.",
+      "icon": "UI_Talent_S_Dori_02"
+    },
+    {
+      "index": 3,
+      "name": "Wonders Never Cease",
+      "effect": "Increases the Level of <color=#FFD780FF>Alcazarzaray's Exactitude</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Dori_02"
+    },
+    {
+      "index": 4,
+      "name": "Discretionary Supplement",
+      "effect": "The character connected to the <color=#FFD780FF>Jinni</color> will obtain the following buffs based on their current HP and Energy:\n·When their HP is lower than 50%, they gain 50% Incoming Healing Bonus.\n·When their Energy is less than 50%, they gain 30% Energy Recharge.",
+      "icon": "UI_Talent_S_Dori_03"
+    },
+    {
+      "index": 5,
+      "name": "Value for Mora",
+      "effect": "Increases the Level of <color=#FFD780FF>Spirit-Warding Lamp: Troubleshooter Cannon</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Dori_01"
+    },
+    {
+      "index": 6,
+      "name": "Sprinkling Weight",
+      "effect": "Dori gains the following effects for 3s after using <color=#FFD780FF>Spirit-Warding Lamp: Troubleshooter Cannon</color>:\n·<color=#FFACFFFF>Electro Infusion</color>.\n·When Normal Attacks hit opponents, all nearby party members will heal HP equivalent to 4% of Dori's Max HP. This type of healing can occur once every 0.1s.",
+      "icon": "UI_Talent_S_Dori_04"
+    }
+  ],
+  "KukiShinobu": [
+    {
+      "index": 1,
+      "name": "To Cloister Compassion",
+      "effect": "<color=#FFD780FF>Gyoei Narukami Kariyama Rite</color>'s AoE is increased by 50%.",
+      "icon": "UI_Talent_S_Shinobu_01"
+    },
+    {
+      "index": 2,
+      "name": "To Forsake Fortune",
+      "effect": "<color=#FFD780FF>Grass Ring of Sanctification</color>'s duration is increased by 3s.",
+      "icon": "UI_Talent_S_Shinobu_02"
+    },
+    {
+      "index": 3,
+      "name": "To Sequester Sorrow",
+      "effect": "Increases the Level of <color=#FFD780FF>Sanctifying Ring</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Shinobu_01"
+    },
+    {
+      "index": 4,
+      "name": "To Sever Sealing",
+      "effect": "When the Normal, Charged, or Plunging Attacks of the character affected by Shinobu's <color=#FFD780FF>Grass Ring of Sanctification</color> hit opponents, a Thundergrass Mark will land on the opponent's position and deal <color=#FFACFFFF>AoE Electro DMG</color> based on 9.7% of Shinobu's Max HP.\nThis effect can occur once every 5s.",
+      "icon": "UI_Talent_S_Shinobu_03"
+    },
+    {
+      "index": 5,
+      "name": "To Cease Courtesies",
+      "effect": "Increases the Level of <color=#FFD780FF>Gyoei Narukami Kariyama Rite</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Shinobu_02"
+    },
+    {
+      "index": 6,
+      "name": "To Ward Weakness",
+      "effect": "When Kuki Shinobu takes lethal DMG, this instance of DMG will not take her down. This effect will automatically trigger when her HP reaches 1 and will trigger once every 60s.\nWhen Shinobu's HP drops below 25%, she will gain 150 Elemental Mastery for 15s. This effect will trigger once every 60s.",
+      "icon": "UI_Talent_S_Shinobu_04"
+    }
+  ],
+  "KujouSara": [
+    {
+      "index": 1,
+      "name": "Crow's Eye",
+      "effect": "When Tengu Juurai grants characters ATK Bonuses or hits opponents, the CD of <color=#FFD780FF>Tengu Stormcall</color> is decreased by 1s.\nThis effect can be triggered once every 3s.",
+      "icon": "UI_Talent_S_Sara_05"
+    },
+    {
+      "index": 2,
+      "name": "Dark Wings",
+      "effect": "Unleashing <color=#FFD780FF>Tengu Stormcall</color> will leave a weaker Crowfeather at Kujou Sara's original position that will deal 30% of its original DMG.",
+      "icon": "UI_Talent_S_Sara_02"
+    },
+    {
+      "index": 3,
+      "name": "The War Within",
+      "effect": "Increases the Level of <color=#FFD780FF>Subjugation: Koukou Sendou</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Sara_02"
+    },
+    {
+      "index": 4,
+      "name": "Conclusive Proof",
+      "effect": "The number of Tengu Juurai: Stormcluster released by <color=#FFD780FF>Subjugation: Koukou Sendou</color> is increased to 6.",
+      "icon": "UI_Talent_S_Sara_03"
+    },
+    {
+      "index": 5,
+      "name": "Spellsinger",
+      "effect": "Increases the Level of <color=#FFD780FF>Tengu Stormcall</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Sara_01"
+    },
+    {
+      "index": 6,
+      "name": "Sin of Pride",
+      "effect": "The <color=#FFACFFFF>Electro DMG</color> of characters who have had their ATK increased by Tengu Juurai has its CRIT DMG increased by 60%.",
+      "icon": "UI_Talent_S_Sara_04"
+    }
+  ],
+  "Razor": [
+    {
+      "index": 1,
+      "name": "Wolf's Instinct",
+      "effect": "Picking up an Elemental Orb or Particle increases Razor's DMG by 10% for 8s.",
+      "icon": "UI_Talent_S_Razor_01"
+    },
+    {
+      "index": 2,
+      "name": "Suppression",
+      "effect": "Increases CRIT Rate against opponents with less than 30% HP by 10%.",
+      "icon": "UI_Talent_S_Razor_02"
+    },
+    {
+      "index": 3,
+      "name": "Soul Companion",
+      "effect": "Increases the Level of <color=#FFD780FF>Lightning Fang</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Razor_02"
+    },
+    {
+      "index": 4,
+      "name": "Bite",
+      "effect": "#When casting <color=#FFD780FF>Claw and Thunder</color> ({LAYOUT_MOBILE#Tap}{LAYOUT_PC#Press}{LAYOUT_PS#Press}), opponents hit will have their DEF decreased by 15% for 7s.",
+      "icon": "UI_Talent_S_Razor_03"
+    },
+    {
+      "index": 5,
+      "name": "Sharpened Claws",
+      "effect": "Increases the Level of <color=#FFD780FF>Claw and Thunder</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Razor_01"
+    },
+    {
+      "index": 6,
+      "name": "Lupus Fulguris",
+      "effect": "Every 10s, Razor's sword charges up, causing the next Normal Attack to release lightning that deals 100% of Razor's ATK as <color=#FFACFFFF>Electro DMG</color>.\nWhen Razor is not using <color=#FFD780FF>Lightning Fang</color>, a lightning strike on an opponent will grant Razor an Electro Sigil for <color=#FFD780FF>Claw and Thunder</color>.",
+      "icon": "UI_Talent_S_Razor_04"
+    }
+  ],
+  "Yaoyao": [
+    {
+      "index": 1,
+      "name": "Adeptus' Tutelage",
+      "effect": "When <color=#FFD780FF>White Jade Radishes</color> explode, active characters within their AoE will gain 15% <color=#99FF88FF>Dendro DMG Bonus</color> for 8s and have 15 Stamina restored to them. This form of Stamina Restoration can only be triggered every 5s.",
+      "icon": "UI_Talent_S_Yaoyao_01"
+    },
+    {
+      "index": 2,
+      "name": "Innocent",
+      "effect": "While affected by the Adeptal Legacy state caused by <color=#FFD780FF>Moonjade Descent</color>, if White Jade Radish explosions hit opponents, 3 Energy will be restored to Yaoyao. This form of Energy regeneration can occur once every 0.8s.",
+      "icon": "UI_Talent_S_Yaoyao_02"
+    },
+    {
+      "index": 3,
+      "name": "Loyal and Kind",
+      "effect": "Increases the Level of <color=#FFD780FF>Raphanus Sky Cluster</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Yaoyao_01"
+    },
+    {
+      "index": 4,
+      "name": "Winsome",
+      "effect": "After using <color=#FFD780FF>Raphanus Sky Cluster</color> or <color=#FFD780FF>Moonjade Descent</color>, Yaoyao's Elemental Mastery will be increased based on 0.3% of her Max HP for 8s. The maximum Elemental Mastery she can gain this way is 120.",
+      "icon": "UI_Talent_S_Yaoyao_03"
+    },
+    {
+      "index": 5,
+      "name": "Compassionate",
+      "effect": "Increases the Level of <color=#FFD780FF>Moonjade Descent</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Yaoyao_02"
+    },
+    {
+      "index": 6,
+      "name": "Beneficent",
+      "effect": "For every 2 White Jade Radishes <color=#FFD780FF>Yuegui: Throwing Mode</color> throws out, the next throw will also release a Mega Radish that will have a larger AoE than the standard White Jade Radish and have the following effects upon exploding:\n·Deals <color=#99FF88FF>AoE Dendro DMG</color> based on 75% of Yaoyao's ATK.\n·Restores HP for the active character based on 7.5% of Yaoyao's Max HP.\n\nEvery Yuegui: Throwing Mode can throw out a maximum of 2 Mega Radishes.",
+      "icon": "UI_Talent_S_Yaoyao_04"
+    }
+  ],
+  "Collei": [
+    {
+      "index": 1,
+      "name": "Deepwood Patrol",
+      "effect": "When in the party and not on the field, Collei's Energy Recharge is increased by 20%.",
+      "icon": "UI_Talent_S_Collei_01"
+    },
+    {
+      "index": 2,
+      "name": "Through Hill and Copse",
+      "effect": "The Ascension Talent Floral Sidewinder is changed to this:\nThe <color=#FFD780FF>Floral Ring</color> will grant the character the Sprout effect from Floral Sidewinder upon return, dealing 40% of Collei's ATK as <color=#99FF88FF>Dendro DMG</color> to nearby opponents for 3s.\nFrom the moment of using <color=#FFD780FF>Floral Brush</color> to the moment when this instance of Sprout effect ends, if any of your party members triggers Burning, Quicken, Aggravate, Spread, Bloom, Hyperbloom, Lunar-Bloom, or Burgeon reactions, the Sprout effect will be extended by 3s.\nThe Sprout effect can only be extended this way once. If another Sprout effect is triggered during its initial duration, the initial effect will be removed. DMG dealt by Sprout is considered Elemental Skill DMG.\nYou must first unlock the Ascension Talent \"Floral Sidewinder.\"",
+      "icon": "UI_Talent_S_Collei_02"
+    },
+    {
+      "index": 3,
+      "name": "Scent of Summer",
+      "effect": "Increases the Level of <color=#FFD780FF>Floral Brush</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Collei_02"
+    },
+    {
+      "index": 4,
+      "name": "Gift of the Woods",
+      "effect": "Using <color=#FFD780FF>Trump-Card Kitty</color> will increase all nearby characters' Elemental Mastery by 60 for 12s (not including Collei herself).",
+      "icon": "UI_Talent_S_Collei_03"
+    },
+    {
+      "index": 5,
+      "name": "All Embers",
+      "effect": "Increases the Level of <color=#FFD780FF>Trump-Card Kitty</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Collei_01"
+    },
+    {
+      "index": 6,
+      "name": "Forest of Falling Arrows",
+      "effect": "When the <color=#FFD780FF>Floral Ring</color> hits, it will create a miniature Cuilein-Anbar that will deal 200% of Collei's ATK as <color=#99FF88FF>Dendro DMG</color>.\nEach <color=#FFD780FF>Floral Brush</color> can only create one such miniature Cuilein-Anbar.",
+      "icon": "UI_Talent_S_Collei_04"
+    }
+  ],
+  "Dahlia": [
+    {
+      "index": 1,
+      "name": "Infallible Procession",
+      "effect": "Each time Dahlia gains 1 of his Elemental Burst <color=#FFD780FF>{LINK#S11155}Radiant Psalter{/LINK}</color>'s Benison stacks, he will regain 2.5 Elemental Energy.",
+      "icon": "UI_Talent_S_Dahlia_01"
+    },
+    {
+      "index": 2,
+      "name": "Revelation of Mercy",
+      "effect": "After Dahlia consumes his Elemental Burst <color=#FFD780FF>{LINK#S11155}Radiant Psalter{/LINK}</color>'s Benison stacks to summon a Shield of Sacred Favor, the character protected by said Shield will gain 25% increased Shield Strength for 12s.",
+      "icon": "UI_Talent_S_Dahlia_02"
+    },
+    {
+      "index": 3,
+      "name": "Windblume Offertory",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11155}Radiant Psalter{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Dahlia_01"
+    },
+    {
+      "index": 4,
+      "name": "Collect of the Assembly",
+      "effect": "The Favonian Favor from Dahlia's Elemental Burst <color=#FFD780FF>{LINK#S11155}Radiant Psalter{/LINK}</color> lasts 3 more seconds.",
+      "icon": "UI_Talent_S_Dahlia_03"
+    },
+    {
+      "index": 5,
+      "name": "Let It Be Subtly So",
+      "effect": "Increases the Level of <color=#FFD780FF>{LINK#S11152}Immersive Ordinance{/LINK}</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Dahlia_02"
+    },
+    {
+      "index": 6,
+      "name": "You Shall Go Out With Joy",
+      "effect": "The current active character affected by the Elemental Burst <color=#FFD780FF>{LINK#S11155}Radiant Psalter{/LINK}</color>'s Favonian Favor has their ATK SPD increased by 10%.\nAdditionally, when an active character affected by Favonian Favor falls, immediately:\n· Revive them.\n· Restore their HP to 100%.\nThis effect can trigger once every 15 minutes.",
+      "icon": "UI_Talent_S_Dahlia_04"
+    }
+  ],
+  "Candace": [
+    {
+      "index": 1,
+      "name": "Returning Heiress of the Scarlet Sands",
+      "effect": "The duration of Prayer of the Crimson Crown effect triggered by <color=#FFD780FF>Sacred Rite: Wagtail's Tide</color> is increased by 3s.",
+      "icon": "UI_Talent_S_Candace_01"
+    },
+    {
+      "index": 2,
+      "name": "Moon-Piercing Brilliance",
+      "effect": "When <color=#FFD780FF>Sacred Rite: Heron's Sanctum</color> hits opponents, Candace's Max HP will be increased by 20% for 15s.",
+      "icon": "UI_Talent_S_Candace_02"
+    },
+    {
+      "index": 3,
+      "name": "Hunter's Supplication",
+      "effect": "Increases the Level of <color=#FFD780FF>Sacred Rite: Wagtail's Tide</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Candace_01"
+    },
+    {
+      "index": 4,
+      "name": "Sentinel Oath",
+      "effect": "Shortens the Hold CD of <color=#FFD780FF>Sacred Rite: Heron's Sanctum</color> to be the same as that of the Tapping CD.",
+      "icon": "UI_Talent_S_Candace_03"
+    },
+    {
+      "index": 5,
+      "name": "Heterochromatic Gaze",
+      "effect": "Increases the Level of <color=#FFD780FF>Sacred Rite: Heron's Sanctum</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Candace_02"
+    },
+    {
+      "index": 6,
+      "name": "The Overflow",
+      "effect": "When characters (excluding Candace herself) affected by the Prayer of the Crimson Crown caused by <color=#FFD780FF>Sacred Rite: Wagtail's Tide</color> deal Elemental DMG to opponents using Normal Attacks, an attack wave will be unleashed that deals <color=#80C0FFFF>AoE Hydro DMG</color> equal to 15% of Candace's Max HP.\nThis effect can trigger once every 2.3s and is considered Elemental Burst DMG.",
+      "icon": "UI_Talent_S_Candace_04"
+    }
+  ],
+  "Xingqiu": [
+    {
+      "index": 1,
+      "name": "The Scent Remained",
+      "effect": "Increases the maximum number of Rain Swords by 1.",
+      "icon": "UI_Talent_S_Xingqiu_01"
+    },
+    {
+      "index": 2,
+      "name": "Rainbow Upon the Azure Sky",
+      "effect": "Extends the duration of <color=#FFD780FF>Guhua Sword: Raincutter</color> by 3s.\nDecreases the <color=#80C0FFFF>Hydro RES</color> of opponents hit by sword rain attacks by 15% for 4s.",
+      "icon": "UI_Talent_S_Xingqiu_02"
+    },
+    {
+      "index": 3,
+      "name": "Weaver of Verses",
+      "effect": "Increases the Level of <color=#FFD780FF>Guhua Sword: Raincutter</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Xingqiu_01"
+    },
+    {
+      "index": 4,
+      "name": "Evilsoother",
+      "effect": "Throughout the duration of <color=#FFD780FF>Guhua Sword: Raincutter</color>, the DMG dealt by <color=#FFD780FF>Guhua Sword: Fatal Rainscreen</color> is increased by 50%.",
+      "icon": "UI_Talent_S_Xingqiu_03"
+    },
+    {
+      "index": 5,
+      "name": "Embrace of Rain",
+      "effect": "Increases the Level of <color=#FFD780FF>Guhua Sword: Fatal Rainscreen</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Xingqiu_02"
+    },
+    {
+      "index": 6,
+      "name": "Hence, Call Them My Own Verses",
+      "effect": "Activating 2 of <color=#FFD780FF>Guhua Sword: Raincutter</color>'s sword rain attacks greatly enhances the third sword rain attack. On hit, the third sword rain attack also regenerates 3 Energy for Xingqiu.",
+      "icon": "UI_Talent_S_Xingqiu_04"
+    }
+  ],
+  "Gaming": [
+    {
+      "index": 1,
+      "name": "Bringer of Blessing",
+      "effect": "When the Suanni Man Chai from <color=#FFD780FF>Suanni's Gilded Dance</color> meets back up with Gaming, it will heal 15% of Gaming's HP.",
+      "icon": "UI_Talent_S_Gaming_01"
+    },
+    {
+      "index": 2,
+      "name": "Plum Blossoms Underfoot",
+      "effect": "When Gaming receives healing and this instance of healing overflows, his ATK will be increased by 20% for 5s.",
+      "icon": "UI_Talent_S_Gaming_02"
+    },
+    {
+      "index": 3,
+      "name": "Awakening Spirit",
+      "effect": "Increases the Level of <color=#FFD780FF>Bestial Ascent</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Gaming_01"
+    },
+    {
+      "index": 4,
+      "name": "Soar Across Mountains",
+      "effect": "When <color=#FFD780FF>Bestial Ascent</color>'s Plunging Attack: Charmed Cloudstrider hits an opponent, it will restore 2 Energy to Gaming. This effect can be triggered once every 0.2s.",
+      "icon": "UI_Talent_S_Gaming_03"
+    },
+    {
+      "index": 5,
+      "name": "Evil-Daunting Roar",
+      "effect": "Increases the Level of <color=#FFD780FF>Suanni's Gilded Dance</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Gaming_02"
+    },
+    {
+      "index": 6,
+      "name": "To Tame All Beasts",
+      "effect": "<color=#FFD780FF>Bestial Ascent</color>'s Plunging Attack: Charmed Cloudstrider CRIT Rate increased by 20% and CRIT DMG increased by 40%, and its attack radius will be increased.",
+      "icon": "UI_Talent_S_Gaming_04"
+    }
+  ],
+  "Yanfei": [
+    {
+      "index": 1,
+      "name": "The Law Knows No Kindness",
+      "effect": "When Yanfei uses her Charged Attack, each existing Scarlet Seal additionally reduces the stamina cost of this Charged Attack by 10% and increases resistance against interruption during its release.",
+      "icon": "UI_Talent_S_Feiyan_01"
+    },
+    {
+      "index": 2,
+      "name": "Right of Final Interpretation",
+      "effect": "Increases Yanfei's Charged Attack CRIT Rate by 20% against enemies below 50% HP.",
+      "icon": "UI_Talent_S_Feiyan_02"
+    },
+    {
+      "index": 3,
+      "name": "Samadhi Fire-Forged",
+      "effect": "Increases the Level of <color=#FFD780FF>Signed Edict</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Feiyan_01"
+    },
+    {
+      "index": 4,
+      "name": "Supreme Amnesty",
+      "effect": "When <color=#FFD780FF>Done Deal</color> is used:\nCreates a shield that absorbs up to 45% of Yanfei's Max HP for 15s.\nThis shield absorbs <color=#FF9999FF>Pyro DMG</color> 250% more effectively.",
+      "icon": "UI_Talent_S_Feiyan_03"
+    },
+    {
+      "index": 5,
+      "name": "Abiding Affidavit",
+      "effect": "Increases the Level of <color=#FFD780FF>Done Deal</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Feiyan_02"
+    },
+    {
+      "index": 6,
+      "name": "Extra Clause",
+      "effect": "Increases the maximum number of Scarlet Seals by 1.",
+      "icon": "UI_Talent_S_Feiyan_04"
+    }
+  ],
+  "Aloy": [
+    {
+      "index": 1,
+      "name": "Star of Another World",
+      "effect": "The time has not yet come for this person's corner of the night sky to light up.",
+      "icon": "UI_Talent_S_Aloy_Lock"
+    },
+    {
+      "index": 2,
+      "name": "Star of Another World",
+      "effect": "The time has not yet come for this person's corner of the night sky to light up.",
+      "icon": "UI_Talent_S_Aloy_Lock"
+    },
+    {
+      "index": 3,
+      "name": "Star of Another World",
+      "effect": "The time has not yet come for this person's corner of the night sky to light up.",
+      "icon": "UI_Talent_S_Aloy_Lock"
+    },
+    {
+      "index": 4,
+      "name": "Star of Another World",
+      "effect": "The time has not yet come for this person's corner of the night sky to light up.",
+      "icon": "UI_Talent_S_Aloy_Lock"
+    },
+    {
+      "index": 5,
+      "name": "Star of Another World",
+      "effect": "The time has not yet come for this person's corner of the night sky to light up.",
+      "icon": "UI_Talent_S_Aloy_Lock"
+    },
+    {
+      "index": 6,
+      "name": "Star of Another World",
+      "effect": "The time has not yet come for this person's corner of the night sky to light up.",
+      "icon": "UI_Talent_S_Aloy_Lock"
+    }
+  ],
+  "HuTao": [
+    {
+      "index": 1,
+      "name": "Crimson Bouquet",
+      "effect": "While in a <color=#FFD780FF>Paramita Papilio</color> state activated by <color=#FFD780FF>Guide to Afterlife</color>, Hu Tao's Charged Attacks do not consume Stamina.",
+      "icon": "UI_Talent_S_Hutao_03"
+    },
+    {
+      "index": 2,
+      "name": "Ominous Rainfall",
+      "effect": "Increases the <color=#FFD780FF>Blood Blossom</color> DMG by an amount equal to 10% of Hu Tao's Max HP at the time the effect is applied.\nAdditionally, <color=#FFD780FF>Spirit Soother</color> will also apply the <color=#FFD780FF>Blood Blossom</color> effect.",
+      "icon": "UI_Talent_S_Hutao_01"
+    },
+    {
+      "index": 3,
+      "name": "Lingering Carmine",
+      "effect": "Increases the Level of <color=#FFD780FF>Guide to Afterlife</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Hutao_01"
+    },
+    {
+      "index": 4,
+      "name": "Garden of Eternal Rest",
+      "effect": "Upon defeating an enemy affected by a <color=#FFD780FF>Blood Blossom</color> that Hu Tao applied herself, all nearby allies in the party (excluding Hu Tao herself) will have their CRIT Rate increased by 12% for 15s.",
+      "icon": "UI_Talent_S_Hutao_02"
+    },
+    {
+      "index": 5,
+      "name": "Floral Incense",
+      "effect": "Increases the Level of <color=#FFD780FF>Spirit Soother</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Hutao_02"
+    },
+    {
+      "index": 6,
+      "name": "Butterfly's Embrace",
+      "effect": "Triggers when Hu Tao's HP drops below 25%, or when she suffers a lethal strike:\nHu Tao will not fall as a result of the DMG sustained. Additionally, for the next 10s, her All Elemental and Physical RES is increased by 200%, her CRIT Rate is increased by 100%, and her resistance to interruption is greatly increased.\nThis effect triggers automatically when Hu Tao has 1 HP left.\nCan only occur once every 60s.",
+      "icon": "UI_Talent_S_Hutao_04"
+    }
+  ],
+  "Nahida": [
+    {
+      "index": 1,
+      "name": "The Seed of Stored Knowledge",
+      "effect": "When the <color=#FFD780FF>Shrine of Maya</color> is unleashed and the Elemental Types of the party members are being tabulated, the count will add 1 to the number of Pyro, Electro, and Hydro characters respectively.",
+      "icon": "UI_Talent_S_Nahida_01"
+    },
+    {
+      "index": 2,
+      "name": "The Root of All Fullness",
+      "effect": "Opponents that are marked by <color=#FFD780FF>Seeds of Skandha</color> applied by Nahida herself will be affected by the following effects:\n· Burning, Bloom, Hyperbloom, and Burgeon Reaction DMG they receive can score CRIT Hits. CRIT Rate and CRIT DMG are fixed at 20% and 100% respectively. CRIT Rate from this effect stacks with CRIT Rate from similar effects that allow these Elemental Reactions to CRIT.\n· Within 8s of being affected by Quicken, Aggravate, or Spread, DEF is decreased by 30%.\n· The CRIT Rate and CRIT DMG of Lunar-Bloom DMG received are increased by 10% and 20% respectively.",
+      "icon": "UI_Talent_S_Nahida_02"
+    },
+    {
+      "index": 3,
+      "name": "The Shoot of Conscious Attainment",
+      "effect": "Increases the Level of <color=#FFD780FF>All Schemes to Know</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Nahida_01"
+    },
+    {
+      "index": 4,
+      "name": "The Stem of Manifest Inference",
+      "effect": "When 1/2/3/4 (or more) nearby opponents are affected by <color=#FFD780FF>All Schemes to Know</color>'s Seeds of Skandha, Nahida's Elemental Mastery will be increased by 100/120/140/160.",
+      "icon": "UI_Talent_S_Nahida_03"
+    },
+    {
+      "index": 5,
+      "name": "The Leaves of Enlightening Speech",
+      "effect": "Increases the Level of <color=#FFD780FF>Illusory Heart</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Nahida_02"
+    },
+    {
+      "index": 6,
+      "name": "The Fruit of Reason's Culmination",
+      "effect": "When Nahida hits an opponent affected by <color=#FFD780FF>All Schemes to Know</color>'s Seeds of Skandha with Normal or Charged Attacks after unleashing <color=#FFD780FF>Illusory Heart</color>, she will use Tri-Karma Purification: Karmic Oblivion on this opponent and all connected opponents, dealing <color=#99FF88FF>Dendro DMG</color> based on 200% of Nahida's ATK and 400% of her Elemental Mastery.\nDMG dealt by Tri-Karma Purification: Karmic Oblivion is considered Elemental Skill DMG and can be triggered once every 0.2s.\nThis effect can last up to 10s and will be removed after Nahida has unleashed 6 instances of Tri-Karma Purification: Karmic Oblivion.",
+      "icon": "UI_Talent_S_Nahida_04"
+    }
+  ],
+  "Zhongli": [
+    {
+      "index": 1,
+      "name": "Rock, the Backbone of Earth",
+      "effect": "Increases the maximum number of Stone Steles created by <color=#FFD780FF>Dominus Lapidis</color> that may exist simultaneously to 2.",
+      "icon": "UI_Talent_S_Zhongli_01"
+    },
+    {
+      "index": 2,
+      "name": "Stone, the Cradle of Jade",
+      "effect": "<color=#FFD780FF>Planet Befall</color> grants nearby characters on the field a Jade Shield when it descends.",
+      "icon": "UI_Talent_S_Zhongli_02"
+    },
+    {
+      "index": 3,
+      "name": "Jade, Shimmering through Darkness",
+      "effect": "Increases the Level of <color=#FFD780FF>Dominus Lapidis</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Zhongli_01"
+    },
+    {
+      "index": 4,
+      "name": "Topaz, Unbreakable and Fearless",
+      "effect": "Increases <color=#FFD780FF>Planet Befall</color>'s AoE by 20% and increases the duration of Planet Befall's Petrification effect by 2s.",
+      "icon": "UI_Talent_S_Zhongli_03"
+    },
+    {
+      "index": 5,
+      "name": "Lazuli, Herald of the Order",
+      "effect": "Increases the Level of <color=#FFD780FF>Planet Befall</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Zhongli_02"
+    },
+    {
+      "index": 6,
+      "name": "Chrysos, Bounty of Dominator",
+      "effect": "When the Jade Shield takes DMG, 40% of that incoming DMG is converted to HP for the current character.\nA single instance of regeneration cannot exceed 8% of that character's Max HP.",
+      "icon": "UI_Talent_S_Zhongli_04"
+    }
+  ],
+  "Thoma": [
+    {
+      "index": 1,
+      "name": "A Comrade's Duty",
+      "effect": "When a character protected by Thoma's own <color=#FFD780FF>Blazing Barrier</color> (Thoma excluded) is attacked, Thoma's own <color=#FFD780FF>Blazing Blessing</color> CD is decreased by 3s, while his own <color=#FFD780FF>Crimson Ooyoroi</color>'s CD is decreased by 3s.\nThis effect can be triggered once every 20s.",
+      "icon": "UI_Talent_S_Tohma_01"
+    },
+    {
+      "index": 2,
+      "name": "A Subordinate's Skills",
+      "effect": "<color=#FFD780FF>Crimson Ooyoroi</color>'s duration is increased by 3s.",
+      "icon": "UI_Talent_S_Tohma_02"
+    },
+    {
+      "index": 3,
+      "name": "Fortified Resolve",
+      "effect": "Increases the Level of <color=#FFD780FF>Blazing Blessing</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Tohma_01"
+    },
+    {
+      "index": 4,
+      "name": "Long-Term Planning",
+      "effect": "After using <color=#FFD780FF>Crimson Ooyoroi</color>, 15 Energy will be restored to Thoma.",
+      "icon": "UI_Talent_S_Tohma_03"
+    },
+    {
+      "index": 5,
+      "name": "Raging Wildfire",
+      "effect": "Increases the Level of <color=#FFD780FF>Crimson Ooyoroi</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Tohma_02"
+    },
+    {
+      "index": 6,
+      "name": "Burning Heart",
+      "effect": "When a <color=#FFD780FF>Blazing Barrier</color> is obtained or refreshed, the DMG dealt by all party members' Normal, Charged, and Plunging Attacks is increased by 15% for 6s.",
+      "icon": "UI_Talent_S_Tohma_04"
+    }
+  ],
+  "Xinyan": [
+    {
+      "index": 1,
+      "name": "Fatal Acceleration",
+      "effect": "Upon scoring a CRIT Hit, increases ATK SPD of Xinyan's Normal and Charged Attacks by 12% for 5s.\nCan only occur once every 5s.",
+      "icon": "UI_Talent_S_Xinyan_01"
+    },
+    {
+      "index": 2,
+      "name": "Impromptu Opening",
+      "effect": "<color=#FFD780FF>Riff Revolution</color>'s Physical DMG has its CRIT Rate increased by 100%, and will form a shield at Shield Level 3: Rave when cast.",
+      "icon": "UI_Talent_S_Xinyan_02"
+    },
+    {
+      "index": 3,
+      "name": "Double-Stop",
+      "effect": "Increases the Level of <color=#FFD780FF>Sweeping Fervor</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Xinyan_01"
+    },
+    {
+      "index": 4,
+      "name": "Wildfire Rhythm",
+      "effect": "<color=#FFD780FF>Sweeping Fervor</color>'s swing DMG decreases opponent's Physical RES by 15% for 12s.",
+      "icon": "UI_Talent_S_Xinyan_03"
+    },
+    {
+      "index": 5,
+      "name": "Screamin' for an Encore",
+      "effect": "Increases the Level of <color=#FFD780FF>Riff Revolution</color> by 3.\nMaximum upgrade level is 15.",
+      "icon": "UI_Talent_U_Xinyan_02"
+    },
+    {
+      "index": 6,
+      "name": "Rockin' in a Flaming World",
+      "effect": "Decreases the Stamina Consumption of Xinyan's Charged Attacks by 30%. Additionally, Xinyan's Charged Attacks gain an ATK Bonus equal to 50% of her DEF.",
+      "icon": "UI_Talent_S_Xinyan_04"
+    }
+  ]
+}

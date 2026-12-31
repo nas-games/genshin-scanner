@@ -281,13 +281,11 @@ namespace GenshinScanner
 				Navigation.SelectCharacterConstellation();
 				character.Constellation = ScanConstellations(character);
 				Logger.Info("{0} Constellation: {1}", character.NameGOOD, character.Constellation);
-				Navigation.SystemWait(Navigation.Speed.Normal);
 
 				// Scan Talents
 				Navigation.SelectCharacterTalents();
 				character.Talents = ScanTalents(character);
 				Logger.Info("{0} Talents: {1}", character.NameGOOD, "{" + string.Join(", ", character.Talents.Select(kv => kv.Key + "=" + kv.Value).ToArray()) + "}");
-				Navigation.SystemWait(Navigation.Speed.Normal);
 
 				// Scale down talents due to constellations (supports auto, skill, and burst in ConstellationOrder)
 				if (character.Constellation >= 3)
@@ -628,6 +626,7 @@ namespace GenshinScanner
 			}
 
 			Navigation.sim.Keyboard.KeyPress(WindowsInput.Native.VirtualKeyCode.ESCAPE);
+			Navigation.Wait(150);
 			UserInterface.SetCharacter_Constellation(constellation);
 			return constellation;
 		}
@@ -707,6 +706,7 @@ namespace GenshinScanner
 			}
 
 			Navigation.sim.Keyboard.KeyPress(WindowsInput.Native.VirtualKeyCode.ESCAPE);
+			Navigation.Wait(150);
 			return talents;
 		}
 	}

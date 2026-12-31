@@ -65,10 +65,10 @@ namespace GenshinScanner
             switch (Properties.Settings.Default.ScannerDelay)
             {
 				case 0:
-					NumWorkers = 3;
+					NumWorkers = 6;
 					break;
 				default:
-					NumWorkers = 2;
+					NumWorkers = 4;
 					break;
             }
 			Logger.Info("Genshin Scanner initialized");
