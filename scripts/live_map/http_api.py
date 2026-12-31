@@ -18,7 +18,7 @@ logger = logging.getLogger("live_map_sync")
 
 MAX_BODY_BYTES = 65536
 _LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
-_LOCAL_ORIGIN_RE = re.compile(r"^http://(127\.0\.0\.1|localhost)(:\d+)?$", re.IGNORECASE)
+_LOCAL_ORIGIN_RE = re.compile(r"^http://(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$", re.IGNORECASE)
 _HOYOLAB_ORIGIN = "https://act.hoyolab.com"
 _DEFAULT_DOCS_DIR = Path(__file__).resolve().parents[2] / "docs"
 _EXTRA_MIME_TYPES = {
@@ -60,6 +60,7 @@ def _extract_host(host_header: str) -> str:
 def _is_allowed_origin(origin: str) -> bool:
     if not origin:
         return True
+    # TODO: Tighten chrome-extension:// CORS check using a pinned extension ID env var.
     if origin.startswith("chrome-extension://"):
         return True
     if origin.lower() == _HOYOLAB_ORIGIN:

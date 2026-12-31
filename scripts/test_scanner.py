@@ -810,6 +810,47 @@ class TestScannerMultiAccountAndSyncIcons(unittest.TestCase):
         targets_all = sync_icons.collect_target_urls(include_all_ref=False, account=None)
         self.assertGreaterEqual(len(targets_all), len(targets))
 
+    def test_sync_icons_hardening_and_error_handling(self) -> None:
+        import tempfile
+        from unittest import mock
+
+        self.assertIsNone(sync_icons.extract_filename(".png"))
+        self.assertIsNone(sync_icons.extract_filename("https://example.com/.png"))
+        self.assertEqual(sync_icons.extract_filename("https://example.com/UI_Test.PNG?v=1"), "UI_Test.PNG")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_path = Path(tmpdir)
+            bad_manifest = tmp_path / "accounts.json"
+            bad_manifest.write_text("{corrupt json", encoding="utf-8")
+            with mock.patch.object(sync_icons, "ACCOUNTS_MANIFEST_PATH", bad_manifest):
+                with self.assertRaises(json.JSONDecodeError):
+                    sync_icons.discover_target_data_dirs()
+
+            ref_dir = tmp_path / "ref"
+            ref_dir.mkdir()
+            (ref_dir / "characters.ref.json").write_text(
+                json.dumps(
+                    {
+                        "BadEntry": "not-a-dict",
+                        "GoodEntry": {
+                            "icon_url": "https://enka.network/ui/UI_AvatarIcon_Good.png",
+                            "specialties": ["bad-specialty", {"icon_url": "https://enka.network/ui/UI_ItemIcon_Spec.png"}],
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with mock.patch.object(sync_icons, "REF_DIR", ref_dir):
+                targets = sync_icons.collect_target_urls(include_all_ref=True)
+                self.assertIn("UI_AvatarIcon_Good.png", targets)
+                self.assertIn("UI_ItemIcon_Spec.png", targets)
+
+    def test_live_map_is_allowed_origin_ipv6(self) -> None:
+        from live_map.http_api import _is_allowed_origin  # noqa: E402
+
+        self.assertTrue(_is_allowed_origin("http://[::1]:8000"))
+        self.assertFalse(_is_allowed_origin("http://[::1]:8000.evil.com"))
+
     def test_rescan_id_stability_and_duplicate_swap(self) -> None:
         wref = json.loads((REPO_ROOT / "data" / "ref" / "weapons.ref.json").read_text(encoding="utf-8"))
         aref = json.loads((REPO_ROOT / "data" / "ref" / "artifact-sets.ref.json").read_text(encoding="utf-8"))
