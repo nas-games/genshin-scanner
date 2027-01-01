@@ -29,6 +29,13 @@ if sys.platform == "win32":
 else:  # pragma: no cover - non-Windows CI compatibility
     wintypes = None  # type: ignore[assignment]
 
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from live_map.account_detect import (  # noqa: E402
+    bind_current_uid_to_account,
+    detect_active_account,
+)
+
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCANNER_DIR = REPO_ROOT / "tools" / "GenshinScanner"
@@ -341,6 +348,15 @@ def resolve_account(
         reg_default = flagged[0] if flagged else None
 
     candidate = explicit or env_default or reg_default or "main"
+    if candidate.strip().lower() == "auto":
+        det = detect_active_account(REPO_ROOT)
+        if not det.get("detected") or not det.get("slug"):
+            raise ValueError(
+                "Could not auto-detect active Genshin Impact account from UidInfo.txt. "
+                "Bind the current login first with 'genshin_scanner.py accounts bind-uid <slug>' "
+                "or pass --account <slug>."
+            )
+        candidate = str(det["slug"])
     slug = candidate.strip()
     if slug not in by_slug and slug.lower() in by_slug:
         slug = slug.lower()
@@ -1362,6 +1378,30 @@ def cmd_scan(args: argparse.Namespace) -> int:
         cli_args.append("--log-screenshots")
 
     force_account = bool(getattr(args, "force_account", False))
+    det_before = detect_active_account(REPO_ROOT)
+    if (
+        det_before.get("detected")
+        and det_before.get("slug")
+        and det_before["slug"] != slug
+        and not force_account
+    ):
+        print(
+            json.dumps(
+                {
+                    "status": "uid_mismatch_blocked",
+                    "active_account": slug,
+                    "detected_account": det_before,
+                    "error": (
+                        f"Active game login matches '{det_before.get('label')}' "
+                        f"({det_before['slug']}), not '{account_entry.get('label') or slug}' ({slug}). "
+                        f"Switch accounts in-game, use --account auto, or pass --force-account."
+                    ),
+                },
+                indent=2,
+            )
+        )
+        return 3
+
     prev_good_data: dict[str, Any] | None = None
     prev_good_raw: str | None = None
     if target_good_file is not None:
@@ -1438,6 +1478,13 @@ def cmd_scan(args: argparse.Namespace) -> int:
         }
         if build_code != 0:
             code = 1
+
+    if code == 0 and not (payload.get("errors") or []):
+        det_after = detect_active_account(REPO_ROOT)
+        if det_after.get("uid_present") and not det_after.get("bound"):
+            bind_res = bind_current_uid_to_account(slug, REPO_ROOT)
+            if bind_res.get("ok"):
+                payload["uid_auto_bound"] = True
 
     print(json.dumps(payload, indent=2))
     return code
@@ -1741,6 +1788,17 @@ def cmd_accounts_set_default(args: argparse.Namespace) -> int:
     return 0 if build_code == 0 else 1
 
 
+def cmd_detect_account(_args: argparse.Namespace) -> int:
+    print(json.dumps(detect_active_account(REPO_ROOT), indent=2))
+    return 0
+
+
+def cmd_accounts_bind_uid(args: argparse.Namespace) -> int:
+    res = bind_current_uid_to_account(str(args.slug).strip(), REPO_ROOT)
+    print(json.dumps(res, indent=2))
+    return 0 if res.get("ok") else 1
+
+
 def _add_account_args(p: argparse.ArgumentParser, *, include_force: bool = False) -> None:
     p.add_argument(
         "--account",
@@ -1776,6 +1834,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_cu = sub.add_parser("check-updates", help="Check Dimbreath AnimeGameData for newer version (no UAC)")
     p_cu.set_defaults(func=cmd_check_updates)
+
+    p_det = sub.add_parser("detect-account", help="Auto-detect the active Genshin Impact account via local UidInfo.txt hash (no UAC)")
+    p_det.set_defaults(func=cmd_detect_account)
 
     p_ss = sub.add_parser("screenshots", help="List saved debug PNG crops under logging/")
     p_ss.add_argument("--category", choices=["weapons", "artifacts", "characters", "materials", "Food"])
@@ -1867,6 +1928,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_acc_def = acc_sub.add_parser("set-default", help="Set the default account in data/accounts/accounts.json")
     p_acc_def.add_argument("slug", help="Account slug to mark as default")
     p_acc_def.set_defaults(func=cmd_accounts_set_default)
+
+    p_acc_bind = acc_sub.add_parser("bind-uid", help="Bind the currently logged-in Genshin Impact UidInfo.txt hash to an account slug")
+    p_acc_bind.add_argument("slug", help="Account slug (e.g. main or alt)")
+    p_acc_bind.set_defaults(func=cmd_accounts_bind_uid)
 
     return parser
 

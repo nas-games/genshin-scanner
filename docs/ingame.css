@@ -346,6 +346,19 @@ html, body {
 .scan-screen-pill.is-ready { border-color: rgba(16, 214, 176, 0.6); background: rgba(16, 214, 176, 0.14); color: #5ef0d2; }
 .scan-screen-pill.is-menu { border-color: rgba(56, 189, 248, 0.6); background: rgba(56, 189, 248, 0.14); color: #7cd4fc; }
 .scan-screen-pill.is-blocked { border-color: rgba(248, 113, 113, 0.6); background: rgba(248, 113, 113, 0.16); color: #fca5a5; }
+.scan-acct-detect { margin-left: 4px; font-size: 12px; font-weight: 600; }
+.scan-acct-detect.is-match { color: #5ef0d2; }
+.scan-inline-btn {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 190, 66, 0.6);
+  background: rgba(245, 190, 66, 0.16);
+  color: #fde68a;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.scan-inline-btn:hover { border-color: #fde68a; }
 .scan-actions-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));

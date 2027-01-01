@@ -38,6 +38,10 @@ namespace PaimonLiveGuide
         public string LogFile { get; set; }
         public bool ExtensionConnected { get; set; }
         public string ExtensionVersion { get; set; }
+        public string DetectedAccountSlug { get; set; }
+        public string DetectedAccountLabel { get; set; }
+        public bool DetectedAccountBound { get; set; }
+        public bool UidPresent { get; set; }
 
         public bool IsRunning
         {
@@ -179,6 +183,46 @@ namespace PaimonLiveGuide
         public string PythonExe { get { return Path.Combine(_repoRoot, ".venv", "Scripts", "python.exe"); } }
         public string ServerScript { get { return Path.Combine(_repoRoot, "scripts", "live_map_server.py"); } }
 
+        public ServiceOperationResult BindCurrentAccount(string accountSlug)
+        {
+            try
+            {
+                string payload = _json.Serialize(new Dictionary<string, object> { { "account", accountSlug } });
+                byte[] bytes = Encoding.UTF8.GetBytes(payload);
+                var req = (HttpWebRequest)WebRequest.Create(BaseUrl + "/api/bind-account");
+                req.Method = "POST";
+                req.ContentType = "application/json";
+                req.ContentLength = bytes.Length;
+                req.Timeout = 2500;
+                req.ReadWriteTimeout = 2500;
+                req.Proxy = null;
+                using (var reqStream = req.GetRequestStream())
+                {
+                    reqStream.Write(bytes, 0, bytes.Length);
+                }
+                using (var resp = (HttpWebResponse)req.GetResponse())
+                using (var stream = resp.GetResponseStream())
+                using (var reader = new StreamReader(stream, Encoding.UTF8))
+                {
+                    var map = _json.Deserialize<Dictionary<string, object>>(reader.ReadToEnd());
+                    if (map != null && GetBool(map, "ok"))
+                    {
+                        string lbl = GetStr(map, "label") ?? accountSlug;
+                        return new ServiceOperationResult
+                        {
+                            Ok = true,
+                            Message = string.Format(CultureInfo.InvariantCulture, "Bound current game login to {0} ({1}).", lbl, accountSlug)
+                        };
+                    }
+                    return new ServiceOperationResult { Ok = false, Message = GetStr(map, "error") ?? "Failed to bind login." };
+                }
+            }
+            catch (Exception ex)
+            {
+                return new ServiceOperationResult { Ok = false, Message = "Bind failed: " + ex.Message };
+            }
+        }
+
         public ScreenStateInfo PollLiveScreen()
         {
             try
@@ -266,6 +310,15 @@ namespace PaimonLiveGuide
                         {
                             status.ExtensionConnected = GetBool(extObj, "connected");
                             status.ExtensionVersion = GetStr(extObj, "version");
+                        }
+
+                        var detObj = map.ContainsKey("detected_account") ? map["detected_account"] as Dictionary<string, object> : null;
+                        if (detObj != null)
+                        {
+                            status.DetectedAccountSlug = GetStr(detObj, "slug");
+                            status.DetectedAccountLabel = GetStr(detObj, "label");
+                            status.DetectedAccountBound = GetBool(detObj, "bound");
+                            status.UidPresent = GetBool(detObj, "uid_present");
                         }
 
                         lock (_lock)

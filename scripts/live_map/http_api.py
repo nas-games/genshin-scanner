@@ -17,6 +17,7 @@ import time
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlsplit
 
+from .account_detect import bind_current_uid_to_account, detect_active_account
 from .logging_setup import daily_log_path, get_log_dir, get_memory_handler, normal_log_path
 
 logger = logging.getLogger("live_map_sync")
@@ -375,11 +376,14 @@ def make_handler(
             parts = urlsplit(self.path)
             path = parts.path
             if path == "/api/live-pos":
-                self._send_json(200, controller.get_snapshot())
+                payload = dict(controller.get_snapshot())
+                payload["detected_account"] = detect_active_account(_REPO_ROOT)
+                self._send_json(200, payload)
                 return
             if path == "/api/live-health":
                 payload = dict(controller.health())
                 payload["extension"] = get_extension_status()
+                payload["detected_account"] = detect_active_account(_REPO_ROOT)
                 self._send_json(200, payload)
                 return
             if path == "/api/scan-status":
@@ -505,6 +509,18 @@ def make_handler(
                         return
                 self._send_json(200, {"ok": True, "install_path": str(ext_dir)})
                 return
+            if path == "/api/bind-account":
+                if origin and not _LOCAL_ORIGIN_RE.match(origin):
+                    self._send_json(403, {"error": "Local origin required"})
+                    return
+                _, valid_slugs = load_valid_accounts()
+                account = str(body.get("account") or "").strip()
+                if account not in valid_slugs:
+                    self._send_json(400, {"error": f"Unknown account: {account}"})
+                    return
+                res = bind_current_uid_to_account(account, _REPO_ROOT)
+                self._send_json(200 if res.get("ok") else 409, res)
+                return
             if path == "/api/scan":
                 if origin and not _LOCAL_ORIGIN_RE.match(origin):
                     self._send_json(403, {"error": "Local origin required"})
@@ -515,6 +531,19 @@ def make_handler(
                     return
                 default_slug, valid_slugs = load_valid_accounts()
                 account = str(body.get("account") or default_slug).strip()
+                if account.lower() == "auto":
+                    det = detect_active_account(_REPO_ROOT)
+                    if not det.get("detected") or not det.get("slug"):
+                        self._send_json(
+                            409,
+                            {
+                                "ok": False,
+                                "error": "Active in-game account is not bound yet. Bind your current login to Mororon or Lumine first.",
+                                "detected_account": det,
+                            },
+                        )
+                        return
+                    account = str(det["slug"])
                 if account not in valid_slugs:
                     self._send_json(400, {"error": f"Unknown account: {account}"})
                     return

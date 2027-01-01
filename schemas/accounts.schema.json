@@ -20,6 +20,7 @@
           "label": { "type": "string", "minLength": 1 },
           "server": { "type": "string" },
           "uid": { "type": ["string", "null"] },
+          "uid_hash": { "type": ["string", "null"], "pattern": "^[0-9a-f]{16}$" },
           "uid_public": { "type": "boolean" },
           "default": { "type": "boolean" },
           "traveler_name": { "type": ["string", "null"] },

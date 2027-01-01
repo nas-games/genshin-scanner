@@ -11,7 +11,8 @@
       "default": true,
       "traveler_name": "Mororon",
       "wanderer_name": "Wanderer",
-      "created_at": "2026-12-21T00:00:00Z"
+      "created_at": "2026-12-21T00:00:00Z",
+      "uid_hash": "d9dac67f39418455"
     },
     {
       "slug": "alt",

@@ -1512,7 +1512,22 @@
     ]);
     const params = new URLSearchParams(location.search);
     const reqAcct = params.get('account');
-    state.account = (reqAcct && accountsMeta.accounts.some((a) => a.slug === reqAcct)) ? reqAcct : accountsMeta.default_account;
+    if (reqAcct && accountsMeta.accounts.some((a) => a.slug === reqAcct)) {
+      state.account = reqAcct;
+    } else {
+      state.account = accountsMeta.default_account;
+      if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+        try {
+          const h = await fetch('/api/live-health', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null));
+          const det = h && h.detected_account;
+          if (det && det.detected && det.slug && accountsMeta.accounts.some((a) => a.slug === det.slug)) {
+            state.account = det.slug;
+          }
+        } catch {
+          // Ignore when served without live_map API.
+        }
+      }
+    }
     renderAccountSelect();
     await loadAccountData(state.account);
     const reqChar = params.get('char');
@@ -1744,6 +1759,64 @@
       setButtonsDisabled(Boolean(st.running) || lastBlocked);
     };
 
+    const renderDetectedAccount = (det) => {
+      const el = $('scan-acct-detect');
+      if (!el || !det) return;
+      el.innerHTML = '';
+      el.className = 'scan-acct-detect';
+      el.hidden = false;
+      if (det.detected && det.slug) {
+        if (det.slug === state.account) {
+          el.classList.add('is-match');
+          el.textContent = '· In-Game';
+        } else {
+          el.classList.add('is-mismatch');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scan-inline-btn';
+          btn.textContent = `In-Game: ${det.label || det.slug} — Switch`;
+          btn.addEventListener('click', async () => {
+            state.account = det.slug;
+            $('account-select').value = det.slug;
+            await loadAccountData(state.account);
+            state.charKey = null;
+            state.invSelectedId = null;
+            syncUrl();
+            render();
+            const acct = accountsMeta.accounts.find((a) => a.slug === state.account);
+            if ($('scan-acct-name')) $('scan-acct-name').textContent = acct ? `${acct.label} (${acct.slug})` : state.account;
+            renderDetectedAccount(det);
+          });
+          el.appendChild(btn);
+        }
+      } else if (det.uid_present && !det.bound) {
+        el.classList.add('is-unbound');
+        const acct = accountsMeta.accounts.find((a) => a.slug === state.account);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'scan-inline-btn';
+        btn.textContent = `Bind login to ${acct ? acct.label : state.account}`;
+        btn.addEventListener('click', async () => {
+          try {
+            const r = await fetch('/api/bind-account', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ account: state.account }),
+            });
+            const data = await r.json();
+            if (r.ok && data.ok) {
+              renderDetectedAccount({ detected: true, slug: data.slug, label: data.label, uid_present: true, bound: true });
+            }
+          } catch {
+            // Ignore errors.
+          }
+        });
+        el.appendChild(btn);
+      } else {
+        el.hidden = true;
+      }
+    };
+
     const pollScreen = async () => {
       const pill = $('scan-screen-pill');
       if (!pill) return;
@@ -1751,6 +1824,7 @@
         const resp = await fetch('/api/live-pos', { cache: 'no-store' });
         if (!resp.ok) throw new Error('offline');
         const p = await resp.json();
+        if (p.detected_account) renderDetectedAccount(p.detected_account);
         pill.classList.remove('is-ready', 'is-menu', 'is-blocked', 'is-unknown');
         const sc = String(p.screen || '').toLowerCase();
         lastScreenId = sc;

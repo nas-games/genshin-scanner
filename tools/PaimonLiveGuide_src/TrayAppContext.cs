@@ -435,9 +435,26 @@ namespace PaimonLiveGuide
                 old.Dispose();
             }
 
-            int width = ScalePx(310, _dpiScale);
+            int width = ScalePx(335, _dpiScale);
             string defaultSlug;
             var accounts = _scanner.LoadAccounts(out defaultSlug);
+            var statusSnap = _currentStatus;
+            string detectedSlug = statusSnap != null ? statusSnap.DetectedAccountSlug : null;
+            bool uidPresent = statusSnap != null && statusSnap.UidPresent;
+            bool uidBound = statusSnap != null && statusSnap.DetectedAccountBound;
+
+            if (!string.IsNullOrWhiteSpace(detectedSlug))
+            {
+                foreach (var a in accounts)
+                {
+                    if (string.Equals(a.Slug, detectedSlug, StringComparison.OrdinalIgnoreCase))
+                    {
+                        _selectedAccountSlug = a.Slug;
+                        break;
+                    }
+                }
+            }
+
             bool selectedExists = false;
             foreach (var a in accounts)
             {
@@ -453,8 +470,11 @@ namespace PaimonLiveGuide
             foreach (var acct in accounts)
             {
                 bool active = string.Equals(acct.Slug, _selectedAccountSlug, StringComparison.OrdinalIgnoreCase);
+                bool inGame = !string.IsNullOrWhiteSpace(detectedSlug) &&
+                    string.Equals(acct.Slug, detectedSlug, StringComparison.OrdinalIgnoreCase);
                 string prefix = active ? "● " : "";
-                string text = prefix + "Account: " + acct.DisplayText;
+                string suffix = inGame ? "  [In-Game]" : "";
+                string text = prefix + "Account: " + acct.DisplayText + suffix;
                 var aItem = new ToolStripMenuItem(text)
                 {
                     AutoSize = false,
@@ -474,6 +494,35 @@ namespace PaimonLiveGuide
                     ShowBalloon(AppName, "Scanner account set to " + capturedDisplay + ".", ToolTipIcon.Info);
                 };
                 items.Add(aItem);
+            }
+
+            if (uidPresent && !uidBound)
+            {
+                items.Add(CreateSeparator(width));
+                foreach (var acct in accounts)
+                {
+                    string capturedSlug = acct.Slug;
+                    string capturedLabel = acct.DisplayText;
+                    var bindItem = new ToolStripMenuItem("Bind Current Login → " + capturedLabel)
+                    {
+                        AutoSize = false,
+                        Size = new Size(width, _subItemHeight),
+                        Font = _subFont,
+                        Image = _icons.Get(MenuIconKind.AccountUser, DarkColorTable.Gold),
+                        ImageAlign = ContentAlignment.MiddleLeft,
+                        TextAlign = ContentAlignment.MiddleLeft,
+                        Margin = Padding.Empty,
+                        Padding = Padding.Empty
+                    };
+                    bindItem.Click += delegate
+                    {
+                        var res = _service.BindCurrentAccount(capturedSlug);
+                        if (res.Ok) _selectedAccountSlug = capturedSlug;
+                        ShowBalloon(AppName, res.Message, res.Ok ? ToolTipIcon.Info : ToolTipIcon.Error);
+                        TriggerPoll();
+                    };
+                    items.Add(bindItem);
+                }
             }
 
             items.Add(CreateSeparator(width));

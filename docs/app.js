@@ -4433,6 +4433,65 @@ function initLocalScannerUi() {
     setButtonsDisabled(Boolean(st.running) || lastBlocked);
   };
 
+  const renderDetectedAccount = (det) => {
+    const el = document.getElementById('scan-acct-detect');
+    if (!el || !det) return;
+    el.innerHTML = '';
+    el.className = 'scan-acct-detect';
+    if (det.detected && det.slug) {
+      if (det.slug === state.accountSlug) {
+        el.classList.add('is-match');
+        el.textContent = '· In-Game';
+      } else {
+        el.classList.add('is-mismatch');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'scan-inline-btn';
+        btn.textContent = `In-Game: ${det.label || det.slug} — Switch`;
+        btn.addEventListener('click', async () => {
+          const sel = document.getElementById('account-switcher');
+          if (sel) sel.value = det.slug;
+          localStorage.setItem(ACTIVE_ACCOUNT_STORAGE_KEY, det.slug);
+          syncAccountUrl(det.slug);
+          await loadAccountData(det.slug, state.accountsRegistry);
+          const acctNameEl = document.getElementById('scan-acct-name');
+          if (acctNameEl) {
+            acctNameEl.textContent = state.activeAccountMeta
+              ? `${state.activeAccountMeta.label} (${state.accountSlug})`
+              : state.accountSlug;
+          }
+          renderDetectedAccount(det);
+        });
+        el.appendChild(btn);
+      }
+    } else if (det.uid_present && !det.bound) {
+      el.classList.add('is-unbound');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'scan-inline-btn';
+      btn.textContent = `Bind login to ${state.activeAccountMeta?.label || state.accountSlug}`;
+      btn.addEventListener('click', async () => {
+        try {
+          const r = await fetch('/api/bind-account', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ account: state.accountSlug }),
+          });
+          const data = await r.json();
+          if (r.ok && data.ok) {
+            showToast(`Bound current game login to ${data.label} (${data.slug}).`);
+            renderDetectedAccount({ detected: true, slug: data.slug, label: data.label, uid_present: true, bound: true });
+          }
+        } catch {
+          showToast('Could not bind current login.');
+        }
+      });
+      el.appendChild(btn);
+    } else {
+      el.classList.add('hidden');
+    }
+  };
+
   const pollScreen = async () => {
     const pill = document.getElementById('scan-screen-pill');
     if (!pill) return;
@@ -4440,6 +4499,7 @@ function initLocalScannerUi() {
       const resp = await fetch('/api/live-pos', { cache: 'no-store' });
       if (!resp.ok) throw new Error('offline');
       const p = await resp.json();
+      if (p.detected_account) renderDetectedAccount(p.detected_account);
       pill.classList.remove('is-ready', 'is-menu', 'is-blocked', 'is-unknown');
       const sc = String(p.screen || '').toLowerCase();
       lastScreenId = sc;
@@ -4585,7 +4645,19 @@ async function init() {
   if (constants) applyConstants(constants);
   migrateLegacyStorage(localStorage, registry?.default_account || 'main');
 
-  const initialSlug = resolveInitialAccountSlug(registry);
+  let initialSlug = resolveInitialAccountSlug(registry);
+  const hasExplicitAccountParam = new URLSearchParams(location.search).has('account');
+  if (!hasExplicitAccountParam && (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')) {
+    try {
+      const h = await fetch('/api/live-health', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null));
+      const det = h && h.detected_account;
+      if (det && det.detected && det.slug && (registry?.accounts || []).some((a) => a.slug === det.slug)) {
+        initialSlug = det.slug;
+      }
+    } catch {
+      // Ignore when served without live_map API.
+    }
+  }
   localStorage.setItem(ACTIVE_ACCOUNT_STORAGE_KEY, initialSlug);
   if (registry) syncAccountUrl(initialSlug);
   populateAccountSwitcher(registry, initialSlug);

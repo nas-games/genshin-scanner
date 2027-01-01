@@ -440,6 +440,20 @@ code {
 .scan-screen-pill.is-menu { border-color: rgba(45, 140, 255, 0.6); background: var(--accent-soft); color: var(--accent-hover); }
 .scan-screen-pill.is-blocked { border-color: rgba(248, 113, 113, 0.6); background: var(--danger-soft); color: var(--danger); }
 
+.scan-acct-detect { margin-left: 4px; font-size: 0.78rem; font-weight: 600; }
+.scan-acct-detect.is-match { color: var(--success); }
+.scan-inline-btn {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.scan-inline-btn:hover { border-color: var(--gold); }
+
 .scan-actions-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

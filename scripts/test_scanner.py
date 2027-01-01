@@ -264,6 +264,7 @@ class TestMultiAccountRegistryAndSchemas(unittest.TestCase):
         forbidden_private_keys = {
             "traveler_name",
             "wanderer_name",
+            "uid_hash",
             "email",
             "password",
             "phone",
@@ -1407,6 +1408,77 @@ class TestMapSystemAndOverlay(unittest.TestCase):
                 self.assertEqual(len(superseded), 0)
             finally:
                 layers_mod.CUSTOM_LAYERS_PATH = orig_path
+
+
+    def test_account_detect_and_bind_uid(self) -> None:
+        import os
+        from live_map import account_detect
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            acc_dir = tmp_root / "data" / "accounts"
+            acc_dir.mkdir(parents=True)
+            reg_path = acc_dir / "accounts.json"
+            reg_path.write_text(
+                json.dumps(
+                    {
+                        "version": 1,
+                        "default_account": "main",
+                        "accounts": [
+                            {"slug": "main", "label": "Mororon", "server": "Asia", "uid": None, "uid_public": False, "default": True},
+                            {"slug": "alt", "label": "Lumine", "server": "Asia", "uid": None, "uid_public": False, "default": False},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            uid_file = tmp_root / "UidInfo.txt"
+            # Missing UidInfo.txt
+            det_missing = account_detect.detect_active_account(tmp_root, uid_file)
+            self.assertFalse(det_missing["detected"])
+            self.assertFalse(det_missing["uid_present"])
+
+            # Valid but unbound UID
+            fake_uid_1 = "800123456"
+            uid_file.write_text(fake_uid_1 + "\n", encoding="utf-8")
+            det_unbound = account_detect.detect_active_account(tmp_root, uid_file)
+            self.assertFalse(det_unbound["detected"])
+            self.assertTrue(det_unbound["uid_present"])
+            self.assertFalse(det_unbound["bound"])
+            self.assertNotIn(fake_uid_1, json.dumps(det_unbound))
+
+            # Bind to main (never leaks raw UID)
+            bind_res = account_detect.bind_current_uid_to_account("main", tmp_root, uid_file)
+            self.assertTrue(bind_res["ok"])
+            self.assertNotIn(fake_uid_1, json.dumps(bind_res))
+            self.assertNotIn(fake_uid_1, reg_path.read_text(encoding="utf-8"))
+
+            det_main = account_detect.detect_active_account(tmp_root, uid_file)
+            self.assertTrue(det_main["detected"])
+            self.assertEqual(det_main["slug"], "main")
+            self.assertEqual(det_main["label"], "Mororon")
+            self.assertNotIn(fake_uid_1, json.dumps(det_main))
+
+            # Switch to second account UID -> unbound until bound to alt
+            fake_uid_2 = "800987654"
+            uid_file.write_text(fake_uid_2 + "\n", encoding="utf-8")
+            os.utime(uid_file, (uid_file.stat().st_atime + 2, uid_file.stat().st_mtime + 2))
+            det_alt_unbound = account_detect.detect_active_account(tmp_root, uid_file)
+            self.assertFalse(det_alt_unbound["detected"])
+            self.assertTrue(det_alt_unbound["uid_present"])
+
+            bind_alt = account_detect.bind_current_uid_to_account("alt", tmp_root, uid_file)
+            self.assertTrue(bind_alt["ok"])
+            det_alt = account_detect.detect_active_account(tmp_root, uid_file)
+            self.assertTrue(det_alt["detected"])
+            self.assertEqual(det_alt["slug"], "alt")
+            self.assertEqual(det_alt["label"], "Lumine")
+
+            # Re-binding same UID to main clears it from alt (unique mapping)
+            account_detect.bind_current_uid_to_account("main", tmp_root, uid_file)
+            reg_after = json.loads(reg_path.read_text(encoding="utf-8"))
+            self.assertEqual(reg_after["accounts"][0]["uid_hash"], account_detect.hash_uid(fake_uid_2))
+            self.assertIsNone(reg_after["accounts"][1]["uid_hash"])
 
 
 def main() -> int:
