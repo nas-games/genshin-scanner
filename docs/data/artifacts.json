@@ -131,7 +131,7 @@
     "locked": true,
     "astral_mark": true,
     "elixir_crafted": false,
-    "equipped_char_key": "Linnea",
+    "equipped_char_key": "Columbina",
     "substats": [
       {
         "key": "def_",
@@ -171,7 +171,7 @@
     "locked": true,
     "astral_mark": true,
     "elixir_crafted": false,
-    "equipped_char_key": "Linnea",
+    "equipped_char_key": "Columbina",
     "substats": [
       {
         "key": "atk",
@@ -211,7 +211,7 @@
     "locked": true,
     "astral_mark": true,
     "elixir_crafted": false,
-    "equipped_char_key": "Columbina",
+    "equipped_char_key": "Linnea",
     "substats": [
       {
         "key": "atk_",
@@ -331,7 +331,7 @@
     "locked": true,
     "astral_mark": true,
     "elixir_crafted": false,
-    "equipped_char_key": "Columbina",
+    "equipped_char_key": "Linnea",
     "substats": [
       {
         "key": "eleMas",
@@ -371,7 +371,7 @@
     "locked": true,
     "astral_mark": true,
     "elixir_crafted": false,
-    "equipped_char_key": "Linnea",
+    "equipped_char_key": "Columbina",
     "substats": [
       {
         "key": "enerRech_",
@@ -411,7 +411,7 @@
     "locked": true,
     "astral_mark": true,
     "elixir_crafted": false,
-    "equipped_char_key": "Columbina",
+    "equipped_char_key": "YumemizukiMizuki",
     "substats": [
       {
         "key": "hp",
@@ -649,7 +649,7 @@
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
-    "astral_mark": false,
+    "astral_mark": true,
     "elixir_crafted": false,
     "equipped_char_key": "Nicole",
     "substats": [
@@ -1251,7 +1251,7 @@
     "locked": true,
     "astral_mark": true,
     "elixir_crafted": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Jahoda",
     "substats": [
       {
         "key": "enerRech_",
@@ -1889,7 +1889,7 @@
     "level": 20,
     "main_stat_key": "atk_",
     "locked": true,
-    "astral_mark": false,
+    "astral_mark": true,
     "elixir_crafted": false,
     "equipped_char_key": null,
     "substats": [
@@ -3809,7 +3809,7 @@
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
-    "astral_mark": false,
+    "astral_mark": true,
     "elixir_crafted": false,
     "equipped_char_key": "Barbara",
     "substats": [
@@ -4171,7 +4171,7 @@
     "locked": true,
     "astral_mark": true,
     "elixir_crafted": false,
-    "equipped_char_key": "Ororon",
+    "equipped_char_key": "Iansan",
     "substats": [
       {
         "key": "atk",
@@ -4611,7 +4611,7 @@
     "locked": true,
     "astral_mark": true,
     "elixir_crafted": false,
-    "equipped_char_key": "Iansan",
+    "equipped_char_key": "Alyosha",
     "substats": [
       {
         "key": "def",
@@ -4851,7 +4851,7 @@
     "locked": true,
     "astral_mark": true,
     "elixir_crafted": false,
-    "equipped_char_key": "Alyosha",
+    "equipped_char_key": "Iansan",
     "substats": [
       {
         "key": "def_",
@@ -4889,7 +4889,7 @@
     "level": 20,
     "main_stat_key": "critRate_",
     "locked": true,
-    "astral_mark": false,
+    "astral_mark": true,
     "elixir_crafted": false,
     "equipped_char_key": "Aino",
     "substats": [
@@ -5129,7 +5129,7 @@
     "level": 20,
     "main_stat_key": "atk",
     "locked": true,
-    "astral_mark": true,
+    "astral_mark": false,
     "elixir_crafted": false,
     "equipped_char_key": "Lauma",
     "substats": [
@@ -5171,7 +5171,7 @@
     "locked": true,
     "astral_mark": true,
     "elixir_crafted": false,
-    "equipped_char_key": "Jahoda",
+    "equipped_char_key": "Columbina",
     "substats": [
       {
         "key": "eleMas",
@@ -5491,7 +5491,7 @@
     "locked": true,
     "astral_mark": true,
     "elixir_crafted": false,
-    "equipped_char_key": null,
+    "equipped_char_key": "Linnea",
     "substats": [
       {
         "key": "atk_",
@@ -5531,7 +5531,7 @@
     "locked": true,
     "astral_mark": true,
     "elixir_crafted": false,
-    "equipped_char_key": "Jahoda",
+    "equipped_char_key": null,
     "substats": [
       {
         "key": "def_",
@@ -5689,7 +5689,7 @@
     "level": 20,
     "main_stat_key": "hp",
     "locked": true,
-    "astral_mark": false,
+    "astral_mark": true,
     "elixir_crafted": false,
     "equipped_char_key": "Jahoda",
     "substats": [
@@ -6051,7 +6051,7 @@
     "locked": true,
     "astral_mark": true,
     "elixir_crafted": false,
-    "equipped_char_key": "YumemizukiMizuki",
+    "equipped_char_key": "Jahoda",
     "substats": [
       {
         "key": "hp",
@@ -6091,7 +6091,7 @@
     "locked": true,
     "astral_mark": false,
     "elixir_crafted": false,
-    "equipped_char_key": "Iansan",
+    "equipped_char_key": "Ororon",
     "substats": [
       {
         "key": "enerRech_",
@@ -6968,8 +6968,8 @@
     "icon_url": "./assets/icons/UI_RelicIcon_15048_2.png",
     "level": 4,
     "main_stat_key": "atk",
-    "locked": false,
-    "astral_mark": false,
+    "locked": true,
+    "astral_mark": true,
     "elixir_crafted": false,
     "equipped_char_key": null,
     "substats": [
@@ -7089,7 +7089,7 @@
     "level": 4,
     "main_stat_key": "hp",
     "locked": true,
-    "astral_mark": false,
+    "astral_mark": true,
     "elixir_crafted": false,
     "equipped_char_key": "Noelle",
     "substats": [
@@ -7689,7 +7689,7 @@
     "level": 0,
     "main_stat_key": "atk_",
     "locked": true,
-    "astral_mark": false,
+    "astral_mark": true,
     "elixir_crafted": false,
     "equipped_char_key": null,
     "substats": [
@@ -8729,7 +8729,7 @@
     "level": 0,
     "main_stat_key": "critDMG_",
     "locked": true,
-    "astral_mark": false,
+    "astral_mark": true,
     "elixir_crafted": false,
     "equipped_char_key": "Keqing",
     "substats": [
@@ -10448,7 +10448,7 @@
     "icon_url": "./assets/icons/UI_RelicIcon_15036_1.png",
     "level": 0,
     "main_stat_key": "atk_",
-    "locked": false,
+    "locked": true,
     "astral_mark": false,
     "elixir_crafted": false,
     "equipped_char_key": null,

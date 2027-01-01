@@ -151,23 +151,34 @@ def compile_weapons(
         wpn_id = f"wpn_{short_hash(sig)}"
         location = w.get("location") or None
 
-        compiled.append(
-            {
-                "id": wpn_id,
-                "key": key,
-                "name": ref["name"],
-                "weapon_type": ref["weapon_type"],
-                "rarity": int(ref["rarity"]),
-                "icon_url": ref.get("icon_url"),
-                "level": int(w["level"]),
-                "ascension": int(w["ascension"]),
-                "refinement": int(w["refinement"]),
-                "locked": bool(w.get("lock", False)),
-                "equipped_char_key": location,
-                "substat_key": ref.get("substat_key"),
-                "passive_tags": list(ref.get("passive_tags", [])),
-            }
-        )
+        entry: dict[str, Any] = {
+            "id": wpn_id,
+            "key": key,
+            "name": ref["name"],
+            "weapon_type": ref["weapon_type"],
+            "rarity": int(ref["rarity"]),
+            "icon_url": ref.get("icon_url"),
+            "level": int(w["level"]),
+            "ascension": int(w["ascension"]),
+            "refinement": int(w["refinement"]),
+            "locked": bool(w.get("lock", False)),
+            "equipped_char_key": location,
+            "substat_key": ref.get("substat_key"),
+            "passive_tags": list(ref.get("passive_tags", [])),
+        }
+        for opt_key in (
+            "base_atk_max",
+            "er_value_max",
+            "effect_name",
+            "effect_template",
+            "refinements",
+            "description",
+            "ascension_materials",
+        ):
+            val = ref.get(opt_key)
+            if val is not None and (opt_key != "er_value_max" or float(val) > 0):
+                entry[opt_key] = val
+        compiled.append(entry)
 
     return compiled
 
@@ -1320,6 +1331,8 @@ def build(
     foods_ref = load_json(foods_ref_path) if foods_ref_path.exists() else {}
     materials_ref_path = REF_DIR / "materials.ref.json"
     materials_ref = load_json(materials_ref_path) if materials_ref_path.exists() else {}
+    weapons_meta_path = REF_DIR / "weapons-meta.json"
+    weapons_meta = load_json(weapons_meta_path) if weapons_meta_path.exists() else None
     char_meta = load_json(OVERRIDES_DIR / "character-meta.json")
 
     compiled_bundles: dict[str, dict[str, Any]] = {}
@@ -1409,6 +1422,8 @@ def build(
             write_account_outputs(OUT_DIR, compiled_bundles[default_slug])
         write_json(OUT_DIR / "accounts.json", public_accounts_doc)
         write_json(OUT_DIR / "constants.json", constants_doc)
+        if weapons_meta is not None:
+            write_json(OUT_DIR / "weapons-meta.json", weapons_meta)
 
     mode_label = "Validation" if validate_only else "Build"
     for slug in selected_slugs:

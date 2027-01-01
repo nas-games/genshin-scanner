@@ -15,7 +15,35 @@
     "passive_tags": [
       "crit_buff",
       "energy_support"
-    ]
+    ],
+    "base_atk_max": 608,
+    "effect_name": "Traveler's Path",
+    "effect_template": "When the Traveler equips this, their CRIT DMG increases by 6% for every Element they have resonated with. Additionally, the Traveler's ATK will also increase by {0} for 8s, and regenerate {1} Elemental Energy, after they attack and hit an opponent. This effect can trigger once every 5s. This can be triggered even when the character is not on the field.",
+    "refinements": {
+      "1": [
+        "16%",
+        "8",
+        "3",
+        "5"
+      ],
+      "2": [
+        "20%",
+        "3"
+      ],
+      "3": [
+        "24%",
+        "5"
+      ],
+      "4": [
+        "32%",
+        "5"
+      ],
+      "5": [
+        "40%",
+        "5"
+      ]
+    },
+    "description": "A longsword that once shone with the Pale Star's light. In the voyager's hand, it becomes a brand-new light that has nothing to do with any past era."
   },
   {
     "id": "wpn_d7686a18",
@@ -35,7 +63,39 @@
       "em_buff",
       "skill_dmg",
       "team_buff"
-    ]
+    ],
+    "base_atk_max": 608,
+    "er_value_max": 55.1,
+    "effect_name": "The Parting Refrain",
+    "effect_template": "A part of the \"Millennial Movement\" that wanders amidst the winds. Increases Elemental Mastery by {0}. When the Elemental Skills or Elemental Bursts of the character wielding this weapon hit opponents, that character gains a Sigil of Remembrance. This effect can be triggered once every 0.2s and can be triggered even if said character is not on the field. When you possess 4 Sigils of Remembrance, all of them will be consumed and all nearby party members will obtain the \"Millennial Movement: Farewell Song\" effect for 12s. \"Millennial Movement: Farewell Song\" increases Elemental Mastery by {1} and increases ATK by {2}. Once this effect is triggered, you will not gain Sigils of Remembrance for 20s. Of the many effects of the \"Millennial Movement,\" buffs of the same type will not stack.",
+    "refinements": {
+      "1": [
+        "60",
+        "100",
+        "20%"
+      ],
+      "2": [
+        "75",
+        "125",
+        "25%"
+      ],
+      "3": [
+        "90",
+        "150",
+        "30%"
+      ],
+      "4": [
+        "105",
+        "175",
+        "35%"
+      ],
+      "5": [
+        "120",
+        "200",
+        "40%"
+      ]
+    },
+    "description": "A bow as lovely as any bard's lyre, its arrows pierce the heart like a lamenting sigh."
   },
   {
     "id": "wpn_3f2c6ba9",
@@ -53,7 +113,34 @@
     "passive_tags": [
       "burst_dmg",
       "na_ca_dmg"
-    ]
+    ],
+    "base_atk_max": 455,
+    "er_value_max": 36.8,
+    "effect_name": "Sky-ripping Dragon Spine",
+    "effect_template": "Increases all DMG by {0}. After using an Elemental Burst, a vacuum blade that does {1} of ATK as DMG to opponents along its path will be created when Normal or Charged Attacks hit. Lasts for 20s or 8 vacuum blades.",
+    "refinements": {
+      "1": [
+        "8%",
+        "80%"
+      ],
+      "2": [
+        "10%",
+        "100%"
+      ],
+      "3": [
+        "12%",
+        "120%"
+      ],
+      "4": [
+        "14%",
+        "140%"
+      ],
+      "5": [
+        "16%",
+        "160%"
+      ]
+    },
+    "description": "A claymore that symbolizes the pride of Dvalin soaring through the skies. When swung, it emits a deep hum as the full force of Dvalin's command of the sky and the wind is unleashed."
   },
   {
     "id": "wpn_2ed2642f",
@@ -68,7 +155,28 @@
     "locked": false,
     "equipped_char_key": "Barbara",
     "substat_key": "eleMas",
-    "passive_tags": []
+    "passive_tags": [],
+    "base_atk_max": 565,
+    "effect_name": "Infusion Scroll",
+    "effect_template": "Triggering an Elemental reaction grants a {0} Elemental DMG Bonus for 10s. Max 2 stacks.",
+    "refinements": {
+      "1": [
+        "8%"
+      ],
+      "2": [
+        "10%"
+      ],
+      "3": [
+        "12%"
+      ],
+      "4": [
+        "14%"
+      ],
+      "5": [
+        "16%"
+      ]
+    },
+    "description": "A nautical chart featuring nearby currents and climates that somehow found its way into Liyue via foreign traders."
   },
   {
     "id": "wpn_8377b0ed",
@@ -85,7 +193,28 @@
     "substat_key": "physical_dmg_",
     "passive_tags": [
       "na_ca_dmg"
-    ]
+    ],
+    "base_atk_max": 565,
+    "effect_name": "Smashed Stone",
+    "effect_template": "On hit, Normal or Charged Attacks increase ATK and DEF by {0} for 6s. Max 4 stacks. This effect can only occur once every 0.3s.",
+    "refinements": {
+      "1": [
+        "4%"
+      ],
+      "2": [
+        "5%"
+      ],
+      "3": [
+        "6%"
+      ],
+      "4": [
+        "7%"
+      ],
+      "5": [
+        "8%"
+      ]
+    },
+    "description": "An ancient longsword discovered in the Blackcliff Forge that cuts through rocks like a hot knife through butter."
   },
   {
     "id": "wpn_620c82d4",
@@ -102,7 +231,38 @@
     "substat_key": "critDMG_",
     "passive_tags": [
       "em_buff"
-    ]
+    ],
+    "base_atk_max": 510,
+    "effect_name": "Debut",
+    "effect_template": "When the character takes the field, they will gain a random theme song for 10s. This can only occur once every 30s. Recitative: ATK is increased by {0}. Aria: Increases all Elemental DMG by {1}. Interlude: Elemental Mastery is increased by {2}.",
+    "refinements": {
+      "1": [
+        "60%",
+        "48%",
+        "240"
+      ],
+      "2": [
+        "75%",
+        "60%",
+        "300"
+      ],
+      "3": [
+        "90%",
+        "72%",
+        "360"
+      ],
+      "4": [
+        "105%",
+        "84%",
+        "420"
+      ],
+      "5": [
+        "120%",
+        "96%",
+        "480"
+      ]
+    },
+    "description": "A heavy notebook filled with musical scores. Though suffering from moth damage and heavy wear-and-tear, there is still much power to be found among the hand-written words within."
   },
   {
     "id": "wpn_72fbf34a",
@@ -117,7 +277,28 @@
     "locked": false,
     "equipped_char_key": "Kirara",
     "substat_key": "eleMas",
-    "passive_tags": []
+    "passive_tags": [],
+    "base_atk_max": 510,
+    "effect_name": "Kaidan: Rainfall Earthbinder",
+    "effect_template": "After an attack hits opponents, it will inflict an instance of Cursed Parasol upon one of them for 10s. This effect can be triggered once every 15s. If this opponent is defeated during Cursed Parasol's duration, Cursed Parasol's CD will be refreshed immediately. The character wielding this weapon will deal {0} more DMG to the opponent affected by Cursed Parasol.",
+    "refinements": {
+      "1": [
+        "16%"
+      ],
+      "2": [
+        "20%"
+      ],
+      "3": [
+        "24%"
+      ],
+      "4": [
+        "28%"
+      ],
+      "5": [
+        "32%"
+      ]
+    },
+    "description": "A rather special oil-paper umbrella. While long wanderings may make one used to the wind and the rain, there might be some fun in admiring a rainy scene beneath this parasol."
   },
   {
     "id": "wpn_2b0a1bfa",
@@ -134,7 +315,28 @@
     "substat_key": "def_",
     "passive_tags": [
       "na_ca_dmg"
-    ]
+    ],
+    "base_atk_max": 510,
+    "effect_name": "Infusion Blade",
+    "effect_template": "On hit, Normal or Charged Attacks increase ATK and DEF by {0} for 6s. Max 4 stacks. This effect can only occur once every 0.5s.",
+    "refinements": {
+      "1": [
+        "6%"
+      ],
+      "2": [
+        "7.5%"
+      ],
+      "3": [
+        "9%"
+      ],
+      "4": [
+        "10.5%"
+      ],
+      "5": [
+        "12%"
+      ]
+    },
+    "description": "An exotic sword with one section of the blade left blunt. It made its way into Liyue via the hands of foreign traders. Incredibly powerful in the hands of someone who knows how to use it."
   },
   {
     "id": "wpn_431570c3",
@@ -152,7 +354,33 @@
     "passive_tags": [
       "skill_dmg",
       "skill_reset"
-    ]
+    ],
+    "base_atk_max": 454,
+    "effect_name": "Composed",
+    "effect_template": "After damaging an opponent with an Elemental Skill, the skill has a {0} chance to end its own CD. Can only occur once every {1}s.",
+    "refinements": {
+      "1": [
+        "40%",
+        "30"
+      ],
+      "2": [
+        "50%",
+        "26"
+      ],
+      "3": [
+        "60%",
+        "22s"
+      ],
+      "4": [
+        "70%",
+        "19"
+      ],
+      "5": [
+        "80%",
+        "16"
+      ]
+    },
+    "description": "A weathered script, the text of which is no longer legible. A cursed item eroded by the winds of time."
   },
   {
     "id": "wpn_7fc6a7fe",
@@ -169,7 +397,33 @@
     "substat_key": "atk_",
     "passive_tags": [
       "burst_dmg"
-    ]
+    ],
+    "base_atk_max": 373,
+    "effect_name": "Oceanic Victory",
+    "effect_template": "Increases Elemental Burst DMG by {0}. When Elemental Burst hits opponents, there is a 100% chance of summoning a huge onrush of tuna that deals {1} ATK as AoE DMG. This effect can occur once every 15s.",
+    "refinements": {
+      "1": [
+        "12%",
+        "100%"
+      ],
+      "2": [
+        "15%",
+        "125%"
+      ],
+      "3": [
+        "18%",
+        "150%"
+      ],
+      "4": [
+        "21%",
+        "175%"
+      ],
+      "5": [
+        "24%",
+        "200%"
+      ]
+    },
+    "description": "The great king of the ocean. Having been air-dried, it makes for a fine weapon as well as emergency sustenance."
   },
   {
     "id": "wpn_a381ea3c",
@@ -184,7 +438,29 @@
     "locked": false,
     "equipped_char_key": "Anastasya",
     "substat_key": "enerRech_",
-    "passive_tags": []
+    "passive_tags": [],
+    "base_atk_max": 353,
+    "er_value_max": 30.6,
+    "effect_name": "Radiance of the Deeps",
+    "effect_template": "Has three states, Evengleam, Afterglow, and Dawnblaze, which increase DMG dealt by {0} respectively. When attacks hit opponents, this weapon will switch to the next state. This weapon can change states once every 7s. The character equipping this weapon can still trigger the state switch while not on the field.",
+    "refinements": {
+      "1": [
+        "6%/10%/14%"
+      ],
+      "2": [
+        "7.5%/12.5%/17.5%"
+      ],
+      "3": [
+        "9%/15%/21%"
+      ],
+      "4": [
+        "10.5%/17.5%/24.5%"
+      ],
+      "5": [
+        "12%/20%/28%"
+      ]
+    },
+    "description": "A precious bow made of platinum, inlaid with an orb that shimmers with the light of eventide."
   },
   {
     "id": "wpn_9c248e74",
@@ -202,7 +478,29 @@
     "passive_tags": [
       "na_ca_dmg",
       "skill_dmg"
-    ]
+    ],
+    "base_atk_max": 163,
+    "er_value_max": 45.9,
+    "effect_name": "Magic Affinity",
+    "effect_template": "After using an Elemental Skill, increases Normal and Charged Attack DMG by {0} for 12s. Max 2 stacks.",
+    "refinements": {
+      "1": [
+        "8%"
+      ],
+      "2": [
+        "10%"
+      ],
+      "3": [
+        "12%"
+      ],
+      "4": [
+        "14%"
+      ],
+      "5": [
+        "16%"
+      ]
+    },
+    "description": "A hooked spear discovered hidden away in the Blackcliff Forge. The glimmers along the sharp edge are like stars in the night."
   },
   {
     "id": "wpn_ea3c8e22",
@@ -220,7 +518,34 @@
     "passive_tags": [
       "skill_dmg",
       "skill_reset"
-    ]
+    ],
+    "base_atk_max": 454,
+    "er_value_max": 61.3,
+    "effect_name": "Composed",
+    "effect_template": "After damaging an opponent with an Elemental Skill, the skill has a {0} chance to end its own CD. Can only occur once every {1}.",
+    "refinements": {
+      "1": [
+        "40%",
+        "30"
+      ],
+      "2": [
+        "50%",
+        "26"
+      ],
+      "3": [
+        "60%",
+        "22s"
+      ],
+      "4": [
+        "70%",
+        "19"
+      ],
+      "5": [
+        "80%",
+        "16s"
+      ]
+    },
+    "description": "A ceremonial sword that has become petrified over time. The trinkets on it are still visible. It grants the wielder the power to withstand the winds of time."
   },
   {
     "id": "wpn_0f8d13e3",
@@ -235,7 +560,28 @@
     "locked": false,
     "equipped_char_key": "Keqing",
     "substat_key": "atk_",
-    "passive_tags": []
+    "passive_tags": [],
+    "base_atk_max": 510,
+    "effect_name": "Bane of Fire and Thunder",
+    "effect_template": "Increases DMG against opponents affected by Pyro or Electro by {0}.",
+    "refinements": {
+      "1": [
+        "20%"
+      ],
+      "2": [
+        "24%"
+      ],
+      "3": [
+        "28%"
+      ],
+      "4": [
+        "32%"
+      ],
+      "5": [
+        "36%"
+      ]
+    },
+    "description": "A sharp blade with extravagant carvings that somehow does not compromise on durability and sharpness. It roars like a lion as it cuts through the air."
   },
   {
     "id": "wpn_f646c763",
@@ -253,7 +599,34 @@
     "passive_tags": [
       "energy_support",
       "favonius_particles"
-    ]
+    ],
+    "base_atk_max": 454,
+    "er_value_max": 61.3,
+    "effect_name": "Windfall",
+    "effect_template": "CRIT Hits have a {0} chance to generate a small amount of Elemental Particles, which will regenerate 6 Energy for the character. Can only occur once every {1}s.",
+    "refinements": {
+      "1": [
+        "60%",
+        "12"
+      ],
+      "2": [
+        "70%",
+        "10.5"
+      ],
+      "3": [
+        "80%",
+        "9"
+      ],
+      "4": [
+        "90%",
+        "7.5"
+      ],
+      "5": [
+        "100%",
+        "6"
+      ]
+    },
+    "description": "A standard-issue recurve bow of the Knights of Favonius. Only the best archers can unleash its full potential."
   },
   {
     "id": "wpn_fd9c2906",
@@ -271,7 +644,38 @@
     "passive_tags": [
       "hp_synergy",
       "shield_synergy"
-    ]
+    ],
+    "base_atk_max": 510,
+    "effect_name": "Rebellious Guardian",
+    "effect_template": "Taking DMG generates a shield which absorbs DMG up to {0} of Max HP. This shield lasts for 10s or until broken, and can only be triggered once every {1}s. While protected by a shield, the character gains {2} increased DMG.",
+    "refinements": {
+      "1": [
+        "20%",
+        "45",
+        "12%"
+      ],
+      "2": [
+        "23%",
+        "45",
+        "15%"
+      ],
+      "3": [
+        "26%",
+        "45",
+        "18%"
+      ],
+      "4": [
+        "29%",
+        "45",
+        "21%"
+      ],
+      "5": [
+        "32%",
+        "45",
+        "24%"
+      ]
+    },
+    "description": "A heavy greatsword. A clock is embedded within it, though its internal mechanisms have long been damaged."
   },
   {
     "id": "wpn_d16da2d2",
@@ -289,7 +693,28 @@
     "passive_tags": [
       "burst_dmg",
       "skill_dmg"
-    ]
+    ],
+    "base_atk_max": 510,
+    "effect_name": "Arrowless Song",
+    "effect_template": "Increases Elemental Skill and Elemental Burst DMG by {0}.",
+    "refinements": {
+      "1": [
+        "24%"
+      ],
+      "2": [
+        "30%"
+      ],
+      "3": [
+        "36%"
+      ],
+      "4": [
+        "42%"
+      ],
+      "5": [
+        "48%"
+      ]
+    },
+    "description": "A bow that once served as an extraordinary instrument. It is no longer capable of getting people up and dancing."
   },
   {
     "id": "wpn_0786a342",
@@ -307,7 +732,34 @@
     "passive_tags": [
       "energy_support",
       "favonius_particles"
-    ]
+    ],
+    "base_atk_max": 454,
+    "er_value_max": 61.3,
+    "effect_name": "Windfall",
+    "effect_template": "CRIT Hits have a {0} chance to generate a small amount of Elemental Particles, which will regenerate 6 Energy for the character. Can only occur once every {1}s.",
+    "refinements": {
+      "1": [
+        "60%",
+        "12"
+      ],
+      "2": [
+        "70%",
+        "10.5"
+      ],
+      "3": [
+        "80%",
+        "9"
+      ],
+      "4": [
+        "90%",
+        "7.5"
+      ],
+      "5": [
+        "100%",
+        "6"
+      ]
+    },
+    "description": "A standard-issue longsword of the Knights of Favonius. When you're armed with this agile and sharp weapon, channeling the power of the elements has never been so easy!"
   },
   {
     "id": "wpn_f1a8a1f8",
@@ -322,7 +774,28 @@
     "locked": false,
     "equipped_char_key": null,
     "substat_key": "eleMas",
-    "passive_tags": []
+    "passive_tags": [],
+    "base_atk_max": 510,
+    "effect_name": "Bane of Storm and Tide",
+    "effect_template": "Increases DMG against opponents affected by Hydro or Electro by {0}.",
+    "refinements": {
+      "1": [
+        "20%"
+      ],
+      "2": [
+        "24%"
+      ],
+      "3": [
+        "28%"
+      ],
+      "4": [
+        "32%"
+      ],
+      "5": [
+        "36%"
+      ]
+    },
+    "description": "A fluorescent greatsword with no sharp edge that crushes enemies with brute force and raw power."
   },
   {
     "id": "wpn_a202b27d",
@@ -340,7 +813,34 @@
     "passive_tags": [
       "skill_dmg",
       "skill_reset"
-    ]
+    ],
+    "base_atk_max": 565,
+    "er_value_max": 30.6,
+    "effect_name": "Composed",
+    "effect_template": "After damaging an opponent with an Elemental Skill, the skill has a {0} chance to end its own CD. Can only occur once every {1}.",
+    "refinements": {
+      "1": [
+        "40%",
+        "30"
+      ],
+      "2": [
+        "50%",
+        "26"
+      ],
+      "3": [
+        "60%",
+        "22s"
+      ],
+      "4": [
+        "70%",
+        "19"
+      ],
+      "5": [
+        "80%",
+        "16s"
+      ]
+    },
+    "description": "A ceremonial hunting bow that has become petrified over time. The trinkets on it are still visible. It grants the wielder the power to withstand the winds of time."
   },
   {
     "id": "wpn_1e7a2a38",
@@ -357,7 +857,33 @@
     "substat_key": "atk_",
     "passive_tags": [
       "na_ca_dmg"
-    ]
+    ],
+    "base_atk_max": 454,
+    "effect_name": "Echo",
+    "effect_template": "Normal and Charged Attacks have a 50% chance to fire a Bolt of Perception, dealing {0} ATK as DMG. This bolt can bounce between opponents a maximum of 4 times. This effect can occur once every {1}s.",
+    "refinements": {
+      "1": [
+        "240%",
+        "12"
+      ],
+      "2": [
+        "270%",
+        "11"
+      ],
+      "3": [
+        "300%",
+        "10"
+      ],
+      "4": [
+        "330%",
+        "9"
+      ],
+      "5": [
+        "360%",
+        "8"
+      ]
+    },
+    "description": "A dim black glaze pearl that is said to have the power to read the purity of one's heart."
   },
   {
     "id": "wpn_f8206c3f",
@@ -375,7 +901,34 @@
     "passive_tags": [
       "energy_support",
       "favonius_particles"
-    ]
+    ],
+    "base_atk_max": 510,
+    "er_value_max": 45.9,
+    "effect_name": "Windfall",
+    "effect_template": "CRIT Hits have a {0} chance to generate a small amount of Elemental Particles, which will regenerate 6 Energy for the character. Can only occur once every {1}s.",
+    "refinements": {
+      "1": [
+        "60%",
+        "12"
+      ],
+      "2": [
+        "70%",
+        "10.5"
+      ],
+      "3": [
+        "80%",
+        "9"
+      ],
+      "4": [
+        "90%",
+        "7.5"
+      ],
+      "5": [
+        "100%",
+        "6"
+      ]
+    },
+    "description": "A secret tome that belonged to the scholars of the Knights of Favonius. It describes the logic and power of elements and matter."
   },
   {
     "id": "wpn_852e171e",
@@ -393,7 +946,34 @@
     "passive_tags": [
       "energy_support",
       "favonius_particles"
-    ]
+    ],
+    "base_atk_max": 454,
+    "er_value_max": 61.3,
+    "effect_name": "Windfall",
+    "effect_template": "CRIT Hits have a {0} chance to generate a small amount of Elemental Particles, which will regenerate 6 Energy for the character. Can only occur once every {1}s.",
+    "refinements": {
+      "1": [
+        "60%",
+        "12"
+      ],
+      "2": [
+        "70%",
+        "10.5"
+      ],
+      "3": [
+        "80%",
+        "9"
+      ],
+      "4": [
+        "90%",
+        "7.5"
+      ],
+      "5": [
+        "100%",
+        "6"
+      ]
+    },
+    "description": "A heavy ceremonial sword of the Knights of Favonius. It channels elemental power easily and is highly destructive."
   },
   {
     "id": "wpn_62fa413f",
@@ -410,7 +990,28 @@
     "substat_key": "atk_",
     "passive_tags": [
       "na_ca_dmg"
-    ]
+    ],
+    "base_atk_max": 266,
+    "effect_name": "Rapid Firing",
+    "effect_template": "Increases Normal Attack DMG by {0} but decreases Charged Attack DMG by 10%.",
+    "refinements": {
+      "1": [
+        "40%"
+      ],
+      "2": [
+        "50%"
+      ],
+      "3": [
+        "60%"
+      ],
+      "4": [
+        "70%"
+      ],
+      "5": [
+        "80%"
+      ]
+    },
+    "description": "A completely rusted iron greatbow. The average person would lack the strength to even lift it, let alone fire it."
   },
   {
     "id": "wpn_ebfc2202",
@@ -428,7 +1029,34 @@
     "passive_tags": [
       "skill_dmg",
       "skill_reset"
-    ]
+    ],
+    "base_atk_max": 148,
+    "er_value_max": 30.6,
+    "effect_name": "Composed",
+    "effect_template": "After damaging an opponent with an Elemental Skill, the skill has a {0} chance to end its own CD. Can only occur once every {1}.",
+    "refinements": {
+      "1": [
+        "40%",
+        "30"
+      ],
+      "2": [
+        "50%",
+        "26"
+      ],
+      "3": [
+        "60%",
+        "22s"
+      ],
+      "4": [
+        "70%",
+        "19"
+      ],
+      "5": [
+        "80%",
+        "16s"
+      ]
+    },
+    "description": "A ceremonial greatsword that has become petrified over time. The trinkets on it are still visible. It grants the wielder the power to withstand the winds of time."
   },
   {
     "id": "wpn_b37cb001",
@@ -445,7 +1073,28 @@
     "substat_key": "atk_",
     "passive_tags": [
       "na_ca_dmg"
-    ]
+    ],
+    "base_atk_max": 266,
+    "effect_name": "Chord",
+    "effect_template": "Normal or Charged Attacks grant a Harmonic on hits. Gaining 5 Harmonics triggers the power of music and deals {0} ATK DMG to surrounding opponents. Harmonics last up to 30s, and a maximum of 1 can be gained every 0.5s.",
+    "refinements": {
+      "1": [
+        "100%"
+      ],
+      "2": [
+        "125%"
+      ],
+      "3": [
+        "150%"
+      ],
+      "4": [
+        "175%"
+      ],
+      "5": [
+        "200%"
+      ]
+    },
+    "description": "Beneath its rusty exterior is a lavishly decorated thin blade. It swings as swiftly as the wind."
   },
   {
     "id": "wpn_d60bf72f",
@@ -462,7 +1111,38 @@
     "substat_key": "physical_dmg_",
     "passive_tags": [
       "na_ca_dmg"
-    ]
+    ],
+    "base_atk_max": 454,
+    "effect_name": "Frost Burial",
+    "effect_template": "Hitting an opponent with Normal and Charged Attacks has a {0} chance of forming and dropping an Everfrost Icicle above them, dealing AoE DMG equal to {1} of ATK. Opponents affected by Cryo are instead dealt DMG equal to {2} of ATK. Can only occur once every 10s.",
+    "refinements": {
+      "1": [
+        "60%",
+        "80%",
+        "200%"
+      ],
+      "2": [
+        "70%",
+        "95%",
+        "240%"
+      ],
+      "3": [
+        "80%",
+        "110%",
+        "280%"
+      ],
+      "4": [
+        "90%",
+        "125%",
+        "320%"
+      ],
+      "5": [
+        "100%",
+        "140%",
+        "360%"
+      ]
+    },
+    "description": "A spear created from the fang of a dragon. It is oddly warm to the touch."
   },
   {
     "id": "wpn_f231b333",
@@ -477,7 +1157,28 @@
     "locked": false,
     "equipped_char_key": "Xiangling",
     "substat_key": "eleMas",
-    "passive_tags": []
+    "passive_tags": [],
+    "base_atk_max": 449,
+    "effect_name": "Bane of Flame and Water",
+    "effect_template": "Increases DMG against opponents affected by Hydro or Pyro by {0}.",
+    "refinements": {
+      "1": [
+        "20%"
+      ],
+      "2": [
+        "24%"
+      ],
+      "3": [
+        "28%"
+      ],
+      "4": [
+        "32%"
+      ],
+      "5": [
+        "36%"
+      ]
+    },
+    "description": "A polearm decorated with an entwining golden dragon. Light and sharp, this weapon may very well kill dragons with ease."
   },
   {
     "id": "wpn_039fdf2a",
@@ -494,7 +1195,38 @@
     "substat_key": "physical_dmg_",
     "passive_tags": [
       "na_ca_dmg"
-    ]
+    ],
+    "base_atk_max": 293,
+    "effect_name": "Frost Burial",
+    "effect_template": "Hitting an opponent with Normal and Charged Attacks has a {0} chance of forming and dropping an Everfrost Icicle above them, dealing AoE DMG equal to {1} of ATK. Opponents affected by Cryo are instead dealt DMG equal to {2} of ATK. Can only occur once every 10s.",
+    "refinements": {
+      "1": [
+        "60%",
+        "80%",
+        "200%"
+      ],
+      "2": [
+        "70%",
+        "95%",
+        "240%"
+      ],
+      "3": [
+        "80%",
+        "110%",
+        "280%"
+      ],
+      "4": [
+        "90%",
+        "125%",
+        "320%"
+      ],
+      "5": [
+        "100%",
+        "140%",
+        "360%"
+      ]
+    },
+    "description": "An ancient greatsword that was stored between frescoes. Forged from Starsilver, it has the power to cleave through ice and snow."
   },
   {
     "id": "wpn_3007b5f5",
@@ -512,7 +1244,33 @@
     "passive_tags": [
       "burst_dmg",
       "energy_support"
-    ]
+    ],
+    "base_atk_max": 278,
+    "effect_name": "Watatsumi Wavewalker",
+    "effect_template": "For every point of the entire party's combined maximum Energy capacity, the Elemental Burst DMG of the character equipping this weapon is increased by {0}. A maximum of {1} increased Elemental Burst DMG can be achieved this way.",
+    "refinements": {
+      "1": [
+        "0.12%",
+        "40%"
+      ],
+      "2": [
+        "0.15%",
+        "50%"
+      ],
+      "3": [
+        "0.18%",
+        "60%"
+      ],
+      "4": [
+        "0.21%",
+        "70%"
+      ],
+      "5": [
+        "0.24%",
+        "80%"
+      ]
+    },
+    "description": "A naginata forged from luminescent material deep in the ocean depths. It was once the possession of the tengu race."
   },
   {
     "id": "wpn_bb90f596",
@@ -527,7 +1285,14 @@
     "locked": false,
     "equipped_char_key": "Kaeya",
     "substat_key": "atk_",
-    "passive_tags": []
+    "passive_tags": [],
+    "base_atk_max": 266,
+    "effect_name": "Isshin Art Clarity",
+    "effect_template": "When a Normal, Charged, or Plunging Attack hits an opponent, it will whip up a Hewing Gale, dealing AoE DMG equal to 180% of ATK and increasing ATK by 15% for 8s. This effect can be triggered once every 8s.",
+    "refinements": {
+      "1": []
+    },
+    "description": "This famed blade was born in a nation to the far north. But in the name of \"Isshin,\" it was stained with many a dark deed on its home-bound journey."
   },
   {
     "id": "wpn_7517af28",
@@ -545,7 +1310,34 @@
     "passive_tags": [
       "energy_support",
       "favonius_particles"
-    ]
+    ],
+    "base_atk_max": 565,
+    "er_value_max": 30.6,
+    "effect_name": "Windfall",
+    "effect_template": "CRIT Hits have a {0} chance to generate a small amount of Elemental Particles, which will regenerate 6 Energy for the character. Can only occur once every {1}s.",
+    "refinements": {
+      "1": [
+        "60%",
+        "12"
+      ],
+      "2": [
+        "70%",
+        "10.5"
+      ],
+      "3": [
+        "80%",
+        "9"
+      ],
+      "4": [
+        "90%",
+        "7.5"
+      ],
+      "5": [
+        "100%",
+        "6"
+      ]
+    },
+    "description": "A polearm made in the style of the Knights of Favonius. Its shaft is straight, and its tip flows lightly like the wind."
   },
   {
     "id": "wpn_f0700cee",
@@ -562,7 +1354,34 @@
     "substat_key": "enerRech_",
     "passive_tags": [
       "na_ca_dmg"
-    ]
+    ],
+    "base_atk_max": 44,
+    "er_value_max": 30.6,
+    "effect_name": "Azure Skies",
+    "effect_template": "Within 6s after Normal or Charged Attacks hit an opponent, Normal Attack DMG will be increased by {0} and Charged Attack DMG will be increased by {1}. Max 3 stacks. This effect can be triggered once every 0.3s.",
+    "refinements": {
+      "1": [
+        "8%",
+        "6%"
+      ],
+      "2": [
+        "10%",
+        "7.5%"
+      ],
+      "3": [
+        "12%",
+        "9%"
+      ],
+      "4": [
+        "14%",
+        "10.5%"
+      ],
+      "5": [
+        "16%",
+        "12%"
+      ]
+    },
+    "description": "An anthology of exquisite poetry. It contains quite a few poems beloved by Mondstadters, concerning the skies, dandelions, and other such topics."
   },
   {
     "id": "wpn_bf280d7e",
@@ -580,6 +1399,33 @@
     "passive_tags": [
       "energy_support",
       "favonius_particles"
-    ]
+    ],
+    "base_atk_max": 565,
+    "er_value_max": 30.6,
+    "effect_name": "Windfall",
+    "effect_template": "CRIT Hits have a {0} chance to generate a small amount of Elemental Particles, which will regenerate 6 Energy for the character. Can only occur once every {1}s.",
+    "refinements": {
+      "1": [
+        "60%",
+        "12"
+      ],
+      "2": [
+        "70%",
+        "10.5"
+      ],
+      "3": [
+        "80%",
+        "9"
+      ],
+      "4": [
+        "90%",
+        "7.5"
+      ],
+      "5": [
+        "100%",
+        "6"
+      ]
+    },
+    "description": "A polearm made in the style of the Knights of Favonius. Its shaft is straight, and its tip flows lightly like the wind."
   }
 ]

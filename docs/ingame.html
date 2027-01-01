@@ -39,10 +39,20 @@
       <button class="inv-tab-btn" data-screen="artifacts" type="button">Artifacts</button>
       <button class="inv-tab-btn" data-screen="devitems" type="button">Dev Items</button>
       <button class="inv-tab-btn" data-screen="materials" type="button">Materials</button>
+      <button class="inv-tab-btn" data-screen="recipes" type="button">Food</button>
+      <button class="inv-tab-btn" data-screen="teams" type="button">Teams</button>
+      <button class="inv-tab-btn" data-screen="wishes" type="button">Wishes</button>
     </div>
 
     <div class="hud-right">
+      <button id="ext-status-badge" class="hud-ext-badge is-checking" type="button" title="Checking Live Map Sync Chrome extension…" aria-label="Live Map Sync Chrome extension status">
+        <span class="ext-dot" aria-hidden="true"></span>
+        <span id="ext-status-label">Ext…</span>
+      </button>
       <select id="account-select" class="hud-select" aria-label="Switch account"></select>
+      <button class="hud-pill-btn" id="btn-open-scan" type="button" hidden title="Run GenshinScanner to update game data (local server only)">
+        <span class="pill-dot">↻</span> Update Data
+      </button>
       <button class="hud-pill-btn" id="btn-open-compare" type="button" title="Compare side-by-side (C)">
         <span class="pill-dot">⇄</span> Compare
       </button>
@@ -110,6 +120,9 @@
           <button class="bottom-btn" data-screen="artifacts" type="button">Artifacts</button>
           <button class="bottom-btn" data-screen="devitems" type="button">Dev Items</button>
           <button class="bottom-btn" data-screen="materials" type="button">Materials</button>
+          <button class="bottom-btn" data-screen="recipes" type="button">Food</button>
+          <button class="bottom-btn" data-screen="teams" type="button">Teams</button>
+          <button class="bottom-btn" data-screen="wishes" type="button">Wishes</button>
         </div>
         <div class="hud-bottom-right">
           <button class="bottom-cta" id="btn-compare-current" type="button">Compare Character</button>
@@ -139,6 +152,36 @@
 
         <!-- Warm Cream Right-Side In-Game Detail Card -->
         <aside class="inv-detail-pane" id="inv-detail" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- ==================== PARTY SETUP / TEAMS SCREEN ==================== -->
+    <section id="screen-teams" class="screen screen-teams" hidden aria-label="Party Setup and Saved Teams">
+      <div class="teams-shell">
+        <div class="inv-toolbar teams-toolbar">
+          <input id="teams-search" class="inv-search" type="search" placeholder="Search teams, characters, archetypes…" aria-label="Search teams" />
+          <div class="inv-filters" id="teams-filters"></div>
+          <div class="inv-counter" id="teams-counter">0 teams</div>
+        </div>
+        <div class="teams-list" id="teams-list"></div>
+        <div class="inv-empty" id="teams-empty" hidden>No saved teams match your current filter.</div>
+      </div>
+    </section>
+
+    <!-- ==================== WISHES / PITY SCREEN ==================== -->
+    <section id="screen-wishes" class="screen screen-wishes" hidden aria-label="Wishes and Pity Tracker">
+      <div class="wishes-shell">
+        <div class="wishes-top-strip" id="wishes-resources"></div>
+        <div class="wishes-banners-grid" id="wishes-banners"></div>
+        <div class="wishes-history-panel">
+          <div class="inv-toolbar wishes-toolbar">
+            <input id="wishes-search" class="inv-search" type="search" placeholder="Search pulls, items, notes…" aria-label="Search wish history" />
+            <div class="inv-filters" id="wishes-filters"></div>
+            <div class="inv-counter" id="wishes-counter">0 pulls</div>
+          </div>
+          <div class="wishes-history-list" id="wishes-history"></div>
+          <div class="inv-empty" id="wishes-empty" hidden>No pulls logged for this account yet.</div>
+        </div>
       </div>
     </section>
   </main>
@@ -185,6 +228,81 @@
           </div>
         </div>
         <div class="compare-grid" id="compare-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== UPDATE GAME DATA (SCANNER) MODAL ==================== -->
+  <div class="modal-backdrop" id="modal-scan" hidden>
+    <div class="modal-card scan-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-scan-title">
+      <div class="modal-head">
+        <h2 id="modal-scan-title">Update Game Data</h2>
+        <button class="modal-close" data-close="modal-scan" type="button" aria-label="Close"><span aria-hidden="true">✕</span></button>
+      </div>
+      <div class="modal-body scan-modal-body">
+        <div class="scan-meta-row">
+          <span class="scan-acct-label">Account: <strong id="scan-acct-name">—</strong></span>
+          <span class="scan-screen-pill is-unknown" id="scan-screen-pill">Checking game screen…</span>
+        </div>
+        <div class="scan-actions-grid" id="scan-actions-grid">
+          <button class="scan-action-btn" data-scan-action="team" type="button">
+            <strong>Update Team</strong>
+            <span>Active 4-char party (~25s)</span>
+          </button>
+          <button class="scan-action-btn" data-scan-action="artifacts" type="button">
+            <strong>Update Artifacts</strong>
+            <span>5★ artifacts only (merges)</span>
+          </button>
+          <button class="scan-action-btn" data-scan-action="weapons" type="button">
+            <strong>Update Weapons</strong>
+            <span>Weapons only (merges)</span>
+          </button>
+          <button class="scan-action-btn" data-scan-action="materials" type="button">
+            <strong>Update Materials</strong>
+            <span>Bag materials only (merges)</span>
+          </button>
+          <button class="scan-action-btn" data-scan-action="dev_items" type="button">
+            <strong>Update Dev Items</strong>
+            <span>Char dev items only (merges)</span>
+          </button>
+          <button class="scan-action-btn" data-scan-action="recipes" type="button">
+            <strong>Update Recipes</strong>
+            <span>Cook menu or stove F Cook</span>
+          </button>
+        </div>
+        <div class="scan-recipe-hint" id="scan-recipe-hint" hidden>
+          <strong>Before scanning recipes:</strong> open the <strong>Cook menu</strong> in-game, or stand in front of a stove with <strong>F Cook</strong> visible (avoid standing next to NPCs or other interactive objects).
+        </div>
+        <div class="scan-status-box is-idle" id="scan-status-box">
+          Ready — approve the Windows UAC prompt and avoid moving mouse/keyboard while scanning.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHROME EXTENSION INSTALL MODAL ==================== -->
+  <div class="modal-backdrop" id="modal-ext" hidden>
+    <div class="modal-card scan-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-ext-title">
+      <div class="modal-head">
+        <h2 id="modal-ext-title">Live Map Sync Chrome Extension</h2>
+        <button class="modal-close" data-close="modal-ext" type="button" aria-label="Close"><span aria-hidden="true">✕</span></button>
+      </div>
+      <div class="modal-body ext-modal-body">
+        <p id="ext-modal-status" class="scan-status-box is-idle">Checking extension status…</p>
+        <ol class="ext-modal-steps">
+          <li>Open <code>chrome://extensions</code> in Chrome (use the copy button below).</li>
+          <li>Enable <strong>Developer mode</strong> in the top-right corner.</li>
+          <li>Click <strong>Load unpacked</strong> and select or paste the folder path below.</li>
+          <li>Open or refresh HoYoLAB's Interactive Map — this badge updates automatically.</li>
+        </ol>
+        <label class="ext-path-label" for="ext-path-input">Extension folder</label>
+        <input id="ext-path-input" class="inv-search ext-path-input" type="text" readonly value="tools/hoyolab_live_bridge/" />
+        <div class="ext-modal-actions">
+          <button id="ext-btn-copy-path" class="bottom-cta ext-btn" type="button">Copy Folder Path</button>
+          <button id="ext-btn-copy-chrome-url" class="hud-pill-btn ext-btn" type="button">Copy chrome://extensions</button>
+          <button id="ext-btn-open-folder" class="hud-pill-btn ext-btn" type="button" hidden>Open Folder</button>
+        </div>
+        <div id="ext-action-msg" class="ext-action-msg" hidden></div>
       </div>
     </div>
   </div>

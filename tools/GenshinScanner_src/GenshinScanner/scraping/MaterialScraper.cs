@@ -60,7 +60,8 @@ namespace GenshinScanner
 		{
 			if (!inventory.Materials.Contains(new Material("Mora", 0)))
 			{
-				inventory.Materials.Add(new Material("Mora", ScanMora()));
+				int mora = ScanMora(throwOnFailure: true);
+				inventory.Materials.Add(new Material("Mora", mora));
 			}
 
 			MaterialIconMatcher.EnsureInitialized();
@@ -431,7 +432,7 @@ namespace GenshinScanner
 			}
 		}
 
-		private int ScanMora()
+		private int ScanMora(bool throwOnFailure = false)
 		{
 			var region = new Rectangle(
 				x: (int)(125 / 1280.0 * Navigation.GetWidth()),
@@ -449,14 +450,19 @@ namespace GenshinScanner
 					UserInterface.SetMora(screenshot, count);
                     if (Properties.Settings.Default.LogScreenshots) 
 						SaveInventoryBitmap(screenshot, "mora.png");
+					return count;
 				}
-				else
+
+				UserInterface.SetNavigation_Image(screenshot);
+				SaveInventoryBitmap(screenshot, "mora.png");
+				if (throwOnFailure)
 				{
-					UserInterface.SetNavigation_Image(screenshot);
-					UserInterface.AddError("Unable to parse mora count");
-					SaveInventoryBitmap(screenshot, "mora.png");
+					// Abort early so ScannerEngine retries cleanly instead of scanning the wrong tab
+					// or overwriting the existing Mora count with 0.
+					throw new FormatException("Unable to parse mora count");
 				}
-				return count;
+				UserInterface.AddError("Unable to parse mora count");
+				return 0;
 			}
 		}
 
@@ -528,13 +534,14 @@ namespace GenshinScanner
 			int xEnd = (int)(w * 0.88);
 			if (xEnd <= xStart + 2 || h < 8) return 0;
 
-			// Locate the cream pill band (excludes dark bag background under selected cards)
+			// Scan bottom-up to lock onto ONLY the contiguous bottom cream quantity pill band.
+			// Scanning top-down breaks on white/cream items (e.g. Fabric, Flour, Sugar) whose art mimics cream rows.
 			int pillStart = -1;
 			int pillEnd = -1;
 			int lastStarRow = -1;
 			int innerW = xEnd - xStart;
 
-			for (int y = 0; y < h; y++)
+			for (int y = h - 1; y >= 0; y--)
 			{
 				int creamCount = 0;
 				int starCount = 0;
@@ -551,14 +558,19 @@ namespace GenshinScanner
 				}
 				if (creamCount >= innerW * 0.55)
 				{
-					if (pillStart == -1) pillStart = y;
-					pillEnd = y;
+					if (pillEnd == -1) pillEnd = y;
+					pillStart = y;
 				}
-				if (starCount >= 3 && y < h * 0.65)
+				else if (pillEnd != -1 && (pillEnd - y) >= 8)
+				{
+					// Crossed into the card art background above the bottom quantity pill.
+					break;
+				}
+				if (starCount >= 3 && y < h * 0.65 && lastStarRow == -1)
 					lastStarRow = y;
 			}
 
-			int yStart = pillStart >= 0 ? pillStart + 1 : (int)(h * 0.35);
+			int yStart = pillStart >= 0 ? pillStart + 1 : (int)(h * 0.72);
 			if (lastStarRow >= 0 && lastStarRow + 2 > yStart)
 				yStart = lastStarRow + 2;
 			int yEnd = pillEnd >= yStart ? pillEnd : h - 1;

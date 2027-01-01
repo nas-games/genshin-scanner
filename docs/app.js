@@ -1220,7 +1220,8 @@ function renderWeapons() {
           </div>
 
           <div class="pill-row">
-            ${w.substat_key ? `<span class="pill pill-accent">${escapeHtml(formatStatKey(w.substat_key))}</span>` : ''}
+            ${w.base_atk_max ? `<span class="pill pill-muted">Lv.90 ATK ${w.base_atk_max}</span>` : ''}
+            ${w.substat_key ? `<span class="pill pill-accent">${escapeHtml(formatStatKey(w.substat_key))}${w.substat_key === 'enerRech_' && w.er_value_max ? ` ${w.er_value_max}%` : ''}</span>` : ''}
             ${
               owner
                 ? `<span class="pill el-${escapeHtml(owner.element)}">${elementIcon(owner.element)}Equipped: ${escapeHtml(owner.name)}</span>`
@@ -1236,6 +1237,26 @@ function renderWeapons() {
                     .map((tag) => `<span class="pill pill-muted">${escapeHtml(tag)}</span>`)
                     .join('')}
                 </div>`
+              : ''
+          }
+          ${
+            w.effect_name && w.effect_template
+              ? (() => {
+                  const vals = (w.refinements && w.refinements[String(w.refinement)]) || [];
+                  const resolved = escapeHtml(w.effect_template).replace(/\{(\d+)\}/g, (_m, i) =>
+                    vals[Number(i)] != null ? `<strong>${escapeHtml(String(vals[Number(i)]))}</strong>` : _m,
+                  );
+                  return `<p class="notes-text"><strong>${escapeHtml(w.effect_name)} (R${w.refinement}):</strong> ${resolved}</p>`;
+                })()
+              : ''
+          }
+          ${
+            w.ascension_materials && (w.ascension_materials.domain_series || w.ascension_materials.enemy_series)
+              ? `<p class="notes-text"><strong>Ascension:</strong> ${escapeHtml(
+                  [w.ascension_materials.domain_series, w.ascension_materials.domain, w.ascension_materials.enemy_series]
+                    .filter(Boolean)
+                    .join(' · '),
+                )}</p>`
               : ''
           }
           <p class="notes-text">ID: <code>${escapeHtml(w.id)}</code></p>
@@ -4165,8 +4186,386 @@ async function loadAccountData(slug, registry) {
   }
 }
 
+function initExtensionStatus() {
+  const badge = document.getElementById('ext-status-badge');
+  const label = document.getElementById('ext-status-label');
+  if (!badge || !label) return;
+
+  const state = {
+    installed: false,
+    installedVersion: null,
+    serverConnected: false,
+    serverVersion: null,
+    serverLastSeenS: null,
+    installPath: 'tools/hoyolab_live_bridge/',
+    isLocalhost: window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost',
+    checkedOnce: false,
+  };
+
+  const modal = document.getElementById('ext-modal');
+  const modalClose = document.getElementById('ext-modal-close');
+  const modalStatus = document.getElementById('ext-modal-status');
+  const pathInput = document.getElementById('ext-path-input');
+  const copyPathBtn = document.getElementById('ext-btn-copy-path');
+  const copyUrlBtn = document.getElementById('ext-btn-copy-chrome-url');
+  const openFolderBtn = document.getElementById('ext-btn-open-folder');
+
+  const updateModalContent = () => {
+    if (pathInput) pathInput.value = state.installPath;
+    if (openFolderBtn) {
+      openFolderBtn.classList.toggle('hidden', !state.isLocalhost);
+    }
+    if (!modalStatus) return;
+    if (state.installed) {
+      const v = state.installedVersion ? `v${state.installedVersion}` : 'installed';
+      const syncMsg = state.serverConnected
+        ? 'Actively connected to Live Map Sync.'
+        : 'Ready — open HoYoLAB Interactive Map to start live sync.';
+      modalStatus.textContent = `Detected ${v} in this browser. ${syncMsg}`;
+    } else if (state.serverConnected) {
+      const v = state.serverVersion ? `v${state.serverVersion}` : '';
+      modalStatus.textContent = `Active in Chrome ${v} (last seen ${state.serverLastSeenS ?? 0}s ago). Reload in chrome://extensions to enable direct detection here.`;
+    } else {
+      modalStatus.textContent = 'Extension not detected yet. Follow the quick one-time steps below to load it into Chrome.';
+    }
+  };
+
+  const render = () => {
+    badge.classList.remove('is-checking', 'is-installed', 'is-connected', 'is-missing');
+    if (state.installed) {
+      badge.classList.add('is-installed');
+      const v = state.installedVersion ? ` v${state.installedVersion}` : '';
+      label.textContent = `Ext${v}`;
+      const connNote = state.serverConnected ? ' · Live Map Sync active' : ' · Idle (open HoYoLAB map to sync)';
+      badge.title = `Live Map Sync extension installed${v}${connNote}. Click for details.`;
+    } else if (state.serverConnected) {
+      badge.classList.add('is-connected');
+      const v = state.serverVersion ? ` v${state.serverVersion}` : '';
+      label.textContent = 'Ext Active';
+      badge.title = `Live Map Sync extension connected via Chrome${v} (seen ${state.serverLastSeenS ?? 0}s ago). Click for details.`;
+    } else if (state.checkedOnce) {
+      badge.classList.add('is-missing');
+      label.textContent = 'Install Ext';
+      badge.title = 'Live Map Sync Chrome extension not detected. Click to install.';
+    } else {
+      badge.classList.add('is-checking');
+      label.textContent = 'Ext…';
+    }
+    updateModalContent();
+  };
+
+  const recordInstalled = (version) => {
+    state.installed = true;
+    state.installedVersion = version || state.installedVersion || null;
+    state.checkedOnce = true;
+    render();
+  };
+
+  if (document.documentElement?.dataset?.lmsExtension) {
+    recordInstalled(document.documentElement.dataset.lmsExtension);
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== window) return;
+    const msg = event.data;
+    if (msg && msg.source === 'teyvat-live-ext' && msg.type === 'EXT_PRESENT') {
+      recordInstalled(msg.version);
+    }
+  });
+
+  const ping = () => {
+    try {
+      window.postMessage(
+        { source: 'teyvat-live-page', type: 'PING_EXT', id: `ext-${Date.now()}` },
+        window.location.origin,
+      );
+    } catch {
+      // Ignore postMessage errors (e.g. file:// origin).
+    }
+  };
+
+  const pollHealth = async () => {
+    if (!state.isLocalhost) {
+      state.checkedOnce = true;
+      render();
+      return;
+    }
+    try {
+      const resp = await fetch('/api/live-health', { cache: 'no-store' });
+      if (resp.ok) {
+        const data = await resp.json();
+        const ext = data && data.extension;
+        if (ext && typeof ext === 'object') {
+          state.serverConnected = Boolean(ext.connected);
+          state.serverVersion = ext.version || null;
+          state.serverLastSeenS = typeof ext.last_seen_s === 'number' ? ext.last_seen_s : null;
+          if (ext.install_path) state.installPath = ext.install_path;
+        }
+      }
+    } catch {
+      // Local Live Map Sync server not reachable (e.g., static preview).
+    } finally {
+      state.checkedOnce = true;
+      render();
+    }
+  };
+
+  const closeModal = () => {
+    if (modal) modal.classList.add('hidden');
+  };
+
+  badge.addEventListener('click', () => {
+    updateModalContent();
+    if (modal) {
+      modal.classList.remove('hidden');
+    } else {
+      showToast(`Load unpacked in chrome://extensions → ${state.installPath}`);
+    }
+  });
+
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', (ev) => {
+      if (ev.target === modal) closeModal();
+    });
+  }
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closeModal();
+    }
+  });
+
+  if (copyPathBtn) {
+    copyPathBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(state.installPath);
+        showToast('Extension folder path copied to clipboard.');
+      } catch {
+        if (pathInput) {
+          pathInput.select();
+          document.execCommand('copy');
+          showToast('Extension folder path copied.');
+        }
+      }
+    });
+  }
+
+  if (copyUrlBtn) {
+    copyUrlBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('chrome://extensions');
+        showToast('Copied chrome://extensions — paste it into Chrome\'s address bar.');
+      } catch {
+        showToast('Open chrome://extensions in Chrome\'s address bar.');
+      }
+    });
+  }
+
+  if (openFolderBtn) {
+    openFolderBtn.addEventListener('click', async () => {
+      try {
+        const resp = await fetch('/api/open-extension-folder', { method: 'POST' });
+        if (resp.ok) {
+          showToast('Opened extension folder in Explorer.');
+        } else {
+          showToast('Could not open folder — use Copy Folder Path instead.');
+        }
+      } catch {
+        showToast('Local Live Map Sync server not reachable — use Copy Folder Path.');
+      }
+    });
+  }
+
+  ping();
+  setTimeout(ping, 350);
+  setTimeout(() => {
+    state.checkedOnce = true;
+    render();
+  }, 600);
+  pollHealth();
+  if (state.isLocalhost) {
+    setInterval(pollHealth, 15000);
+  }
+}
+
+function initLocalScannerUi() {
+  const openBtn = document.getElementById('btn-open-scan');
+  const modal = document.getElementById('scan-modal');
+  const closeBtn = document.getElementById('scan-modal-close');
+  if (!openBtn || !modal) return;
+  if (window.location.hostname !== '127.0.0.1' && window.location.hostname !== 'localhost') return;
+
+  const BLOCKED = new Set(['login_screen', 'dialogue', 'domain', 'domain_hud', 'shooting_range', 'edge_of_survival', 'game_hidden']);
+  const CLOSABLE = new Set([
+    'character', 'inventory', 'paimon_menu', 'settings', 'wish', 'battle_pass', 'events',
+    'quests', 'cooking', 'crafting', 'forging', 'adventurer_handbook', 'archive', 'coop',
+    'shop', 'tcg', 'serenitea_pot', 'party_setup', 'dressing_room', 'enhance',
+    'training_guide', 'miliastra', 'mail', 'achievements', 'friends', 'notices',
+    'reputation', 'feedback', 'time', 'camera',
+  ]);
+  const VIEW_TO_SCAN_ACTION = {
+    roster: 'team',
+    teams: 'team',
+    weapons: 'weapons',
+    artifacts: 'artifacts',
+    materials: 'materials',
+    recipes: 'recipes',
+  };
+
+  let pollTimer = null;
+  let wasRunning = false;
+  let lastBlocked = false;
+  let lastScreenId = '';
+
+  const isOpen = () => !modal.classList.contains('hidden');
+  const closeModal = () => modal.classList.add('hidden');
+  const setButtonsDisabled = (disabled) => {
+    modal.querySelectorAll('[data-scan-action]').forEach((b) => { b.disabled = disabled; });
+  };
+
+  const renderScanStatus = (st) => {
+    const box = document.getElementById('scan-status-box');
+    if (!box || !st) return;
+    box.classList.remove('is-idle', 'is-running', 'is-ok', 'is-warning', 'is-error');
+    const cls = st.running ? 'is-running' : (st.status === 'ok' ? 'is-ok' : st.status === 'warning' ? 'is-warning' : st.status === 'error' ? 'is-error' : 'is-idle');
+    box.classList.add(cls);
+    box.textContent = st.summary || 'Ready — approve the Windows UAC prompt and avoid moving mouse/keyboard while scanning.';
+    setButtonsDisabled(Boolean(st.running) || lastBlocked);
+  };
+
+  const pollScreen = async () => {
+    const pill = document.getElementById('scan-screen-pill');
+    if (!pill) return;
+    try {
+      const resp = await fetch('/api/live-pos', { cache: 'no-store' });
+      if (!resp.ok) throw new Error('offline');
+      const p = await resp.json();
+      pill.classList.remove('is-ready', 'is-menu', 'is-blocked', 'is-unknown');
+      const sc = String(p.screen || '').toLowerCase();
+      lastScreenId = sc;
+      const lbl = p.screen_label || p.screen || 'Unknown';
+      if (p.status === 'tracking_global' || p.status === 'tracking_local' || p.status === 'tracking_m_seed' || sc === 'open_world' || sc === 'open_world_layered') {
+        pill.classList.add('is-ready');
+        pill.textContent = 'Open World — Ready';
+        lastBlocked = false;
+      } else if (p.status === 'game_hidden' || BLOCKED.has(sc)) {
+        pill.classList.add('is-blocked');
+        pill.textContent = `${lbl} — Switch to Open World/menu`;
+        lastBlocked = true;
+      } else if (p.mode === 'm_map' || CLOSABLE.has(sc)) {
+        pill.classList.add('is-menu');
+        pill.textContent = `${lbl} — Will auto-return`;
+        lastBlocked = false;
+      } else {
+        pill.classList.add('is-unknown');
+        pill.textContent = `${lbl}`;
+        lastBlocked = false;
+      }
+    } catch {
+      pill.className = 'scan-screen-pill is-unknown';
+      pill.textContent = 'Live Map Sync offline';
+      lastBlocked = false;
+    }
+  };
+
+  const pollScan = async () => {
+    try {
+      const resp = await fetch('/api/scan-status', { cache: 'no-store' });
+      if (!resp.ok) return;
+      const st = await resp.json();
+      openBtn.classList.remove('hidden');
+      if (wasRunning && !st.running && (st.status === 'ok' || st.status === 'warning') && st.account === state.accountSlug) {
+        await loadAccountData(state.accountSlug, state.accountsRegistry);
+        showToast(st.summary || 'Game data refreshed.');
+      }
+      wasRunning = Boolean(st.running);
+      if (isOpen()) renderScanStatus(st);
+    } catch {
+      // Static preview server without live_map API.
+    }
+  };
+
+  const startPolling = () => {
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(() => {
+      if (!isOpen() && !wasRunning) return;
+      if (isOpen()) pollScreen();
+      pollScan();
+    }, 2000);
+  };
+
+  openBtn.addEventListener('click', () => {
+    const acctNameEl = document.getElementById('scan-acct-name');
+    if (acctNameEl) {
+      acctNameEl.textContent = state.activeAccountMeta
+        ? `${state.activeAccountMeta.label} (${state.accountSlug})`
+        : state.accountSlug;
+    }
+    const matchAction = VIEW_TO_SCAN_ACTION[state.activeView] || null;
+    modal.querySelectorAll('[data-scan-action]').forEach((b) => {
+      b.classList.toggle('is-current-tab', b.dataset.scanAction === matchAction);
+    });
+    const recipeHint = document.getElementById('scan-recipe-hint');
+    if (recipeHint) recipeHint.classList.toggle('hidden', matchAction !== 'recipes');
+    modal.classList.remove('hidden');
+    pollScreen();
+    pollScan();
+    startPolling();
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (ev) => {
+    if (ev.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && isOpen()) closeModal();
+  });
+
+  modal.querySelectorAll('[data-scan-action]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const action = btn.dataset.scanAction;
+      if (action === 'recipes' && lastScreenId !== 'cooking') {
+        const ok = window.confirm(
+          'Before scanning recipes:\n\n' +
+          '• Stand in front of a stove with "F Cook" visible, OR open the Cook menu in-game.\n' +
+          '• Avoid standing next to NPCs or other interactive objects (the scanner presses F).\n\n' +
+          'Continue with Update Recipes?'
+        );
+        if (!ok) return;
+      }
+      setButtonsDisabled(true);
+      const box = document.getElementById('scan-status-box');
+      if (box) {
+        box.className = 'scan-status-box is-running';
+        box.textContent = `Starting ${btn.querySelector('strong').textContent} (${state.accountSlug}) — approve the UAC prompt…`;
+      }
+      try {
+        const resp = await fetch('/api/scan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action, account: state.accountSlug }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          renderScanStatus({ running: false, status: 'error', summary: data.error || `HTTP ${resp.status}` });
+          return;
+        }
+        wasRunning = true;
+        renderScanStatus(data.scan);
+        startPolling();
+      } catch (err) {
+        renderScanStatus({ running: false, status: 'error', summary: String(err.message || err) });
+      }
+    });
+  });
+
+  pollScan();
+}
+
 async function init() {
   initTheme();
+  initExtensionStatus();
+  initLocalScannerUi();
   bindEvents();
 
   const initialHash = location.hash.replace('#', '');

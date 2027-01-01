@@ -1,6 +1,6 @@
 {
   "source": "GenshinScanner",
-  "scanned_at": "2026-12-15T08:45:53.8691052Z",
+  "scanned_at": "2027-01-01T04:53:15.0362997Z",
   "recipes": [
     {
       "key": "ChickenMushroomSkewer",
@@ -333,12 +333,6 @@
       "mastered": false
     },
     {
-      "key": "UniversalPeace",
-      "proficiency": 15,
-      "max_proficiency": 15,
-      "mastered": true
-    },
-    {
       "key": "FullmoonEgg",
       "proficiency": 0,
       "max_proficiency": 15,
@@ -489,22 +483,10 @@
       "mastered": true
     },
     {
-      "key": "RimecurrantIceCream",
-      "proficiency": 0,
-      "max_proficiency": 15,
-      "mastered": false
-    },
-    {
       "key": "Drink455",
       "proficiency": 0,
       "max_proficiency": 15,
       "mastered": false
-    },
-    {
-      "key": "LuckySnowDelight",
-      "proficiency": 20,
-      "max_proficiency": 20,
-      "mastered": true
     },
     {
       "key": "GlitteringGemstones",
@@ -747,16 +729,16 @@
       "mastered": false
     },
     {
-      "key": "NineFruitNectar",
+      "key": "CaviarBlini",
       "proficiency": 0,
       "max_proficiency": 15,
       "mastered": false
     },
     {
-      "key": "JadeParcels",
-      "proficiency": 20,
-      "max_proficiency": 20,
-      "mastered": true
+      "key": "NineFruitNectar",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
     },
     {
       "key": "TianshuMeat",
@@ -1191,10 +1173,34 @@
       "mastered": true
     },
     {
+      "key": "UniversalPeace",
+      "proficiency": 15,
+      "max_proficiency": 15,
+      "mastered": true
+    },
+    {
+      "key": "RimecurrantIceCream",
+      "proficiency": 0,
+      "max_proficiency": 15,
+      "mastered": false
+    },
+    {
       "key": "Medovik",
       "proficiency": 0,
       "max_proficiency": 15,
       "mastered": false
+    },
+    {
+      "key": "LuckySnowDelight",
+      "proficiency": 20,
+      "max_proficiency": 20,
+      "mastered": true
+    },
+    {
+      "key": "JadeParcels",
+      "proficiency": 20,
+      "max_proficiency": 20,
+      "mastered": true
     },
     {
       "key": "Goulash",

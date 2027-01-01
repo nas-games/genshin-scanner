@@ -3638,7 +3638,7 @@
     "category": "AVATAR_MATERIAL",
     "type_text": "Refinement Material",
     "rarity": 4,
-    "icon_url": null,
+    "icon_url": "./assets/icons/UI_ItemIcon_200117.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 4
@@ -9482,7 +9482,7 @@
     "category": "FISH_BAIT",
     "type_text": "Bait",
     "rarity": 2,
-    "icon_url": null,
+    "icon_url": "./assets/icons/UI_ItemIcon_111031.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 0
@@ -9774,7 +9774,7 @@
     "category": "FISH_BAIT",
     "type_text": "Bait",
     "rarity": 2,
-    "icon_url": null,
+    "icon_url": "./assets/icons/UI_ItemIcon_111030.png",
     "days_of_week": [],
     "domain_name": null,
     "count": 0

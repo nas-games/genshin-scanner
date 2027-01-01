@@ -25,6 +25,27 @@
       "locked": { "type": "boolean" },
       "equipped_char_key": { "type": ["string", "null"] },
       "substat_key": { "type": ["string", "null"] },
+      "er_value_max": { "type": "number", "minimum": 0 },
+      "base_atk_max": { "type": "integer", "minimum": 0 },
+      "effect_name": { "type": ["string", "null"] },
+      "effect_template": { "type": ["string", "null"] },
+      "refinements": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "description": { "type": ["string", "null"] },
+      "ascension_materials": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "domain": { "type": "string" },
+          "domain_series": { "type": "string" },
+          "enemy_series": { "type": "string" }
+        }
+      },
       "passive_tags": {
         "type": "array",
         "items": { "type": "string" },

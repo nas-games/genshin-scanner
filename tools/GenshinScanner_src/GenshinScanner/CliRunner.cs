@@ -7,8 +7,11 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading;
 using System.Windows.Forms;
 using WindowsInput.Native;
 
@@ -39,6 +42,7 @@ namespace GenshinScanner
             bool mergeExisting = false;
             bool partyOnly = false;
             bool scanRecipes = false;
+            bool autoOpenWorld = true;
             List<string> onlyCharactersOverride = null;
 
             var settings = Properties.Settings.Default;
@@ -230,6 +234,9 @@ namespace GenshinScanner
                         case "--log-screenshots":
                             logScreenshots = true;
                             break;
+                        case "--no-auto-open-world":
+                            autoOpenWorld = false;
+                            break;
                         default:
                             throw new ArgumentException($"Unknown argument: {arg}");
                     }
@@ -308,7 +315,7 @@ namespace GenshinScanner
                             settings.Save();
                         }
 
-                        payload = RunScan(outDir, outFile, recipesOutFile, scanRecipes, delayIndex, mergeExisting, out exitCode);
+                        payload = RunScan(outDir, outFile, recipesOutFile, scanRecipes, autoOpenWorld, delayIndex, mergeExisting, out exitCode);
                         break;
                     default:
                         throw new ArgumentException($"Unsupported mode: {mode}");
@@ -504,11 +511,168 @@ namespace GenshinScanner
             };
         }
 
+        private static readonly HashSet<string> ClosableMenuScreens = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "character", "inventory", "paimon_menu", "settings", "wish",
+            "battle_pass", "events", "quests", "cooking", "crafting", "forging",
+            "adventurer_handbook", "archive", "coop", "shop", "tcg",
+            "serenitea_pot", "party_setup", "dressing_room", "enhance",
+            "training_guide", "miliastra", "mail", "achievements", "friends",
+            "notices", "reputation", "feedback", "time", "camera"
+        };
+
+        private static readonly HashSet<string> BlockingScreens = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "login_screen", "dialogue", "domain", "domain_hud",
+            "shooting_range", "edge_of_survival", "game_hidden"
+        };
+
+        internal static JObject FetchLivePos(int timeoutMs = 1500)
+        {
+            try
+            {
+                var req = (HttpWebRequest)WebRequest.Create("http://127.0.0.1:8765/api/live-pos");
+                req.Method = "GET";
+                req.Timeout = timeoutMs;
+                req.ReadWriteTimeout = timeoutMs;
+                req.Proxy = null;
+                using (var resp = (HttpWebResponse)req.GetResponse())
+                using (var stream = resp.GetResponseStream())
+                using (var reader = new StreamReader(stream, Encoding.UTF8))
+                {
+                    return JObject.Parse(reader.ReadToEnd());
+                }
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        internal static bool IsOpenWorldPos(JObject pos)
+        {
+            if (pos == null) return false;
+            string status = pos.Value<string>("status") ?? "";
+            string screen = pos.Value<string>("screen") ?? "";
+            if (status == "tracking_global" || status == "tracking_local" || status == "tracking_m_seed")
+            {
+                return true;
+            }
+            return screen.Equals("open_world", StringComparison.OrdinalIgnoreCase)
+                || screen.Equals("open_world_layered", StringComparison.OrdinalIgnoreCase);
+        }
+
+        internal static bool IsClosableMenuPos(JObject pos)
+        {
+            if (pos == null) return false;
+            string mode = pos.Value<string>("mode") ?? "";
+            string screen = pos.Value<string>("screen") ?? "";
+            return mode.Equals("m_map", StringComparison.OrdinalIgnoreCase)
+                || ClosableMenuScreens.Contains(screen);
+        }
+
+        internal static void EnsureOpenWorldScreen()
+        {
+            var initial = FetchLivePos();
+            if (initial == null)
+            {
+                Logger.Info("Live Map Sync API not reachable; skipping automatic Open World return.");
+                return;
+            }
+
+            int escapesPressed = 0;
+            int loadingWaits = 0;
+            int unlabeledWaits = 0;
+            for (int attempt = 0; attempt < 12; attempt++)
+            {
+                var pos = attempt == 0 ? initial : FetchLivePos();
+                if (pos == null) return;
+
+                string status = pos.Value<string>("status") ?? "";
+                string screen = pos.Value<string>("screen") ?? "";
+                string screenLabel = pos.Value<string>("screen_label") ?? screen;
+                string reason = pos.Value<string>("reason") ?? "";
+                long seqBefore = pos.Value<long?>("seq") ?? -1;
+
+                if (IsOpenWorldPos(pos))
+                {
+                    if (escapesPressed > 0)
+                    {
+                        Logger.Info("Returned to Open World after {0} Escape press(es).", escapesPressed);
+                        Thread.Sleep(400);
+                    }
+                    return;
+                }
+
+                if (status.Equals("game_hidden", StringComparison.OrdinalIgnoreCase) || BlockingScreens.Contains(screen))
+                {
+                    throw new InvalidOperationException(
+                        $"Cannot start scan from '{screenLabel}'. Return to Open World or a closable menu first.");
+                }
+
+                if (screen.Equals("loading_screen", StringComparison.OrdinalIgnoreCase) ||
+                    reason.Equals("loading_screen", StringComparison.OrdinalIgnoreCase) ||
+                    screen.Equals("loading", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (loadingWaits++ >= 10)
+                    {
+                        throw new InvalidOperationException("Timed out waiting for loading screen to finish.");
+                    }
+                    Logger.Info("Waiting for loading screen to finish...");
+                    Thread.Sleep(1000);
+                    continue;
+                }
+
+                bool isClosable = IsClosableMenuPos(pos);
+                if (!isClosable)
+                {
+                    // Right after SetForegroundWindow / UAC / Escape, Live Map Sync can transiently report 'unlabeled'
+                    // while classifying the newly visible frame. Poll briefly before deciding to give up.
+                    if (unlabeledWaits < 3)
+                    {
+                        unlabeledWaits++;
+                        Logger.Debug("Screen transiently '{0}' ({1}); waiting for fresh classification ({2}/3)...",
+                            screenLabel, status, unlabeledWaits);
+                        Thread.Sleep(250);
+                        continue;
+                    }
+                    Logger.Warn("Current screen '{0}' ({1}) is not recognized as a closable menu; proceeding without Escape.", screenLabel, status);
+                    return;
+                }
+
+                if (escapesPressed >= 5)
+                {
+                    throw new InvalidOperationException($"Could not reach Open World after {escapesPressed} Escape presses (still on '{screenLabel}').");
+                }
+
+                Logger.Info("Detected '{0}' screen — pressing Escape to return to Open World ({1}/5)...", screenLabel, escapesPressed + 1);
+                Navigation.MainMenuScreen();
+                escapesPressed++;
+                unlabeledWaits = 0;
+
+                // Wait for Live Map Sync to publish a newer frame after Escape.
+                var deadline = DateTime.UtcNow.AddMilliseconds(2500);
+                Thread.Sleep(500);
+                while (DateTime.UtcNow < deadline)
+                {
+                    var next = FetchLivePos(1000);
+                    if (next == null) break;
+                    long seqNow = next.Value<long?>("seq") ?? -1;
+                    if (seqNow >= seqBefore + 2)
+                    {
+                        break;
+                    }
+                    Thread.Sleep(250);
+                }
+            }
+        }
+
         private static object RunScan(
             string outDir,
             string outFile,
             string recipesOutFile,
             bool scanRecipes,
+            bool autoOpenWorld,
             int delayIndex,
             bool mergeExisting,
             out int exitCode)
@@ -544,6 +708,11 @@ namespace GenshinScanner
                 };
                 double delayMult = delayIndex == 0 ? 0.5 : (delayIndex == 2 ? 1.5 : 1.0);
                 Navigation.SetDelay(delayMult);
+
+                if (!scanRecipes && autoOpenWorld)
+                {
+                    EnsureOpenWorldScreen();
+                }
 
                 Logger.Info("CLI scan started ({0}x{1})", Navigation.GetWidth(), Navigation.GetHeight());
                 data.GatherData();

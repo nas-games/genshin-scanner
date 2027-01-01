@@ -1684,9 +1684,9 @@
     "icon_url": "./assets/icons/UI_ItemIcon_108911.png",
     "version": "7.2",
     "specialties": [],
-    "unlocked": false,
-    "proficiency": null,
-    "max_proficiency": null,
+    "unlocked": true,
+    "proficiency": 0,
+    "max_proficiency": 15,
     "mastered": false
   },
   {

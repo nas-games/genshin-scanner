@@ -24,6 +24,7 @@
   },
   "WEAPON_ER_MAX": {
     "BalladOfTheBoundlessBlue": 30.6,
+    "BlazingLionfang": 45.9,
     "ElegyForTheEnd": 55.1,
     "EndOfTheLine": 45.9,
     "EngulfingLightning": 55.1,
@@ -1225,6 +1226,13 @@
       "type": "weapon",
       "rarity": 4,
       "icon_url": null
+    },
+    {
+      "key": "BlazingLionfang",
+      "name": "Blazing Lionfang",
+      "type": "weapon",
+      "rarity": 4,
+      "icon_url": "./assets/icons/UI_EquipIcon_Claymore_NatlanEventVennessa.png"
     },
     {
       "key": "BloodsoakedRuins",

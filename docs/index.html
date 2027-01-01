@@ -24,6 +24,10 @@
           <div class="brand-title-row">
             <h1>Teyvat Archive</h1>
             <span class="brand-badge">GOOD v3</span>
+            <button id="ext-status-badge" class="brand-ext-badge is-checking" type="button" title="Checking Live Map Sync Chrome extension…" aria-label="Live Map Sync Chrome extension status">
+              <span class="ext-dot" aria-hidden="true"></span>
+              <span id="ext-status-label">Ext…</span>
+            </button>
           </div>
           <p id="manifest-summary" class="manifest-meta">Loading compiled inventory…</p>
         </div>
@@ -85,6 +89,10 @@
         </nav>
 
         <select id="account-switcher" class="account-select" aria-label="Active account" title="Switch Genshin Impact account"></select>
+
+        <button id="btn-open-scan" class="btn btn-sm btn-secondary hidden" type="button" title="Run GenshinScanner to update game data (local server only)">
+          <span>↻ Update Data</span>
+        </button>
 
         <button id="btn-theme-toggle" class="btn-icon" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme" aria-pressed="false">
           <span id="theme-toggle-icon" aria-hidden="true"></span>
@@ -441,6 +449,80 @@
         <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4 6.4 5Z" fill="currentColor"/></svg>
       </button>
       <div id="char-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Chrome Extension Install Modal -->
+  <div id="ext-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ext-modal-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <button id="ext-modal-close" class="modal-close" type="button" aria-label="Close extension setup">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4 6.4 5Z" fill="currentColor"/></svg>
+      </button>
+      <div class="ext-modal-body">
+        <h2 id="ext-modal-title">Live Map Sync Chrome Extension</h2>
+        <p id="ext-modal-status" class="ext-modal-status">Checking extension status…</p>
+        <ol class="ext-modal-steps">
+          <li>Open <code>chrome://extensions</code> in Chrome (use the copy button below).</li>
+          <li>Enable <strong>Developer mode</strong> in the top-right corner.</li>
+          <li>Click <strong>Load unpacked</strong> and select or paste the folder path below.</li>
+          <li>Open or refresh HoYoLAB's Interactive Map — this badge updates automatically.</li>
+        </ol>
+        <label class="ext-path-label" for="ext-path-input">Extension folder</label>
+        <input id="ext-path-input" class="input ext-path-input" type="text" readonly value="tools/hoyolab_live_bridge/" />
+        <div class="ext-modal-actions">
+          <button id="ext-btn-copy-path" class="btn btn-primary" type="button">Copy Folder Path</button>
+          <button id="ext-btn-copy-chrome-url" class="btn btn-secondary" type="button">Copy chrome://extensions</button>
+          <button id="ext-btn-open-folder" class="btn btn-secondary hidden" type="button">Open Folder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Update Game Data (Scanner) Modal -->
+  <div id="scan-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="scan-modal-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <button id="scan-modal-close" class="modal-close" type="button" aria-label="Close scanner dialog">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4 6.4 5Z" fill="currentColor"/></svg>
+      </button>
+      <div class="scan-modal-body">
+        <h2 id="scan-modal-title">Update Game Data</h2>
+        <div class="scan-meta-row">
+          <span class="scan-acct-label">Account: <strong id="scan-acct-name">—</strong></span>
+          <span id="scan-screen-pill" class="scan-screen-pill is-unknown">Checking game screen…</span>
+        </div>
+        <div class="scan-actions-grid">
+          <button class="scan-action-btn" data-scan-action="team" type="button">
+            <strong>Update Team</strong>
+            <span>Active 4-char party (~25s)</span>
+          </button>
+          <button class="scan-action-btn" data-scan-action="artifacts" type="button">
+            <strong>Update Artifacts</strong>
+            <span>5★ artifacts only (merges)</span>
+          </button>
+          <button class="scan-action-btn" data-scan-action="weapons" type="button">
+            <strong>Update Weapons</strong>
+            <span>Weapons only (merges)</span>
+          </button>
+          <button class="scan-action-btn" data-scan-action="materials" type="button">
+            <strong>Update Materials</strong>
+            <span>Bag materials only (merges)</span>
+          </button>
+          <button class="scan-action-btn" data-scan-action="dev_items" type="button">
+            <strong>Update Dev Items</strong>
+            <span>Char dev items only (merges)</span>
+          </button>
+          <button class="scan-action-btn" data-scan-action="recipes" type="button">
+            <strong>Update Recipes</strong>
+            <span>Cook menu or stove F Cook</span>
+          </button>
+        </div>
+        <div id="scan-recipe-hint" class="scan-recipe-hint hidden">
+          <strong>Before scanning recipes:</strong> open the <strong>Cook menu</strong> in-game, or stand in front of a stove with <strong>F Cook</strong> visible (avoid standing next to NPCs or other interactive objects).
+        </div>
+        <div id="scan-status-box" class="scan-status-box is-idle">
+          Ready — approve the Windows UAC prompt and avoid moving mouse/keyboard while scanning.
+        </div>
+      </div>
     </div>
   </div>
 

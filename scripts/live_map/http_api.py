@@ -2,13 +2,18 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import logging
 import mimetypes
+import os
 from pathlib import Path
 import re
+import subprocess
 import sys
+import threading
+import time
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlsplit
 
@@ -19,8 +24,35 @@ logger = logging.getLogger("live_map_sync")
 MAX_BODY_BYTES = 65536
 _LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 _LOCAL_ORIGIN_RE = re.compile(r"^http://(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$", re.IGNORECASE)
+_EXT_VERSION_RE = re.compile(r"^[A-Za-z0-9._-]{1,32}$")
+_EXT_CONNECTED_TTL_S = 30.0
 _HOYOLAB_ORIGIN = "https://act.hoyolab.com"
 _DEFAULT_DOCS_DIR = Path(__file__).resolve().parents[2] / "docs"
+_DEFAULT_EXT_DIR = Path(__file__).resolve().parents[2] / "tools" / "hoyolab_live_bridge"
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_SCAN_ACTIONS: dict[str, tuple[str, list[str]]] = {
+    "team": ("Update Team", ["--party", "--sync-db", "--sync-icons"]),
+    "artifacts": (
+        "Update Artifacts",
+        ["--artifacts", "--no-weapons", "--no-characters", "--no-materials", "--no-dev-items", "--merge", "--sync-db", "--sync-icons"],
+    ),
+    "weapons": (
+        "Update Weapons",
+        ["--weapons", "--no-artifacts", "--no-characters", "--no-materials", "--no-dev-items", "--merge", "--sync-db", "--sync-icons"],
+    ),
+    "materials": (
+        "Update Materials",
+        ["--materials", "--no-weapons", "--no-artifacts", "--no-characters", "--no-dev-items", "--merge", "--sync-db", "--sync-icons"],
+    ),
+    "dev_items": (
+        "Update Dev Items",
+        ["--dev-items", "--no-weapons", "--no-artifacts", "--no-characters", "--no-materials", "--merge", "--sync-db", "--sync-icons"],
+    ),
+    "recipes": (
+        "Update Recipes",
+        ["--recipes", "--no-weapons", "--no-artifacts", "--no-characters", "--no-materials", "--no-dev-items", "--sync-db", "--sync-icons"],
+    ),
+}
 _EXTRA_MIME_TYPES = {
     ".js": "application/javascript; charset=utf-8",
     ".mjs": "application/javascript; charset=utf-8",
@@ -79,6 +111,187 @@ def make_handler(
         allowed_hosts.add(bind_host.strip().lower())
     docs_root = Path(docs_dir).resolve() if docs_dir is not None else _DEFAULT_DOCS_DIR.resolve()
     has_docs = docs_root.is_dir()
+    ext_lock = threading.Lock()
+    ext_state: dict[str, Any] = {
+        "version": None,
+        "last_seen_mono": 0.0,
+        "last_seen_at": None,
+    }
+
+    def record_extension_header(header_val: str | None) -> None:
+        if not header_val:
+            return
+        cleaned = header_val.strip()
+        if not _EXT_VERSION_RE.match(cleaned):
+            return
+        with ext_lock:
+            ext_state["version"] = cleaned
+            ext_state["last_seen_mono"] = time.monotonic()
+            ext_state["last_seen_at"] = datetime.now(timezone.utc).isoformat()
+
+    def get_extension_status() -> dict[str, Any]:
+        with ext_lock:
+            last_mono = float(ext_state["last_seen_mono"])
+            version = ext_state["version"]
+            last_at = ext_state["last_seen_at"]
+        if last_mono <= 0.0:
+            return {
+                "connected": False,
+                "version": None,
+                "last_seen_s": None,
+                "last_seen_at": None,
+                "install_path": str(_DEFAULT_EXT_DIR.resolve()) if _DEFAULT_EXT_DIR.is_dir() else None,
+            }
+        age_s = max(0.0, round(time.monotonic() - last_mono, 1))
+        return {
+            "connected": age_s <= _EXT_CONNECTED_TTL_S,
+            "version": version,
+            "last_seen_s": age_s,
+            "last_seen_at": last_at,
+            "install_path": str(_DEFAULT_EXT_DIR.resolve()) if _DEFAULT_EXT_DIR.is_dir() else None,
+        }
+
+    scan_lock = threading.Lock()
+    scan_state: dict[str, Any] = {
+        "running": False,
+        "action": None,
+        "label": None,
+        "account": None,
+        "started_at": None,
+        "finished_at": None,
+        "exit_code": None,
+        "status": "idle",
+        "summary": None,
+        "failed_count": 0,
+        "counts": None,
+    }
+
+    def load_valid_accounts() -> tuple[str, set[str]]:
+        reg_path = _REPO_ROOT / "data" / "accounts" / "accounts.json"
+        if not reg_path.is_file():
+            return "main", {"main"}
+        try:
+            reg = json.loads(reg_path.read_text(encoding="utf-8"))
+            default_slug = str(reg.get("default_account") or "main")
+            slugs = {
+                str(a["slug"])
+                for a in (reg.get("accounts") or [])
+                if isinstance(a, dict) and a.get("slug")
+            }
+            return default_slug, slugs or {"main"}
+        except Exception:
+            return "main", {"main"}
+
+    def start_background_scan(action: str, account: str) -> tuple[int, dict[str, Any]]:
+        label, extra_args = _SCAN_ACTIONS[action]
+        with scan_lock:
+            if scan_state["running"]:
+                return 409, {
+                    "ok": False,
+                    "error": f"Scan already running: {scan_state['label']} ({scan_state['account']})",
+                    "scan": dict(scan_state),
+                }
+            scan_state.update({
+                "running": True,
+                "action": action,
+                "label": label,
+                "account": account,
+                "started_at": datetime.now(timezone.utc).isoformat(),
+                "finished_at": None,
+                "exit_code": None,
+                "status": "running",
+                "summary": f"Running {label} ({account}) — approve the Windows UAC prompt…",
+                "failed_count": 0,
+                "counts": None,
+            })
+
+        def _worker() -> None:
+            py_exe = _REPO_ROOT / ".venv" / "Scripts" / "python.exe"
+            if not py_exe.is_file():
+                py_exe = Path(sys.executable)
+            script = _REPO_ROOT / "scripts" / "genshin_scanner.py"
+            cmd = [str(py_exe), str(script), "scan", "--account", account, *extra_args]
+            kwargs: dict[str, Any] = {
+                "cwd": str(_REPO_ROOT),
+                "capture_output": True,
+                "text": True,
+                "encoding": "utf-8",
+                "errors": "replace",
+            }
+            if sys.platform == "win32":
+                kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
+
+            code = -1
+            stdout = ""
+            stderr = ""
+            try:
+                res = subprocess.run(cmd, **kwargs)  # noqa: S603
+                code = int(res.returncode)
+                stdout = res.stdout or ""
+                stderr = res.stderr or ""
+            except Exception as exc:
+                stderr = str(exc)
+
+            try:
+                log_path = get_log_dir() / "last_scan.log"
+                log_path.parent.mkdir(parents=True, exist_ok=True)
+                log_text = (
+                    f"=== Web App Scan Log ===\n"
+                    f"Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
+                    f"Action: {label}\nAccount: {account}\nExitCode: {code}\n\n"
+                    f"--- STDOUT ---\n{stdout.rstrip()}\n"
+                )
+                if stderr.strip():
+                    log_text += f"\n--- STDERR ---\n{stderr.rstrip()}\n"
+                log_path.write_text(log_text, encoding="utf-8")
+            except OSError:
+                pass
+
+            status_val = "ok" if code == 0 else "error"
+            summary = f"{label} ({account}) finished."
+            failed_count = 0
+            counts = None
+            if code != 0:
+                snippet = (stderr.strip() or stdout.strip() or "See last_scan.log").splitlines()[-1][:140]
+                summary = f"{label} failed (exit {code}): {snippet}"
+            else:
+                try:
+                    jstart = stdout.find("{")
+                    if jstart >= 0:
+                        parsed = json.loads(stdout[jstart:])
+                        counts = parsed.get("counts") if isinstance(parsed.get("counts"), dict) else None
+                        failed = parsed.get("failedItems") or []
+                        errs = parsed.get("errors") or []
+                        failed_count = len(failed) if failed else len(errs)
+                        if failed:
+                            status_val = "warning"
+                            f0 = failed[0] if isinstance(failed[0], dict) else {}
+                            detail = f" (#{f0.get('id', '?')}: {f0.get('reason', 'error')})" if f0 else ""
+                            summary = f"{label} completed with {len(failed)} failed item(s){detail} — check last_scan.log."
+                        elif errs:
+                            status_val = "warning"
+                            first_err = str(errs[0]).splitlines()[0].strip()[:120]
+                            summary = f"{label} had an error: {first_err} (check last_scan.log)."
+                        else:
+                            status_val = "ok"
+                            summary = f"{label} completed successfully — database & icons synced."
+                except Exception:
+                    pass
+
+            with scan_lock:
+                scan_state.update({
+                    "running": False,
+                    "finished_at": datetime.now(timezone.utc).isoformat(),
+                    "exit_code": code,
+                    "status": status_val,
+                    "summary": summary,
+                    "failed_count": failed_count,
+                    "counts": counts,
+                })
+
+        threading.Thread(target=_worker, daemon=True, name=f"web-scan-{action}").start()
+        with scan_lock:
+            return 202, {"ok": True, "scan": dict(scan_state)}
 
     class LiveMapRequestHandler(BaseHTTPRequestHandler):
         def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
@@ -102,7 +315,7 @@ def make_handler(
                 self.send_header("Access-Control-Allow-Origin", origin)
                 self.send_header("Vary", "Origin")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, X-LMS-Extension-Version")
 
         def end_headers(self) -> None:
             self.send_header("Cache-Control", "no-cache")
@@ -158,13 +371,20 @@ def make_handler(
         def do_GET(self) -> None:  # noqa: N802
             if not self._check_host():
                 return
+            record_extension_header(self.headers.get("X-LMS-Extension-Version"))
             parts = urlsplit(self.path)
             path = parts.path
             if path == "/api/live-pos":
                 self._send_json(200, controller.get_snapshot())
                 return
             if path == "/api/live-health":
-                self._send_json(200, controller.health())
+                payload = dict(controller.health())
+                payload["extension"] = get_extension_status()
+                self._send_json(200, payload)
+                return
+            if path == "/api/scan-status":
+                with scan_lock:
+                    self._send_json(200, dict(scan_state))
                 return
             if path == "/api/live-logs":
                 qs = parse_qs(parts.query)
@@ -240,6 +460,7 @@ def make_handler(
             if origin and not _is_allowed_origin(origin):
                 self._send_json(403, {"error": "Origin not allowed"})
                 return
+            record_extension_header(self.headers.get("X-LMS-Extension-Version"))
             path = self.path.split("?")[0]
             try:
                 length = int(self.headers.get("Content-Length") or 0)
@@ -267,6 +488,38 @@ def make_handler(
                 except Exception as exc:
                     logger.warning("POST /api/live-config error: %s (body=%s)", exc, body)
                     self._send_json(400, {"error": str(exc)})
+                return
+            if path == "/api/open-extension-folder":
+                if origin and not _LOCAL_ORIGIN_RE.match(origin):
+                    self._send_json(403, {"error": "Local origin required"})
+                    return
+                ext_dir = _DEFAULT_EXT_DIR.resolve()
+                if not ext_dir.is_dir():
+                    self._send_json(404, {"error": "Extension folder not found"})
+                    return
+                if sys.platform == "win32" and hasattr(os, "startfile"):
+                    try:
+                        os.startfile(str(ext_dir))  # noqa: S606
+                    except OSError as exc:
+                        self._send_json(500, {"error": str(exc)})
+                        return
+                self._send_json(200, {"ok": True, "install_path": str(ext_dir)})
+                return
+            if path == "/api/scan":
+                if origin and not _LOCAL_ORIGIN_RE.match(origin):
+                    self._send_json(403, {"error": "Local origin required"})
+                    return
+                action = str(body.get("action") or "").strip().lower()
+                if action not in _SCAN_ACTIONS:
+                    self._send_json(400, {"error": f"Unknown scan action: {action}"})
+                    return
+                default_slug, valid_slugs = load_valid_accounts()
+                account = str(body.get("account") or default_slug).strip()
+                if account not in valid_slugs:
+                    self._send_json(400, {"error": f"Unknown account: {account}"})
+                    return
+                code, resp_payload = start_background_scan(action, account)
+                self._send_json(code, resp_payload)
                 return
             self._send_json(404, {"error": "Not found"})
 

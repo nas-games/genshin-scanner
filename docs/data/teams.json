@@ -465,7 +465,7 @@
   },
   {
     "id": "team_stellar_swirl_shield",
-    "name": "Stellar Swirl Comfort: Vesna + Odette + Anastasya + C6 Diona",
+    "name": "Stellar Party",
     "mode": "stygian",
     "abyss_pair_id": null,
     "archetype": "Stellar Swirl",
@@ -648,6 +648,98 @@
       "Varesa E -> Plunge -> E -> Plunge -> Q -> repeat Apex Drive Plunge combos"
     ],
     "notes": "Unrestricted peak Varesa C2 team: triple Natlan Nightsoul Bursts, zero Scroll clash, -36% RES shred, +40% Scroll DMG, +20% Noblesse ATK, and C6 Iansan + C1 Mavuika amplification.",
+    "warnings": []
+  },
+  {
+    "id": "team_lunar_charged_peak",
+    "name": "Lunar Party",
+    "mode": "boss",
+    "abyss_pair_id": null,
+    "archetype": "Lunar-Charged",
+    "resonances": [
+      "High Voltage (Electro)"
+    ],
+    "slots": [
+      {
+        "slot_index": 1,
+        "char_key": "Varesa",
+        "role": "on_field_dps",
+        "target_er": 115,
+        "assigned_weapon_id": "wpn_4097f4d8",
+        "artifact_set_goal": [
+          "LongNightsOath"
+        ],
+        "assigned_artifact_ids": [
+          "art_b1cdcb9b",
+          "art_12dbe336",
+          "art_5de74395",
+          "art_c6dcda98",
+          "art_f88f057c"
+        ],
+        "slot_notes": "Signature R1 Vivid Notions + 4pc Long Night's Oath (110.4 SubCV, 83.3% CR / 148.5% CD + Plunge CD passives). C2 refunds 11.5 Energy per Plunge."
+      },
+      {
+        "slot_index": 2,
+        "char_key": "Columbina",
+        "role": "off_field_dps",
+        "target_er": 175,
+        "assigned_weapon_id": "wpn_8ead7ad3",
+        "artifact_set_goal": [
+          "AubadeOfMorningstarAndMoon"
+        ],
+        "assigned_artifact_ids": [
+          "art_9f731e1d",
+          "art_fa63c3a0",
+          "art_6d8478a5",
+          "art_6c294006",
+          "art_5fbf7cd6"
+        ],
+        "slot_notes": "R5 Sacrificial Jade (+64% HP / +80 EM off-field) + 4pc Aubade (+60% Lunar DMG under Ascendant Gleam). Borrowed Linnea Fl+Pl+Ci & Jahoda ER% sands (HP%+20.4%) -> ~39,681 Max HP off-field (clears 35k cap), 184.8% ER, 70.7% CR / 150.3% CD."
+      },
+      {
+        "slot_index": 3,
+        "char_key": "Jahoda",
+        "role": "healer",
+        "target_er": 180,
+        "assigned_weapon_id": "wpn_f646c763",
+        "artifact_set_goal": [
+          "ViridescentVenerer"
+        ],
+        "assigned_artifact_ids": [
+          "art_11dcb5e2",
+          "art_e4ca46e7",
+          "art_3de27ac1",
+          "art_ccbf198d",
+          "art_c355a7bf"
+        ],
+        "slot_notes": "Nod-Krai #2 (activates Ascendant Gleam & C1 Fluffy Meowballs) + 4pc VV (-40% Electro/Hydro RES) + A4 +100 EM + Favonius Warbow R5 (45.4% CR, 183.3% ER)."
+      },
+      {
+        "slot_index": 4,
+        "char_key": "Iansan",
+        "role": "buffer",
+        "target_er": 200,
+        "assigned_weapon_id": "wpn_7517af28",
+        "artifact_set_goal": [
+          "ScrollOfTheHeroOfCinderCity"
+        ],
+        "assigned_artifact_ids": [
+          "art_8b652f2f",
+          "art_fa1e272a",
+          "art_a79a3806",
+          "art_3fc484c0",
+          "art_fb8ef519"
+        ],
+        "slot_notes": "C6 Kinetic Energy Scale (15s ATK buff + 25% overflow DMG) + 4pc Scroll (+40% Electro DMG) + Favonius Lance R5 (39.2% CR, 212.8% ER)."
+      }
+    ],
+    "rotation": [
+      "Columbina E -> Q (enables Lunar-Charged, switch off-field within 10s for R5 Sac Jade + Aubade)",
+      "Iansan E -> N1 -> Q (triggers 4pc Scroll +40% Electro DMG, Favonius Lance & C6 15s ATK buff)",
+      "Jahoda E (absorb Hydro/Electro) -> Q (4pc VV -40% RES shred, Favonius Warbow, heal + A4 100 EM + C1 turret)",
+      "Varesa C2 E -> N1 -> Plunge -> E -> N1 -> Plunge -> Q (mini-burst) loop"
+    ],
+    "notes": "Lunar Party — peak Lunar Reaction team on Mororon's account using zero gear from the locked Stellar Party (Odette, Anastasya, Diona, Vesna). Full guide: guides/mororon-lunar-reaction-party.md.",
     "warnings": []
   }
 ]

@@ -17,10 +17,27 @@
     'hydro_dmg_', 'physical_dmg_', 'pyro_dmg_',
   ]);
 
+  const MAIN_STAT_BASE = {
+    5: { hp: 717, atk: 47, hp_: 7.0, atk_: 7.0, def_: 8.7, eleMas: 28.0, enerRech_: 7.8, heal_: 5.4, critRate_: 4.7, critDMG_: 9.3, anemo_dmg_: 7.0, cryo_dmg_: 7.0, dendro_dmg_: 7.0, electro_dmg_: 7.0, geo_dmg_: 7.0, hydro_dmg_: 7.0, pyro_dmg_: 7.0, physical_dmg_: 8.7 },
+    4: { hp: 645, atk: 42, hp_: 6.3, atk_: 6.3, def_: 7.9, eleMas: 25.2, enerRech_: 7.0, heal_: 4.8, critRate_: 4.2, critDMG_: 8.4, anemo_dmg_: 6.3, cryo_dmg_: 6.3, dendro_dmg_: 6.3, electro_dmg_: 6.3, geo_dmg_: 6.3, hydro_dmg_: 6.3, pyro_dmg_: 6.3, physical_dmg_: 7.9 },
+    3: { hp: 573, atk: 37, hp_: 5.6, atk_: 5.6, def_: 7.0, eleMas: 22.4, enerRech_: 6.2, heal_: 4.3, critRate_: 3.7, critDMG_: 7.5, anemo_dmg_: 5.6, cryo_dmg_: 5.6, dendro_dmg_: 5.6, electro_dmg_: 5.6, geo_dmg_: 5.6, hydro_dmg_: 5.6, pyro_dmg_: 5.6, physical_dmg_: 7.0 },
+  };
+
   const MAIN_STAT_MAX = {
     5: { hp: 4780, atk: 311, hp_: 46.6, atk_: 46.6, def_: 58.3, eleMas: 186.5, enerRech_: 51.8, heal_: 35.9, critRate_: 31.1, critDMG_: 62.2, anemo_dmg_: 46.6, cryo_dmg_: 46.6, dendro_dmg_: 46.6, electro_dmg_: 46.6, geo_dmg_: 46.6, hydro_dmg_: 46.6, pyro_dmg_: 46.6, physical_dmg_: 58.3 },
     4: { hp: 3571, atk: 232, hp_: 34.8, atk_: 34.8, def_: 43.5, eleMas: 139.3, enerRech_: 38.7, heal_: 26.8, critRate_: 23.2, critDMG_: 46.4, anemo_dmg_: 34.8, cryo_dmg_: 34.8, dendro_dmg_: 34.8, electro_dmg_: 34.8, geo_dmg_: 34.8, hydro_dmg_: 34.8, pyro_dmg_: 34.8, physical_dmg_: 43.5 },
     3: { hp: 2366, atk: 154, hp_: 23.1, atk_: 23.1, def_: 28.9, eleMas: 92.4, enerRech_: 25.7, heal_: 17.8, critRate_: 15.4, critDMG_: 30.8, anemo_dmg_: 23.1, cryo_dmg_: 23.1, dendro_dmg_: 23.1, electro_dmg_: 23.1, geo_dmg_: 23.1, hydro_dmg_: 23.1, pyro_dmg_: 23.1, physical_dmg_: 28.9 },
+  };
+
+  const WEAPON_SUBSTAT_KEY_MAP = {
+    'ATK': 'atk_',
+    'HP': 'hp_',
+    'DEF': 'def_',
+    'CRIT Rate': 'critRate_',
+    'CRIT DMG': 'critDMG_',
+    'Elemental Mastery': 'eleMas',
+    'Energy Recharge': 'enerRech_',
+    'Physical DMG Bonus': 'physical_dmg_',
   };
 
   const SLOT_ORDER = ['flower', 'plume', 'sands', 'goblet', 'circlet'];
@@ -31,6 +48,8 @@
   const TODAY_NAME = DAYS[new Date().getDay()];
 
   const DEV_ITEM_CATEGORIES = new Set(['EXP_FRUIT', 'WEAPON_EXP_STONE', 'AVATAR_MATERIAL']);
+  const ALL_SCREENS = ['characters', 'weapons', 'artifacts', 'devitems', 'materials', 'recipes', 'teams', 'wishes'];
+  const WISH_STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14.7 9.3 21.8 12l-7.1 2.7L12 21.8l-2.7-7.1L2.2 12l7.1-2.7L12 2.2Z" fill="#ffe48f"/></svg>';
 
   const ELEMENT_ICON_PATH = (elem) => `./assets/elements/${String(elem || '').toLowerCase()}.svg`;
   const elemIconHtml = (elem, cls = 'elem-icon-xs') => (elem && ['Pyro', 'Hydro', 'Anemo', 'Electro', 'Dendro', 'Cryo', 'Geo'].includes(elem))
@@ -62,6 +81,15 @@
     invSort: 'default',
     invOwnedOnly: true,
     invSelectedId: null,
+    recipeUnlockedOnly: false,
+    recipeMasteredOnly: false,
+    recipeSpecialtyOnly: false,
+    teamsModeFilter: 'All',
+    teamsSearch: '',
+    teamsHighlightId: null,
+    wishBannerFilter: 'All',
+    wishRarityFilter: 'All',
+    wishSearch: '',
     cmpMode: 'characters',
     cmpAcctA: null,
     cmpAcctB: null,
@@ -75,27 +103,93 @@
   const stars = (n) => '★'.repeat(Math.max(0, Math.min(5, Number(n) || 0)));
   const maxLvForAsc = (asc) => ASC_MAX_LV[Math.max(0, Math.min(6, Number(asc) || 0))];
   const fmtStat = (k, v) => `${Number(v).toFixed(PCT_STATS.has(k) ? 1 : 0)}${PCT_STATS.has(k) ? '%' : ''}`;
-  const fmtMainVal = (art) => {
-    const table = MAIN_STAT_MAX[art.rarity] || MAIN_STAT_MAX[5];
-    const maxV = table[art.main_stat_key] || 0;
+  const cleanMarkup = (s) => String(s || '')
+    .replace(/\{LINK#[^}]*\}|\{\/LINK\}/g, '')
+    .replace(/<[^>]+>/g, '')
+    .trim();
+  const getArtifactMainVal = (art) => {
+    const baseTable = MAIN_STAT_BASE[art.rarity] || MAIN_STAT_BASE[5];
+    const maxTable = MAIN_STAT_MAX[art.rarity] || MAIN_STAT_MAX[5];
+    const baseV = baseTable[art.main_stat_key] || 0;
+    const maxV = maxTable[art.main_stat_key] || 0;
     const maxLv = art.rarity === 5 ? 20 : art.rarity === 4 ? 16 : 12;
-    const val = maxV * Math.max(0, Math.min(1, (art.level || 0) / maxLv || 0.15));
-    return fmtStat(art.main_stat_key, art.level === 0 ? maxV * 0.15 : val);
+    const ratio = Math.max(0, Math.min(1, (Number(art.level) || 0) / maxLv));
+    return baseV + (maxV - baseV) * ratio;
+  };
+  const fmtMainVal = (art) => fmtStat(art.main_stat_key, getArtifactMainVal(art));
+  const getWeaponExactStats = (wpn) => {
+    if (!wpn) return null;
+    const meta = weaponsMeta[wpn.key] || null;
+    if (!meta || !meta.statsByLv) return null;
+    const exact = meta.statsByLv[`${wpn.level}:${wpn.ascension}`] || null;
+    if (!exact) return null;
+    const subKey = WEAPON_SUBSTAT_KEY_MAP[meta.substatText] || wpn.substat_key || null;
+    const subNum = exact.subVal != null ? parseFloat(String(exact.subVal).replace(/[^0-9.-]/g, '')) : NaN;
+    return {
+      baseAtk: Number(exact.baseAtk) || 0,
+      subKey,
+      subLabel: meta.substatText || STAT_LABELS[subKey] || subKey || '—',
+      subText: exact.subVal || '—',
+      subNum: Number.isFinite(subNum) ? subNum : 0,
+    };
+  };
+  const syncUrl = () => {
+    const url = new URL(location.href);
+    if (state.account) url.searchParams.set('account', state.account);
+    url.searchParams.set('screen', state.screen);
+    if (state.screen === 'characters') {
+      if (state.charKey) url.searchParams.set('char', state.charKey);
+      else url.searchParams.delete('char');
+      if (state.charTab && state.charTab !== 'attributes') url.searchParams.set('tab', state.charTab);
+      else url.searchParams.delete('tab');
+    } else {
+      url.searchParams.delete('char');
+      url.searchParams.delete('tab');
+    }
+    history.replaceState(null, '', url);
+  };
+  const matchMaterialFilter = (m, filterKey, isDev) => {
+    if (filterKey === 'All') return true;
+    const tt = m.type_text || '';
+    if (isDev) {
+      if (filterKey === 'Talent') return tt === 'Character Talent Material';
+      if (filterKey === 'Weapon Ascension') return tt === 'Weapon Ascension Material';
+      if (filterKey === 'char_asc') return tt === 'Character Ascension Material' || tt === 'Character Level-Up Material';
+      if (filterKey === 'Enhancement') return tt === 'Character and Weapon Enhancement Material' || tt === 'Refinement Material';
+      if (filterKey === 'EXP') return m.category === 'EXP_FRUIT' || m.category === 'WEAPON_EXP_STONE';
+      return tt.includes(filterKey) || m.category === filterKey;
+    }
+    if (filterKey === 'Local Specialty') return tt.includes('Local Specialty');
+    if (filterKey === 'Cooking') return tt.includes('Cooking');
+    if (filterKey === 'Forging Ore') return tt.includes('Forging Ore');
+    if (filterKey === 'WOOD') return m.category === 'WOOD';
+    if (filterKey === 'fish_bait') return m.category === 'FISH_BAIT' || m.category === 'FISH_ROD' || tt.includes('Fish');
+    return tt.includes(filterKey) || m.category === filterKey;
   };
 
   async function loadAccountData(slug) {
     if (dataCache.has(slug)) return dataCache.get(slug);
     const base = `./data/${encodeURIComponent(slug)}`;
-    const [characters, weapons, artifacts, materialsRaw, manifest] = await Promise.all([
+    const [characters, weapons, artifacts, materialsRaw, recipesRaw, teamsRaw, pityRaw, manifest] = await Promise.all([
       fetch(`${base}/characters.json`).then((r) => r.json()),
       fetch(`${base}/weapons.json`).then((r) => r.json()),
       fetch(`${base}/artifacts.json`).then((r) => r.json()),
       fetch(`${base}/materials.json`).then((r) => r.json()),
+      fetch(`${base}/recipes.json`).then((r) => r.ok ? r.json() : []).catch(() => []),
+      fetch(`${base}/teams.json`).then((r) => r.ok ? r.json() : []).catch(() => []),
+      fetch(`${base}/pity.json`).then((r) => r.ok ? r.json() : null).catch(() => null),
       fetch(`${base}/manifest.json`).then((r) => r.json()),
     ]);
     const materials = Array.isArray(materialsRaw) ? materialsRaw : (materialsRaw.materials || []);
+    const recipes = Array.isArray(recipesRaw) ? recipesRaw : (recipesRaw.recipes || []);
+    const teams = Array.isArray(teamsRaw) ? teamsRaw : (teamsRaw.teams || []);
+    const pity = pityRaw && typeof pityRaw === 'object' ? pityRaw : { banners: {}, resources: {}, history: [], summary: {} };
     const charactersByKey = new Map(characters.map((c) => [c.key, c]));
-    const payload = { characters, charactersByKey, weapons, artifacts, materials, manifest };
+    const weaponsById = new Map(weapons.map((w) => [w.id, w]));
+    const artifactsById = new Map(artifacts.map((a) => [a.id, a]));
+    const materialsByName = new Map(materials.map((m) => [String(m.name || '').toLowerCase(), m]));
+    const materialsByKey = new Map(materials.map((m) => [m.key, m]));
+    const payload = { characters, charactersByKey, weapons, weaponsById, artifacts, artifactsById, materials, materialsByName, materialsByKey, recipes, teams, pity, manifest };
     dataCache.set(slug, payload);
     return payload;
   }
@@ -105,32 +199,38 @@
   function computeCharGearStats(data, char) {
     const wpn = data.weapons.find((w) => w.id === char.equipped_weapon_id) || data.weapons.find((w) => w.equipped_char_key === char.key) || null;
     const arts = data.artifacts.filter((a) => a.equipped_char_key === char.key);
-    const totals = { critRate_: 5, critDMG_: 50, enerRech_: 100, eleMas: 0, atk_: 0, hp_: 0, def_: 0, atk: 0, hp: 0 };
+    const totals = { critRate_: 5, critDMG_: 50, enerRech_: 100, eleMas: 0, atk_: 0, hp_: 0, def_: 0, atk: 0, hp: 0, def: 0, physical_dmg_: 0, wpnBaseAtk: 0 };
     const sets = {};
     let totalCv = 0;
     for (const a of arts) {
       totalCv += a.total_cv || 0;
       sets[a.set_key] = (sets[a.set_key] || { name: a.set_name, count: 0 });
       sets[a.set_key].count++;
-      const table = MAIN_STAT_MAX[a.rarity] || MAIN_STAT_MAX[5];
-      const maxLv = a.rarity === 5 ? 20 : a.rarity === 4 ? 16 : 12;
-      const ratio = a.level === 0 ? 0.15 : (a.level / maxLv);
-      if (totals[a.main_stat_key] !== undefined && table[a.main_stat_key]) {
-        totals[a.main_stat_key] += table[a.main_stat_key] * ratio;
+      const mainVal = getArtifactMainVal(a);
+      if (totals[a.main_stat_key] !== undefined && mainVal > 0) {
+        totals[a.main_stat_key] += mainVal;
       }
       for (const s of (a.substats || [])) {
         if (s.unactivated) continue;
         if (totals[s.key] !== undefined) totals[s.key] += s.value;
       }
     }
-    const wpnErMax = (constantsData && constantsData.WEAPON_ER_MAX && wpn) ? (constantsData.WEAPON_ER_MAX[wpn.key] || 0) : 0;
-    if (wpnErMax > 0) totals.enerRech_ += wpnErMax * ((wpn.level || 1) / 90);
+    const wpnStats = getWeaponExactStats(wpn);
+    if (wpnStats) {
+      totals.wpnBaseAtk = wpnStats.baseAtk;
+      if (wpnStats.subKey && totals[wpnStats.subKey] !== undefined) {
+        totals[wpnStats.subKey] += wpnStats.subNum;
+      }
+    } else {
+      const wpnErMax = (constantsData && constantsData.WEAPON_ER_MAX && wpn) ? (constantsData.WEAPON_ER_MAX[wpn.key] || 0) : 0;
+      if (wpnErMax > 0) totals.enerRech_ += wpnErMax * ((wpn.level || 1) / 90);
+    }
     // 2pc ER sets
     const er2pc = new Set((constantsData && constantsData.ER_2PC_SETS) || []);
     for (const [k, info] of Object.entries(sets)) {
       if (info.count >= 2 && er2pc.has(k)) totals.enerRech_ += 20;
     }
-    return { wpn, arts, sets, totals, totalCv: Number(totalCv.toFixed(1)) };
+    return { wpn, wpnStats, arts, sets, totals, totalCv: Number(totalCv.toFixed(1)) };
   }
 
   function getFilteredChars() {
@@ -146,8 +246,29 @@
   }
 
   function getTalentBonus(char, slot) {
-    // Standard C3/C5 +3 indication if scanned constellation >= 3/5
-    if (slot === 'skill' && char.constellation >= 3 && char.talents.skill < 11) return 0; // GOOD stores base levels
+    if (!char || !['auto', 'skill', 'burst'].includes(slot)) return 0;
+    const cList = constellationsData[char.key] || [];
+    const tList = (talentsData[char.key] || []).filter((t) => ['auto', 'skill', 'burst'].includes(t.kind) && t.name);
+    const unlocked = Number(char.constellation) || 0;
+    for (const c of cList) {
+      if ((c.index !== 3 && c.index !== 5) || c.index > unlocked) continue;
+      const cleaned = cleanMarkup(c.effect);
+      const clauseMatch = cleaned.match(/(?:Increases?|Boosts?)\s+the\s+Level\s+of\s+([^.]+)/i);
+      const searchText = clauseMatch ? clauseMatch[1] : cleaned;
+      let boostedKind = null;
+      for (const t of tList) {
+        if (searchText.toLowerCase().includes(t.name.toLowerCase())) {
+          boostedKind = t.kind;
+          break;
+        }
+      }
+      if (!boostedKind) {
+        if (/normal attack/i.test(searchText)) boostedKind = 'auto';
+        else if (/elemental skill/i.test(searchText)) boostedKind = 'skill';
+        else if (/elemental burst/i.test(searchText)) boostedKind = 'burst';
+      }
+      if (boostedKind === slot) return 3;
+    }
     return 0;
   }
 
@@ -170,17 +291,28 @@
     state.invRarityFilter = 'All';
     state.invSearch = '';
     state.invSort = 'default';
-    state.invSelectedId = selectedId;
+    if (selectedId && screen === 'recipes') {
+      state.recipeUnlockedOnly = false;
+      state.recipeMasteredOnly = false;
+      state.recipeSpecialtyOnly = false;
+    }
+    state.invSelectedId = screen === 'teams' ? null : selectedId;
+    if (screen === 'teams' && selectedId) state.teamsHighlightId = selectedId;
     if ($('inv-search')) $('inv-search').value = '';
 
     const isChars = screen === 'characters';
+    const isTeams = screen === 'teams';
+    const isWishes = screen === 'wishes';
     document.body.dataset.screen = isChars ? 'characters' : 'inventory';
     $('screen-characters').hidden = !isChars;
-    $('screen-inventory').hidden = isChars;
+    $('screen-inventory').hidden = isChars || isTeams || isWishes;
+    if ($('screen-teams')) $('screen-teams').hidden = !isTeams;
+    if ($('screen-wishes')) $('screen-wishes').hidden = !isWishes;
     $('hud-center-chars').hidden = !isChars;
     $('hud-center-inv').hidden = isChars;
 
     document.querySelectorAll('.inv-tab-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.screen === screen));
+    syncUrl();
     render();
   }
 
@@ -193,9 +325,12 @@
       document.body.dataset.screen = 'characters';
       $('screen-characters').hidden = false;
       $('screen-inventory').hidden = true;
+      if ($('screen-teams')) $('screen-teams').hidden = true;
+      if ($('screen-wishes')) $('screen-wishes').hidden = true;
       $('hud-center-chars').hidden = false;
       $('hud-center-inv').hidden = true;
     }
+    syncUrl();
     render();
   }
 
@@ -219,15 +354,24 @@
     constBox.querySelectorAll('.elem-chip').forEach((b) => b.addEventListener('click', () => { state.charConstFilter = b.dataset.const; renderCharactersScreen(); }));
 
     const list = getFilteredChars();
+    const showcase = $('char-showcase');
     if (!list.length) {
       $('avatar-strip').innerHTML = '';
+      $('hud-crest').innerHTML = '';
       $('hud-breadcrumb').textContent = 'No Matching Characters';
       $('hud-sub').textContent = `${state.charElemFilter} · ${state.charRarityFilter === 'All' ? 'All ★' : `${state.charRarityFilter}★`} · ${state.charConstFilter === 'All' ? 'All C' : `C${state.charConstFilter}`}`;
+      if (showcase) showcase.classList.add('is-empty');
+      $('showcase-img').removeAttribute('src');
+      $('showcase-img').alt = '';
+      $('showcase-reflect-img').removeAttribute('src');
+      $('showcase-stars').textContent = '';
+      $('showcase-badges').innerHTML = '';
       $('char-right').innerHTML = `<h1 class="rp-name">No Matches</h1><p class="rp-desc">No characters match your current search, element, rarity, and constellation filters.</p>`;
       return;
     }
+    if (showcase) showcase.classList.remove('is-empty');
     let char = list.find((c) => c.key === state.charKey);
-    if (!char) { char = list[0]; state.charKey = char.key; }
+    if (!char) { char = list[0]; state.charKey = char.key; syncUrl(); }
 
     document.body.dataset.element = char.element;
     $('hud-crest').innerHTML = elemIconHtml(char.element, 'hud-crest-img');
@@ -264,7 +408,7 @@
 
     // Manifest stamp
     const acctObj = accountsMeta.accounts.find((a) => a.slug === state.account);
-    $('manifest-stamp').textContent = `${acctObj ? acctObj.label : state.account} · ${data.characters.length} chars · ${data.weapons.length} wpns · ${data.artifacts.length} arts`;
+    $('manifest-stamp').textContent = `${acctObj ? acctObj.label : state.account} · ${data.characters.length} chars · ${data.weapons.length} wpns · ${data.artifacts.length} arts · ${data.teams.length} teams`;
 
     // Right panel per tab
     const rp = $('char-right');
@@ -283,6 +427,8 @@
     rp.querySelectorAll('.talent-row.is-expandable').forEach((n) => n.addEventListener('click', () => n.classList.toggle('is-open')));
     rp.querySelectorAll('[data-jump-weapon]').forEach((b) => b.addEventListener('click', () => setScreen('weapons', b.dataset.jumpWeapon)));
     rp.querySelectorAll('[data-jump-art]').forEach((b) => b.addEventListener('click', () => setScreen('artifacts', b.dataset.jumpArt)));
+    rp.querySelectorAll('[data-jump-team]').forEach((b) => b.addEventListener('click', () => setScreen('teams', b.dataset.jumpTeam)));
+    rp.querySelectorAll('[data-jump-recipe]').forEach((b) => b.addEventListener('click', () => setScreen('recipes', b.dataset.jumpRecipe)));
   }
 
   function renderCharAttributes(char, gear) {
@@ -292,12 +438,15 @@
     const targetEr = (char.team_meta && char.team_meta.default_er_target) || 120;
     const erClass = gear.totals.enerRech_ >= targetEr ? 'is-ok' : 'is-warn';
     const desc = (char.team_meta && char.team_meta.notes) || `${char.rarity}★ ${char.element} ${char.weapon_type} character.`;
+    const tAuto = char.talents.auto + getTalentBonus(char, 'auto');
+    const tSkill = char.talents.skill + getTalentBonus(char, 'skill');
+    const tBurst = char.talents.burst + getTalentBonus(char, 'burst');
     return `
       <h1 class="rp-name"><span>${esc(char.name)}</span><span class="badge-chip gold" style="font-size:12px">C${char.constellation}</span></h1>
       <div class="rp-asc-stars" title="Ascension ${char.ascension}/6">${ascStars}</div>
       <div class="rp-level-row">
         <div class="rp-level">Level ${char.level} <span>/ ${maxLv}</span></div>
-        <span class="rp-note" style="margin:0">Talents ${char.talents.auto}/${char.talents.skill}/${char.talents.burst}</span>
+        <span class="rp-note" style="margin:0" title="Includes unlocked C3/C5 +3 bonuses">Talents ${tAuto}/${tSkill}/${tBurst}</span>
       </div>
       <div class="rp-xp-bar"><div class="rp-xp-fill" style="width:${xpPct}%"></div></div>
       <div class="stat-table">
@@ -309,7 +458,7 @@
       </div>
       <button class="rp-btn" id="btn-stat-details" type="button">Details</button>
       <p class="rp-desc">${esc(desc)}</p>
-      <p class="rp-note">* Estimated from equipped artifacts, 2pc ER sets &amp; weapon ER (excludes character ascension/base HP/ATK/DEF, which GOOD v3 does not store).</p>
+      <p class="rp-note">* Estimated from equipped artifacts, 2pc ER sets &amp; exact weapon substat (excludes character base/ascension stats &amp; passive effects, which GOOD v3 does not store).</p>
     `;
   }
 
@@ -354,7 +503,7 @@
       <div class="const-arc">
         ${entries.map((c) => {
           const unlocked = c.index <= char.constellation;
-          const cleanEffect = (c.effect || '').replace(/<[^>]+>/g, '');
+          const cleanEffect = cleanMarkup(c.effect);
           const iconHtml = c.icon_url
             ? `<div class="const-icon-ring"><img src="${esc(c.icon_url)}" alt="${esc(c.name)}" loading="lazy" /></div>`
             : `<div class="const-star">${c.index}</div>`;
@@ -386,14 +535,15 @@
     const combatCount = entries.filter((e) => e.kind !== 'passive').length;
     const passiveCount = entries.filter((e) => e.kind === 'passive').length;
     const levelFor = (kind) => (kind === 'auto' || kind === 'skill' || kind === 'burst') ? char.talents[kind] : null;
-    const cleanText = (s) => (s || '').replace(/<[^>]+>/g, '');
 
     return `
       <h1 class="rp-name"><span>Talents</span><span class="badge-chip" style="font-size:12px">${combatCount} Combat · ${passiveCount} Passive</span></h1>
       <div class="talent-list">
         ${entries.map((t) => {
-          const lv = levelFor(t.kind);
-          const desc = cleanText(t.effect);
+          const baseLv = levelFor(t.kind);
+          const bonusLv = baseLv !== null ? getTalentBonus(char, t.kind) : 0;
+          const effLv = baseLv !== null ? baseLv + bonusLv : null;
+          const desc = cleanMarkup(t.effect);
           const isPassive = t.kind === 'passive';
           const lbl = t.label || '';
           const reqAsc = /1st Ascension/i.test(lbl) ? 1 : (/4th Ascension/i.test(lbl) ? 4 : 0);
@@ -401,8 +551,8 @@
           const iconHtml = t.icon_url
             ? `<div class="talent-icon-ring${isPassive ? ' is-passive' : ''}${locked ? ' is-locked' : ''}"><img src="${esc(t.icon_url)}" alt="${esc(t.name)}" loading="lazy" />${locked ? '<span class="talent-lock-badge" title="Unlocks at Ascension Phase ' + reqAsc + '">🔒</span>' : ''}</div>`
             : `<div class="talent-icon-ring${locked ? ' is-locked' : ''}">${locked ? '🔒' : '✦'}</div>`;
-          const rightBadge = lv !== null
-            ? `<div class="talent-lv-wrap"><span class="talent-lv">Lv. ${lv}</span>${lv >= 10 ? '<span class="talent-crown" title="Crowned">👑</span>' : ''}</div>`
+          const rightBadge = effLv !== null
+            ? `<div class="talent-lv-wrap"><span class="talent-lv${bonusLv > 0 ? ' is-boosted' : ''}" title="${bonusLv > 0 ? `Base Lv. ${baseLv} + ${bonusLv} from Constellation` : `Base Lv. ${baseLv}`}">Lv. ${effLv}</span>${bonusLv > 0 ? `<span class="talent-bonus-pill">+${bonusLv}</span>` : ''}${baseLv >= 10 ? '<span class="talent-crown" title="Crowned">👑</span>' : ''}</div>`
             : (locked
               ? `<span class="badge-chip talent-locked-pill">A${reqAsc} 🔒</span>`
               : `<span class="badge-chip" style="font-size:10px">Passive</span>`);
@@ -412,7 +562,7 @@
                 ${iconHtml}
                 <div class="talent-meta">
                   <div class="talent-title">${esc(t.name)}</div>
-                  <div class="talent-sub">${locked ? `Unlocks at Ascension Phase ${reqAsc}` : esc(lbl)}${lv !== null && lv >= 10 ? ' · Crowned' : ''}${desc ? ' · Click for details' : ''}</div>
+                  <div class="talent-sub">${locked ? `Unlocks at Ascension Phase ${reqAsc}` : esc(lbl)}${baseLv !== null && baseLv >= 10 ? ' · Crowned' : ''}${bonusLv > 0 ? ` · Base ${baseLv}+${bonusLv}` : ''}${desc ? ' · Click for details' : ''}</div>
                 </div>
                 ${rightBadge}
               </div>
@@ -432,7 +582,10 @@
   }
 
   function renderCharProfileTab(char, gear) {
+    const data = currentData();
     const tm = char.team_meta || {};
+    const usedTeams = (data.teams || []).filter((t) => (t.slots || []).some((sl) => sl.char_key === char.key));
+    const sigRecipes = (data.recipes || []).filter((r) => (r.specialties || []).some((sp) => sp.character_key === char.key));
     return `
       <h1 class="rp-name"><span>Profile</span></h1>
       <div class="stat-table" style="margin-top:12px">
@@ -447,6 +600,25 @@
         <div class="stat-row"><span class="stat-label">Archetypes</span><span class="stat-val">${esc((tm.archetypes || []).join(', ') || '—')}</span></div>
         <div class="stat-row"><span class="stat-label">Equipped Weapon</span><span class="stat-val">${gear.wpn ? esc(gear.wpn.name) : 'None'}</span></div>
       </div>
+      ${usedTeams.length ? `
+        <div class="profile-links-box">
+          <div class="profile-links-title">In Saved Teams (${usedTeams.length})</div>
+          <div class="profile-links-list">
+            ${usedTeams.map((t) => `<button class="profile-link-chip" data-jump-team="${esc(t.id)}" type="button"><span class="mode-pill mode-${esc(t.mode || 'boss')}">${esc(t.mode || 'team')}</span> ${esc(t.name)}</button>`).join('')}
+          </div>
+        </div>
+      ` : ''}
+      ${sigRecipes.length ? `
+        <div class="profile-links-box">
+          <div class="profile-links-title">Signature Dish</div>
+          <div class="profile-links-list">
+            ${sigRecipes.map((r) => {
+              const sp = r.specialties.find((x) => x.character_key === char.key) || r.specialties[0];
+              return `<button class="profile-link-chip" data-jump-recipe="${esc(r.key)}" type="button"><img class="chip-mini-icon" src="${esc(sp.icon_url || r.icon_url)}" alt="" />${esc(sp.name)} <span style="opacity:0.65">(${esc(r.name)})</span></button>`;
+            }).join('')}
+          </div>
+        </div>
+      ` : ''}
       ${tm.notes ? `<p class="rp-desc">${esc(tm.notes)}</p>` : ''}
     `;
   }
@@ -454,20 +626,22 @@
   function openDetailsModal(char, gear) {
     $('modal-details-title').textContent = `${char.name} — Detailed Gear Stats`;
     const rows = [
+      ['Weapon Base ATK', gear.totals.wpnBaseAtk ? String(gear.totals.wpnBaseAtk) : '—'],
       ['CRIT Rate *', `${gear.totals.critRate_.toFixed(1)}%`],
       ['CRIT DMG *', `${gear.totals.critDMG_.toFixed(1)}%`],
       ['Energy Recharge *', `${gear.totals.enerRech_.toFixed(1)}%`],
       ['Elemental Mastery *', `${Math.round(gear.totals.eleMas)}`],
-      ['ATK% (artifacts)', `${gear.totals.atk_.toFixed(1)}%`],
+      ['ATK% (gear)', `${gear.totals.atk_.toFixed(1)}%`],
       ['Flat ATK (artifacts)', `${Math.round(gear.totals.atk)}`],
-      ['HP% (artifacts)', `${gear.totals.hp_.toFixed(1)}%`],
+      ['HP% (gear)', `${gear.totals.hp_.toFixed(1)}%`],
       ['Flat HP (artifacts)', `${Math.round(gear.totals.hp)}`],
-      ['DEF% (artifacts)', `${gear.totals.def_.toFixed(1)}%`],
+      ['DEF% (gear)', `${gear.totals.def_.toFixed(1)}%`],
       ['Total Artifact CV', `${gear.totalCv.toFixed(1)}`],
     ];
+    if (gear.totals.physical_dmg_ > 0) rows.push(['Physical DMG Bonus (weapon)', `${gear.totals.physical_dmg_.toFixed(1)}%`]);
     $('modal-details-body').innerHTML = `
       <div class="stat-table">${rows.map(([k, v]) => `<div class="stat-row"><span class="stat-label">${k}</span><span class="stat-val">${v}</span></div>`).join('')}</div>
-      <p class="rp-note">* Computed from equipped artifacts + 2pc ER sets + known weapon ER max. Base character HP/ATK/DEF and ascension bonus stats are not part of GOOD v3 exports.</p>
+      <p class="rp-note">* Computed from equipped artifacts (exact Lv.0→max curve), 2pc ER sets &amp; exact weapon substat/Base ATK. Character base HP/ATK/DEF, ascension bonus stats &amp; passive effects are not part of GOOD v3 exports.</p>
     `;
     $('modal-details').hidden = false;
   }
@@ -604,11 +778,85 @@
     `;
   }
 
+  function renderRecipeDetailCard(r) {
+    const data = currentData();
+    const ings = r.ingredients || [];
+    const ingRows = ings.map((ing) => {
+      const mat = data.materialsByKey.get(ing.key) || data.materialsByName.get(String(ing.name || '').toLowerCase()) || null;
+      const owned = mat ? Number(mat.count || 0) : null;
+      const req = Number(ing.count || 0);
+      const ok = owned !== null && owned >= req;
+      const maxCraft = (owned !== null && req > 0) ? Math.floor(owned / req) : null;
+      return { ing, mat, owned, req, ok, maxCraft };
+    });
+    const craftCounts = ingRows.filter((x) => x.maxCraft !== null).map((x) => x.maxCraft);
+    const allKnown = ingRows.length > 0 && ingRows.every((x) => x.owned !== null);
+    const craftableQty = allKnown ? Math.min(...craftCounts) : null;
+    const maxProf = Number(r.max_proficiency || 0);
+    const curProf = Number(r.proficiency || 0);
+    const profPct = maxProf > 0 ? Math.min(100, Math.round((curProf / maxProf) * 100)) : 0;
+
+    return `
+      <div class="ig-card">
+        <div class="ig-card-head r${r.rarity || 1}">
+          <div class="ig-card-meta">
+            <div class="ig-card-name">${esc(r.name)}</div>
+            <div class="ig-card-type">${esc(r.filter_text || 'Dish')}</div>
+            <div class="ig-card-main-label">Proficiency</div>
+            <div class="ig-card-main-val" style="font-size:20px">${r.unlocked ? (r.mastered ? `Mastered (${curProf}/${maxProf})` : `${curProf} / ${maxProf}`) : 'Locked'}</div>
+            <div class="ig-card-stars">${stars(r.rarity || 1)}</div>
+          </div>
+          <img class="ig-card-icon" src="${esc(r.icon_url)}" alt="${esc(r.name)}" />
+        </div>
+        <div class="ig-card-body">
+          <div class="ig-lv-row">
+            <span class="ig-tag-pill"${r.unlocked ? ' style="background:#2f855a;color:#fff"' : ''}>${r.unlocked ? (r.mastered ? 'Mastered' : 'Unlocked') : 'Not Unlocked'}</span>
+            ${craftableQty !== null && craftableQty > 0 ? `<span class="ig-tag-pill" style="background:#2b6cb0;color:#fff">Can Cook ×${craftableQty}</span>` : ''}
+            ${r.version ? `<span class="ig-tag-pill">v${esc(r.version)}</span>` : ''}
+          </div>
+          ${r.unlocked && maxProf > 0 ? `<div class="ig-prof-bar"><div class="ig-prof-fill${r.mastered ? ' is-mastered' : ''}" style="width:${profPct}%"></div></div>` : ''}
+          ${r.effect ? `<div class="ig-recipe-effect">${esc(r.effect)}</div>` : ''}
+          ${ingRows.length ? `
+            <div class="ig-divider"></div>
+            <div class="ig-sub-heading">Ingredients</div>
+            <ul class="ig-ing-list">
+              ${ingRows.map(({ ing, mat, owned, req, ok }) => `
+                <li>
+                  <span class="ig-ing-name">${mat ? `<img src="${esc(mat.icon_url)}" alt="" />` : ''}${esc(ing.name)}</span>
+                  <span class="ig-ing-qty ${owned === null ? '' : (ok ? 'is-ok' : 'is-short')}">${owned !== null ? `${owned.toLocaleString()} / ${req}` : `×${req}`}</span>
+                </li>
+              `).join('')}
+            </ul>
+          ` : ''}
+          ${(r.specialties && r.specialties.length) ? `
+            <div class="ig-divider"></div>
+            <div class="ig-sub-heading">Character Specialty</div>
+            ${r.specialties.map((sp) => {
+              const owner = sp.character_key ? data.charactersByKey.get(sp.character_key) : null;
+              return `
+                <div class="ig-specialty-card">
+                  <img src="${esc(sp.icon_url || r.icon_url)}" alt="${esc(sp.name)}" />
+                  <div class="ig-specialty-meta">
+                    <div class="ig-specialty-name">${esc(sp.name)}</div>
+                    <div class="ig-specialty-char">${esc(sp.character_name || sp.character_key || '')}</div>
+                    ${sp.effect ? `<div class="ig-specialty-eff">${esc(sp.effect)}</div>` : ''}
+                  </div>
+                </div>
+                ${owner ? `<button class="ig-owner-link" style="width:100%;margin-top:4px" data-jump-char="${esc(owner.key)}" type="button">View ${esc(owner.name)}</button>` : ''}
+              `;
+            }).join('')}
+          ` : ''}
+          ${r.description ? `<p class="wpn-lore">${esc(r.description)}</p>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
   // ==================== INVENTORY SCREENS ====================
   function renderInventoryScreen() {
     const data = currentData();
     const s = state.screen;
-    const labelMap = { weapons: 'Weapons', artifacts: 'Artifacts', devitems: 'Character Development Items', materials: 'Materials' };
+    const labelMap = { weapons: 'Weapons', artifacts: 'Artifacts', devitems: 'Character Development Items', materials: 'Materials', recipes: 'Food & Recipes' };
     $('hud-breadcrumb').textContent = `Inventory / ${labelMap[s]}`;
     $('hud-sub').textContent = accountsMeta.accounts.find((a) => a.slug === state.account)?.label || state.account;
     $('hud-crest').innerHTML = INVENTORY_BAG_SVG;
@@ -651,19 +899,35 @@
       else if (state.invSort === 'rarity') items.sort((a, b) => b.rarity - a.rarity || b.total_cv - a.total_cv);
       else if (state.invSort === 'set') items.sort((a, b) => a.set_name.localeCompare(b.set_name) || b.total_cv - a.total_cv);
       else items.sort((a, b) => b.total_cv - a.total_cv || b.level - a.level);
+    } else if (s === 'recipes') {
+      const types = [['All', 'All'], ['COOK_FOOD_ATTACK', 'ATK-Boost'], ['COOK_FOOD_HEAL', 'Recovery'], ['COOK_FOOD_DEFENSE', 'DEF-Boost'], ['COOK_FOOD_FUNCTION', 'Adventurer']];
+      filtersHtml = types.map(([k, lbl]) => `<button class="inv-chip${state.invFilter === k ? ' is-active' : ''}" data-f="${k}" type="button">${lbl}</button>`).join('')
+        + `<button class="inv-chip${state.recipeUnlockedOnly ? ' is-active' : ''}" data-ru="1" type="button">Unlocked</button>`
+        + `<button class="inv-chip${state.recipeMasteredOnly ? ' is-active' : ''}" data-rm="1" type="button">Mastered</button>`
+        + `<button class="inv-chip${state.recipeSpecialtyOnly ? ' is-active' : ''}" data-rs="1" type="button">Specialty</button>`;
+      sortOpts = [['default', 'Sort: Rarity'], ['prof', 'Sort: Proficiency'], ['name', 'Sort: Name']];
+      items = (data.recipes || [])
+        .filter((r) => state.invFilter === 'All' || r.filter_type === state.invFilter)
+        .filter((r) => !state.recipeUnlockedOnly || r.unlocked)
+        .filter((r) => !state.recipeMasteredOnly || r.mastered)
+        .filter((r) => !state.recipeSpecialtyOnly || (r.specialties && r.specialties.length > 0))
+        .filter((r) => !q || (r.name || '').toLowerCase().includes(q) || (r.effect || '').toLowerCase().includes(q) || (r.filter_text || '').toLowerCase().includes(q) || (r.specialties || []).some((sp) => (sp.character_name || '').toLowerCase().includes(q) || (sp.name || '').toLowerCase().includes(q)));
+      if (state.invSort === 'prof') items.sort((a, b) => (Number(b.proficiency || 0) - Number(a.proficiency || 0)) || (b.unlocked - a.unlocked) || (b.rarity - a.rarity));
+      else if (state.invSort === 'name') items.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+      else items.sort((a, b) => (Number(b.unlocked) - Number(a.unlocked)) || ((b.rarity || 0) - (a.rarity || 0)) || String(a.name || '').localeCompare(String(b.name || '')));
     } else {
       const isDev = s === 'devitems';
       const pool = data.materials.filter((m) => isDev ? DEV_ITEM_CATEGORIES.has(m.category) : !DEV_ITEM_CATEGORIES.has(m.category));
       const subTypes = isDev
-        ? [['All', 'All'], ['Talent', 'Talent Books'], ['Weapon Ascension', 'Weapon Asc.'], ['Character Ascension', 'Boss/Char Asc.'], ['Enhancement', 'Drops'], ['EXP', 'EXP']]
-        : [['All', 'All'], ['Local Specialty', 'Specialties'], ['Cooking', 'Cooking'], ['Forging Ore', 'Ores'], ['WOOD', 'Wood'], ['Fish', 'Fish/Bait']];
+        ? [['All', 'All'], ['Talent', 'Talent Books'], ['Weapon Ascension', 'Weapon Asc.'], ['char_asc', 'Boss/Char Asc.'], ['Enhancement', 'Drops'], ['EXP', 'EXP']]
+        : [['All', 'All'], ['Local Specialty', 'Specialties'], ['Cooking', 'Cooking'], ['Forging Ore', 'Ores'], ['WOOD', 'Wood'], ['fish_bait', 'Fish/Bait']];
       filtersHtml = subTypes.map(([k, lbl]) => `<button class="inv-chip${state.invFilter === k ? ' is-active' : ''}" data-f="${k}" type="button">${lbl}</button>`).join('')
         + `<button class="inv-chip${state.invOwnedOnly ? ' is-active' : ''}" data-owned="1" type="button">Owned Only</button>`
         + (isDev ? `<button class="inv-chip${state.invSubFilter === 'today' ? ' is-active' : ''}" data-sf="${state.invSubFilter === 'today' ? 'All' : 'today'}" type="button">Open Today</button>` : '');
       sortOpts = [['default', 'Sort: Count'], ['rarity', 'Sort: Rarity'], ['name', 'Sort: Name']];
       items = pool
         .filter((m) => !state.invOwnedOnly || m.count > 0)
-        .filter((m) => state.invFilter === 'All' || (m.type_text || '').includes(state.invFilter) || m.category === state.invFilter)
+        .filter((m) => matchMaterialFilter(m, state.invFilter, isDev))
         .filter((m) => state.invSubFilter !== 'today' || (m.days_of_week || []).includes(TODAY_NAME))
         .filter((m) => !q || m.name.toLowerCase().includes(q) || (m.type_text || '').toLowerCase().includes(q));
       if (state.invSort === 'rarity') items.sort((a, b) => (b.rarity || 0) - (a.rarity || 0) || b.count - a.count);
@@ -676,6 +940,9 @@
     $('inv-filters').querySelectorAll('[data-rf]').forEach((b) => b.addEventListener('click', () => { state.invRarityFilter = b.dataset.rf; renderInventoryScreen(); }));
     $('inv-filters').querySelectorAll('[data-sf]').forEach((b) => b.addEventListener('click', () => { state.invSubFilter = b.dataset.sf; renderInventoryScreen(); }));
     $('inv-filters').querySelectorAll('[data-owned]').forEach((b) => b.addEventListener('click', () => { state.invOwnedOnly = !state.invOwnedOnly; renderInventoryScreen(); }));
+    $('inv-filters').querySelectorAll('[data-ru]').forEach((b) => b.addEventListener('click', () => { state.recipeUnlockedOnly = !state.recipeUnlockedOnly; renderInventoryScreen(); }));
+    $('inv-filters').querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => { state.recipeMasteredOnly = !state.recipeMasteredOnly; renderInventoryScreen(); }));
+    $('inv-filters').querySelectorAll('[data-rs]').forEach((b) => b.addEventListener('click', () => { state.recipeSpecialtyOnly = !state.recipeSpecialtyOnly; renderInventoryScreen(); }));
 
     const sortSel = $('inv-sort');
     sortSel.innerHTML = sortOpts.map(([v, l]) => `<option value="${v}"${state.invSort === v ? ' selected' : ''}>${l}</option>`).join('');
@@ -714,6 +981,18 @@
           <div class="inv-card-label">+${it.level}</div>
         </button>`;
       }
+      if (s === 'recipes') {
+        const badge = it.mastered ? '✓' : (it.unlocked ? `${it.proficiency || 0}/${it.max_proficiency || 0}` : '🔒');
+        return `<button class="inv-card${isSel ? ' is-selected' : ''}${!it.unlocked ? ' is-zero' : ''}" data-id="${esc(id)}" type="button" title="${esc(it.name)}">
+          <div class="inv-card-art r${it.rarity || 1}">
+            <span class="inv-card-ref${it.mastered ? ' is-mastered' : ''}">${badge}</span>
+            ${(it.specialties && it.specialties.length) ? `<span class="inv-card-owner" title="Has Character Specialty (${esc(it.specialties[0].character_name || '')})">★</span>` : ''}
+            <img src="${esc(it.icon_url)}" alt="${esc(it.name)}" loading="lazy" />
+            <div class="inv-card-stars">${stars(it.rarity || 1)}</div>
+          </div>
+          <div class="inv-card-label">${esc(String(it.name || '').length > 11 ? `${String(it.name).slice(0, 10)}…` : (it.name || ''))}</div>
+        </button>`;
+      }
       return `<button class="inv-card${isSel ? ' is-selected' : ''}${it.count === 0 ? ' is-zero' : ''}" data-id="${esc(id)}" type="button" title="${esc(it.name)}">
         <div class="inv-card-art r${it.rarity || 1}">
           <img src="${esc(it.icon_url)}" alt="${esc(it.name)}" loading="lazy" />
@@ -732,9 +1011,303 @@
     if (!selected) { detail.innerHTML = ''; return; }
     if (s === 'weapons') detail.innerHTML = renderWeaponDetailCard(selected, true);
     else if (s === 'artifacts') detail.innerHTML = renderArtifactDetailCard(selected, true);
+    else if (s === 'recipes') detail.innerHTML = renderRecipeDetailCard(selected);
     else detail.innerHTML = renderMaterialDetailCard(selected);
 
-    detail.querySelectorAll('[data-jump-char]').forEach((b) => b.addEventListener('click', () => selectCharacter(b.dataset.jumpChar, s === 'weapons' ? 'weapons' : 'artifacts')));
+    detail.querySelectorAll('[data-jump-char]').forEach((b) => b.addEventListener('click', () => selectCharacter(b.dataset.jumpChar, s === 'weapons' ? 'weapons' : s === 'artifacts' ? 'artifacts' : 'profile')));
+  }
+
+  // ==================== PARTY SETUP / TEAMS SCREEN ====================
+  function renderTeamsScreen() {
+    const data = currentData();
+    const acctLabel = accountsMeta.accounts.find((a) => a.slug === state.account)?.label || state.account;
+    $('hud-breadcrumb').textContent = 'Party Setup / Saved Teams';
+    $('hud-sub').textContent = `${acctLabel} · ${(data.teams || []).length} team${(data.teams || []).length === 1 ? '' : 's'}`;
+    $('hud-crest').innerHTML = INVENTORY_BAG_SVG;
+
+    const modes = ['All', 'boss', 'abyss', 'stygian'];
+    const filtersEl = $('teams-filters');
+    filtersEl.innerHTML = modes.map((m) => `<button class="inv-chip${state.teamsModeFilter === m ? ' is-active' : ''}" data-tmode="${m}" type="button">${m === 'All' ? 'All Modes' : m[0].toUpperCase() + m.slice(1)}</button>`).join('');
+    filtersEl.querySelectorAll('[data-tmode]').forEach((b) => b.addEventListener('click', () => { state.teamsModeFilter = b.dataset.tmode; renderTeamsScreen(); }));
+
+    const q = state.teamsSearch.trim().toLowerCase();
+    const teams = (data.teams || [])
+      .filter((t) => state.teamsModeFilter === 'All' || t.mode === state.teamsModeFilter)
+      .filter((t) => {
+        if (!q) return true;
+        if ((t.name || '').toLowerCase().includes(q) || (t.archetype || '').toLowerCase().includes(q)) return true;
+        return (t.slots || []).some((sl) => {
+          const ch = data.charactersByKey.get(sl.char_key);
+          return sl.char_key.toLowerCase().includes(q) || (ch && ch.name.toLowerCase().includes(q));
+        });
+      });
+
+    $('teams-counter').textContent = `${teams.length} team${teams.length === 1 ? '' : 's'}`;
+    const emptyEl = $('teams-empty');
+    if (!(data.teams || []).length) {
+      emptyEl.textContent = `No saved teams configured for ${acctLabel} yet. Switch accounts above to view another roster's parties.`;
+      emptyEl.hidden = false;
+      $('teams-list').innerHTML = '';
+      return;
+    }
+    emptyEl.textContent = 'No saved teams match your current filter.';
+    emptyEl.hidden = teams.length > 0;
+
+    $('teams-list').innerHTML = teams.map((t) => {
+      const isHi = state.teamsHighlightId && state.teamsHighlightId === t.id;
+      const resonances = (t.resonances || []).map((res) => `<span class="team-res-pill">${esc(res)}</span>`).join('');
+      const warnings = (t.warnings || []);
+      const slotCards = (t.slots || []).map((sl) => {
+        const ch = data.charactersByKey.get(sl.char_key);
+        const wpn = sl.assigned_weapon_id ? data.weaponsById.get(sl.assigned_weapon_id) : null;
+        const arts = (sl.assigned_artifact_ids || []).map((id) => data.artifactsById.get(id)).filter(Boolean);
+        let er = 100;
+        let cv = 0;
+        const sets = {};
+        for (const a of arts) {
+          cv += a.total_cv || 0;
+          sets[a.set_key] = sets[a.set_key] || { name: a.set_name, count: 0 };
+          sets[a.set_key].count++;
+          if (a.main_stat_key === 'enerRech_') er += getArtifactMainVal(a);
+          for (const sub of (a.substats || [])) {
+            if (!sub.unactivated && sub.key === 'enerRech_') er += sub.value;
+          }
+        }
+        const ws = getWeaponExactStats(wpn);
+        if (ws && ws.subKey === 'enerRech_') er += ws.subNum;
+        const er2pc = new Set((constantsData && constantsData.ER_2PC_SETS) || []);
+        for (const [sk, info] of Object.entries(sets)) {
+          if (info.count >= 2 && er2pc.has(sk)) er += 20;
+        }
+        const targetEr = Number(sl.target_er || 0);
+        const erOk = !targetEr || er >= targetEr;
+        const erPct = targetEr ? Math.min(100, Math.round((er / targetEr) * 100)) : 100;
+        const setSummary = Object.values(sets).sort((a, b) => b.count - a.count)
+          .filter((x) => x.count >= 2)
+          .map((x) => `${x.count >= 4 ? '4pc' : '2pc'} ${x.name}`).join(' + ') || (sl.artifact_set_goal || []).join(', ') || 'No set';
+
+        return `
+          <div class="team-slot-card${ch ? ` el-${esc(ch.element.toLowerCase())}` : ''}">
+            <button class="team-slot-head" data-jump-char="${esc(sl.char_key)}" type="button" title="Open ${esc(ch ? ch.name : sl.char_key)}">
+              <div class="team-slot-avatar r${ch ? ch.rarity : 4}">
+                ${ch ? `<img src="${esc(ch.icon_url)}" alt="${esc(ch.name)}" loading="lazy" />` : ''}
+                ${ch ? `<span class="team-slot-elem">${elemIconHtml(ch.element, 'elem-icon-xs')}</span>` : ''}
+              </div>
+              <div class="team-slot-title">
+                <div class="team-slot-name">${esc(ch ? ch.name : sl.char_key)}</div>
+                <div class="team-slot-meta">${ch ? `Lv.${ch.level} · C${ch.constellation}` : 'Missing'} · <span class="team-role">${esc((sl.role || '').replace(/_/g, ' '))}</span></div>
+              </div>
+            </button>
+            ${wpn ? `
+              <button class="team-slot-wpn" data-jump-weapon="${esc(wpn.id)}" type="button" title="Inspect ${esc(wpn.name)}">
+                <img src="${esc(wpn.icon_url)}" alt="${esc(wpn.name)}" loading="lazy" />
+                <span>${esc(wpn.name)}</span>
+                <span class="team-wpn-lv">Lv.${wpn.level} R${wpn.refinement}</span>
+              </button>
+            ` : `<div class="team-slot-wpn is-empty">No weapon assigned</div>`}
+            <div class="team-slot-arts">
+              <div class="team-art-set">${esc(setSummary)}</div>
+              <div class="team-art-metrics"><span>CV ${cv.toFixed(1)}</span><span>${arts.length}/5 pcs</span></div>
+              ${targetEr ? `
+                <div class="team-er-row">
+                  <span class="${erOk ? 'is-ok' : 'is-warn'}">ER ${er.toFixed(1)}% / ${targetEr}%</span>
+                  <div class="team-er-bar"><div class="team-er-fill ${erOk ? 'is-ok' : 'is-warn'}" style="width:${erPct}%"></div></div>
+                </div>
+              ` : ''}
+            </div>
+            ${sl.slot_notes ? `<div class="team-slot-note">${esc(sl.slot_notes)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article class="team-card${isHi ? ' is-highlighted' : ''}" data-team-id="${esc(t.id)}">
+          <div class="team-card-head">
+            <div class="team-card-title-wrap">
+              <span class="mode-pill mode-${esc(t.mode || 'boss')}">${esc(t.mode || 'team')}</span>
+              <h2 class="team-card-title">${esc(t.name)}</h2>
+              ${t.archetype ? `<span class="badge-chip">${esc(t.archetype)}</span>` : ''}
+            </div>
+            <div class="team-resonances">${resonances}</div>
+          </div>
+          <div class="team-slots-grid">${slotCards}</div>
+          ${warnings.length ? `<div class="team-warnings">${warnings.map((w) => `<div>⚠ ${esc(w)}</div>`).join('')}</div>` : ''}
+        </article>
+      `;
+    }).join('');
+
+    const listEl = $('teams-list');
+    listEl.querySelectorAll('[data-jump-char]').forEach((b) => b.addEventListener('click', () => selectCharacter(b.dataset.jumpChar, 'attributes')));
+    listEl.querySelectorAll('[data-jump-weapon]').forEach((b) => b.addEventListener('click', () => setScreen('weapons', b.dataset.jumpWeapon)));
+
+    if (state.teamsHighlightId) {
+      const target = listEl.querySelector(`[data-team-id="${CSS.escape(state.teamsHighlightId)}"]`);
+      if (target) target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      state.teamsHighlightId = null;
+    }
+  }
+
+  // ==================== WISHES / PITY SCREEN ====================
+  function renderWishesScreen() {
+    const data = currentData();
+    const pity = data.pity || { banners: {}, resources: {}, history: [], summary: {} };
+    const res = pity.resources || {};
+    const sum = pity.summary || {};
+    const banners = pity.banners || {};
+    const acctLabel = accountsMeta.accounts.find((a) => a.slug === state.account)?.label || state.account;
+
+    $('hud-breadcrumb').textContent = 'Wishes / Pity Tracker';
+    $('hud-sub').textContent = `${acctLabel} · ${Number(sum.total_logged || (pity.history || []).length)} logged`;
+    $('hud-crest').innerHTML = WISH_STAR_SVG;
+
+    const totalAvail = Number(sum.total_intertwined_pulls || 0) + Number(sum.total_starglitter_pulls || 0);
+    const resEl = $('wishes-resources');
+    resEl.innerHTML = `
+      <div class="wish-kpi-card wish-kpi-primo">
+        <div class="wish-kpi-label">Primogems</div>
+        <div class="wish-kpi-val">${Number(res.primogems || 0).toLocaleString()}</div>
+      </div>
+      <div class="wish-kpi-card">
+        <div class="wish-kpi-label">Intertwined Fate</div>
+        <div class="wish-kpi-val">${Number(res.intertwined_fate || 0).toLocaleString()} <span class="wish-kpi-sub">(${totalAvail} w/ SG)</span></div>
+      </div>
+      <div class="wish-kpi-card">
+        <div class="wish-kpi-label">Acquaint Fate</div>
+        <div class="wish-kpi-val">${Number(res.acquaint_fate || 0).toLocaleString()}</div>
+      </div>
+      <div class="wish-kpi-card">
+        <div class="wish-kpi-label">Starglitter</div>
+        <div class="wish-kpi-val">${Number(res.starglitter || 0).toLocaleString()} <span class="wish-kpi-sub">(+${Number(sum.total_starglitter_pulls || 0)} pulls)</span></div>
+      </div>
+      <div class="wish-kpi-card">
+        <div class="wish-kpi-label">5★ Pulled</div>
+        <div class="wish-kpi-val" style="color:var(--star-gold)">${Number(sum.five_star_count || 0)} <span class="wish-kpi-sub">Avg ${sum.avg_5_pity != null ? Number(sum.avg_5_pity).toFixed(1) : '—'}</span></div>
+      </div>
+      <div class="wish-kpi-card">
+        <div class="wish-kpi-label">50/50 Win Rate</div>
+        <div class="wish-kpi-val">${sum.fifty_fifty_win_rate != null ? `${Number(sum.fifty_fifty_win_rate).toFixed(0)}%` : '—'} <span class="wish-kpi-sub">${Number(sum.fifty_fifty_wins || 0)}W / ${Number(sum.fifty_fifty_losses || 0)}L</span></div>
+      </div>
+    `;
+
+    const bannerDefs = [
+      ['character', 'Character Event', 'event'],
+      ['weapon', 'Weapon Event', 'weapon'],
+      ['chronicled', 'Chronicled Wish', 'chronicled'],
+      ['standard', 'Standard Wish', 'standard'],
+    ];
+
+    $('wishes-banners').innerHTML = bannerDefs.map(([key, title, cls]) => {
+      const b = banners[key] || {};
+      const pity5 = Number(b.pity_5 || 0);
+      const hard5 = Number(b.hard_pity_5 || 90);
+      const soft5 = Number(b.soft_pity_5 || 74);
+      const pity4 = Number(b.pity_4 || 0);
+      const pct5 = Math.min(100, Math.round((pity5 / hard5) * 100));
+      const softPos = Math.min(100, Math.round((soft5 / hard5) * 100));
+      const inSoft = pity5 >= soft5;
+      const status = String(b.next_5_status || '—');
+      const isGuaranteed = /guaranteed/i.test(status);
+      const toSoft = Math.max(0, soft5 - pity5);
+      const toHard = Math.max(0, hard5 - pity5);
+      const ratePct = b.next_5_rate != null ? `${(Number(b.next_5_rate) * 100).toFixed(1)}%` : '—';
+      const targetMeta = b.fate_target_key ? weaponsMeta[b.fate_target_key] : null;
+      const targetName = targetMeta ? targetMeta.name : b.fate_target_key;
+      const extras = [];
+      if (key === 'character') {
+        if (b.guaranteed_featured_4) extras.push('<span class="wish-extra-pill is-gold">4★ Guaranteed</span>');
+        if (b.radiance_counter !== undefined) extras.push(`<span class="wish-extra-pill">Radiance ${Number(b.radiance_counter || 0)}/3</span>`);
+      }
+      if (key === 'weapon' || key === 'chronicled') {
+        const fp = Number(b.fate_points || 0);
+        extras.push(`<span class="wish-extra-pill${fp > 0 ? ' is-gold' : ''}">Fate Points ${fp}/1</span>`);
+        if (targetName) extras.push(`<span class="wish-extra-pill">Path: ${esc(targetName)}</span>`);
+      }
+
+      return `
+        <article class="wish-banner-card banner-${cls}">
+          <div class="wish-banner-head">
+            <h2 class="wish-banner-title">${title}</h2>
+            <span class="wish-status-pill${isGuaranteed ? ' is-guaranteed' : ''}">${esc(status)}</span>
+          </div>
+          <div class="wish-pity-big">
+            <span class="wish-pity-num${inSoft ? ' is-soft' : ''}">${pity5}</span>
+            <span class="wish-pity-den">/ ${hard5}</span>
+            <span class="wish-rate-chip">Rate ${ratePct}</span>
+          </div>
+          <div class="wish-pity-bar" title="Soft pity starts at ${soft5}">
+            <div class="wish-pity-fill${inSoft ? ' is-soft' : ''}" style="width:${pct5}%"></div>
+            <div class="wish-soft-mark" style="left:${softPos}%"></div>
+          </div>
+          <div class="wish-pity-meta">
+            <span>4★ Pity: <strong>${pity4}</strong> / 10</span>
+            <span>${inSoft ? `In soft pity (${toHard} to hard)` : `${toSoft} to soft · ${toHard} to hard`}</span>
+          </div>
+          ${extras.length ? `<div class="wish-extras">${extras.join('')}</div>` : ''}
+        </article>
+      `;
+    }).join('');
+
+    const bFilters = [['All', 'All Banners'], ['character', 'Character'], ['weapon', 'Weapon'], ['chronicled', 'Chronicled'], ['standard', 'Standard']];
+    const rFilters = [['All', 'All ★'], ['5', '5★'], ['4', '4★']];
+    const filtersEl = $('wishes-filters');
+    filtersEl.innerHTML = bFilters.map(([k, lbl]) => `<button class="inv-chip${state.wishBannerFilter === k ? ' is-active' : ''}" data-wb="${k}" type="button">${lbl}</button>`).join('')
+      + rFilters.map(([k, lbl]) => `<button class="inv-chip${state.wishRarityFilter === k ? ' is-active' : ''}" data-wr="${k}" type="button">${lbl}</button>`).join('');
+    filtersEl.querySelectorAll('[data-wb]').forEach((b) => b.addEventListener('click', () => { state.wishBannerFilter = b.dataset.wb; renderWishesScreen(); }));
+    filtersEl.querySelectorAll('[data-wr]').forEach((b) => b.addEventListener('click', () => { state.wishRarityFilter = b.dataset.wr; renderWishesScreen(); }));
+
+    const q = state.wishSearch.trim().toLowerCase();
+    const outcomeLabels = {
+      won_50_50: ['Won 50/50', 'win'],
+      lost_50_50: ['Lost 50/50', 'loss'],
+      guaranteed: ['Guaranteed', 'win'],
+      featured: ['Featured', 'feat'],
+      off_banner: ['Off-Banner', 'off'],
+      standard: ['Standard', 'std'],
+    };
+
+    const history = (pity.history || [])
+      .filter((h) => state.wishBannerFilter === 'All' || h.banner === state.wishBannerFilter)
+      .filter((h) => state.wishRarityFilter === 'All' || Number(h.rarity) === Number(state.wishRarityFilter))
+      .filter((h) => !q || (h.item_name || '').toLowerCase().includes(q) || (h.banner || '').toLowerCase().includes(q) || (h.notes || '').toLowerCase().includes(q) || (h.outcome || '').toLowerCase().includes(q));
+
+    $('wishes-counter').textContent = `${history.length} pull${history.length === 1 ? '' : 's'}`;
+    const emptyEl = $('wishes-empty');
+    if (!(pity.history || []).length) {
+      emptyEl.textContent = `No pulls logged for ${acctLabel} yet. All pity counters are currently at 0.`;
+      emptyEl.hidden = false;
+      $('wishes-history').innerHTML = '';
+      return;
+    }
+    emptyEl.textContent = 'No pulls match your current filters.';
+    emptyEl.hidden = history.length > 0;
+
+    $('wishes-history').innerHTML = history.map((h) => {
+      const [outLbl, outCls] = outcomeLabels[h.outcome] || [h.outcome || '—', 'std'];
+      const ownedChar = h.item_type === 'character' ? data.charactersByKey.get(h.item_key) : null;
+      const ownedWpn = h.item_type === 'weapon' ? data.weapons.find((w) => w.key === h.item_key) : null;
+      const pityCls = h.rarity === 5 ? (h.pity < 40 ? 'is-early' : h.pity >= 74 ? 'is-late' : 'is-mid') : '';
+      const clickableAttr = ownedChar
+        ? `data-jump-char="${esc(ownedChar.key)}"`
+        : (ownedWpn ? `data-jump-weapon="${esc(ownedWpn.id)}"` : '');
+      const tag = clickableAttr ? 'button' : 'div';
+      return `
+        <${tag} class="wish-hist-row r${h.rarity || 4}${clickableAttr ? ' is-clickable' : ''}" ${clickableAttr}${clickableAttr ? ' type="button"' : ''}>
+          <div class="wish-hist-icon r${h.rarity || 4}">
+            ${h.icon_url ? `<img src="${esc(h.icon_url)}" alt="${esc(h.item_name)}" loading="lazy" />` : ''}
+          </div>
+          <div class="wish-hist-main">
+            <div class="wish-hist-name">${esc(h.item_name)} <span class="wish-hist-stars">${stars(h.rarity || 4)}</span></div>
+            <div class="wish-hist-sub">${esc(h.date || '—')} · ${esc(h.banner || '—')}${h.notes ? ` · ${esc(h.notes)}` : ''}</div>
+          </div>
+          <span class="wish-outcome-pill out-${outCls}">${esc(outLbl)}</span>
+          <span class="wish-pity-pill ${pityCls}">Pity ${Number(h.pity || 0)}</span>
+        </${tag}>
+      `;
+    }).join('');
+
+    const histEl = $('wishes-history');
+    histEl.querySelectorAll('[data-jump-char]').forEach((b) => b.addEventListener('click', () => selectCharacter(b.dataset.jumpChar, 'attributes')));
+    histEl.querySelectorAll('[data-jump-weapon]').forEach((b) => b.addEventListener('click', () => setScreen('weapons', b.dataset.jumpWeapon)));
   }
 
   // ==================== SIDE-BY-SIDE COMPARE MODAL ====================
@@ -802,18 +1375,48 @@
       const wA = dA.weapons.find((w) => w.id === state.cmpItemA);
       const wB = dB.weapons.find((w) => w.id === state.cmpItemB);
       if (!wA || !wB) { grid.innerHTML = ''; return; }
-      grid.innerHTML = `<div class="cmp-col">${renderWeaponDetailCard(wA, false)}</div><div class="cmp-col">${renderWeaponDetailCard(wB, false)}</div>`;
+      const sA = getWeaponExactStats(wA);
+      const sB = getWeaponExactStats(wB);
+      const sameSub = sA && sB && sA.subKey && sA.subKey === sB.subKey;
+      const wpnCmp = (w, s, ow, os) => `
+        <div class="cmp-col">
+          <div class="stat-table cmp-summary-table">
+            <div class="stat-row"><span class="stat-label">Rarity</span><span class="stat-val ${cmpClass(w.rarity, ow.rarity)}">${stars(w.rarity)}</span></div>
+            <div class="stat-row"><span class="stat-label">Level</span><span class="stat-val ${cmpClass(w.level, ow.level)}">${w.level} / ${maxLvForAsc(w.ascension)}</span></div>
+            <div class="stat-row"><span class="stat-label">Refinement</span><span class="stat-val ${cmpClass(w.refinement, ow.refinement)}">R${w.refinement}</span></div>
+            <div class="stat-row"><span class="stat-label">Base ATK</span><span class="stat-val ${s && os ? cmpClass(s.baseAtk, os.baseAtk) : ''}">${s ? s.baseAtk : '—'}</span></div>
+            <div class="stat-row"><span class="stat-label">${esc(s ? s.subLabel : 'Substat')}</span><span class="stat-val ${sameSub ? cmpClass(s.subNum, os.subNum) : ''}">${s ? esc(s.subText) : '—'}</span></div>
+          </div>
+          ${renderWeaponDetailCard(w, false)}
+        </div>`;
+      grid.innerHTML = wpnCmp(wA, sA, wB, sB) + wpnCmp(wB, sB, wA, sA);
     } else {
       const aA = dA.artifacts.find((a) => a.id === state.cmpItemA);
       const aB = dB.artifacts.find((a) => a.id === state.cmpItemB);
       if (!aA || !aB) { grid.innerHTML = ''; return; }
-      grid.innerHTML = `<div class="cmp-col">${renderArtifactDetailCard(aA, false)}</div><div class="cmp-col">${renderArtifactDetailCard(aB, false)}</div>`;
+      const sameMain = aA.main_stat_key === aB.main_stat_key;
+      const mA = getArtifactMainVal(aA);
+      const mB = getArtifactMainVal(aB);
+      const artCmp = (a, ma, oa, oma) => `
+        <div class="cmp-col">
+          <div class="stat-table cmp-summary-table">
+            <div class="stat-row"><span class="stat-label">Rarity</span><span class="stat-val ${cmpClass(a.rarity, oa.rarity)}">${stars(a.rarity)}</span></div>
+            <div class="stat-row"><span class="stat-label">Level</span><span class="stat-val ${cmpClass(a.level, oa.level)}">+${a.level}</span></div>
+            <div class="stat-row"><span class="stat-label">Total CV</span><span class="stat-val ${cmpClass(a.total_cv || 0, oa.total_cv || 0)}">${Number(a.total_cv || 0).toFixed(1)}</span></div>
+            <div class="stat-row"><span class="stat-label">Substat CV</span><span class="stat-val ${cmpClass(a.substat_cv || 0, oa.substat_cv || 0)}">${Number(a.substat_cv || 0).toFixed(1)}</span></div>
+            <div class="stat-row"><span class="stat-label">${esc(STAT_LABELS[a.main_stat_key] || a.main_stat_key)}</span><span class="stat-val ${sameMain ? cmpClass(ma, oma) : ''}">${fmtMainVal(a)}</span></div>
+          </div>
+          ${renderArtifactDetailCard(a, false)}
+        </div>`;
+      grid.innerHTML = artCmp(aA, mA, aB, mB) + artCmp(aB, mB, aA, mA);
     }
   }
 
   // ==================== MAIN RENDER & EVENTS ====================
   function render() {
     if (state.screen === 'characters') renderCharactersScreen();
+    else if (state.screen === 'teams') renderTeamsScreen();
+    else if (state.screen === 'wishes') renderWishesScreen();
     else renderInventoryScreen();
   }
 
@@ -828,23 +1431,22 @@
   function stepCharTab(delta) {
     const idx = CHAR_TABS.indexOf(state.charTab);
     state.charTab = CHAR_TABS[(idx + delta + CHAR_TABS.length) % CHAR_TABS.length];
+    syncUrl();
     renderCharactersScreen();
   }
 
   function bindEvents() {
     $('account-select').addEventListener('change', async (e) => {
       state.account = e.target.value;
-      const url = new URL(location.href);
-      url.searchParams.set('account', state.account);
-      history.replaceState(null, '', url);
       await loadAccountData(state.account);
       state.charKey = null;
       state.invSelectedId = null;
+      syncUrl();
       render();
     });
 
     document.querySelectorAll('button[data-screen]').forEach((b) => b.addEventListener('click', () => setScreen(b.dataset.screen)));
-    document.querySelectorAll('.char-menu-btn').forEach((b) => b.addEventListener('click', () => { state.charTab = b.dataset.ctab; renderCharactersScreen(); }));
+    document.querySelectorAll('.char-menu-btn').forEach((b) => b.addEventListener('click', () => { state.charTab = b.dataset.ctab; syncUrl(); renderCharactersScreen(); }));
     $('btn-char-prev-key').addEventListener('click', () => stepChar(-1));
     $('btn-char-next-key').addEventListener('click', () => stepChar(1));
     $('btn-arrow-prev').addEventListener('click', () => stepChar(-1));
@@ -854,6 +1456,8 @@
     $('char-search').addEventListener('input', (e) => { state.charSearch = e.target.value; renderCharactersScreen(); });
     $('inv-search').addEventListener('input', (e) => { state.invSearch = e.target.value; renderInventoryScreen(); });
     $('inv-sort').addEventListener('change', (e) => { state.invSort = e.target.value; renderInventoryScreen(); });
+    if ($('teams-search')) $('teams-search').addEventListener('input', (e) => { state.teamsSearch = e.target.value; renderTeamsScreen(); });
+    if ($('wishes-search')) $('wishes-search').addEventListener('input', (e) => { state.wishSearch = e.target.value; renderWishesScreen(); });
 
     $('btn-open-compare').addEventListener('click', () => openCompareModal(state.screen === 'characters' ? 'characters' : state.screen === 'weapons' ? 'weapons' : state.screen === 'artifacts' ? 'artifacts' : 'characters'));
     $('btn-compare-current').addEventListener('click', () => openCompareModal('characters', state.charKey));
@@ -879,8 +1483,14 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-      if (e.key === 'Escape') { $('modal-details').hidden = true; $('modal-compare').hidden = true; return; }
-      if (!$('modal-compare').hidden || !$('modal-details').hidden) return;
+      if (e.key === 'Escape') {
+        $('modal-details').hidden = true;
+        $('modal-compare').hidden = true;
+        if ($('modal-scan')) $('modal-scan').hidden = true;
+        if ($('modal-ext')) $('modal-ext').hidden = true;
+        return;
+      }
+      if (!$('modal-compare').hidden || !$('modal-details').hidden || ($('modal-scan') && !$('modal-scan').hidden) || ($('modal-ext') && !$('modal-ext').hidden)) return;
       const k = e.key.toLowerCase();
       if (k === 'c') { openCompareModal(state.screen === 'weapons' ? 'weapons' : state.screen === 'artifacts' ? 'artifacts' : 'characters', state.charKey); return; }
       if (state.screen === 'characters') {
@@ -905,10 +1515,365 @@
     state.account = (reqAcct && accountsMeta.accounts.some((a) => a.slug === reqAcct)) ? reqAcct : accountsMeta.default_account;
     renderAccountSelect();
     await loadAccountData(state.account);
-    bindEvents();
+    const reqChar = params.get('char');
+    const reqTab = params.get('tab');
     const reqScreen = params.get('screen');
-    if (reqScreen && ['characters', 'weapons', 'artifacts', 'devitems', 'materials'].includes(reqScreen)) setScreen(reqScreen);
-    else render();
+    const acctData = currentData();
+    if (reqChar && acctData && acctData.charactersByKey.has(reqChar)) state.charKey = reqChar;
+    if (reqTab && CHAR_TABS.includes(reqTab)) state.charTab = reqTab;
+    bindEvents();
+    initExtensionStatus();
+    initLocalScannerUi();
+    if (reqScreen && ALL_SCREENS.includes(reqScreen)) setScreen(reqScreen);
+    else { syncUrl(); render(); }
+  }
+
+  function initExtensionStatus() {
+    const badge = $('ext-status-badge');
+    const label = $('ext-status-label');
+    if (!badge || !label) return;
+
+    const extState = {
+      installed: false,
+      installedVersion: null,
+      serverConnected: false,
+      serverVersion: null,
+      serverLastSeenS: null,
+      installPath: 'tools/hoyolab_live_bridge/',
+      isLocalhost: location.hostname === '127.0.0.1' || location.hostname === 'localhost',
+      checkedOnce: false,
+    };
+
+    const modal = $('modal-ext');
+    const modalStatus = $('ext-modal-status');
+    const pathInput = $('ext-path-input');
+    const copyPathBtn = $('ext-btn-copy-path');
+    const copyUrlBtn = $('ext-btn-copy-chrome-url');
+    const openFolderBtn = $('ext-btn-open-folder');
+    const actionMsg = $('ext-action-msg');
+
+    const flashMsg = (msg) => {
+      if (!actionMsg) return;
+      actionMsg.textContent = msg;
+      actionMsg.hidden = false;
+      clearTimeout(flashMsg._t);
+      flashMsg._t = setTimeout(() => { actionMsg.hidden = true; }, 3200);
+    };
+
+    const updateModalContent = () => {
+      if (pathInput) pathInput.value = extState.installPath;
+      if (openFolderBtn) openFolderBtn.hidden = !extState.isLocalhost;
+      if (!modalStatus) return;
+      modalStatus.classList.remove('is-idle', 'is-ok', 'is-warning');
+      if (extState.installed) {
+        modalStatus.classList.add('is-ok');
+        const v = extState.installedVersion ? `v${extState.installedVersion}` : 'installed';
+        const syncMsg = extState.serverConnected
+          ? 'Actively connected to Live Map Sync.'
+          : 'Ready — open HoYoLAB Interactive Map to start live sync.';
+        modalStatus.textContent = `Detected ${v} in this browser. ${syncMsg}`;
+      } else if (extState.serverConnected) {
+        modalStatus.classList.add('is-ok');
+        const v = extState.serverVersion ? `v${extState.serverVersion}` : '';
+        modalStatus.textContent = `Active in Chrome ${v} (last seen ${extState.serverLastSeenS ?? 0}s ago). Reload in chrome://extensions to enable direct detection here.`;
+      } else {
+        modalStatus.classList.add('is-warning');
+        modalStatus.textContent = 'Extension not detected yet. Follow the quick one-time steps below to load it into Chrome.';
+      }
+    };
+
+    const renderBadge = () => {
+      badge.classList.remove('is-checking', 'is-installed', 'is-connected', 'is-missing');
+      if (extState.installed) {
+        badge.classList.add('is-installed');
+        const v = extState.installedVersion ? ` v${extState.installedVersion}` : '';
+        label.textContent = `Ext${v}`;
+        const connNote = extState.serverConnected ? ' · Live Map Sync active' : ' · Idle (open HoYoLAB map to sync)';
+        badge.title = `Live Map Sync extension installed${v}${connNote}. Click for details.`;
+      } else if (extState.serverConnected) {
+        badge.classList.add('is-connected');
+        const v = extState.serverVersion ? ` v${extState.serverVersion}` : '';
+        label.textContent = 'Ext Active';
+        badge.title = `Live Map Sync extension connected via Chrome${v} (seen ${extState.serverLastSeenS ?? 0}s ago). Click for details.`;
+      } else if (extState.checkedOnce) {
+        badge.classList.add('is-missing');
+        label.textContent = 'Install Ext';
+        badge.title = 'Live Map Sync Chrome extension not detected. Click to install.';
+      } else {
+        badge.classList.add('is-checking');
+        label.textContent = 'Ext…';
+      }
+      updateModalContent();
+    };
+
+    const recordInstalled = (version) => {
+      extState.installed = true;
+      extState.installedVersion = version || extState.installedVersion || null;
+      extState.checkedOnce = true;
+      renderBadge();
+    };
+
+    if (document.documentElement?.dataset?.lmsExtension) {
+      recordInstalled(document.documentElement.dataset.lmsExtension);
+    }
+
+    window.addEventListener('message', (event) => {
+      if (event.source !== window) return;
+      const msg = event.data;
+      if (msg && msg.source === 'teyvat-live-ext' && msg.type === 'EXT_PRESENT') {
+        recordInstalled(msg.version);
+      }
+    });
+
+    const ping = () => {
+      try {
+        window.postMessage(
+          { source: 'teyvat-live-page', type: 'PING_EXT', id: `ext-${Date.now()}` },
+          location.origin,
+        );
+      } catch {
+        // Ignore postMessage errors (e.g. file:// origin).
+      }
+    };
+
+    const pollHealth = async () => {
+      if (!extState.isLocalhost) {
+        extState.checkedOnce = true;
+        renderBadge();
+        return;
+      }
+      try {
+        const resp = await fetch('/api/live-health', { cache: 'no-store' });
+        if (resp.ok) {
+          const data = await resp.json();
+          const ext = data && data.extension;
+          if (ext && typeof ext === 'object') {
+            extState.serverConnected = Boolean(ext.connected);
+            extState.serverVersion = ext.version || null;
+            extState.serverLastSeenS = typeof ext.last_seen_s === 'number' ? ext.last_seen_s : null;
+            if (ext.install_path) extState.installPath = ext.install_path;
+          }
+        }
+      } catch {
+        // Local server unreachable (e.g. static preview).
+      } finally {
+        extState.checkedOnce = true;
+        renderBadge();
+      }
+    };
+
+    badge.addEventListener('click', () => {
+      updateModalContent();
+      if (modal) modal.hidden = false;
+    });
+
+    if (copyPathBtn) {
+      copyPathBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(extState.installPath);
+          flashMsg('Extension folder path copied to clipboard.');
+        } catch {
+          if (pathInput) {
+            pathInput.select();
+            document.execCommand('copy');
+            flashMsg('Extension folder path copied.');
+          }
+        }
+      });
+    }
+
+    if (copyUrlBtn) {
+      copyUrlBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('chrome://extensions');
+          flashMsg("Copied chrome://extensions — paste it into Chrome's address bar.");
+        } catch {
+          flashMsg("Open chrome://extensions in Chrome's address bar.");
+        }
+      });
+    }
+
+    if (openFolderBtn) {
+      openFolderBtn.addEventListener('click', async () => {
+        try {
+          const resp = await fetch('/api/open-extension-folder', { method: 'POST' });
+          flashMsg(resp.ok ? 'Opened extension folder in Explorer.' : 'Could not open folder — use Copy Folder Path.');
+        } catch {
+          flashMsg('Local Live Map Sync server not reachable.');
+        }
+      });
+    }
+
+    ping();
+    setTimeout(ping, 350);
+    setTimeout(() => { extState.checkedOnce = true; renderBadge(); }, 600);
+    pollHealth();
+    if (extState.isLocalhost) setInterval(pollHealth, 15000);
+  }
+
+  function initLocalScannerUi() {
+    const openBtn = $('btn-open-scan');
+    const modal = $('modal-scan');
+    if (!openBtn || !modal) return;
+    if (location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') return;
+
+    const BLOCKED = new Set(['login_screen', 'dialogue', 'domain', 'domain_hud', 'shooting_range', 'edge_of_survival', 'game_hidden']);
+    const CLOSABLE = new Set([
+      'character', 'inventory', 'paimon_menu', 'settings', 'wish', 'battle_pass', 'events',
+      'quests', 'cooking', 'crafting', 'forging', 'adventurer_handbook', 'archive', 'coop',
+      'shop', 'tcg', 'serenitea_pot', 'party_setup', 'dressing_room', 'enhance',
+      'training_guide', 'miliastra', 'mail', 'achievements', 'friends', 'notices',
+      'reputation', 'feedback', 'time', 'camera',
+    ]);
+    let pollTimer = null;
+    let wasRunning = false;
+    let lastBlocked = false;
+    let lastScreenId = '';
+
+    const setButtonsDisabled = (disabled) => {
+      modal.querySelectorAll('[data-scan-action]').forEach((b) => { b.disabled = disabled; });
+    };
+
+    const renderScanStatus = (st) => {
+      const box = $('scan-status-box');
+      if (!box || !st) return;
+      box.classList.remove('is-idle', 'is-running', 'is-ok', 'is-warning', 'is-error');
+      const cls = st.running ? 'is-running' : (st.status === 'ok' ? 'is-ok' : st.status === 'warning' ? 'is-warning' : st.status === 'error' ? 'is-error' : 'is-idle');
+      box.classList.add(cls);
+      box.textContent = st.summary || 'Ready — approve the Windows UAC prompt and avoid moving mouse/keyboard while scanning.';
+      setButtonsDisabled(Boolean(st.running) || lastBlocked);
+    };
+
+    const pollScreen = async () => {
+      const pill = $('scan-screen-pill');
+      if (!pill) return;
+      try {
+        const resp = await fetch('/api/live-pos', { cache: 'no-store' });
+        if (!resp.ok) throw new Error('offline');
+        const p = await resp.json();
+        pill.classList.remove('is-ready', 'is-menu', 'is-blocked', 'is-unknown');
+        const sc = String(p.screen || '').toLowerCase();
+        lastScreenId = sc;
+        const lbl = p.screen_label || p.screen || 'Unknown';
+        if (p.status === 'tracking_global' || p.status === 'tracking_local' || p.status === 'tracking_m_seed' || sc === 'open_world' || sc === 'open_world_layered') {
+          pill.classList.add('is-ready');
+          pill.textContent = 'Open World — Ready';
+          lastBlocked = false;
+        } else if (p.status === 'game_hidden' || BLOCKED.has(sc)) {
+          pill.classList.add('is-blocked');
+          pill.textContent = `${lbl} — Switch to Open World/menu`;
+          lastBlocked = true;
+        } else if (p.mode === 'm_map' || CLOSABLE.has(sc)) {
+          pill.classList.add('is-menu');
+          pill.textContent = `${lbl} — Will auto-return`;
+          lastBlocked = false;
+        } else {
+          pill.classList.add('is-unknown');
+          pill.textContent = `${lbl}`;
+          lastBlocked = false;
+        }
+      } catch {
+        pill.className = 'scan-screen-pill is-unknown';
+        pill.textContent = 'Live Map Sync offline';
+        lastBlocked = false;
+      }
+    };
+
+    const pollScan = async () => {
+      try {
+        const resp = await fetch('/api/scan-status', { cache: 'no-store' });
+        if (!resp.ok) return;
+        const st = await resp.json();
+        openBtn.hidden = false;
+        if (wasRunning && !st.running && (st.status === 'ok' || st.status === 'warning') && st.account) {
+          dataCache.delete(st.account);
+          if (st.account === state.account) {
+            await loadAccountData(state.account);
+            render();
+          }
+        }
+        wasRunning = Boolean(st.running);
+        if (!modal.hidden) renderScanStatus(st);
+      } catch {
+        // Static preview server without live_map API.
+      }
+    };
+
+    const startPolling = () => {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(() => {
+        if (modal.hidden && !wasRunning) return;
+        if (!modal.hidden) pollScreen();
+        pollScan();
+      }, 2000);
+    };
+
+    const SCREEN_TO_SCAN_ACTION = {
+      weapons: 'weapons',
+      artifacts: 'artifacts',
+      materials: 'materials',
+      devitems: 'dev_items',
+      recipes: 'recipes',
+      characters: 'team',
+      teams: 'team',
+    };
+
+    openBtn.addEventListener('click', () => {
+      const acct = accountsMeta.accounts.find((a) => a.slug === state.account);
+      if ($('scan-acct-name')) {
+        $('scan-acct-name').textContent = acct ? `${acct.label} (${acct.slug})` : state.account;
+      }
+      const matchAction = SCREEN_TO_SCAN_ACTION[state.screen] || null;
+      modal.querySelectorAll('[data-scan-action]').forEach((b) => {
+        b.classList.toggle('is-current-tab', b.dataset.scanAction === matchAction);
+      });
+      const recipeHint = $('scan-recipe-hint');
+      if (recipeHint) recipeHint.hidden = matchAction !== 'recipes';
+      modal.hidden = false;
+      pollScreen();
+      pollScan();
+      startPolling();
+    });
+
+    modal.querySelectorAll('[data-scan-action]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const action = btn.dataset.scanAction;
+        if (action === 'recipes' && lastScreenId !== 'cooking') {
+          const ok = window.confirm(
+            'Before scanning recipes:\n\n' +
+            '• Stand in front of a stove with "F Cook" visible, OR open the Cook menu in-game.\n' +
+            '• Avoid standing next to NPCs or other interactive objects (the scanner presses F).\n\n' +
+            'Continue with Update Recipes?'
+          );
+          if (!ok) return;
+        }
+        setButtonsDisabled(true);
+        const box = $('scan-status-box');
+        if (box) {
+          box.className = 'scan-status-box is-running';
+          box.textContent = `Starting ${btn.querySelector('strong').textContent} (${state.account}) — approve the UAC prompt…`;
+        }
+        try {
+          const resp = await fetch('/api/scan', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action, account: state.account }),
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            renderScanStatus({ running: false, status: 'error', summary: data.error || `HTTP ${resp.status}` });
+            return;
+          }
+          wasRunning = true;
+          renderScanStatus(data.scan);
+          startPolling();
+        } catch (err) {
+          renderScanStatus({ running: false, status: 'error', summary: String(err.message || err) });
+        }
+      });
+    });
+
+    pollScan();
   }
 
   init().catch((err) => {

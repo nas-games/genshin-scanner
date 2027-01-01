@@ -533,7 +533,7 @@ namespace GenshinScanner
 					break;
 
 				case Speed.UI:
-					value = 2000;
+					value = 1800;
 					break;
 
 				case Speed.SelectNextCharacter:
@@ -545,7 +545,7 @@ namespace GenshinScanner
 					break;
 
 				case Speed.SelectNextInventoryItem:
-					value = 260;
+					value = 160;
 					break;
 
 				default:

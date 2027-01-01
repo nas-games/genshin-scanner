@@ -681,6 +681,71 @@ namespace GenshinScanner
 			return diff[0] < 10 && diff[1] < 10 && diff[2] < 10;
 		}
 
+		/// <summary>
+		/// Detects the locked padlock button robustly across resolutions (dark slate rounded square + coral/red padlock),
+		/// avoiding single-pixel corner checks that miss on rounded borders or slight weapon/artifact layout shifts.
+		/// </summary>
+		internal static bool IsLockIconActive(Bitmap lockCrop, Bitmap card = null)
+		{
+			if (lockCrop != null && lockCrop.Width >= 8 && lockCrop.Height >= 8)
+			{
+				int mx = Math.Max(1, (int)(lockCrop.Width * 0.12));
+				int my = Math.Max(1, (int)(lockCrop.Height * 0.12));
+				int total = 0;
+				int darkSlate = 0;
+				int redGlyph = 0;
+				for (int y = my; y < lockCrop.Height - my; y++)
+				{
+					for (int x = mx; x < lockCrop.Width - mx; x++)
+					{
+						Color c = lockCrop.GetPixel(x, y);
+						total++;
+						bool isDarkSlate = Math.Abs(c.R - 70) <= 28 && Math.Abs(c.G - 80) <= 28 && Math.Abs(c.B - 100) <= 30;
+						bool isRedPadlock = c.R >= 150 && (c.R - c.G) >= 35 && (c.R - c.B) >= 35;
+						if (isDarkSlate) darkSlate++;
+						else if (isRedPadlock) redGlyph++;
+					}
+				}
+				if (total > 0)
+				{
+					if (darkSlate >= total * 0.18) return true;
+					if (redGlyph >= 12 && darkSlate >= total * 0.06) return true;
+				}
+			}
+
+			// Fallback: scan the weapon/artifact lock-button row on the full card in case the button shifted horizontally.
+			if (card != null && card.Width >= 100 && card.Height >= 100)
+			{
+				int x0 = (int)(card.Width * 0.72);
+				int x1 = Math.Min(card.Width - 1, (int)(card.Width * 0.96));
+				int y0 = (int)(card.Height * 0.300);
+				int y1 = Math.Min(card.Height - 1, (int)(card.Height * 0.370));
+				int step = card.Width >= 500 ? 2 : 1;
+				int darkSlate = 0;
+				int redGlyph = 0;
+				for (int y = y0; y <= y1; y += step)
+				{
+					for (int x = x0; x <= x1; x += step)
+					{
+						Color c = card.GetPixel(x, y);
+						if (Math.Abs(c.R - 70) <= 28 && Math.Abs(c.G - 80) <= 28 && Math.Abs(c.B - 100) <= 30)
+						{
+							darkSlate++;
+						}
+						else if (c.R >= 150 && (c.R - c.G) >= 35 && (c.R - c.B) >= 35)
+						{
+							redGlyph++;
+						}
+					}
+				}
+				int minDark = step == 2 ? 40 : 120;
+				int minRed = step == 2 ? 6 : 20;
+				if (darkSlate >= minDark && redGlyph >= minRed) return true;
+			}
+
+			return false;
+		}
+
 		internal static bool IsEquippedBanner(Bitmap equippedCrop)
 		{
 			Color equippedColor = Color.FromArgb(255, 255, 231, 187);

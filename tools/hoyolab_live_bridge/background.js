@@ -2,6 +2,14 @@ const BASE_URL = 'http://127.0.0.1:8765';
 const ERR_LOG_INTERVAL_MS = 30000;
 let lastErrLogAt = 0;
 
+function getExtVersion() {
+  try {
+    return chrome.runtime?.getManifest?.()?.version || 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
+
 function logWarnRateLimited(...args) {
   const now = Date.now();
   if (now - lastErrLogAt >= ERR_LOG_INTERVAL_MS) {
@@ -14,8 +22,13 @@ async function callLocal(path, options = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 3500);
   try {
+    const headers = {
+      ...(options.headers || {}),
+      'X-LMS-Extension-Version': getExtVersion(),
+    };
     const resp = await fetch(`${BASE_URL}${path}`, {
       ...options,
+      headers,
       signal: controller.signal,
       cache: 'no-store',
     });
@@ -40,6 +53,10 @@ async function callLocal(path, options = {}) {
   }
 }
 
+function sendHeartbeat() {
+  callLocal('/api/live-health').catch(() => {});
+}
+
 function updateBadge(result) {
   try {
     if (!chrome.action) return;
@@ -62,6 +79,17 @@ function updateBadge(result) {
     // Ignore badge update errors during service-worker wake/teardown
   }
 }
+
+chrome.runtime.onInstalled.addListener(() => {
+  sendHeartbeat();
+});
+
+chrome.runtime.onStartup?.addListener(() => {
+  sendHeartbeat();
+});
+
+// Announce extension presence once on service-worker wake.
+sendHeartbeat();
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (!msg || !msg.type) {

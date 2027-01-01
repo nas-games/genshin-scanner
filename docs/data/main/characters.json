@@ -61,7 +61,7 @@
     "weapon_type": "Bow",
     "rarity": 5,
     "icon_url": "./assets/icons/UI_AvatarIcon_Anastasya.png",
-    "level": 89,
+    "level": 90,
     "ascension": 6,
     "constellation": 0,
     "talents": {
@@ -660,7 +660,7 @@
     "icon_url": "./assets/icons/UI_AvatarIcon_Clorinde.png",
     "level": 90,
     "ascension": 6,
-    "constellation": 0,
+    "constellation": 1,
     "talents": {
       "auto": 10,
       "skill": 10,
@@ -778,7 +778,7 @@
       "burst": 10
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_f646c763",
+    "equipped_weapon_id": "wpn_f2cd61d8",
     "talent_upgrade": {
       "book_series": "Admonition",
       "book_keys": [
@@ -1168,7 +1168,7 @@
       "burst": 8
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_c44fcc86",
+    "equipped_weapon_id": "wpn_e26986c6",
     "talent_upgrade": {
       "book_series": "Resistance",
       "book_keys": [
@@ -1328,10 +1328,10 @@
     "talents": {
       "auto": 7,
       "skill": 9,
-      "burst": 8
+      "burst": 9
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_f2cd61d8",
+    "equipped_weapon_id": "wpn_f646c763",
     "talent_upgrade": {
       "book_series": "Vagrancy",
       "book_keys": [
@@ -1499,7 +1499,7 @@
       "burst": 9
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_dd0ebde4",
+    "equipped_weapon_id": "wpn_7517af28",
     "talent_upgrade": {
       "book_series": "Contention",
       "book_keys": [
@@ -1949,7 +1949,7 @@
       "burst": 7
     },
     "build_status": "built",
-    "equipped_weapon_id": "wpn_7517af28",
+    "equipped_weapon_id": "wpn_dd0ebde4",
     "talent_upgrade": {
       "book_series": "Fortitude",
       "book_keys": [

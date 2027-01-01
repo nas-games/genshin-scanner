@@ -44,7 +44,7 @@ ENV_LOCAL_PATH = REPO_ROOT / ".env.local"
 GOOD_EXPORT_PATH = ACCOUNTS_DIR / "main" / "raw" / "good-export.json"
 RECIPES_EXPORT_PATH = ACCOUNTS_DIR / "main" / "raw" / "recipes-export.json"
 BUILD_DB_SCRIPT = REPO_ROOT / "scripts" / "build_db.py"
-DIMBREATH_COMMITS_URL = "https://gitlab.com/api/v4/projects/53216109/repository/commits"
+DIMBREATH_COMMITS_URL = "https://api.github.com/repos/DimbreathBot/AnimeGameData/commits?per_page=10"
 
 SLUG_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
 SAFE_ENV_ACCOUNT_KEY_PATTERN = re.compile(
@@ -779,7 +779,13 @@ def cmd_check_updates(_args: argparse.Namespace) -> int:
         with urllib.request.urlopen(req, timeout=15) as resp:
             commits = json.loads(resp.read().decode("utf-8"))
         for commit in commits:
-            title = str(commit.get("title", ""))
+            commit_obj = commit.get("commit") if isinstance(commit, dict) else None
+            raw_msg = (
+                str(commit_obj.get("message", ""))
+                if isinstance(commit_obj, dict)
+                else str(commit.get("title", ""))
+            )
+            title = raw_msg.splitlines()[0].strip() if raw_msg else ""
             m = re.search(r"(\d+\.\d+\.\d+)", title)
             if m:
                 remote_ver = m.group(1)

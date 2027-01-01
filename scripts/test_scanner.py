@@ -1109,6 +1109,7 @@ class TestMapSystemAndOverlay(unittest.TestCase):
             "manifest.json",
             "background.js",
             "bridge.js",
+            "detector.js",
             "page_hook.js",
             "popup.html",
             "popup.css",
@@ -1123,11 +1124,11 @@ class TestMapSystemAndOverlay(unittest.TestCase):
             self.assertTrue((ext_dir / fname).is_file(), msg=f"Missing extension file: {fname}")
         manifest = json.loads((ext_dir / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("manifest_version"), 3)
-        self.assertEqual(manifest.get("version"), "1.1.3.4")
+        self.assertEqual(manifest.get("version"), "1.1.3.6")
         self.assertEqual(manifest.get("minimum_chrome_version"), "111")
         self.assertEqual(manifest.get("action", {}).get("default_popup"), "popup.html")
         self.assertEqual(manifest.get("background", {}).get("service_worker"), "background.js")
-        self.assertGreaterEqual(len(manifest.get("content_scripts") or []), 2)
+        self.assertGreaterEqual(len(manifest.get("content_scripts") or []), 3)
         icons = manifest.get("icons") or {}
         for sz in ("16", "32", "48", "128"):
             self.assertIn(sz, icons)
@@ -1185,7 +1186,59 @@ class TestMapSystemAndOverlay(unittest.TestCase):
 
             st, hdrs, raw = req("GET", "/api/live-health")
             self.assertEqual(st, 200)
-            self.assertEqual(json.loads(raw.decode("utf-8"))["service"], "teyvat-live-map-sync")
+            health_doc = json.loads(raw.decode("utf-8"))
+            self.assertEqual(health_doc["service"], "teyvat-live-map-sync")
+            self.assertFalse(health_doc["extension"]["connected"])
+
+            st, hdrs, _raw = req("OPTIONS", "/api/live-pos", headers={"Origin": "chrome-extension://abc"})
+            self.assertEqual(st, 204)
+            self.assertIn("X-LMS-Extension-Version", hdrs.get("Access-Control-Allow-Headers", ""))
+
+            st, _hdrs, _raw = req("GET", "/api/live-pos", headers={"X-LMS-Extension-Version": "1.1.3.5"})
+            self.assertEqual(st, 200)
+            st, _hdrs, _raw = req("GET", "/api/live-pos", headers={"X-LMS-Extension-Version": "bad header!"})
+            self.assertEqual(st, 200)
+            st, _hdrs, raw = req("GET", "/api/live-health")
+            self.assertEqual(st, 200)
+            ext_info = json.loads(raw.decode("utf-8"))["extension"]
+            self.assertTrue(ext_info["connected"])
+            self.assertEqual(ext_info["version"], "1.1.3.5")
+            self.assertTrue(str(ext_info.get("install_path") or "").endswith("hoyolab_live_bridge"))
+
+            st, _hdrs, _raw = req(
+                "POST",
+                "/api/open-extension-folder",
+                headers={"Origin": "https://evil.example"},
+            )
+            self.assertEqual(st, 403)
+
+            st, _hdrs, raw = req("GET", "/api/scan-status")
+            self.assertEqual(st, 200)
+            self.assertFalse(json.loads(raw.decode("utf-8"))["running"])
+
+            st, _hdrs, _raw = req(
+                "POST",
+                "/api/scan",
+                body=json.dumps({"action": "weapons"}).encode("utf-8"),
+                headers={"Content-Type": "application/json", "Origin": "https://evil.example"},
+            )
+            self.assertEqual(st, 403)
+
+            st, _hdrs, _raw = req(
+                "POST",
+                "/api/scan",
+                body=json.dumps({"action": "invalid_action"}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+            )
+            self.assertEqual(st, 400)
+
+            st, _hdrs, _raw = req(
+                "POST",
+                "/api/scan",
+                body=json.dumps({"action": "weapons", "account": "does_not_exist"}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+            )
+            self.assertEqual(st, 400)
 
             st, hdrs, _raw = req("GET", "/api/live-pos", headers={"Origin": "chrome-extension://abc"})
             self.assertEqual(st, 200)

@@ -149,9 +149,9 @@ namespace GenshinScanner
 					}
 					catch (FormatException)
 					{
-						// Recover once if a stray menu (e.g., Paimon menu) blocked 'B'
-						Logger.Warn("Inventory not detected for weapons; retrying after closing stray menu...");
-						Navigation.MainMenuScreen();
+						// Smart retry: check Live Map Sync before pressing Escape so we never re-open Paimon menu.
+						Logger.Warn("Inventory not detected for weapons; recovering to Open World before retry...");
+						RecoverToOpenWorldBeforeRetry();
 						Navigation.InventoryScreen();
 						Navigation.SelectWeaponInventory();
 						weaponScraper.ScanWeapons();
@@ -186,8 +186,8 @@ namespace GenshinScanner
 					}
 					catch (FormatException)
 					{
-						Logger.Warn("Inventory not detected for artifacts; retrying after closing stray menu...");
-						Navigation.MainMenuScreen();
+						Logger.Warn("Inventory not detected for artifacts; recovering to Open World before retry...");
+						RecoverToOpenWorldBeforeRetry();
 						Navigation.InventoryScreen();
 						Navigation.SelectArtifactInventory();
 						artifactScraper.ScanArtifacts();
@@ -242,13 +242,27 @@ namespace GenshinScanner
 			{
 				Logger.Info("Scanning character development materials...");
 				// Get Materials
-				Navigation.InventoryScreen();
-				Navigation.SelectCharacterDevelopmentInventory();
-				HashSet<Material> devItems = new HashSet<Material>();
+				bool invOpened = false;
 				try
 				{
+					Navigation.InventoryScreen();
+					Navigation.SelectCharacterDevelopmentInventory();
 					materialScraper.SetInventoryPage(InventoryPage.CharacterDevelopmentItems);
-					materialScraper.Scan_Materials(ref Inventory);
+					try
+					{
+						materialScraper.Scan_Materials(ref Inventory);
+						invOpened = true;
+					}
+					catch (FormatException)
+					{
+						Logger.Warn("Inventory not detected for dev items; recovering to Open World before retry...");
+						RecoverToOpenWorldBeforeRetry();
+						Navigation.InventoryScreen();
+						Navigation.SelectCharacterDevelopmentInventory();
+						materialScraper.SetInventoryPage(InventoryPage.CharacterDevelopmentItems);
+						materialScraper.Scan_Materials(ref Inventory);
+						invOpened = true;
+					}
 				}
 				catch (FormatException ex) { UserInterface.AddError(ex.Message); }
 				catch (ThreadAbortException) { }
@@ -256,7 +270,8 @@ namespace GenshinScanner
 				{
 					UserInterface.AddError(ex.Message + "\n" + ex.StackTrace);
 				}
-				Navigation.MainMenuScreen();
+				if (invOpened)
+					Navigation.MainMenuScreen();
 				Logger.Info("Done scanning character development materials");
 			}
 
@@ -265,13 +280,27 @@ namespace GenshinScanner
 			{
 				Logger.Info("Scanning materials...");
 				// Get Materials
-				Navigation.InventoryScreen();
-				Navigation.SelectMaterialInventory();
-				HashSet<Material> materials = new HashSet<Material>();
+				bool invOpened = false;
 				try
 				{
+					Navigation.InventoryScreen();
+					Navigation.SelectMaterialInventory();
 					materialScraper.SetInventoryPage(InventoryPage.Materials);
-					materialScraper.Scan_Materials(ref Inventory);
+					try
+					{
+						materialScraper.Scan_Materials(ref Inventory);
+						invOpened = true;
+					}
+					catch (FormatException)
+					{
+						Logger.Warn("Inventory not detected for materials; recovering to Open World before retry...");
+						RecoverToOpenWorldBeforeRetry();
+						Navigation.InventoryScreen();
+						Navigation.SelectMaterialInventory();
+						materialScraper.SetInventoryPage(InventoryPage.Materials);
+						materialScraper.Scan_Materials(ref Inventory);
+						invOpened = true;
+					}
 				}
 				catch (FormatException ex) { UserInterface.AddError(ex.Message); }
 				catch (ThreadAbortException) { }
@@ -279,7 +308,8 @@ namespace GenshinScanner
 				{
 					UserInterface.AddError(ex.Message + "\n" + ex.StackTrace);
 				}
-				Navigation.MainMenuScreen();
+				if (invOpened)
+					Navigation.MainMenuScreen();
 				Logger.Info("Done scanning materials");
 			}
 
@@ -502,6 +532,25 @@ namespace GenshinScanner
                 serializer.Serialize(file, obj);
             }
         }
+
+        private static void RecoverToOpenWorldBeforeRetry()
+		{
+			var pos = CliRunner.FetchLivePos(1200);
+			if (pos == null)
+			{
+				// Offline fallback: preserve legacy single-Escape retry behavior.
+				Navigation.MainMenuScreen();
+				return;
+			}
+			if (CliRunner.IsOpenWorldPos(pos))
+			{
+				// Already in Open World — never press Escape (that would open Paimon Menu).
+				Thread.Sleep(450);
+				return;
+			}
+			CliRunner.EnsureOpenWorldScreen();
+			Thread.Sleep(350);
+		}
 
         public void AssignArtifacts()
 		{

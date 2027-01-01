@@ -251,10 +251,9 @@ namespace GenshinScanner
 				// Check for equipped color
 				bool b_equipped = GenshinProcesor.IsEquippedBanner(bm[w_equippedCharacter]);
 
-				// Check for lock color
-				Color lockedColor = Color.FromArgb(255, 70, 80, 100); // Dark area around red lock
-				Color lockStatus = bm[w_lock].GetPixel(5, 5);
-				locked = GenshinProcesor.CompareColors(lockedColor, lockStatus);
+				// Check for lock icon (robust multi-pixel dark slate + red padlock check with card-row fallback)
+				Bitmap wCard = bm.Count > 5 ? bm[5] : null;
+				locked = GenshinProcesor.IsLockIconActive(bm[w_lock], wCard);
 
 				List<Task> tasks = new List<Task>();
 

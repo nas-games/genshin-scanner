@@ -38,8 +38,8 @@ namespace GenshinScanner
 
         private readonly string NewVersion = "version.txt";
 
-        private const string commitsAPIURL = "https://gitlab.com/api/v4/projects/53216109/repository/commits";
-        private const string repoBaseURL = "https://gitlab.com/Dimbreath/AnimeGameData/-/raw/master/";
+        private const string commitsAPIURL = "https://api.github.com/repos/DimbreathBot/AnimeGameData/commits?per_page=10";
+        private const string repoBaseURL = "https://raw.githubusercontent.com/DimbreathBot/AnimeGameData/main/";
         private const string TextMapEnURL = repoBaseURL + "TextMap/TextMapEN.json";
         private const string CharactersURL = repoBaseURL + "ExcelBinOutput/AvatarExcelConfigData.json";
         private const string ConstellationsURL = repoBaseURL + "ExcelBinOutput/FetterInfoExcelConfigData.json";
@@ -122,10 +122,11 @@ namespace GenshinScanner
                 if (commits == null) return null;
                 foreach (var commit in commits)
                 {
-                    var c = commit.ToObject<Dictionary<string, object>>();
-                    if (c != null && c.TryGetValue("title", out var titleObj) && titleObj != null)
+                    string message = commit["commit"]?["message"]?.ToString() ?? commit["title"]?.ToString();
+                    if (!string.IsNullOrWhiteSpace(message))
                     {
-                        var match = Regex.Match(titleObj.ToString(), pattern);
+                        string firstLine = message.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)[0];
+                        var match = Regex.Match(firstLine, pattern);
                         if (match.Success)
                         {
                             var v = match.Groups[1].Value;
