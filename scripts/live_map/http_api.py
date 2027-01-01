@@ -78,6 +78,7 @@ class LiveMapHTTPServer(ThreadingHTTPServer):
 
     daemon_threads = True
     allow_reuse_address = sys.platform != "win32"
+    request_queue_size = 64
 
 
 def _extract_host(host_header: str) -> str:
