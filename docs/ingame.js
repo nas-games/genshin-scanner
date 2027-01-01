@@ -1393,9 +1393,8 @@
       const clickableAttr = ownedChar
         ? `data-jump-char="${esc(ownedChar.key)}"`
         : (ownedWpn ? `data-jump-weapon="${esc(ownedWpn.id)}"` : '');
-      const tag = clickableAttr ? 'button' : 'div';
       return `
-        <${tag} class="wish-hist-row r${h.rarity || 4}${clickableAttr ? ' is-clickable' : ''}" ${clickableAttr}${clickableAttr ? ' type="button"' : ''}>
+        <div class="wish-hist-row r${h.rarity || 4}${clickableAttr ? ' is-clickable' : ''}" ${clickableAttr}${clickableAttr ? ' role="button" tabindex="0"' : ''}>
           <div class="wish-hist-icon r${h.rarity || 4}">
             ${h.icon_url ? `<img src="${esc(h.icon_url)}" alt="${esc(h.item_name)}" loading="lazy" />` : ''}
           </div>
@@ -1406,7 +1405,7 @@
           <span class="wish-outcome-pill out-${outCls}">${esc(outLbl)}</span>
           <span class="wish-pity-pill ${pityCls}">Pity ${Number(h.pity || 0)}</span>
           <button class="wish-del-btn" data-del-pull="${esc(h.id || '')}" type="button" title="Delete pull from draft">✕</button>
-        </${tag}>
+        </div>
       `;
     }).join('');
 
