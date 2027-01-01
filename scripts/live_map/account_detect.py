@@ -19,7 +19,37 @@ _CACHE: dict[str, Any] = {
     "mtime": None,
     "uid_hash": None,
 }
+_LIVE_STATE: dict[str, Any] = {
+    "uid_hash": None,
+    "method": None,
+    "updated_at": None,
+}
 _DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def set_live_uid_hash(uid_hash: str | None, method: str = "screen_uid") -> None:
+    """Record the SHA-256 hash of the UID currently observed on the live game screen."""
+    import time
+
+    cleaned = uid_hash.strip().lower() if isinstance(uid_hash, str) and len(uid_hash.strip()) == 16 else None
+    with _CACHE_LOCK:
+        _LIVE_STATE["uid_hash"] = cleaned
+        _LIVE_STATE["method"] = method if cleaned else None
+        _LIVE_STATE["updated_at"] = time.time() if cleaned else None
+
+
+def get_live_uid_hash() -> tuple[str | None, str | None, float | None]:
+    """Return `(uid_hash, method, updated_at)` for the live observed screen UID, if any."""
+    with _CACHE_LOCK:
+        return _LIVE_STATE["uid_hash"], _LIVE_STATE["method"], _LIVE_STATE["updated_at"]
+
+
+def clear_live_uid_hash() -> None:
+    """Clear any cached live screen UID hash (used on test teardown / game exit)."""
+    with _CACHE_LOCK:
+        _LIVE_STATE["uid_hash"] = None
+        _LIVE_STATE["method"] = None
+        _LIVE_STATE["updated_at"] = None
 
 
 def default_uid_info_path() -> Path | None:
@@ -93,11 +123,19 @@ def detect_active_account(
     repo_root: Path | None = None,
     uid_file: Path | None = None,
 ) -> dict[str, Any]:
-    """Match the currently logged-in UidInfo.txt hash against data/accounts/accounts.json.
+    """Match the active account using live screen UID hash first, then UidInfo.txt fallback.
 
     Returns only safe non-secret metadata (never the raw UID or hash).
     """
-    uid_hash, mtime = read_current_uid_hash(uid_file=uid_file)
+    live_hash, live_method, live_ts = get_live_uid_hash() if uid_file is None else (None, None, None)
+    if live_hash:
+        uid_hash = live_hash
+        source_method = live_method or "screen_uid"
+        mtime = live_ts
+    else:
+        uid_hash, mtime = read_current_uid_hash(uid_file=uid_file)
+        source_method = "uid_file"
+
     if not uid_hash:
         return {
             "detected": False,
@@ -133,7 +171,7 @@ def detect_active_account(
                 "slug": str(acc["slug"]),
                 "label": str(acc.get("label") or acc["slug"]),
                 "server": str(acc.get("server") or ""),
-                "method": "uid_file",
+                "method": source_method,
                 "uid_present": True,
                 "uid_mtime": mtime,
                 "bound": True,
@@ -144,7 +182,7 @@ def detect_active_account(
         "slug": None,
         "label": None,
         "server": None,
-        "method": "uid_file_unbound",
+        "method": f"{source_method}_unbound",
         "uid_present": True,
         "uid_mtime": mtime,
         "bound": False,
@@ -156,12 +194,19 @@ def bind_current_uid_to_account(
     repo_root: Path | None = None,
     uid_file: Path | None = None,
 ) -> dict[str, Any]:
-    """Bind the currently active UidInfo.txt SHA-256 hash to one account slug atomically."""
-    uid_hash, mtime = read_current_uid_hash(uid_file=uid_file)
+    """Bind the active UID SHA-256 hash (live screen UID first, else UidInfo.txt) to one account."""
+    live_hash, live_method, live_ts = get_live_uid_hash() if uid_file is None else (None, None, None)
+    if live_hash:
+        uid_hash = live_hash
+        mtime = live_ts
+        source = live_method or "screen_uid"
+    else:
+        uid_hash, mtime = read_current_uid_hash(uid_file=uid_file)
+        source = "uid_file"
     if not uid_hash:
         return {
             "ok": False,
-            "error": "Genshin Impact UidInfo.txt not found or invalid. Log into the game once first.",
+            "error": "No live screen UID or UidInfo.txt found. Log into the game once first.",
         }
 
     reg_path = _registry_path(repo_root)
@@ -200,5 +245,6 @@ def bind_current_uid_to_account(
         "label": str(target_acc.get("label") or target_acc["slug"]),
         "server": str(target_acc.get("server") or ""),
         "bound": True,
+        "method": source,
         "uid_mtime": mtime,
     }

@@ -1851,6 +1851,25 @@
             extState.serverLastSeenS = typeof ext.last_seen_s === 'number' ? ext.last_seen_s : null;
             if (ext.install_path) extState.installPath = ext.install_path;
           }
+          const acctSel = $('account-select');
+          const det = data && data.detected_account;
+          if (acctSel && det) {
+            acctSel.classList.remove('is-ingame-match', 'is-ingame-mismatch', 'is-ingame-unbound');
+            if (det.detected && det.slug) {
+              if (det.slug === state.account) {
+                acctSel.classList.add('is-ingame-match');
+                acctSel.title = `Detected in-game account: ${det.label || det.slug} (${det.method || 'live'})`;
+              } else {
+                acctSel.classList.add('is-ingame-mismatch');
+                acctSel.title = `In-game is ${det.label || det.slug} (${det.slug}) — click Update Data to switch`;
+              }
+            } else if (det.uid_present && !det.bound) {
+              acctSel.classList.add('is-ingame-unbound');
+              acctSel.title = 'In-game login is not bound yet — open Update Data to bind';
+            } else {
+              acctSel.title = 'Switch account';
+            }
+          }
         }
       } catch {
         // Local server unreachable (e.g. static preview).

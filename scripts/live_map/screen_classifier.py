@@ -834,6 +834,30 @@ class ScreenClassifier:
         self._cached_result = ("unlabeled", "Unlabeled")
         return self._cached_result
 
+    def read_uid_digits(self, uid_bgr: Any) -> str | None:
+        """Read the bottom-right UID watermark (8-10 digits) via the existing WinRT OCR worker.
+
+        Callers must hash the returned string immediately and never log raw digits.
+        """
+        if uid_bgr is None or uid_bgr.size == 0:
+            return None
+        try:
+            top_bound = int(uid_bgr.shape[0]) + 10
+            if self._ocr_fn is not None:
+                ocr_out = self._ocr_fn(uid_bgr, top_bound)
+                raw = " ".join(str(x) for x in ocr_out if x)
+            elif self._worker is not None:
+                ocr_out = self._worker.recognize(uid_bgr, top_bound)
+                raw = " ".join(str(x) for x in ocr_out if x)
+            else:
+                return None
+            compact = re.sub(r"\s+", "", raw)
+            # Require the "UID" label so overlapping browser/terminal digits cannot trigger false switches.
+            match = re.search(r"uid[:\s]*(\d{8,10})", compact, re.IGNORECASE)
+            return match.group(1) if match else None
+        except Exception:
+            return None
+
     @staticmethod
     def _summarize_ocr(top_txt: str, nav_txt: str, ctr_txt: str, party_txt: str) -> str:
         parts: list[str] = []

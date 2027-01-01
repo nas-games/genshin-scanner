@@ -962,6 +962,16 @@ namespace PaimonLiveGuide
                     {
                         statusText += " · Ext OK";
                     }
+                    if (!string.IsNullOrEmpty(st.DetectedAccountLabel))
+                    {
+                        statusText += " · " + st.DetectedAccountLabel;
+                        tooltip += " · " + st.DetectedAccountLabel;
+                    }
+                    else if (st.UidPresent && !st.DetectedAccountBound)
+                    {
+                        statusText += " · Unbound";
+                        tooltip += " · Unbound login";
+                    }
                     _toggleServiceItem.Text = "Stop Service";
                     _toggleServiceItem.Image = _icons.Get(MenuIconKind.StopSquare, DarkColorTable.IconColor);
                     _toggleServiceItem.Enabled = !busy;

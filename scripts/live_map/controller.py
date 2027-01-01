@@ -9,6 +9,7 @@ import time
 from typing import Any
 
 from . import __version__
+from .account_detect import clear_live_uid_hash, detect_active_account, get_live_uid_hash, hash_uid, set_live_uid_hash
 from .layers import LayeredMapReference, LayeredReferenceCache
 from .logging_setup import daily_log_path, get_log_dir, normal_log_path
 from .minimap import BASE_HEIGHT, MinimapTracker
@@ -256,6 +257,9 @@ class LiveStateController:
 
         last_tick = time.monotonic()
         last_ui_grab_at = 0.0
+        last_uid_check_at = 0.0
+        pending_uid_hash: str | None = None
+        last_logged_slug: str | None = None
         last_err_msg = ""
         last_err_at = 0.0
         with mss.MSS() as sct:
@@ -354,7 +358,44 @@ class LiveStateController:
                                         small_bgr, keep_reason="not_m_map"
                                     )
                         self.tracker._log_state_transition(self.tracker.last_state)
+                        # Sample live bottom-right UID watermark periodically so in-game account switches
+                        # are detected immediately even when UidInfo.txt is stale.
+                        if (t0 - last_uid_check_at) >= 4.0 and win_w >= 800 and win_h >= 600:
+                            last_uid_check_at = t0
+                            rx = int(win_w * 0.84)
+                            ry = int(win_h * 0.955)
+                            uid_shot = sct.grab({
+                                "left": int(pos["left"]) + rx,
+                                "top": int(pos["top"]) + ry,
+                                "width": win_w - rx,
+                                "height": win_h - ry,
+                            })
+                            uid_bgr = cv2.cvtColor(np.asarray(uid_shot), cv2.COLOR_BGRA2BGR)
+                            digits = self.tracker.screen_classifier.read_uid_digits(uid_bgr)
+                            if digits:
+                                cur_hash = hash_uid(digits)
+                                prev_live, _, _ = get_live_uid_hash()
+                                if cur_hash == pending_uid_hash or prev_live is None:
+                                    if cur_hash != prev_live:
+                                        set_live_uid_hash(cur_hash, method="screen_uid")
+                                        det = detect_active_account()
+                                        new_slug = det.get("slug") if det.get("detected") else "unbound"
+                                        if new_slug != last_logged_slug:
+                                            last_logged_slug = new_slug
+                                            if det.get("detected"):
+                                                logger.info(
+                                                    "Active account detected via screen UID -> %s (%s)",
+                                                    det.get("slug"),
+                                                    det.get("label"),
+                                                )
+                                            else:
+                                                logger.info(
+                                                    "Active screen UID changed to an unbound account (bind via tray or web app)."
+                                                )
+                                pending_uid_hash = cur_hash
                     else:
+                        clear_live_uid_hash()
+                        pending_uid_hash = None
                         self.tracker.last_state = {
                             **self.tracker.last_state,
                             "available": True,

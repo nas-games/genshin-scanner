@@ -267,6 +267,9 @@ html, body {
   font-weight: 600;
   cursor: pointer;
 }
+.hud-select.is-ingame-match { border-color: rgba(70, 201, 120, 0.72); box-shadow: 0 0 0 1px rgba(70, 201, 120, 0.25); }
+.hud-select.is-ingame-mismatch { border-color: rgba(245, 190, 66, 0.85); box-shadow: 0 0 0 1px rgba(245, 190, 66, 0.35); }
+.hud-select.is-ingame-unbound { border-color: rgba(245, 190, 66, 0.72); border-style: dashed; }
 
 .hud-pill-btn {
   height: 32px;
