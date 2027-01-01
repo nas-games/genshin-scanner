@@ -340,10 +340,6 @@ namespace PaimonLiveGuide
                 old.Dispose();
             }
 
-            var ingameItem = CreateSubMenuItem("In-Game Archive (Web View)", MenuIconKind.InGameView, _subBoldFont, "/ingame.html");
-            ingameItem.Click += delegate { OpenLocalPage("/ingame.html"); };
-            items.Add(ingameItem);
-
             string lmsGuide = Path.Combine(_service.GuidesDir, "live-map-sync.md");
             if (File.Exists(lmsGuide))
             {

@@ -427,7 +427,7 @@ def make_handler(
                             "/api/live-config",
                             "/api/status",
                         ],
-                        "web_pages": ["/index.html", "/ingame.html"],
+                        "web_pages": ["/index.html"],
                         "status": controller.get_snapshot(),
                     },
                 )
@@ -448,7 +448,7 @@ def make_handler(
                             "/api/live-config",
                             "/api/status",
                         ],
-                        "web_pages": ["/index.html", "/ingame.html"],
+                        "web_pages": ["/index.html"],
                         "status": controller.get_snapshot(),
                     },
                 )

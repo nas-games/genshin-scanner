@@ -84,6 +84,14 @@
     recipeUnlockedOnly: false,
     recipeMasteredOnly: false,
     recipeSpecialtyOnly: false,
+    recipePlannerOpen: false,
+    recipePlannerExpanded: false,
+    rvCharKey: '',
+    theaterOpen: false,
+    theaterElements: ['Pyro', 'Hydro', 'Electro'],
+    pityPlannerOpen: false,
+    pityPlannerBanner: 'character',
+    pityCustomPulls: null,
     teamsModeFilter: 'All',
     teamsSearch: '',
     teamsHighlightId: null,
@@ -733,6 +741,7 @@
           <div class="ig-lv-row">
             <span class="ig-lv-pill">+${a.level}</span>
             <span class="ig-tag-pill">CV ${a.total_cv.toFixed(1)}</span>
+            ${state.rvCharKey && data.charactersByKey.has(state.rvCharKey) && window.IngameTools ? `<span class="ig-tag-pill" style="background:#2b6cb0;color:#fff">RV ${window.IngameTools.computeArtifactRv(a, data.charactersByKey.get(state.rvCharKey))}%</span>` : ''}
             ${a.elixir_crafted ? '<span class="ig-tag-pill elixir">Elixir</span>' : ''}
             ${a.astral_mark ? '<span class="ig-tag-pill astral">Astral</span>' : ''}
             ${a.locked ? '<span class="ig-tag-pill lock">Locked</span>' : ''}
@@ -888,14 +897,25 @@
       filtersHtml = slots.map((sl) => `<button class="inv-chip${state.invFilter === sl ? ' is-active' : ''}" data-f="${sl}" type="button">${sl === 'All' ? 'All' : sl[0].toUpperCase() + sl.slice(1)}</button>`).join('')
         + ['5', '4'].map((r) => `<button class="inv-chip${state.invRarityFilter === r ? ' is-active' : ''}" data-rf="${state.invRarityFilter === r ? 'All' : r}" type="button">${r}★</button>`).join('')
         + `<button class="inv-chip${state.invSubFilter === 'equipped' ? ' is-active' : ''}" data-sf="${state.invSubFilter === 'equipped' ? 'All' : 'equipped'}" type="button">Equipped</button>`
-        + `<button class="inv-chip${state.invSubFilter === 'elixir' ? ' is-active' : ''}" data-sf="${state.invSubFilter === 'elixir' ? 'All' : 'elixir'}" type="button">Elixir</button>`;
-      sortOpts = [['default', 'Sort: Total CV'], ['level', 'Sort: Level'], ['rarity', 'Sort: Rarity'], ['set', 'Sort: Set']];
+        + `<button class="inv-chip${state.invSubFilter === 'elixir' ? ' is-active' : ''}" data-sf="${state.invSubFilter === 'elixir' ? 'All' : 'elixir'}" type="button">Elixir</button>`
+        + `<button class="inv-chip${state.invSubFilter === 'astral' ? ' is-active' : ''}" data-sf="${state.invSubFilter === 'astral' ? 'All' : 'astral'}" type="button">Astral</button>`
+        + `<button class="inv-chip${state.invSubFilter === 'fodder' ? ' is-active' : ''}" data-sf="${state.invSubFilter === 'fodder' ? 'All' : 'fodder'}" type="button">Fodder</button>`;
+      sortOpts = [['default', 'Sort: Total CV'], ['rv', 'Sort: Char RV%'], ['level', 'Sort: Level'], ['rarity', 'Sort: Rarity'], ['set', 'Sort: Set']];
+      const rvChar = state.rvCharKey ? data.charactersByKey.get(state.rvCharKey) : null;
       items = data.artifacts
         .filter((a) => state.invFilter === 'All' || a.slot_key === state.invFilter)
         .filter((a) => state.invRarityFilter === 'All' || Number(a.rarity) === Number(state.invRarityFilter))
-        .filter((a) => state.invSubFilter === 'All' || (state.invSubFilter === 'equipped' ? a.equipped_char_key : a.elixir_crafted))
+        .filter((a) => {
+          if (state.invSubFilter === 'All') return true;
+          if (state.invSubFilter === 'equipped') return Boolean(a.equipped_char_key);
+          if (state.invSubFilter === 'elixir') return Boolean(a.elixir_crafted);
+          if (state.invSubFilter === 'astral') return Boolean(a.astral_mark);
+          if (state.invSubFilter === 'fodder') return Boolean(a.fodder_candidate);
+          return true;
+        })
         .filter((a) => !q || a.set_name.toLowerCase().includes(q) || (STAT_LABELS[a.main_stat_key] || '').toLowerCase().includes(q) || (a.equipped_char_key || '').toLowerCase().includes(q));
-      if (state.invSort === 'level') items.sort((a, b) => b.level - a.level || b.total_cv - a.total_cv);
+      if (state.invSort === 'rv' && rvChar && window.IngameTools) items.sort((a, b) => window.IngameTools.computeArtifactRv(b, rvChar) - window.IngameTools.computeArtifactRv(a, rvChar) || b.total_cv - a.total_cv);
+      else if (state.invSort === 'level') items.sort((a, b) => b.level - a.level || b.total_cv - a.total_cv);
       else if (state.invSort === 'rarity') items.sort((a, b) => b.rarity - a.rarity || b.total_cv - a.total_cv);
       else if (state.invSort === 'set') items.sort((a, b) => a.set_name.localeCompare(b.set_name) || b.total_cv - a.total_cv);
       else items.sort((a, b) => b.total_cv - a.total_cv || b.level - a.level);
@@ -904,7 +924,8 @@
       filtersHtml = types.map(([k, lbl]) => `<button class="inv-chip${state.invFilter === k ? ' is-active' : ''}" data-f="${k}" type="button">${lbl}</button>`).join('')
         + `<button class="inv-chip${state.recipeUnlockedOnly ? ' is-active' : ''}" data-ru="1" type="button">Unlocked</button>`
         + `<button class="inv-chip${state.recipeMasteredOnly ? ' is-active' : ''}" data-rm="1" type="button">Mastered</button>`
-        + `<button class="inv-chip${state.recipeSpecialtyOnly ? ' is-active' : ''}" data-rs="1" type="button">Specialty</button>`;
+        + `<button class="inv-chip${state.recipeSpecialtyOnly ? ' is-active' : ''}" data-rs="1" type="button">Specialty</button>`
+        + `<button class="inv-chip${state.recipePlannerOpen ? ' is-active' : ''}" data-rp="1" type="button">Planner</button>`;
       sortOpts = [['default', 'Sort: Rarity'], ['prof', 'Sort: Proficiency'], ['name', 'Sort: Name']];
       items = (data.recipes || [])
         .filter((r) => state.invFilter === 'All' || r.filter_type === state.invFilter)
@@ -943,6 +964,30 @@
     $('inv-filters').querySelectorAll('[data-ru]').forEach((b) => b.addEventListener('click', () => { state.recipeUnlockedOnly = !state.recipeUnlockedOnly; renderInventoryScreen(); }));
     $('inv-filters').querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => { state.recipeMasteredOnly = !state.recipeMasteredOnly; renderInventoryScreen(); }));
     $('inv-filters').querySelectorAll('[data-rs]').forEach((b) => b.addEventListener('click', () => { state.recipeSpecialtyOnly = !state.recipeSpecialtyOnly; renderInventoryScreen(); }));
+    $('inv-filters').querySelectorAll('[data-rp]').forEach((b) => b.addEventListener('click', () => { state.recipePlannerOpen = !state.recipePlannerOpen; renderInventoryScreen(); }));
+
+    const rvSel = $('inv-rv-char');
+    if (rvSel) {
+      rvSel.hidden = s !== 'artifacts';
+      if (s === 'artifacts') {
+        const sortedChars = [...data.characters].sort((a, b) => b.level - a.level || a.name.localeCompare(b.name));
+        rvSel.innerHTML = '<option value="">RV%: Select Char…</option>' + sortedChars.map((c) => `<option value="${esc(c.key)}"${state.rvCharKey === c.key ? ' selected' : ''}>RV: ${esc(c.name)}</option>`).join('');
+      }
+    }
+
+    const toolPanel = $('inv-tool-panel');
+    if (toolPanel && window.IngameTools) {
+      if (s === 'recipes') {
+        window.IngameTools.renderRecipesPlanner(toolPanel, data, {
+          open: state.recipePlannerOpen,
+          expanded: state.recipePlannerExpanded,
+          onToggleExpanded: () => { state.recipePlannerExpanded = !state.recipePlannerExpanded; renderInventoryScreen(); },
+        });
+      } else {
+        toolPanel.hidden = true;
+        toolPanel.innerHTML = '';
+      }
+    }
 
     const sortSel = $('inv-sort');
     sortSel.innerHTML = sortOpts.map(([v, l]) => `<option value="${v}"${state.invSort === v ? ' selected' : ''}>${l}</option>`).join('');
@@ -971,9 +1016,11 @@
       }
       if (s === 'artifacts') {
         const owner = it.equipped_char_key ? charByKey[it.equipped_char_key] : null;
+        const rvChar = state.rvCharKey ? data.charactersByKey.get(state.rvCharKey) : null;
+        const badgeText = rvChar && window.IngameTools ? `${window.IngameTools.computeArtifactRv(it, rvChar)}% RV` : `${it.total_cv.toFixed(0)} CV`;
         return `<button class="inv-card${isSel ? ' is-selected' : ''}" data-id="${esc(id)}" type="button">
           <div class="inv-card-art r${it.rarity}">
-            <span class="inv-card-ref">${it.total_cv.toFixed(0)} CV</span>
+            <span class="inv-card-ref">${badgeText}</span>
             ${owner ? `<span class="inv-card-owner" title="${esc(owner.name)}"><img src="${esc(owner.icon_url)}" alt="${esc(owner.name)}" /></span>` : ''}
             <img src="${esc(it.icon_url)}" alt="${esc(it.set_name)}" loading="lazy" />
             <div class="inv-card-stars">${stars(it.rarity)}</div>
@@ -1021,8 +1068,27 @@
   function renderTeamsScreen() {
     const data = currentData();
     const acctLabel = accountsMeta.accounts.find((a) => a.slug === state.account)?.label || state.account;
+    const loadedTeams = window.IngameTools ? window.IngameTools.loadDraftTeams(state.account, data.teams || []) : { teams: data.teams || [], isDraft: false };
+    const workingTeams = loadedTeams.teams;
+    const draftBadge = $('teams-draft-badge');
+    if (draftBadge) {
+      draftBadge.textContent = loadedTeams.isDraft ? 'Browser Draft' : 'Synced';
+      draftBadge.className = `ig-tool-pill${loadedTeams.isDraft ? ' is-warn' : ' is-ok'}`;
+    }
+    if (window.IngameTools && $('teams-theater-panel')) {
+      window.IngameTools.renderTheaterChecker($('teams-theater-panel'), data, {
+        open: state.theaterOpen,
+        elements: state.theaterElements,
+        onToggleElement: (el) => {
+          const cur = [...state.theaterElements];
+          if (cur.includes(el)) { if (cur.length > 1) state.theaterElements = cur.filter((x) => x !== el); }
+          else { if (cur.length >= 3) cur.shift(); cur.push(el); state.theaterElements = cur; }
+          renderTeamsScreen();
+        },
+      });
+    }
     $('hud-breadcrumb').textContent = 'Party Setup / Saved Teams';
-    $('hud-sub').textContent = `${acctLabel} · ${(data.teams || []).length} team${(data.teams || []).length === 1 ? '' : 's'}`;
+    $('hud-sub').textContent = `${acctLabel} · ${workingTeams.length} team${workingTeams.length === 1 ? '' : 's'}`;
     $('hud-crest').innerHTML = INVENTORY_BAG_SVG;
 
     const modes = ['All', 'boss', 'abyss', 'stygian'];
@@ -1031,7 +1097,7 @@
     filtersEl.querySelectorAll('[data-tmode]').forEach((b) => b.addEventListener('click', () => { state.teamsModeFilter = b.dataset.tmode; renderTeamsScreen(); }));
 
     const q = state.teamsSearch.trim().toLowerCase();
-    const teams = (data.teams || [])
+    const teams = workingTeams
       .filter((t) => state.teamsModeFilter === 'All' || t.mode === state.teamsModeFilter)
       .filter((t) => {
         if (!q) return true;
@@ -1044,8 +1110,8 @@
 
     $('teams-counter').textContent = `${teams.length} team${teams.length === 1 ? '' : 's'}`;
     const emptyEl = $('teams-empty');
-    if (!(data.teams || []).length) {
-      emptyEl.textContent = `No saved teams configured for ${acctLabel} yet. Switch accounts above to view another roster's parties.`;
+    if (!workingTeams.length) {
+      emptyEl.textContent = `No saved teams configured for ${acctLabel} yet. Click "+ New Team" to build one.`;
       emptyEl.hidden = false;
       $('teams-list').innerHTML = '';
       return;
@@ -1055,8 +1121,11 @@
 
     $('teams-list').innerHTML = teams.map((t) => {
       const isHi = state.teamsHighlightId && state.teamsHighlightId === t.id;
-      const resonances = (t.resonances || []).map((res) => `<span class="team-res-pill">${esc(res)}</span>`).join('');
-      const warnings = (t.warnings || []);
+      const analysis = window.IngameTools
+        ? window.IngameTools.analyzeTeam(t, workingTeams, data, constantsData, getArtifactMainVal, getWeaponExactStats)
+        : { resonances: t.resonances || [], warnings: t.warnings || [] };
+      const resonances = (analysis.resonances || []).map((res) => `<span class="team-res-pill">${esc(res)}</span>`).join('');
+      const warnings = (analysis.warnings || []);
       const slotCards = (t.slots || []).map((sl) => {
         const ch = data.charactersByKey.get(sl.char_key);
         const wpn = sl.assigned_weapon_id ? data.weaponsById.get(sl.assigned_weapon_id) : null;
@@ -1128,7 +1197,11 @@
               <h2 class="team-card-title">${esc(t.name)}</h2>
               ${t.archetype ? `<span class="badge-chip">${esc(t.archetype)}</span>` : ''}
             </div>
-            <div class="team-resonances">${resonances}</div>
+            <div class="team-card-actions">
+              <div class="team-resonances">${resonances}</div>
+              <button class="inv-chip" data-edit-team="${esc(t.id)}" type="button">Edit</button>
+              <button class="inv-chip is-danger" data-del-team="${esc(t.id)}" type="button">Delete</button>
+            </div>
           </div>
           <div class="team-slots-grid">${slotCards}</div>
           ${warnings.length ? `<div class="team-warnings">${warnings.map((w) => `<div>⚠ ${esc(w)}</div>`).join('')}</div>` : ''}
@@ -1139,6 +1212,22 @@
     const listEl = $('teams-list');
     listEl.querySelectorAll('[data-jump-char]').forEach((b) => b.addEventListener('click', () => selectCharacter(b.dataset.jumpChar, 'attributes')));
     listEl.querySelectorAll('[data-jump-weapon]').forEach((b) => b.addEventListener('click', () => setScreen('weapons', b.dataset.jumpWeapon)));
+    listEl.querySelectorAll('[data-edit-team]').forEach((b) => b.addEventListener('click', () => {
+      if (!window.IngameTools) return;
+      const team = workingTeams.find((x) => x.id === b.dataset.editTeam);
+      if (!team) return;
+      window.IngameTools.openTeamEditorModal($('modal-team-editor'), $('modal-team-editor-body'), team, data, {
+        onChange: () => { window.IngameTools.saveDraftTeams(state.account, workingTeams); },
+        onClose: () => { renderTeamsScreen(); },
+      });
+    }));
+    listEl.querySelectorAll('[data-del-team]').forEach((b) => b.addEventListener('click', () => {
+      if (!window.IngameTools) return;
+      if (!window.confirm('Delete this team from your browser draft?')) return;
+      const next = workingTeams.filter((x) => x.id !== b.dataset.delTeam);
+      window.IngameTools.saveDraftTeams(state.account, next);
+      renderTeamsScreen();
+    }));
 
     if (state.teamsHighlightId) {
       const target = listEl.querySelector(`[data-team-id="${CSS.escape(state.teamsHighlightId)}"]`);
@@ -1150,7 +1239,22 @@
   // ==================== WISHES / PITY SCREEN ====================
   function renderWishesScreen() {
     const data = currentData();
-    const pity = data.pity || { banners: {}, resources: {}, history: [], summary: {} };
+    const loadedPity = window.IngameTools ? window.IngameTools.loadDraftPity(state.account, data.pity) : { pity: data.pity || { banners: {}, resources: {}, history: [], summary: {} }, isDraft: false };
+    const pity = window.IngameTools ? window.IngameTools.enrichPityForRender(loadedPity.pity) : loadedPity.pity;
+    const pBadge = $('pity-draft-badge');
+    if (pBadge) {
+      pBadge.textContent = loadedPity.isDraft ? 'Browser Draft' : 'Synced';
+      pBadge.className = `ig-tool-pill${loadedPity.isDraft ? ' is-warn' : ' is-ok'}`;
+    }
+    if (window.IngameTools && $('wishes-planner-panel')) {
+      window.IngameTools.renderPityPlanner($('wishes-planner-panel'), pity, {
+        open: state.pityPlannerOpen,
+        banner: state.pityPlannerBanner,
+        customPulls: state.pityCustomPulls,
+        onBannerChange: (b) => { state.pityPlannerBanner = b; state.pityCustomPulls = null; renderWishesScreen(); },
+        onPullsChange: (v) => { state.pityCustomPulls = Number.isFinite(v) ? v : 0; renderWishesScreen(); },
+      });
+    }
     const res = pity.resources || {};
     const sum = pity.summary || {};
     const banners = pity.banners || {};
@@ -1301,13 +1405,21 @@
           </div>
           <span class="wish-outcome-pill out-${outCls}">${esc(outLbl)}</span>
           <span class="wish-pity-pill ${pityCls}">Pity ${Number(h.pity || 0)}</span>
+          <button class="wish-del-btn" data-del-pull="${esc(h.id || '')}" type="button" title="Delete pull from draft">✕</button>
         </${tag}>
       `;
     }).join('');
 
     const histEl = $('wishes-history');
-    histEl.querySelectorAll('[data-jump-char]').forEach((b) => b.addEventListener('click', () => selectCharacter(b.dataset.jumpChar, 'attributes')));
-    histEl.querySelectorAll('[data-jump-weapon]').forEach((b) => b.addEventListener('click', () => setScreen('weapons', b.dataset.jumpWeapon)));
+    histEl.querySelectorAll('[data-jump-char]').forEach((b) => b.addEventListener('click', (e) => { if (e.target.closest('[data-del-pull]')) return; selectCharacter(b.dataset.jumpChar, 'attributes'); }));
+    histEl.querySelectorAll('[data-jump-weapon]').forEach((b) => b.addEventListener('click', (e) => { if (e.target.closest('[data-del-pull]')) return; setScreen('weapons', b.dataset.jumpWeapon); }));
+    histEl.querySelectorAll('[data-del-pull]').forEach((b) => b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!window.IngameTools || !b.dataset.delPull) return;
+      loadedPity.pity.history = loadedPity.pity.history.filter((x) => x.id !== b.dataset.delPull);
+      window.IngameTools.saveDraftPity(state.account, loadedPity.pity);
+      renderWishesScreen();
+    }));
   }
 
   // ==================== SIDE-BY-SIDE COMPARE MODAL ====================
@@ -1456,8 +1568,78 @@
     $('char-search').addEventListener('input', (e) => { state.charSearch = e.target.value; renderCharactersScreen(); });
     $('inv-search').addEventListener('input', (e) => { state.invSearch = e.target.value; renderInventoryScreen(); });
     $('inv-sort').addEventListener('change', (e) => { state.invSort = e.target.value; renderInventoryScreen(); });
+    if ($('inv-rv-char')) $('inv-rv-char').addEventListener('change', (e) => { state.rvCharKey = e.target.value; renderInventoryScreen(); });
     if ($('teams-search')) $('teams-search').addEventListener('input', (e) => { state.teamsSearch = e.target.value; renderTeamsScreen(); });
     if ($('wishes-search')) $('wishes-search').addEventListener('input', (e) => { state.wishSearch = e.target.value; renderWishesScreen(); });
+
+    const createTeam = (slotCount, mode, title) => {
+      if (!window.IngameTools) return;
+      const data = currentData();
+      const loaded = window.IngameTools.loadDraftTeams(state.account, data.teams || []);
+      const starters = [...data.characters].sort((a, b) => b.level - a.level).slice(0, slotCount);
+      const team = {
+        id: `team_${Date.now()}`,
+        name: title,
+        mode,
+        abyss_pair_id: null,
+        archetype: 'Custom',
+        slots: starters.map((c, idx) => ({
+          slot_index: idx + 1,
+          char_key: c.key,
+          role: idx === 0 ? 'on_field_dps' : 'flex',
+          target_er: c.team_meta?.default_er_target || 140,
+          assigned_weapon_id: c.equipped_weapon_id || null,
+          artifact_set_goal: [],
+          assigned_artifact_ids: data.artifacts.filter((a) => a.equipped_char_key === c.key).map((a) => a.id),
+          slot_notes: '',
+        })),
+        rotation: [],
+        notes: '',
+      };
+      loaded.teams.unshift(team);
+      window.IngameTools.saveDraftTeams(state.account, loaded.teams);
+      renderTeamsScreen();
+      window.IngameTools.openTeamEditorModal($('modal-team-editor'), $('modal-team-editor-body'), team, data, {
+        onChange: () => { window.IngameTools.saveDraftTeams(state.account, loaded.teams); },
+        onClose: () => { renderTeamsScreen(); },
+      });
+    };
+    if ($('btn-team-new')) $('btn-team-new').addEventListener('click', () => createTeam(4, 'boss', 'New Team'));
+    if ($('btn-team-stygian')) $('btn-team-stygian').addEventListener('click', () => createTeam(3, 'stygian', 'Stygian Trio'));
+    if ($('btn-team-theater')) $('btn-team-theater').addEventListener('click', () => { state.theaterOpen = !state.theaterOpen; renderTeamsScreen(); });
+    if ($('btn-team-reset')) $('btn-team-reset').addEventListener('click', () => { if (window.IngameTools) { window.IngameTools.clearDraftTeams(state.account); renderTeamsScreen(); } });
+    if ($('btn-team-export')) $('btn-team-export').addEventListener('click', () => {
+      if (!window.IngameTools) return;
+      const loaded = window.IngameTools.loadDraftTeams(state.account, currentData().teams || []);
+      window.IngameTools.exportTeamsJson(state.account, loaded.teams);
+    });
+
+    if ($('btn-pity-log')) $('btn-pity-log').addEventListener('click', () => {
+      if (!window.IngameTools) return;
+      const data = currentData();
+      const loaded = window.IngameTools.loadDraftPity(state.account, data.pity);
+      window.IngameTools.openPityLoggerModal($('modal-pity-logger'), $('modal-pity-logger-body'), loaded.pity, data, {
+        onSaved: () => { window.IngameTools.saveDraftPity(state.account, loaded.pity); renderWishesScreen(); },
+      });
+    });
+    if ($('btn-pity-planner')) $('btn-pity-planner').addEventListener('click', () => { state.pityPlannerOpen = !state.pityPlannerOpen; renderWishesScreen(); });
+    if ($('btn-pity-reset')) $('btn-pity-reset').addEventListener('click', () => { if (window.IngameTools) { window.IngameTools.clearDraftPity(state.account); state.pityCustomPulls = null; renderWishesScreen(); } });
+    if ($('btn-pity-export')) $('btn-pity-export').addEventListener('click', () => {
+      if (!window.IngameTools) return;
+      const loaded = window.IngameTools.loadDraftPity(state.account, currentData().pity);
+      window.IngameTools.exportPityJson(state.account, loaded.pity);
+    });
+    if ($('btn-pity-import')) $('btn-pity-import').addEventListener('click', () => $('pity-import-input')?.click());
+    if ($('pity-import-input')) $('pity-import-input').addEventListener('change', async (e) => {
+      const f = e.target.files?.[0];
+      if (!f || !window.IngameTools) return;
+      try {
+        const parsed = JSON.parse(await f.text());
+        window.IngameTools.saveDraftPity(state.account, parsed);
+        renderWishesScreen();
+      } catch { /* ignore bad JSON */ }
+      e.target.value = '';
+    });
 
     $('btn-open-compare').addEventListener('click', () => openCompareModal(state.screen === 'characters' ? 'characters' : state.screen === 'weapons' ? 'weapons' : state.screen === 'artifacts' ? 'artifacts' : 'characters'));
     $('btn-compare-current').addEventListener('click', () => openCompareModal('characters', state.charKey));
@@ -1488,9 +1670,11 @@
         $('modal-compare').hidden = true;
         if ($('modal-scan')) $('modal-scan').hidden = true;
         if ($('modal-ext')) $('modal-ext').hidden = true;
+        if ($('modal-team-editor')) $('modal-team-editor').hidden = true;
+        if ($('modal-pity-logger')) $('modal-pity-logger').hidden = true;
         return;
       }
-      if (!$('modal-compare').hidden || !$('modal-details').hidden || ($('modal-scan') && !$('modal-scan').hidden) || ($('modal-ext') && !$('modal-ext').hidden)) return;
+      if (!$('modal-compare').hidden || !$('modal-details').hidden || ($('modal-scan') && !$('modal-scan').hidden) || ($('modal-ext') && !$('modal-ext').hidden) || ($('modal-team-editor') && !$('modal-team-editor').hidden) || ($('modal-pity-logger') && !$('modal-pity-logger').hidden)) return;
       const k = e.key.toLowerCase();
       if (k === 'c') { openCompareModal(state.screen === 'weapons' ? 'weapons' : state.screen === 'artifacts' ? 'artifacts' : 'characters', state.charKey); return; }
       if (state.screen === 'characters') {
