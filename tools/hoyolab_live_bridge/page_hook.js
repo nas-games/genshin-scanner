@@ -211,6 +211,22 @@
         background: rgba(59, 130, 246, 0.16);
         color: #bfdbfe;
       }
+      #teyvat-live-hud .tl-acct {
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 999px;
+        color: #f7db94;
+        border: 1px solid rgba(230, 190, 106, 0.45);
+        background: rgba(230, 190, 106, 0.14);
+        white-space: nowrap;
+      }
+      #teyvat-live-hud .tl-acct.is-unbound {
+        border-style: dashed;
+        color: #fde68a;
+        border-color: rgba(251, 191, 36, 0.5);
+        background: rgba(251, 191, 36, 0.1);
+      }
       #teyvat-live-hud button {
         border: 1px solid rgba(148, 163, 184, 0.3);
         background: rgba(23, 34, 58, 0.9);
@@ -358,6 +374,7 @@
     hudStatusEl: null,
     hudStatusText: null,
     hudScreenEl: null,
+    hudAcctEl: null,
     btnFollow: null,
     btnTrail: null,
     followOn: typeof savedPrefs?.follow === 'boolean' ? savedPrefs.follow : false,
@@ -407,6 +424,7 @@
     hud.innerHTML = `
       <span class="tl-status"><span class="tl-dot"></span><span class="tl-text">Connecting…</span></span>
       <span class="tl-screen" title="Recognized game screen">—</span>
+      <span class="tl-acct" hidden title="Detected in-game account"></span>
       <button type="button" data-act="follow">Follow: OFF</button>
       <button type="button" data-act="trail" class="is-on">Trail: ON</button>
       <button type="button" data-act="clear-trail" title="Clear recorded red trail">Clear</button>
@@ -416,6 +434,7 @@
     state.hudStatusEl = hud.querySelector('.tl-status');
     state.hudStatusText = hud.querySelector('.tl-text');
     state.hudScreenEl = hud.querySelector('.tl-screen');
+    state.hudAcctEl = hud.querySelector('.tl-acct');
     state.btnFollow = hud.querySelector('[data-act="follow"]');
     state.btnTrail = hud.querySelector('[data-act="trail"]');
     updateFollowBtn();
@@ -599,6 +618,7 @@
           state.hudScreenEl.className = 'tl-screen';
           state.hudScreenEl.textContent = 'Offline';
         }
+        if (state.hudAcctEl) state.hudAcctEl.hidden = true;
         renderOverlay();
         return;
       }
@@ -637,6 +657,22 @@
         state.hudScreenEl.title = `Screen: ${screenLabel} (${screenId})`;
       }
 
+      if (state.hudAcctEl) {
+        const det = data.detected_account;
+        if (det && det.detected && det.label) {
+          state.hudAcctEl.hidden = false;
+          state.hudAcctEl.className = 'tl-acct';
+          state.hudAcctEl.textContent = det.label;
+          state.hudAcctEl.title = `Active account: ${det.label} (${det.slug}) via ${det.method || 'live'}`;
+        } else if (det && det.uid_present && !det.bound) {
+          state.hudAcctEl.hidden = false;
+          state.hudAcctEl.className = 'tl-acct is-unbound';
+          state.hudAcctEl.textContent = 'Unbound';
+          state.hudAcctEl.title = 'Unbound in-game login — bind via Paimon Live Guide or web app';
+        } else {
+          state.hudAcctEl.hidden = true;
+        }
+      }
       if (data.map_loading) {
         state.hudStatusEl.className = 'tl-status is-paused';
         state.hudStatusText.textContent = 'Loading map…';

@@ -1125,7 +1125,7 @@ class TestMapSystemAndOverlay(unittest.TestCase):
             self.assertTrue((ext_dir / fname).is_file(), msg=f"Missing extension file: {fname}")
         manifest = json.loads((ext_dir / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("manifest_version"), 3)
-        self.assertEqual(manifest.get("version"), "1.1.3.6")
+        self.assertEqual(manifest.get("version"), "1.1.3.7")
         self.assertEqual(manifest.get("minimum_chrome_version"), "111")
         self.assertEqual(manifest.get("action", {}).get("default_popup"), "popup.html")
         self.assertEqual(manifest.get("background", {}).get("service_worker"), "background.js")

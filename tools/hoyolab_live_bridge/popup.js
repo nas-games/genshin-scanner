@@ -1,6 +1,7 @@
 (() => {
   const statusCard = document.getElementById('status-card');
   const statusText = document.getElementById('status-text');
+  const acctPill = document.getElementById('acct-pill');
   const valRegion = document.getElementById('val-region');
   const valCoords = document.getElementById('val-coords');
   const valMode = document.getElementById('val-mode');
@@ -29,6 +30,7 @@
   function renderOffline() {
     statusCard.className = 'status-card is-offline';
     statusText.textContent = 'Server Offline';
+    if (acctPill) acctPill.hidden = true;
     valRegion.textContent = '—';
     valCoords.textContent = '—';
     valMode.textContent = '—';
@@ -43,6 +45,22 @@
     }
 
     offlineBox.hidden = true;
+    if (acctPill) {
+      const det = data.detected_account;
+      if (det && det.detected && det.label) {
+        acctPill.hidden = false;
+        acctPill.className = 'acct-pill';
+        acctPill.textContent = det.label;
+        acctPill.title = `Active account: ${det.label} (${det.slug}) via ${det.method || 'live'}`;
+      } else if (det && det.uid_present && !det.bound) {
+        acctPill.hidden = false;
+        acctPill.className = 'acct-pill is-unbound';
+        acctPill.textContent = 'Unbound';
+        acctPill.title = 'Unbound in-game login — bind via Paimon Live Guide or web app';
+      } else {
+        acctPill.hidden = true;
+      }
+    }
     const anc = data.anchor ? ` · ${data.anchor}` : '';
 
     if (data.map_loading) {
