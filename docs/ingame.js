@@ -150,11 +150,24 @@
       else url.searchParams.delete('char');
       if (state.charTab && state.charTab !== 'attributes') url.searchParams.set('tab', state.charTab);
       else url.searchParams.delete('tab');
+      url.searchParams.delete('item');
     } else {
       url.searchParams.delete('char');
       url.searchParams.delete('tab');
+      if ((state.screen === 'weapons' || state.screen === 'artifacts' || state.screen === 'recipes') && state.invSelectedId) {
+        url.searchParams.set('item', state.invSelectedId);
+      } else {
+        url.searchParams.delete('item');
+      }
     }
     history.replaceState(null, '', url);
+    if (state.account) {
+      const autoHref = `./auto-teams.html?account=${encodeURIComponent(state.account)}`;
+      ['btn-team-auto-builder', 'nav-bottom-auto-builder'].forEach((id) => {
+        const el = $(id);
+        if (el) el.setAttribute('href', autoHref);
+      });
+    }
   };
   const matchMaterialFilter = (m, filterKey, isDev) => {
     if (filterKey === 'All') return true;
@@ -305,6 +318,13 @@
       state.recipeSpecialtyOnly = false;
     }
     state.invSelectedId = screen === 'teams' ? null : selectedId;
+    if (selectedId && (screen === 'artifacts' || screen === 'weapons' || screen === 'recipes' || screen === 'materials' || screen === 'devitems')) {
+      state.invSpotlightId = selectedId;
+      state.invScrollPending = true;
+    } else {
+      state.invSpotlightId = null;
+      state.invScrollPending = false;
+    }
     if (screen === 'teams' && selectedId) state.teamsHighlightId = selectedId;
     if ($('inv-search')) $('inv-search').value = '';
 
@@ -439,7 +459,66 @@
     rp.querySelectorAll('[data-jump-recipe]').forEach((b) => b.addEventListener('click', () => setScreen('recipes', b.dataset.jumpRecipe)));
   }
 
+  function getCharSpecialtyRecipes(char, data) {
+    return (data.recipes || []).filter((r) => (r.specialties || []).some((sp) => sp.character_key === char.key));
+  }
+
+  function renderCharFoodSpecialtyBox(char, data, compact = false) {
+    const sigRecipes = getCharSpecialtyRecipes(char, data);
+    if (!sigRecipes.length) {
+      if (compact) return '';
+      return `
+        <div class="profile-links-box">
+          <div class="profile-links-title">Food Specialty</div>
+          <p class="rp-note" style="margin:2px 0 0">No unique food specialty recorded for ${esc(char.name)}.</p>
+        </div>
+      `;
+    }
+    return `
+      <div class="profile-links-box">
+        <div class="profile-links-title">Food Specialty${sigRecipes.length > 1 ? ` (${sigRecipes.length})` : ''}</div>
+        <div class="profile-links-list" style="gap:8px">
+          ${sigRecipes.map((r) => {
+            const sp = r.specialties.find((x) => x.character_key === char.key) || r.specialties[0];
+            const statusCls = r.mastered ? 'is-mastered' : (r.unlocked ? 'is-unlocked' : 'is-locked');
+            const statusLabel = r.mastered ? 'Recipe Mastered' : (r.unlocked ? 'Recipe Unlocked' : 'Recipe Not Unlocked');
+            const ings = (r.ingredients || []).map((ing) => {
+              const mat = data.materialsByKey.get(ing.key) || data.materialsByName.get(String(ing.name || '').toLowerCase()) || null;
+              const owned = mat ? Number(mat.count || 0) : null;
+              const req = Number(ing.count || 0);
+              const ok = owned !== null && owned >= req;
+              return `<span class="char-spec-ing ${owned === null ? '' : (ok ? 'is-ok' : 'is-short')}">${esc(ing.name)} ${owned !== null ? `${owned.toLocaleString()}/${req}` : `×${req}`}</span>`;
+            }).join('');
+            return `
+              <div class="char-specialty-card${compact ? ' is-compact' : ''}">
+                <div class="char-specialty-top">
+                  <button class="char-specialty-icon-btn" data-jump-recipe="${esc(r.key)}" type="button" title="Inspect base recipe ${esc(r.name)} in Food inventory">
+                    <img src="${esc(sp.icon_url || r.icon_url)}" alt="${esc(sp.name)}" />
+                  </button>
+                  <div class="char-specialty-info">
+                    <div class="char-specialty-name">${esc(sp.name)}</div>
+                    <div class="char-specialty-badges">
+                      <span class="char-spec-status ${statusCls}">${statusLabel}</span>
+                      ${r.rarity ? `<span class="char-spec-rarity">${stars(r.rarity)}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <p class="char-specialty-how">
+                  <strong>How to make:</strong> Cook <strong>${esc(r.name)}</strong> using <strong>${esc(char.name)}</strong> for a chance to create <strong>${esc(sp.name)}</strong>.
+                </p>
+                ${!compact && sp.effect ? `<div class="char-specialty-effect">${esc(sp.effect)}</div>` : ''}
+                ${!compact && ings ? `<div class="char-spec-ings">${ings}</div>` : ''}
+                <button class="rp-btn char-spec-jump-btn" data-jump-recipe="${esc(r.key)}" type="button">Inspect "${esc(String(r.name || '').replace(/^"+|"+$/g, ''))}" in Food Inventory</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
   function renderCharAttributes(char, gear) {
+    const data = currentData();
     const maxLv = maxLvForAsc(char.ascension);
     const xpPct = Math.round((char.level / 90) * 100);
     const ascStars = Array.from({ length: 6 }, (_, i) => `<span class="rp-asc-star${i < char.ascension ? ' is-lit' : ''}">✦</span>`).join('');
@@ -465,6 +544,7 @@
         <div class="stat-row"><span class="stat-label">Total Artifact CV</span><span class="stat-val">${gear.totalCv.toFixed(1)}</span></div>
       </div>
       <button class="rp-btn" id="btn-stat-details" type="button">Details</button>
+      ${renderCharFoodSpecialtyBox(char, data, true)}
       <p class="rp-desc">${esc(desc)}</p>
       <p class="rp-note">* Estimated from equipped artifacts, 2pc ER sets &amp; exact weapon substat (excludes character base/ascension stats &amp; passive effects, which GOOD v3 does not store).</p>
     `;
@@ -616,17 +696,7 @@
           </div>
         </div>
       ` : ''}
-      ${sigRecipes.length ? `
-        <div class="profile-links-box">
-          <div class="profile-links-title">Signature Dish</div>
-          <div class="profile-links-list">
-            ${sigRecipes.map((r) => {
-              const sp = r.specialties.find((x) => x.character_key === char.key) || r.specialties[0];
-              return `<button class="profile-link-chip" data-jump-recipe="${esc(r.key)}" type="button"><img class="chip-mini-icon" src="${esc(sp.icon_url || r.icon_url)}" alt="" />${esc(sp.name)} <span style="opacity:0.65">(${esc(r.name)})</span></button>`;
-            }).join('')}
-          </div>
-        </div>
-      ` : ''}
+      ${renderCharFoodSpecialtyBox(char, data, false)}
       ${tm.notes ? `<p class="rp-desc">${esc(tm.notes)}</p>` : ''}
     `;
   }
@@ -1002,9 +1072,11 @@
     $('inv-grid').innerHTML = items.map((it) => {
       const id = itemId(it);
       const isSel = selected && itemId(selected) === id;
+      const isSpot = isSel && state.invSpotlightId && state.invSpotlightId === id;
+      const selCls = `${isSel ? ' is-selected' : ''}${isSpot ? ' is-spotlight' : ''}`;
       if (s === 'weapons') {
         const owner = it.equipped_char_key ? charByKey[it.equipped_char_key] : null;
-        return `<button class="inv-card${isSel ? ' is-selected' : ''}" data-id="${esc(id)}" type="button">
+        return `<button class="inv-card${selCls}" data-id="${esc(id)}" type="button">
           <div class="inv-card-art r${it.rarity}">
             <span class="inv-card-ref">R${it.refinement}</span>
             ${owner ? `<span class="inv-card-owner" title="${esc(owner.name)}"><img src="${esc(owner.icon_url)}" alt="${esc(owner.name)}" /></span>` : ''}
@@ -1018,7 +1090,7 @@
         const owner = it.equipped_char_key ? charByKey[it.equipped_char_key] : null;
         const rvChar = state.rvCharKey ? data.charactersByKey.get(state.rvCharKey) : null;
         const badgeText = rvChar && window.IngameTools ? `${window.IngameTools.computeArtifactRv(it, rvChar)}% RV` : `${it.total_cv.toFixed(0)} CV`;
-        return `<button class="inv-card${isSel ? ' is-selected' : ''}" data-id="${esc(id)}" type="button">
+        return `<button class="inv-card${selCls}" data-id="${esc(id)}" type="button">
           <div class="inv-card-art r${it.rarity}">
             <span class="inv-card-ref">${badgeText}</span>
             ${owner ? `<span class="inv-card-owner" title="${esc(owner.name)}"><img src="${esc(owner.icon_url)}" alt="${esc(owner.name)}" /></span>` : ''}
@@ -1030,7 +1102,7 @@
       }
       if (s === 'recipes') {
         const badge = it.mastered ? '✓' : (it.unlocked ? `${it.proficiency || 0}/${it.max_proficiency || 0}` : '🔒');
-        return `<button class="inv-card${isSel ? ' is-selected' : ''}${!it.unlocked ? ' is-zero' : ''}" data-id="${esc(id)}" type="button" title="${esc(it.name)}">
+        return `<button class="inv-card${selCls}${!it.unlocked ? ' is-zero' : ''}" data-id="${esc(id)}" type="button" title="${esc(it.name)}">
           <div class="inv-card-art r${it.rarity || 1}">
             <span class="inv-card-ref${it.mastered ? ' is-mastered' : ''}">${badge}</span>
             ${(it.specialties && it.specialties.length) ? `<span class="inv-card-owner" title="Has Character Specialty (${esc(it.specialties[0].character_name || '')})">★</span>` : ''}
@@ -1040,7 +1112,7 @@
           <div class="inv-card-label">${esc(String(it.name || '').length > 11 ? `${String(it.name).slice(0, 10)}…` : (it.name || ''))}</div>
         </button>`;
       }
-      return `<button class="inv-card${isSel ? ' is-selected' : ''}${it.count === 0 ? ' is-zero' : ''}" data-id="${esc(id)}" type="button" title="${esc(it.name)}">
+      return `<button class="inv-card${selCls}${it.count === 0 ? ' is-zero' : ''}" data-id="${esc(id)}" type="button" title="${esc(it.name)}">
         <div class="inv-card-art r${it.rarity || 1}">
           <img src="${esc(it.icon_url)}" alt="${esc(it.name)}" loading="lazy" />
           <div class="inv-card-stars">${stars(it.rarity || 1)}</div>
@@ -1049,8 +1121,20 @@
       </button>`;
     }).join('');
 
+    if (state.invSpotlightId && state.invScrollPending) {
+      state.invScrollPending = false;
+      requestAnimationFrame(() => {
+        const target = $('inv-grid').querySelector('.inv-card.is-spotlight');
+        if (target && typeof target.scrollIntoView === 'function') {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
+
     $('inv-grid').querySelectorAll('.inv-card').forEach((btn) => btn.addEventListener('click', () => {
       state.invSelectedId = btn.dataset.id;
+      state.invSpotlightId = null;
+      syncUrl();
       renderInventoryScreen();
     }));
 
@@ -1716,13 +1800,14 @@
     const reqChar = params.get('char');
     const reqTab = params.get('tab');
     const reqScreen = params.get('screen');
+    const reqItem = params.get('item');
     const acctData = currentData();
     if (reqChar && acctData && acctData.charactersByKey.has(reqChar)) state.charKey = reqChar;
     if (reqTab && CHAR_TABS.includes(reqTab)) state.charTab = reqTab;
     bindEvents();
     initExtensionStatus();
     initLocalScannerUi();
-    if (reqScreen && ALL_SCREENS.includes(reqScreen)) setScreen(reqScreen);
+    if (reqScreen && ALL_SCREENS.includes(reqScreen)) setScreen(reqScreen, reqItem || null);
     else { syncUrl(); render(); }
   }
 

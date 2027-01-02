@@ -1,0 +1,3109 @@
+[
+  {
+    "slug": "stormterror-dvalin",
+    "name": "Stormterror (Dvalin)",
+    "page": "./bosses-weekly.html?boss=stormterror-dvalin",
+    "category": "weekly",
+    "region": "Mondstadt",
+    "subtitle": "Confront Stormterror · Trounce Domain",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": true,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "stellar-swirl",
+      "hypercarry"
+    ],
+    "anti_reactions": [],
+    "drops": [
+      "DvalinsPlume",
+      "DvalinsClaw",
+      "DvalinsSigh"
+    ],
+    "tip": "Break Dvalin's shield quickly during claw/breath windows and climb his neck to burst the weak spot (Bow helps in flight)."
+  },
+  {
+    "slug": "lupus-boreas-andrius",
+    "name": "Lupus Boreas (Andrius)",
+    "page": "./bosses-weekly.html?boss=lupus-boreas-andrius",
+    "category": "weekly",
+    "region": "Mondstadt",
+    "subtitle": "Wolvendom · Dominator of Wolves",
+    "immunities": [
+      "Cryo",
+      "Anemo"
+    ],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "vaporize",
+      "hyperbloom",
+      "aggravate",
+      "lunar-charged"
+    ],
+    "anti_reactions": [
+      "freeze",
+      "stellar-swirl",
+      "stellar-conduct",
+      "swirl"
+    ],
+    "drops": [
+      "TailOfBoreas",
+      "RingOfBoreas",
+      "SpiritLocketOfBoreas"
+    ],
+    "tip": "Completely immune to Cryo and Anemo — avoid Stellar Swirl, Freeze, and Anemo carries; bring Pyro/Electro/Hydro/Dendro instead."
+  },
+  {
+    "slug": "childe-tartaglia",
+    "name": "Childe (Tartaglia)",
+    "page": "./bosses-weekly.html?boss=childe-tartaglia",
+    "category": "weekly",
+    "region": "Liyue",
+    "subtitle": "Enter the Golden House · Trounce Domain",
+    "immunities": [],
+    "high_res": [
+      "Hydro",
+      "Electro"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "hypercarry",
+      "spread"
+    ],
+    "anti_reactions": [],
+    "drops": [
+      "TuskOfMonocerosCaeli",
+      "ShardOfAFoulLegacy",
+      "ShadowOfTheWarrior"
+    ],
+    "tip": "High Hydro RES in Phase 1 and Electro RES in Phase 2; avoid matching-element reactions into his counter-slash mark."
+  },
+  {
+    "slug": "azhdaha",
+    "name": "Azhdaha",
+    "page": "./bosses-weekly.html?boss=azhdaha",
+    "category": "weekly",
+    "region": "Liyue",
+    "subtitle": "Beneath the Dragon-Queller · Trounce Domain",
+    "immunities": [],
+    "high_res": [
+      "Geo"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "stellar-swirl",
+      "hyperbloom"
+    ],
+    "anti_reactions": [
+      "mono-geo"
+    ],
+    "drops": [
+      "DragonLordsCrown",
+      "BloodjadeBranch",
+      "GildedScale"
+    ],
+    "tip": "High Geo RES plus weekly elemental infusions. A sturdy shielder stops his lethal DoT marks on contact."
+  },
+  {
+    "slug": "la-signora",
+    "name": "La Signora",
+    "page": "./bosses-weekly.html?boss=la-signora",
+    "category": "weekly",
+    "region": "Inazuma",
+    "subtitle": "Narukami Island: Tenshukaku · Trounce Domain",
+    "immunities": [],
+    "high_res": [
+      "Cryo",
+      "Pyro"
+    ],
+    "break_elements": [
+      "Pyro",
+      "Hydro"
+    ],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "electro-charged",
+      "hyperbloom",
+      "aggravate",
+      "lunar-charged",
+      "stellar-conduct"
+    ],
+    "anti_reactions": [],
+    "drops": [
+      "MoltenMoment",
+      "HellfireButterfly",
+      "AshenHeart"
+    ],
+    "tip": "High Cryo RES in Phase 1 and Pyro RES in Phase 2; break Sheer Cold/Blazing Heat crystals near corners to reset gauges."
+  },
+  {
+    "slug": "raiden-shogun",
+    "name": "Raiden Shogun",
+    "page": "./bosses-weekly.html?boss=raiden-shogun",
+    "category": "weekly",
+    "region": "Inazuma",
+    "subtitle": "End of the Oneiric Euthymia · Trounce Domain",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Electro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "aggravate",
+      "hyperbloom",
+      "quickbloom",
+      "lunar-charged"
+    ],
+    "anti_reactions": [],
+    "drops": [
+      "MudraOfTheMaleficGeneral",
+      "TearsOfTheCalamitousGod",
+      "TheMeaningOfAeons"
+    ],
+    "tip": "Bring Electro to instantly charge the Flowers of Remembrance shield during the one-shot Musou no Hitotachi phase."
+  },
+  {
+    "slug": "shouki-no-kami-scaramouche",
+    "name": "Shouki no Kami (Scaramouche)",
+    "page": "./bosses-weekly.html?boss=shouki-no-kami-scaramouche",
+    "category": "weekly",
+    "region": "Sumeru",
+    "subtitle": "Joururi Workshop · Trounce Domain",
+    "immunities": [],
+    "high_res": [
+      "Electro"
+    ],
+    "break_elements": [
+      "Cryo",
+      "Pyro",
+      "Dendro"
+    ],
+    "needs_bow": true,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "stellar-swirl",
+      "spread",
+      "bloom"
+    ],
+    "anti_reactions": [],
+    "drops": [
+      "PuppetStrings",
+      "MirrorOfMushin",
+      "DakasBell"
+    ],
+    "tip": "Use Cryo/Pyro/Dendro (ideally ranged/Bow) to quickly destroy his floating Nirvana Engine turrets during Phase 2."
+  },
+  {
+    "slug": "guardian-of-apep-s-oasis",
+    "name": "Guardian of Apep's Oasis",
+    "page": "./bosses-weekly.html?boss=guardian-of-apep-s-oasis",
+    "category": "weekly",
+    "region": "Sumeru",
+    "subtitle": "The Realm of Beginnings · Trounce Domain",
+    "immunities": [],
+    "high_res": [
+      "Dendro"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "stellar-swirl",
+      "electro-charged"
+    ],
+    "anti_reactions": [
+      "spread",
+      "bloom"
+    ],
+    "drops": [
+      "WorldspanFern",
+      "PrimordialGreenbloom",
+      "Everamber"
+    ],
+    "tip": "High Dendro RES; defeat elemental minions quickly in Phase 2 to fill the Heart of Oasis bar and shield against Apocalyptic Shockwave."
+  },
+  {
+    "slug": "all-devouring-narwhal",
+    "name": "All-Devouring Narwhal",
+    "page": "./bosses-weekly.html?boss=all-devouring-narwhal",
+    "category": "weekly",
+    "region": "Fontaine",
+    "subtitle": "Shadow of Another World · Trounce Domain",
+    "immunities": [],
+    "high_res": [
+      "Hydro"
+    ],
+    "break_elements": [],
+    "needs_bow": true,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "stellar-swirl",
+      "stellar-conduct",
+      "aggravate",
+      "melt"
+    ],
+    "anti_reactions": [],
+    "drops": [
+      "LightlessSilkString",
+      "LightlessEyeOfTheMaelstrom",
+      "LightlessMass"
+    ],
+    "tip": "High Hydro RES; keep anger bar high via ranged attacks and burst down the Shadow inside its belly with fast elemental hits."
+  },
+  {
+    "slug": "the-knave-arlecchino",
+    "name": "The Knave (Arlecchino)",
+    "page": "./bosses-weekly.html?boss=the-knave-arlecchino",
+    "category": "weekly",
+    "region": "Fontaine",
+    "subtitle": "Scattered Ruins · Trounce Domain",
+    "immunities": [],
+    "high_res": [
+      "Pyro"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "stellar-swirl",
+      "freeze",
+      "lunar-bloom",
+      "lunar-charged",
+      "electro-charged"
+    ],
+    "anti_reactions": [
+      "mono-pyro"
+    ],
+    "drops": [
+      "FadingCandle",
+      "SilkenFeather",
+      "DenialAndJudgment"
+    ],
+    "tip": "High Pyro RES; bring a strong healer to immediately clear Bond of Life and trigger buffed Charged Attacks against her."
+  },
+  {
+    "slug": "lord-of-eroded-primal-fire",
+    "name": "Lord of Eroded Primal Fire",
+    "page": "./bosses-weekly.html?boss=lord-of-eroded-primal-fire",
+    "category": "weekly",
+    "region": "Natlan",
+    "subtitle": "Stone Stele Records · Trounce Domain",
+    "immunities": [],
+    "high_res": [
+      "Pyro"
+    ],
+    "break_elements": [
+      "Electro",
+      "Hydro",
+      "Cryo"
+    ],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "overload",
+      "lunar-charged",
+      "stellar-swirl",
+      "melt"
+    ],
+    "anti_reactions": [],
+    "drops": [
+      "ErodedHorn",
+      "ErodedSunfire",
+      "ErodedScaleFeather"
+    ],
+    "tip": "Destroy Void Wards rapidly with fast elemental hits / Nightsoul attacks and heal through the arena's corrosive flames."
+  },
+  {
+    "slug": "the-game-before-the-gate",
+    "name": "The Game Before the Gate",
+    "page": "./bosses-weekly.html?boss=the-game-before-the-gate",
+    "category": "weekly",
+    "region": "Mondstadt",
+    "subtitle": "Unresolved Chess Game · Trounce Domain",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Hydro",
+      "Cryo",
+      "Electro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "freeze",
+      "lunar-charged",
+      "electro-charged",
+      "stellar-swirl",
+      "stellar-conduct"
+    ],
+    "anti_reactions": [],
+    "drops": [
+      "AscendedSampleKnight",
+      "AscendedSampleRook",
+      "AscendedSampleQueen"
+    ],
+    "tip": "Freeze or Electro-Charged disrupts the chess pieces cleanly during Ascended phase shifts; watch for the King/Queen charge."
+  },
+  {
+    "slug": "the-doctor",
+    "name": "The Doctor",
+    "page": "./bosses-weekly.html?boss=the-doctor",
+    "category": "weekly",
+    "region": "Nod-Krai",
+    "subtitle": "Heretic of the False Moon · Trounce Domain",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "lunar-bloom",
+      "lunar-charged",
+      "stellar-swirl",
+      "overload",
+      "vaporize"
+    ],
+    "anti_reactions": [],
+    "drops": [
+      "MaskOfTheVirtuousDoctor",
+      "ElixirOfTheHeretic",
+      "MadmansRestraint"
+    ],
+    "tip": "Bring strong team healing and Lunar/high-burst teams to punch through his False Moon phase shifts and heresy stacks."
+  },
+  {
+    "slug": "il-dottore",
+    "name": "Il Dottore",
+    "page": "./bosses-weekly.html?boss=il-dottore",
+    "category": "weekly",
+    "region": "Snezhnaya",
+    "subtitle": "Exalted Master of the Heretical Path · Trounce Domain",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "stellar-swirl",
+      "stellar-conduct",
+      "lunar-bloom",
+      "overload",
+      "vaporize"
+    ],
+    "anti_reactions": [],
+    "drops": [
+      "CounterfeitResin",
+      "ProfanedSprout",
+      "TwistedWitheredBranch"
+    ],
+    "tip": "Heavy multi-phase pressure; pair a strong healer/shielder with your highest single-target Stellar or Lunar reaction burst."
+  },
+  {
+    "slug": "anemo-hypostasis",
+    "name": "Anemo Hypostasis",
+    "page": "./bosses-world.html?boss=anemo-hypostasis",
+    "category": "world",
+    "region": "Mondstadt",
+    "subtitle": "Normal Boss · Stormbearer Mountains",
+    "immunities": [
+      "Anemo"
+    ],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "hyperbloom",
+      "aggravate"
+    ],
+    "anti_reactions": [
+      "swirl",
+      "stellar-swirl"
+    ],
+    "drops": [],
+    "tip": "Immune to Anemo. Collect the 3 Anemo orbs during revival to prevent it from healing."
+  },
+  {
+    "slug": "cryo-hypostasis",
+    "name": "Cryo Hypostasis",
+    "page": "./bosses-world.html?boss=cryo-hypostasis",
+    "category": "world",
+    "region": "Mondstadt",
+    "subtitle": "Normal Boss · Dragonspine",
+    "immunities": [
+      "Cryo"
+    ],
+    "high_res": [],
+    "break_elements": [
+      "Pyro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "mono-pyro"
+    ],
+    "anti_reactions": [
+      "freeze",
+      "stellar-swirl",
+      "stellar-conduct"
+    ],
+    "drops": [],
+    "tip": "Immune to Cryo. Bring Pyro to break its shield and Charged Attack Frostfruits straight back into it during revival."
+  },
+  {
+    "slug": "electro-hypostasis",
+    "name": "Electro Hypostasis",
+    "page": "./bosses-world.html?boss=electro-hypostasis",
+    "category": "world",
+    "region": "Mondstadt",
+    "subtitle": "Normal Boss · Cape Oath",
+    "immunities": [
+      "Electro"
+    ],
+    "high_res": [],
+    "break_elements": [
+      "Pyro",
+      "Cryo",
+      "Dendro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "stellar-swirl",
+      "mono-pyro",
+      "burnvape"
+    ],
+    "anti_reactions": [
+      "overload",
+      "aggravate",
+      "electro-charged",
+      "lunar-charged",
+      "stellar-conduct"
+    ],
+    "drops": [],
+    "tip": "Immune to Electro. Pyro, Cryo, or Dendro effortlessly shatter the 3 revival prisms."
+  },
+  {
+    "slug": "cryo-regisvine",
+    "name": "Cryo Regisvine",
+    "page": "./bosses-world.html?boss=cryo-regisvine",
+    "category": "world",
+    "region": "Mondstadt",
+    "subtitle": "Normal Boss · Thousand Winds Temple",
+    "immunities": [],
+    "high_res": [
+      "Cryo"
+    ],
+    "break_elements": [
+      "Pyro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "mono-pyro"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Break the Cryo corolla at its root (or crown) with Pyro for an immediate extended DPS window."
+  },
+  {
+    "slug": "pyro-regisvine",
+    "name": "Pyro Regisvine",
+    "page": "./bosses-world.html?boss=pyro-regisvine",
+    "category": "world",
+    "region": "Liyue",
+    "subtitle": "Normal Boss · Cuijue Slope",
+    "immunities": [],
+    "high_res": [
+      "Pyro"
+    ],
+    "break_elements": [
+      "Hydro",
+      "Electro",
+      "Cryo"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "freeze",
+      "electro-charged",
+      "lunar-charged",
+      "stellar-swirl"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Hydro shreds its Pyro corolla fastest for a long stun window."
+  },
+  {
+    "slug": "geo-hypostasis",
+    "name": "Geo Hypostasis",
+    "page": "./bosses-world.html?boss=geo-hypostasis",
+    "category": "world",
+    "region": "Liyue",
+    "subtitle": "Normal Boss · Guyun Stone Forest",
+    "immunities": [
+      "Geo"
+    ],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": true,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "hyperbloom",
+      "stellar-swirl"
+    ],
+    "anti_reactions": [
+      "mono-geo",
+      "lunar-crystallize"
+    ],
+    "drops": [],
+    "tip": "Immune to Geo DMG, yet Geo/Claymore/Plunge attacks break its basalt pillars fastest."
+  },
+  {
+    "slug": "oceanid",
+    "name": "Oceanid",
+    "page": "./bosses-world.html?boss=oceanid",
+    "category": "world",
+    "region": "Liyue",
+    "subtitle": "Normal Boss · Bishui Plain",
+    "immunities": [
+      "Hydro"
+    ],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": true,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": "Hydro",
+    "preferred_reactions": [
+      "freeze",
+      "electro-charged",
+      "overload",
+      "aggravate",
+      "hyperbloom"
+    ],
+    "anti_reactions": [
+      "bloom",
+      "lunar-bloom"
+    ],
+    "drops": [],
+    "tip": "Immune to Hydro. Permanently wet mimics make Electro, Cryo, and Bow/catalyst anti-air units shine (for Raptors!)."
+  },
+  {
+    "slug": "primo-geovishap",
+    "name": "Primo Geovishap",
+    "page": "./bosses-world.html?boss=primo-geovishap",
+    "category": "world",
+    "region": "Liyue",
+    "subtitle": "Normal Boss · Tianqiu Valley",
+    "immunities": [],
+    "high_res": [
+      "Geo"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "stellar-swirl",
+      "hyperbloom"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Bring any shielder — reflecting its Primordial Shower deals massive burst damage and stuns it."
+  },
+  {
+    "slug": "ruin-serpent",
+    "name": "Ruin Serpent",
+    "page": "./bosses-world.html?boss=ruin-serpent",
+    "category": "world",
+    "region": "Liyue",
+    "subtitle": "Normal Boss · The Chasm: Underground Mines",
+    "immunities": [],
+    "high_res": [
+      "Physical"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "stellar-swirl",
+      "lunar-bloom"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Use Lumenstone Adjuvant on Oozing Concretions to drain its energy and topple it immediately."
+  },
+  {
+    "slug": "solitary-suanni",
+    "name": "Solitary Suanni",
+    "page": "./bosses-world.html?boss=solitary-suanni",
+    "category": "world",
+    "region": "Liyue",
+    "subtitle": "Normal Boss · Chenyu Vale",
+    "immunities": [],
+    "high_res": [
+      "Anemo",
+      "Hydro"
+    ],
+    "break_elements": [
+      "Cryo",
+      "Pyro",
+      "Electro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "melt",
+      "overload",
+      "stellar-conduct",
+      "vaporize",
+      "aggravate"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "High Hydro and Anemo RES. Freeze it during its Hydro gathering state then shatter with Melt/Claymore/Geo to stun."
+  },
+  {
+    "slug": "maguu-kenki",
+    "name": "Maguu Kenki",
+    "page": "./bosses-world.html?boss=maguu-kenki",
+    "category": "world",
+    "region": "Inazuma",
+    "subtitle": "Normal Boss · Yashiori Island",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "stellar-swirl",
+      "hyperbloom"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Parries ranged hits from far away — stay close and bring a shielder to shrug off its sudden phantom slashes."
+  },
+  {
+    "slug": "perpetual-mechanical-array",
+    "name": "Perpetual Mechanical Array",
+    "page": "./bosses-world.html?boss=perpetual-mechanical-array",
+    "category": "world",
+    "region": "Inazuma",
+    "subtitle": "Normal Boss · Narukami Island",
+    "immunities": [],
+    "high_res": [
+      "Physical"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "stellar-swirl",
+      "lunar-bloom"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Focus the glowing Ruin Sentinel during the split phase to collapse the boss with lowered RES."
+  },
+  {
+    "slug": "pyro-hypostasis",
+    "name": "Pyro Hypostasis",
+    "page": "./bosses-world.html?boss=pyro-hypostasis",
+    "category": "world",
+    "region": "Inazuma",
+    "subtitle": "Normal Boss · Kannazuka",
+    "immunities": [
+      "Pyro"
+    ],
+    "high_res": [],
+    "break_elements": [
+      "Hydro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "freeze",
+      "electro-charged",
+      "lunar-charged",
+      "stellar-swirl",
+      "lunar-bloom"
+    ],
+    "anti_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "mono-pyro",
+      "burnvape"
+    ],
+    "drops": [],
+    "tip": "Immune to Pyro. Fast Hydro application extinguishes both its shield and revival Fire Seeds."
+  },
+  {
+    "slug": "hydro-hypostasis",
+    "name": "Hydro Hypostasis",
+    "page": "./bosses-world.html?boss=hydro-hypostasis",
+    "category": "world",
+    "region": "Inazuma",
+    "subtitle": "Normal Boss · Watatsumi Island",
+    "immunities": [
+      "Hydro"
+    ],
+    "high_res": [],
+    "break_elements": [
+      "Cryo",
+      "Dendro",
+      "Electro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": "Hydro",
+    "preferred_reactions": [
+      "freeze",
+      "hyperbloom",
+      "aggravate",
+      "overload",
+      "stellar-conduct"
+    ],
+    "anti_reactions": [
+      "bloom",
+      "lunar-bloom",
+      "vaporize"
+    ],
+    "drops": [],
+    "tip": "Immune to Hydro. Destroy its healing Water Droplets in 1-2 Cryo/Dendro hits during revival."
+  },
+  {
+    "slug": "thunder-manifestation",
+    "name": "Thunder Manifestation",
+    "page": "./bosses-world.html?boss=thunder-manifestation",
+    "category": "world",
+    "region": "Inazuma",
+    "subtitle": "Normal Boss · Seirai Island",
+    "immunities": [
+      "Electro"
+    ],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": true,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": "Electro",
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "stellar-swirl",
+      "burnvape"
+    ],
+    "anti_reactions": [
+      "electro-charged",
+      "aggravate",
+      "lunar-charged",
+      "stellar-conduct"
+    ],
+    "drops": [],
+    "tip": "Immune to Electro and very mobile — ranged Pyro/Cryo/Hydro carries chase it effortlessly."
+  },
+  {
+    "slug": "bathysmal-vishap-herd",
+    "name": "Bathysmal Vishap Herd",
+    "page": "./bosses-world.html?boss=bathysmal-vishap-herd",
+    "category": "world",
+    "region": "Inazuma",
+    "subtitle": "Normal Boss · Enkanomiya",
+    "immunities": [],
+    "high_res": [
+      "Electro",
+      "Cryo"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "mono-pyro",
+      "lunar-bloom"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Knock both Rimebiter and Bolteater down together so one doesn't revive; Cleansing Shower drains Energy."
+  },
+  {
+    "slug": "golden-wolflord",
+    "name": "Golden Wolflord",
+    "page": "./bosses-world.html?boss=golden-wolflord",
+    "category": "world",
+    "region": "Inazuma",
+    "subtitle": "Normal Boss · Tsurumi Island",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Geo"
+    ],
+    "needs_bow": true,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "lunar-crystallize",
+      "mono-geo",
+      "vaporize",
+      "hypercarry",
+      "overload"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Geo attacks destroy its 3 Rifthound Skulls fastest, and a partywide healer counters heavy Corrosion."
+  },
+  {
+    "slug": "jadeplume-terrorshroom",
+    "name": "Jadeplume Terrorshroom",
+    "page": "./bosses-world.html?boss=jadeplume-terrorshroom",
+    "category": "world",
+    "region": "Sumeru",
+    "subtitle": "Normal Boss · Vissudha Field",
+    "immunities": [],
+    "high_res": [
+      "Dendro"
+    ],
+    "break_elements": [
+      "Electro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "aggravate",
+      "overload",
+      "lunar-charged",
+      "quickbloom",
+      "stellar-conduct"
+    ],
+    "anti_reactions": [
+      "spread",
+      "bloom"
+    ],
+    "drops": [],
+    "tip": "High Dendro RES. Electro fills its Activation bar so it exhausts and collapses after a short rampage."
+  },
+  {
+    "slug": "electro-regisvine",
+    "name": "Electro Regisvine",
+    "page": "./bosses-world.html?boss=electro-regisvine",
+    "category": "world",
+    "region": "Sumeru",
+    "subtitle": "Normal Boss · Devantaka Mountain",
+    "immunities": [],
+    "high_res": [
+      "Electro"
+    ],
+    "break_elements": [
+      "Pyro",
+      "Cryo",
+      "Dendro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "stellar-swirl",
+      "spread",
+      "burnvape"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Pyro, Cryo, and Dendro break its shifting Electro corolla cleanly."
+  },
+  {
+    "slug": "algorithm-of-semi-intransient-matrix",
+    "name": "Algorithm of Semi-Intransient Matrix",
+    "page": "./bosses-world.html?boss=algorithm-of-semi-intransient-matrix",
+    "category": "world",
+    "region": "Sumeru",
+    "subtitle": "Normal Boss · Hypostyle Desert (ASIMON)",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Electro",
+      "Dendro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "aggravate",
+      "spread",
+      "quickbloom",
+      "hyperbloom",
+      "lunar-bloom"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Trigger Quicken (Dendro + Electro) on the invisible core to immediately stun it and drop all RES."
+  },
+  {
+    "slug": "dendro-hypostasis",
+    "name": "Dendro Hypostasis",
+    "page": "./bosses-world.html?boss=dendro-hypostasis",
+    "category": "world",
+    "region": "Sumeru",
+    "subtitle": "Normal Boss · Dar al-Shifa",
+    "immunities": [
+      "Dendro"
+    ],
+    "high_res": [],
+    "break_elements": [
+      "Dendro",
+      "Electro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "aggravate",
+      "hyperbloom",
+      "quickbloom",
+      "overload",
+      "vaporize"
+    ],
+    "anti_reactions": [
+      "spread"
+    ],
+    "drops": [],
+    "tip": "Immune to Dendro DMG, yet you MUST bring Dendro (+ Electro to speed it up) to purify the 3 revival piths."
+  },
+  {
+    "slug": "aeonblight-drake",
+    "name": "Aeonblight Drake",
+    "page": "./bosses-world.html?boss=aeonblight-drake",
+    "category": "world",
+    "region": "Sumeru",
+    "subtitle": "Normal Boss · Ardravi Valley",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": true,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "stellar-swirl",
+      "vaporize",
+      "overload",
+      "aggravate",
+      "freeze"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Shoot its glowing wing cores (or face core) with a Bow character to ground it before it absorbs your element."
+  },
+  {
+    "slug": "iniquitous-baptist",
+    "name": "Iniquitous Baptist",
+    "page": "./bosses-world.html?boss=iniquitous-baptist",
+    "category": "world",
+    "region": "Sumeru",
+    "subtitle": "Normal Boss · Realm of Farakhkert",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Hydro",
+      "Dendro",
+      "Pyro",
+      "Cryo",
+      "Electro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "hyperbloom",
+      "quickbloom",
+      "vaporize",
+      "overload",
+      "stellar-swirl"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Rotates through 3 elemental shields; mixed-element reaction teams break every ward smoothly."
+  },
+  {
+    "slug": "setekh-wenut",
+    "name": "Setekh Wenut",
+    "page": "./bosses-world.html?boss=setekh-wenut",
+    "category": "world",
+    "region": "Sumeru",
+    "subtitle": "Normal Boss · Desert of Hadramaveth",
+    "immunities": [],
+    "high_res": [
+      "Anemo"
+    ],
+    "break_elements": [],
+    "needs_bow": true,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "aggravate",
+      "lunar-charged"
+    ],
+    "anti_reactions": [
+      "swirl",
+      "stellar-swirl"
+    ],
+    "drops": [],
+    "tip": "High Anemo RES. Swirl its Windbite Bullets using PECH elements (bow/AoE) during flight to stun it for huge DMG."
+  },
+  {
+    "slug": "icewind-suite-coppelia",
+    "name": "Icewind Suite (Coppelia)",
+    "page": "./bosses-world.html?boss=icewind-suite-coppelia",
+    "category": "world",
+    "region": "Fontaine",
+    "subtitle": "Normal Boss · Court of Fontaine",
+    "immunities": [],
+    "high_res": [
+      "Anemo",
+      "Cryo"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "vaporize",
+      "hyperbloom",
+      "aggravate",
+      "lunar-charged"
+    ],
+    "anti_reactions": [
+      "swirl",
+      "stellar-swirl",
+      "freeze"
+    ],
+    "drops": [],
+    "tip": "High Anemo & Cryo RES; bring Pyro/Electro/Hydro/Dendro and stay healed through the vortex sweeps."
+  },
+  {
+    "slug": "icewind-suite-coppelius",
+    "name": "Icewind Suite (Coppelius)",
+    "page": "./bosses-world.html?boss=icewind-suite-coppelius",
+    "category": "world",
+    "region": "Fontaine",
+    "subtitle": "Normal Boss · Court of Fontaine",
+    "immunities": [],
+    "high_res": [
+      "Anemo",
+      "Cryo"
+    ],
+    "break_elements": [
+      "Pyro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "vaporize",
+      "mono-pyro",
+      "burnvape",
+      "melt"
+    ],
+    "anti_reactions": [
+      "freeze",
+      "swirl",
+      "stellar-swirl"
+    ],
+    "drops": [],
+    "tip": "High Anemo & Cryo RES with Cryo shields — Pyro / Ousia attacks shatter his climax shield fast."
+  },
+  {
+    "slug": "emperor-of-fire-and-iron",
+    "name": "Emperor of Fire and Iron",
+    "page": "./bosses-world.html?boss=emperor-of-fire-and-iron",
+    "category": "world",
+    "region": "Fontaine",
+    "subtitle": "Normal Boss · Beryl Region",
+    "immunities": [],
+    "high_res": [
+      "Pyro"
+    ],
+    "break_elements": [
+      "Hydro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "freeze",
+      "electro-charged",
+      "lunar-charged",
+      "stellar-swirl",
+      "vaporize"
+    ],
+    "anti_reactions": [
+      "mono-pyro"
+    ],
+    "drops": [],
+    "tip": "High Pyro RES and Pyro horns shield — Hydro quickly breaks its horns to stagger and expose its core."
+  },
+  {
+    "slug": "experimental-field-generator",
+    "name": "Experimental Field Generator",
+    "page": "./bosses-world.html?boss=experimental-field-generator",
+    "category": "world",
+    "region": "Fontaine",
+    "subtitle": "Normal Boss · Liffey Region",
+    "immunities": [],
+    "high_res": [
+      "Geo"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": true,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "vaporize",
+      "stellar-swirl",
+      "melt",
+      "hypercarry"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "High Geo RES; its low-gravity field lets ANY character do Plunge Attacks (Varesa/Diluc shine!)."
+  },
+  {
+    "slug": "millennial-pearl-seahorse",
+    "name": "Millennial Pearl Seahorse",
+    "page": "./bosses-world.html?boss=millennial-pearl-seahorse",
+    "category": "world",
+    "region": "Fontaine",
+    "subtitle": "Normal Boss · Liffey Region",
+    "immunities": [],
+    "high_res": [
+      "Electro"
+    ],
+    "break_elements": [
+      "Pyro",
+      "Cryo",
+      "Dendro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "stellar-swirl",
+      "burnvape",
+      "bloom"
+    ],
+    "anti_reactions": [
+      "electro-charged",
+      "aggravate",
+      "lunar-charged"
+    ],
+    "drops": [],
+    "tip": "High Electro RES. Destroy its chest Xenomare Pearl (and flight Resonant Orbs) with Pyro/Cryo/Dendro."
+  },
+  {
+    "slug": "hydro-tulpa",
+    "name": "Hydro Tulpa",
+    "page": "./bosses-world.html?boss=hydro-tulpa",
+    "category": "world",
+    "region": "Fontaine",
+    "subtitle": "Normal Boss · Beryl Region",
+    "immunities": [
+      "Hydro"
+    ],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": "Hydro",
+    "preferred_reactions": [
+      "vaporize",
+      "hyperbloom",
+      "overload",
+      "stellar-conduct",
+      "melt"
+    ],
+    "anti_reactions": [
+      "bloom",
+      "lunar-bloom",
+      "freeze"
+    ],
+    "drops": [],
+    "tip": "Immune to Hydro with permanent Hydro aura — Pyro carries land free 2× Vaporize without bringing Hydro! Destroy Half-Tulpas with Cryo/Dendro."
+  },
+  {
+    "slug": "statue-of-marble-and-brass",
+    "name": "Statue of Marble and Brass",
+    "page": "./bosses-world.html?boss=statue-of-marble-and-brass",
+    "category": "world",
+    "region": "Fontaine",
+    "subtitle": "Normal Boss · Nostoi Region (Legatus Golem)",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": true,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "lunar-crystallize",
+      "mono-geo",
+      "vaporize",
+      "hypercarry"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Use Geo, Claymore, or Overload explosions to shatter its Geo shield and drop its huge RES."
+  },
+  {
+    "slug": "gluttonous-yumkasaur-mountain-king",
+    "name": "Gluttonous Yumkasaur Mountain King",
+    "page": "./bosses-world.html?boss=gluttonous-yumkasaur-mountain-king",
+    "category": "world",
+    "region": "Natlan",
+    "subtitle": "Normal Boss · Tepeacac Rise",
+    "immunities": [],
+    "high_res": [
+      "Dendro"
+    ],
+    "break_elements": [
+      "Pyro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "mono-pyro",
+      "burnvape"
+    ],
+    "anti_reactions": [
+      "spread",
+      "bloom"
+    ],
+    "drops": [],
+    "tip": "High Dendro RES. Ignite its 3 Flamegranates with Pyro so the boss swallows them and explodes for huge DMG."
+  },
+  {
+    "slug": "goldflame-qucusaur-tyrant",
+    "name": "Goldflame Qucusaur Tyrant",
+    "page": "./bosses-world.html?boss=goldflame-qucusaur-tyrant",
+    "category": "world",
+    "region": "Natlan",
+    "subtitle": "Normal Boss · Basin of Unnumbered Flames",
+    "immunities": [],
+    "high_res": [
+      "Pyro"
+    ],
+    "break_elements": [
+      "Hydro"
+    ],
+    "needs_bow": true,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "freeze",
+      "electro-charged",
+      "lunar-charged",
+      "stellar-swirl",
+      "vaporize"
+    ],
+    "anti_reactions": [
+      "mono-pyro"
+    ],
+    "drops": [],
+    "tip": "High Pyro RES. Extinguish its soaring Pyro shield/feathers with Hydro to crash it down."
+  },
+  {
+    "slug": "secret-source-automaton-configuration-device",
+    "name": "Secret Source Automaton: Configuration Device",
+    "page": "./bosses-world.html?boss=secret-source-automaton-configuration-device",
+    "category": "world",
+    "region": "Natlan",
+    "subtitle": "Normal Boss · Toyac Springs",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "overload",
+      "lunar-charged",
+      "hypercarry",
+      "stellar-swirl"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Climb its 2 Phlogiston Pillars (Xilonen/Kachina/Mavuika/Varesa/Iansan jump right up) to smash its Accretion Mechanisms."
+  },
+  {
+    "slug": "tenebrous-papilla",
+    "name": "Tenebrous Papilla",
+    "page": "./bosses-world.html?boss=tenebrous-papilla",
+    "category": "world",
+    "region": "Natlan",
+    "subtitle": "Normal Boss · Ochkanatlan",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Pyro",
+      "Electro",
+      "Hydro",
+      "Cryo"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "vaporize",
+      "lunar-charged",
+      "aggravate",
+      "hyperbloom"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "High hit-count elemental attacks and Nightsoul hits break its Abyssal Void Ward before the arena nuke."
+  },
+  {
+    "slug": "lava-dragon-statue",
+    "name": "Lava Dragon Statue",
+    "page": "./bosses-world.html?boss=lava-dragon-statue",
+    "category": "world",
+    "region": "Natlan",
+    "subtitle": "Normal Boss · Atocpan",
+    "immunities": [],
+    "high_res": [
+      "Pyro"
+    ],
+    "break_elements": [
+      "Pyro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "burnvape",
+      "vaporize",
+      "overload",
+      "mono-pyro"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Counterintuitively wants Pyro hits to fill its Fury gauge twice into Molten Overheat, dropping all RES and exposing it!"
+  },
+  {
+    "slug": "secret-source-automaton-overseer-device",
+    "name": "Secret Source Automaton: Overseer Device",
+    "page": "./bosses-world.html?boss=secret-source-automaton-overseer-device",
+    "category": "world",
+    "region": "Natlan",
+    "subtitle": "Normal Boss · Atocpan",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Cryo"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "freeze",
+      "stellar-swirl",
+      "stellar-conduct",
+      "melt"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Bring steady off-field Cryo hits to drain its Momentum gauge during Sweeper Mode and stop its huge RES buff."
+  },
+  {
+    "slug": "radiant-moonfly",
+    "name": "Radiant Moonfly",
+    "page": "./bosses-world.html?boss=radiant-moonfly",
+    "category": "world",
+    "region": "Nod-Krai",
+    "subtitle": "Normal Boss · Nothing Passage",
+    "immunities": [],
+    "high_res": [
+      "Dendro",
+      "Pyro"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "lunar-charged",
+      "stellar-swirl",
+      "stellar-conduct",
+      "freeze",
+      "electro-charged"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "High Dendro & Pyro RES. Its cocoon debuff cuts stats until your party heals back to 100% HP — bring a strong healer!"
+  },
+  {
+    "slug": "knuckle-duckle",
+    "name": "Knuckle Duckle",
+    "page": "./bosses-world.html?boss=knuckle-duckle",
+    "category": "world",
+    "region": "Nod-Krai",
+    "subtitle": "Normal Boss · Clink-Clank Workshop",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Electro",
+      "Hydro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "lunar-charged",
+      "electro-charged",
+      "quickbloom",
+      "overload"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Extremely weak to Electro-Charged and Lunar-Charged — shred its ducklings to crash its barrier."
+  },
+  {
+    "slug": "super-heavy-landrover-mechanized-fortress",
+    "name": "Super-Heavy Landrover: Mechanized Fortress",
+    "page": "./bosses-world.html?boss=super-heavy-landrover-mechanized-fortress",
+    "category": "world",
+    "region": "Nod-Krai",
+    "subtitle": "Normal Boss · Nod-Krai",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Pyro",
+      "Cryo"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "melt",
+      "vaporize",
+      "stellar-swirl",
+      "overload",
+      "stellar-conduct"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Apply Pyro or Cryo to force thermal overheat phases and open its armor plating."
+  },
+  {
+    "slug": "frostnight-herra",
+    "name": "Frostnight Herra",
+    "page": "./bosses-world.html?boss=frostnight-herra",
+    "category": "world",
+    "region": "Nod-Krai",
+    "subtitle": "Normal Boss · Nod-Krai",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Electro",
+      "Pyro",
+      "Hydro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "lunar-bloom",
+      "lunar-charged",
+      "vaporize",
+      "overload",
+      "stellar-conduct"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Watch its elemental shift and break its Frostnight shell cleanly with sustained reaction hits."
+  },
+  {
+    "slug": "lord-of-the-hidden-depths-whisperer-of-nightmares",
+    "name": "Lord of the Hidden Depths: Whisperer of Nightmares",
+    "page": "./bosses-world.html?boss=lord-of-the-hidden-depths-whisperer-of-nightmares",
+    "category": "world",
+    "region": "Nod-Krai",
+    "subtitle": "Normal Boss · Nod-Krai",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "lunar-bloom",
+      "lunar-charged",
+      "stellar-swirl",
+      "hyperbloom",
+      "overload"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Clears best with high-uptime Lunar reactions and steady healing through abyssal nightmare bursts."
+  },
+  {
+    "slug": "radiant-moongecko",
+    "name": "Radiant Moongecko",
+    "page": "./bosses-world.html?boss=radiant-moongecko",
+    "category": "world",
+    "region": "Nod-Krai",
+    "subtitle": "Normal Boss · Nod-Krai",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Geo",
+      "Hydro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": true,
+    "free_aura": null,
+    "preferred_reactions": [
+      "lunar-crystallize",
+      "lunar-bloom",
+      "vaporize",
+      "overload"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Shatter its radiant shell with Geo/Lunar-Crystallize or heavy Claymore/Plunge hits."
+  },
+  {
+    "slug": "heretic-of-the-false-moon",
+    "name": "Heretic of the False Moon",
+    "page": "./bosses-world.html?boss=heretic-of-the-false-moon",
+    "category": "world",
+    "region": "Nod-Krai",
+    "subtitle": "Normal Boss · Nod-Krai",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "lunar-bloom",
+      "lunar-charged",
+      "stellar-swirl",
+      "overload",
+      "vaporize"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Sustained Lunar reaction hits disrupt the False Moon aura quickly; bring healing for chip pressure."
+  },
+  {
+    "slug": "immortal-construct",
+    "name": "Immortal Construct",
+    "page": "./bosses-world.html?boss=immortal-construct",
+    "category": "world",
+    "region": "Snezhnaya",
+    "subtitle": "Normal Boss · Everfrozen Earth",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "stellar-swirl",
+      "stellar-conduct",
+      "vaporize",
+      "overload",
+      "lunar-bloom"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Enters Lifeflare and stacks shields while draining/healing on hits — burst through cleanly with Stellar/Vape DPS."
+  },
+  {
+    "slug": "chimeric-winged-lion",
+    "name": "Chimeric Winged Lion",
+    "page": "./bosses-world.html?boss=chimeric-winged-lion",
+    "category": "world",
+    "region": "Snezhnaya",
+    "subtitle": "Normal Boss · Volkodlak Tundra",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Anemo",
+      "Electro",
+      "Cryo"
+    ],
+    "needs_bow": true,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "stellar-swirl",
+      "stellar-conduct",
+      "overload",
+      "aggravate"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Switches between Thundercall and Galeforce states; break its elemental/Anemo wards fast (Bow helps!)."
+  },
+  {
+    "slug": "chimeric-shellspinner",
+    "name": "Chimeric Shellspinner",
+    "page": "./bosses-world.html?boss=chimeric-shellspinner",
+    "category": "world",
+    "region": "Snezhnaya",
+    "subtitle": "Normal Boss · Snezhnaya",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": true,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "lunar-crystallize",
+      "stellar-swirl",
+      "vaporize"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Break its armored shell with heavy hits, Geo, or Overload reactions before it spins across the arena."
+  },
+  {
+    "slug": "wavebinder",
+    "name": "Wavebinder",
+    "page": "./bosses-world.html?boss=wavebinder",
+    "category": "world",
+    "region": "Snezhnaya",
+    "subtitle": "Normal Boss · Snezhnaya",
+    "immunities": [],
+    "high_res": [
+      "Hydro"
+    ],
+    "break_elements": [
+      "Cryo",
+      "Electro",
+      "Dendro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "stellar-conduct",
+      "stellar-swirl",
+      "lunar-bloom",
+      "hyperbloom",
+      "aggravate"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "High Hydro RES; Freeze or Electro/Dendro reactions rapidly stabilize its tidal anchor waves."
+  },
+  {
+    "slug": "guardian-blade-of-drifting-snow",
+    "name": "Guardian Blade of Drifting Snow",
+    "page": "./bosses-world.html?boss=guardian-blade-of-drifting-snow",
+    "category": "world",
+    "region": "Snezhnaya",
+    "subtitle": "Normal Boss · Snezhnaya",
+    "immunities": [],
+    "high_res": [
+      "Cryo"
+    ],
+    "break_elements": [
+      "Pyro",
+      "Anemo"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "stellar-swirl",
+      "vaporize",
+      "melt",
+      "overload",
+      "mono-pyro"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "High Cryo RES; Anemo/Pyro Stellar Swirl or Melt/Vaporize melts its drifting blade stances."
+  },
+  {
+    "slug": "ninianne-of-the-lake",
+    "name": "Ninianne of the Lake",
+    "page": "./bosses-local-legends.html?boss=ninianne-of-the-lake",
+    "category": "local_legend",
+    "region": "Fontaine",
+    "subtitle": "Local Legend · Hydro Eidolon",
+    "immunities": [
+      "Hydro"
+    ],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": "Hydro",
+    "preferred_reactions": [
+      "vaporize",
+      "hyperbloom",
+      "overload",
+      "stellar-conduct",
+      "melt"
+    ],
+    "anti_reactions": [
+      "bloom",
+      "lunar-bloom"
+    ],
+    "drops": [],
+    "tip": "Immune to Hydro with permanent aura — free 2× Vaporize/Hyperbloom, hits very hard so shield up!"
+  },
+  {
+    "slug": "vivianne-of-the-lake",
+    "name": "Vivianne of the Lake",
+    "page": "./bosses-local-legends.html?boss=vivianne-of-the-lake",
+    "category": "local_legend",
+    "region": "Fontaine",
+    "subtitle": "Local Legend · Hydro Eidolon",
+    "immunities": [
+      "Hydro"
+    ],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": "Hydro",
+    "preferred_reactions": [
+      "vaporize",
+      "hyperbloom",
+      "overload",
+      "stellar-conduct",
+      "melt"
+    ],
+    "anti_reactions": [
+      "bloom",
+      "lunar-bloom"
+    ],
+    "drops": [],
+    "tip": "Immune to Hydro. Pair Pyro/Dendro/Electro off-fielders with strong sustain against its high damage."
+  },
+  {
+    "slug": "iron-viscount",
+    "name": "Iron Viscount",
+    "page": "./bosses-local-legends.html?boss=iron-viscount",
+    "category": "local_legend",
+    "region": "Fontaine",
+    "subtitle": "Local Legend · Armored Crab",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": true,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "vaporize",
+      "lunar-crystallize",
+      "hypercarry"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Underwater/overworld bruiser — shatter its armored guard with heavy hits or counter-waves."
+  },
+  {
+    "slug": "fading-veteran",
+    "name": "Fading Veteran",
+    "page": "./bosses-local-legends.html?boss=fading-veteran",
+    "category": "local_legend",
+    "region": "Fontaine",
+    "subtitle": "Local Legend · Armored Crab",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "overload",
+      "stellar-swirl",
+      "hyperbloom"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Survive its heavy charge barrages with steady shields and healing."
+  },
+  {
+    "slug": "dobharcu-lord-of-the-hidden",
+    "name": "Dobharcu, Lord of the Hidden",
+    "page": "./bosses-local-legends.html?boss=dobharcu-lord-of-the-hidden",
+    "category": "local_legend",
+    "region": "Fontaine",
+    "subtitle": "Local Legend · Blubberbeast",
+    "immunities": [],
+    "high_res": [
+      "Hydro"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "stellar-swirl",
+      "vaporize",
+      "aggravate"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Watch for sonar shockwaves and burst during recovery windows."
+  },
+  {
+    "slug": "ocean-circuit-judge",
+    "name": "Ocean Circuit Judge",
+    "page": "./bosses-local-legends.html?boss=ocean-circuit-judge",
+    "category": "local_legend",
+    "region": "Fontaine",
+    "subtitle": "Local Legend · Clockwork Mek",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "vaporize",
+      "lunar-charged",
+      "stellar-swirl"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "High physical/beam pressure; maintain shield uptime."
+  },
+  {
+    "slug": "the-fairy-knight-twins",
+    "name": "The Fairy Knight Twins",
+    "page": "./bosses-local-legends.html?boss=the-fairy-knight-twins",
+    "category": "local_legend",
+    "region": "Fontaine",
+    "subtitle": "Local Legend · Angelica & Medoro",
+    "immunities": [],
+    "high_res": [
+      "Hydro"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "hyperbloom",
+      "stellar-conduct",
+      "aggravate"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Twin foes — AoE reactions and sustain keep both under control."
+  },
+  {
+    "slug": "swords-of-the-gorge",
+    "name": "Swords of the Gorge",
+    "page": "./bosses-local-legends.html?boss=swords-of-the-gorge",
+    "category": "local_legend",
+    "region": "Fontaine",
+    "subtitle": "Local Legend · Cortana & Murgleis",
+    "immunities": [],
+    "high_res": [
+      "Hydro"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "hyperbloom",
+      "stellar-swirl",
+      "lunar-charged"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Synchronized twin blades — cleave both down together."
+  },
+  {
+    "slug": "chassanion-magealle",
+    "name": "Chassanion & Magealle",
+    "page": "./bosses-local-legends.html?boss=chassanion-magealle",
+    "category": "local_legend",
+    "region": "Fontaine",
+    "subtitle": "Local Legend · Duo",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "stellar-swirl",
+      "overload",
+      "vaporize",
+      "hyperbloom"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Dual pressure fight — favor comfortable healing and shield uptime."
+  },
+  {
+    "slug": "polychrome-tri-stars",
+    "name": "Polychrome Tri-Stars",
+    "page": "./bosses-local-legends.html?boss=polychrome-tri-stars",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series I",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Hydro",
+      "Pyro",
+      "Cryo"
+    ],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "stellar-swirl"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Defeat the Hydro/Cryo Fatui first and break elemental shields cleanly to prevent lethal combos."
+  },
+  {
+    "slug": "cocijo",
+    "name": "Cocijo",
+    "page": "./bosses-local-legends.html?boss=cocijo",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series I",
+    "immunities": [],
+    "high_res": [
+      "Electro"
+    ],
+    "break_elements": [
+      "Pyro",
+      "Cryo"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "melt",
+      "vaporize",
+      "stellar-swirl",
+      "burnvape"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Reflects damage when its Electro Thunder shield is up — use ranged Pyro/Cryo to break it safely!"
+  },
+  {
+    "slug": "sappho-amidst-the-waves",
+    "name": "Sappho Amidst the Waves",
+    "page": "./bosses-local-legends.html?boss=sappho-amidst-the-waves",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series I",
+    "immunities": [],
+    "high_res": [
+      "Cryo"
+    ],
+    "break_elements": [
+      "Pyro"
+    ],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "overload",
+      "mono-pyro",
+      "stellar-swirl"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Interrupt her Cryo spray casts and shatter ice cages with Pyro."
+  },
+  {
+    "slug": "balachko",
+    "name": "Balachko",
+    "page": "./bosses-local-legends.html?boss=balachko",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series I",
+    "immunities": [],
+    "high_res": [
+      "Pyro"
+    ],
+    "break_elements": [
+      "Hydro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "freeze",
+      "electro-charged",
+      "lunar-charged",
+      "stellar-swirl"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Extinguish his real decoy clone with Hydro during shadow splits."
+  },
+  {
+    "slug": "cihuacoatl-of-chimeric-bone",
+    "name": "Cihuacoatl of Chimeric Bone",
+    "page": "./bosses-local-legends.html?boss=cihuacoatl-of-chimeric-bone",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series I",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": true,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "overload",
+      "stellar-swirl",
+      "aggravate"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Bring ranged/Bow attacks to snipe her suspended Dendro anchors and drop her down."
+  },
+  {
+    "slug": "he-never-dies",
+    "name": "He Never Dies",
+    "page": "./bosses-local-legends.html?boss=he-never-dies",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series I",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": true,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "vaporize",
+      "hypercarry",
+      "stellar-swirl"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Interrupt his charged stomp with heavy stagger (Overload/Claymore/Geo)."
+  },
+  {
+    "slug": "tlatzacuilot",
+    "name": "Tlatzacuilot",
+    "page": "./bosses-local-legends.html?boss=tlatzacuilot",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series I",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "overload",
+      "stellar-swirl",
+      "hypercarry"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Dodge just before strikes for stacking DMG% buffs — shields keep mistakes safe."
+  },
+  {
+    "slug": "ichcahuipilli-s-aegis",
+    "name": "Ichcahuipilli's Aegis",
+    "page": "./bosses-local-legends.html?boss=ichcahuipilli-s-aegis",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series I",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "overload",
+      "stellar-swirl",
+      "lunar-bloom"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Defeat waves inside the realm while healing through the HP drain to stack huge DMG%."
+  },
+  {
+    "slug": "chimalli-s-shade",
+    "name": "Chimalli's Shade",
+    "page": "./bosses-local-legends.html?boss=chimalli-s-shade",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series I",
+    "immunities": [],
+    "high_res": [
+      "Hydro"
+    ],
+    "break_elements": [
+      "Cryo"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "freeze",
+      "stellar-swirl",
+      "stellar-conduct",
+      "melt"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Freeze its Hydro Flow Constructs and knock them straight back at the boss."
+  },
+  {
+    "slug": "atlatl-s-blessing",
+    "name": "Atlatl's Blessing",
+    "page": "./bosses-local-legends.html?boss=atlatl-s-blessing",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series I",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "overload",
+      "stellar-swirl",
+      "hypercarry"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Parry duel — sustains and high burst windows make quick work of it."
+  },
+  {
+    "slug": "bronzelock",
+    "name": "Bronzelock",
+    "page": "./bosses-local-legends.html?boss=bronzelock",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series II",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Pyro",
+      "Hydro",
+      "Cryo",
+      "Electro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "vaporize",
+      "lunar-charged",
+      "stellar-swirl"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Break its spinning cores with matching elements before it builds permanent RES."
+  },
+  {
+    "slug": "rilai",
+    "name": "Rilai",
+    "page": "./bosses-local-legends.html?boss=rilai",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series II",
+    "immunities": [],
+    "high_res": [
+      "Cryo"
+    ],
+    "break_elements": [
+      "Pyro"
+    ],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "overload",
+      "mono-pyro",
+      "stellar-swirl"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "High Cryo output — melt her frost shield with Pyro and keep healing ready."
+  },
+  {
+    "slug": "spirit-of-the-fallen-dawnstar",
+    "name": "Spirit of the Fallen Dawnstar",
+    "page": "./bosses-local-legends.html?boss=spirit-of-the-fallen-dawnstar",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series II",
+    "immunities": [],
+    "high_res": [
+      "Cryo"
+    ],
+    "break_elements": [
+      "Pyro"
+    ],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "overload",
+      "mono-pyro",
+      "burnvape"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Melt its Cryo shield fast with Pyro to prevent Obsidian Storm."
+  },
+  {
+    "slug": "potapo-s-solidarity",
+    "name": "Potapo's Solidarity",
+    "page": "./bosses-local-legends.html?boss=potapo-s-solidarity",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series II",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "stellar-swirl",
+      "lunar-bloom",
+      "vaporize",
+      "overload"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Pure healing check — heal the friendly Protection Spirit to trigger massive counter-nukes!"
+  },
+  {
+    "slug": "tupayo-s-aid",
+    "name": "Tupayo's Aid",
+    "page": "./bosses-local-legends.html?boss=tupayo-s-aid",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series II",
+    "immunities": [],
+    "high_res": [
+      "Electro"
+    ],
+    "break_elements": [],
+    "needs_bow": true,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "stellar-swirl",
+      "burnvape"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Ride wind currents or use ranged attacks to interrupt his Electro hovering barrage."
+  },
+  {
+    "slug": "ironbeard",
+    "name": "Ironbeard",
+    "page": "./bosses-local-legends.html?boss=ironbeard",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series II",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": true,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "vaporize",
+      "stellar-swirl",
+      "lunar-crystallize"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Smash the Molten Thorns quickly with Geo/Claymore/Plunge attacks."
+  },
+  {
+    "slug": "the-peak",
+    "name": "The Peak",
+    "page": "./bosses-local-legends.html?boss=the-peak",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series III",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": true,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "vaporize",
+      "lunar-crystallize",
+      "hypercarry"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Heavy-hitting bruiser; interrupt leaps with Geo/Claymore/Plunge."
+  },
+  {
+    "slug": "battlegoat-and-ironclaw",
+    "name": "Battlegoat and Ironclaw",
+    "page": "./bosses-local-legends.html?boss=battlegoat-and-ironclaw",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series III",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "vaporize",
+      "stellar-swirl",
+      "lunar-charged"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Keep them lined up so they collide during charge dashes!"
+  },
+  {
+    "slug": "infinitesimal",
+    "name": "Infinitesimal",
+    "page": "./bosses-local-legends.html?boss=infinitesimal",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series III",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "overload",
+      "stellar-swirl",
+      "hyperbloom"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "High-burst single-target fight — maintain defensive uptime."
+  },
+  {
+    "slug": "reji",
+    "name": "Reji",
+    "page": "./bosses-local-legends.html?boss=reji",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series III",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Pyro",
+      "Cryo"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "overload",
+      "stellar-swirl"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Stay shielded against his crisp multi-hit combo chains."
+  },
+  {
+    "slug": "tupu-s-lushness",
+    "name": "Tupu's Lushness",
+    "page": "./bosses-local-legends.html?boss=tupu-s-lushness",
+    "category": "local_legend",
+    "region": "Natlan",
+    "subtitle": "Local Legend · Duelist Series III",
+    "immunities": [],
+    "high_res": [
+      "Electro"
+    ],
+    "break_elements": [
+      "Pyro",
+      "Cryo",
+      "Dendro"
+    ],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "vaporize",
+      "melt",
+      "stellar-swirl",
+      "spread"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Shatter Electro-charged barriers rapidly with Pyro/Cryo/Dendro."
+  },
+  {
+    "slug": "sigurd",
+    "name": "Sigurd",
+    "page": "./bosses-local-legends.html?boss=sigurd",
+    "category": "local_legend",
+    "region": "Nod-Krai",
+    "subtitle": "Local Legend · Nod-Krai",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "lunar-bloom",
+      "lunar-charged",
+      "stellar-swirl",
+      "overload"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Relentless melee pressure — Lunar teams with strong sustain excel."
+  },
+  {
+    "slug": "crab-tsar",
+    "name": "Crab Tsar",
+    "page": "./bosses-local-legends.html?boss=crab-tsar",
+    "category": "local_legend",
+    "region": "Nod-Krai",
+    "subtitle": "Local Legend · Nod-Krai",
+    "immunities": [],
+    "high_res": [
+      "Hydro"
+    ],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": true,
+    "free_aura": null,
+    "preferred_reactions": [
+      "lunar-bloom",
+      "hyperbloom",
+      "stellar-conduct",
+      "overload"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Crack its heavy shell with Lunar-Bloom/Hyperbloom/heavy hits."
+  },
+  {
+    "slug": "raskolnikov",
+    "name": "Raskolnikov",
+    "page": "./bosses-local-legends.html?boss=raskolnikov",
+    "category": "local_legend",
+    "region": "Nod-Krai",
+    "subtitle": "Local Legend · Nod-Krai",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [
+      "Electro",
+      "Hydro"
+    ],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "lunar-charged",
+      "electro-charged",
+      "overload",
+      "vaporize"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Break shields swiftly with Electro/Hydro Lunar-Charged ticks."
+  },
+  {
+    "slug": "hiljetta",
+    "name": "Hiljetta",
+    "page": "./bosses-local-legends.html?boss=hiljetta",
+    "category": "local_legend",
+    "region": "Nod-Krai",
+    "subtitle": "Local Legend · Nod-Krai",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "lunar-bloom",
+      "lunar-charged",
+      "stellar-swirl",
+      "vaporize"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Keep healing active through sustained AoE barrages."
+  },
+  {
+    "slug": "hexadecatonic-mandragora",
+    "name": "Hexadecatonic Mandragora",
+    "page": "./bosses-local-legends.html?boss=hexadecatonic-mandragora",
+    "category": "local_legend",
+    "region": "Nod-Krai",
+    "subtitle": "Local Legend · Nod-Krai",
+    "immunities": [],
+    "high_res": [
+      "Dendro"
+    ],
+    "break_elements": [
+      "Pyro",
+      "Electro"
+    ],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "vaporize",
+      "lunar-charged",
+      "aggravate"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "High Dendro RES — Pyro/Electro shreds it fastest."
+  },
+  {
+    "slug": "the-homesick-lone-wolf",
+    "name": "The Homesick Lone Wolf",
+    "page": "./bosses-local-legends.html?boss=the-homesick-lone-wolf",
+    "category": "local_legend",
+    "region": "Nod-Krai",
+    "subtitle": "Local Legend · Nod-Krai",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "stellar-swirl",
+      "stellar-conduct",
+      "overload",
+      "vaporize"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Fast lunges and bleed pressure — pair shields or strong healing with single-target DPS."
+  },
+  {
+    "slug": "mushteshir",
+    "name": "Mushteshir",
+    "page": "./bosses-local-legends.html?boss=mushteshir",
+    "category": "local_legend",
+    "region": "Nod-Krai",
+    "subtitle": "Local Legend · Nod-Krai",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "lunar-bloom",
+      "lunar-charged",
+      "vaporize",
+      "overload"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Bring balanced sustain and high sustained reaction damage."
+  },
+  {
+    "slug": "churin",
+    "name": "Churin",
+    "page": "./bosses-local-legends.html?boss=churin",
+    "category": "local_legend",
+    "region": "Snezhnaya",
+    "subtitle": "Local Legend · Valiant Chronicles (v7.0)",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "stellar-swirl",
+      "stellar-conduct",
+      "overload",
+      "vaporize"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Valiant Chronicles duel — bring your peak single-target team with solid sustain."
+  },
+  {
+    "slug": "bandersnatch",
+    "name": "Bandersnatch",
+    "page": "./bosses-local-legends.html?boss=bandersnatch",
+    "category": "local_legend",
+    "region": "Snezhnaya",
+    "subtitle": "Local Legend · Valiant Chronicles (v7.0)",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "stellar-swirl",
+      "stellar-conduct",
+      "lunar-bloom",
+      "overload"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Fast aggressive strikes; dodge/heal cleanly and burst during staggers."
+  },
+  {
+    "slug": "furiosa",
+    "name": "Furiosa",
+    "page": "./bosses-local-legends.html?boss=furiosa",
+    "category": "local_legend",
+    "region": "Snezhnaya",
+    "subtitle": "Local Legend · Valiant Chronicles (v7.0)",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "stellar-swirl",
+      "vaporize",
+      "overload",
+      "lunar-charged"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "High fury damage output — sturdy shields and healers are essential."
+  },
+  {
+    "slug": "elder-blighttree",
+    "name": "Elder Blighttree",
+    "page": "./bosses-local-legends.html?boss=elder-blighttree",
+    "category": "local_legend",
+    "region": "Snezhnaya",
+    "subtitle": "Local Legend · Valiant Chronicles (v7.2)",
+    "immunities": [],
+    "high_res": [
+      "Dendro"
+    ],
+    "break_elements": [
+      "Pyro"
+    ],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": false,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "vaporize",
+      "mono-pyro",
+      "stellar-swirl"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "High Dendro RES — Pyro reactions cut through its blight shields rapidly."
+  },
+  {
+    "slug": "ancient-ironquill",
+    "name": "Ancient Ironquill",
+    "page": "./bosses-local-legends.html?boss=ancient-ironquill",
+    "category": "local_legend",
+    "region": "Snezhnaya",
+    "subtitle": "Local Legend · Valiant Chronicles (v7.2)",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": false,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": true,
+    "free_aura": null,
+    "preferred_reactions": [
+      "overload",
+      "lunar-crystallize",
+      "stellar-swirl",
+      "vaporize"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Shatter hardened ironquills with heavy hits, Geo, or Overload."
+  },
+  {
+    "slug": "rowdy-beast-host",
+    "name": "Rowdy Beast Host",
+    "page": "./bosses-local-legends.html?boss=rowdy-beast-host",
+    "category": "local_legend",
+    "region": "Snezhnaya",
+    "subtitle": "Local Legend · Valiant Chronicles (v7.2)",
+    "immunities": [],
+    "high_res": [],
+    "break_elements": [],
+    "needs_bow": false,
+    "needs_healer": true,
+    "needs_shielder": true,
+    "needs_geo_or_claymore": false,
+    "free_aura": null,
+    "preferred_reactions": [
+      "stellar-swirl",
+      "overload",
+      "lunar-charged",
+      "vaporize"
+    ],
+    "anti_reactions": [],
+    "drops": [],
+    "tip": "Pack encounter — AoE reaction uptime plus comfortable sustain."
+  }
+]

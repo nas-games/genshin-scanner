@@ -1481,6 +1481,70 @@ class TestMapSystemAndOverlay(unittest.TestCase):
             self.assertIsNone(reg_after["accounts"][1]["uid_hash"])
 
 
+class TestAutoBuilderAndBosses(unittest.TestCase):
+    def test_bosses_catalog_parity_and_weekly_drop_coverage(self) -> None:
+        ref_path = REPO_ROOT / "data" / "ref" / "bosses.json"
+        docs_path = REPO_ROOT / "docs" / "data" / "bosses.json"
+        self.assertTrue(ref_path.exists())
+        self.assertTrue(docs_path.exists())
+        ref_data = json.loads(ref_path.read_text(encoding="utf-8"))
+        docs_data = json.loads(docs_path.read_text(encoding="utf-8"))
+        self.assertEqual(ref_data, docs_data)
+
+        slugs = [b["slug"] for b in ref_data]
+        self.assertEqual(len(slugs), len(set(slugs)), "Duplicate boss slug detected")
+
+        # Consolidated 3 category pages + hub exist; zero legacy boss-*.html files remain
+        for fname in ("auto-bosses.html", "bosses-weekly.html", "bosses-world.html", "bosses-local-legends.html"):
+            self.assertTrue((REPO_ROOT / "docs" / fname).exists(), f"Missing {fname}")
+        self.assertEqual(list((REPO_ROOT / "docs").glob("boss-*.html")), [], "Legacy boss-*.html files remain")
+
+        # Every weekly boss drop referenced by main/alt characters is covered
+        covered_drops = {d for b in ref_data if b["category"] == "weekly" for d in b.get("drops", [])}
+        for acct in ("main", "alt"):
+            chars = json.loads((REPO_ROOT / "docs" / "data" / acct / "characters.json").read_text(encoding="utf-8"))
+            needed = {
+                (c.get("talent_upgrade") or {}).get("boss_drop", {}).get("key")
+                for c in chars
+                if (c.get("talent_upgrade") or {}).get("boss_drop", {}).get("key")
+            }
+            self.assertEqual(needed - covered_drops, set(), f"Unmapped weekly drops on {acct}")
+
+    def test_auto_builder_pages_and_import_script(self) -> None:
+        expected_pages = [
+            "auto-teams.html",
+            "auto-strongest-character.html",
+            "auto-dynamic-team.html",
+            "auto-multi-team.html",
+            "auto-compare.html",
+            "auto-upgrades.html",
+            "auto-specialties.html",
+            "auto-bosses.html",
+        ]
+        for fname in expected_pages:
+            self.assertTrue((REPO_ROOT / "docs" / fname).exists(), f"Missing {fname}")
+
+        import import_auto_team
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            src_team = {
+                "id": "team_auto_test_import",
+                "name": "Auto Import Test",
+                "mode": "boss",
+                "abyss_pair_id": None,
+                "archetype": "Vaporize",
+                "slots": [{"slot_index": 1, "char_key": "Bennett", "role": "buffer"}],
+            }
+            in_file = td_path / "incoming.json"
+            in_file.write_text(json.dumps(src_team), encoding="utf-8")
+            target_file = td_path / "teams.source.json"
+
+            added, updated = import_auto_team.import_team_file("main", in_file, teams_path_override=target_file)
+            self.assertEqual((added, updated), (1, 0))
+            added2, updated2 = import_auto_team.import_team_file("main", in_file, teams_path_override=target_file)
+            self.assertEqual((added2, updated2), (0, 1))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run offline GenshinScanner regression tests.")
     parser.add_argument("--include-exe", action="store_true", help="Also invoke GenshinScanner.exe --self-test (may trigger UAC)")

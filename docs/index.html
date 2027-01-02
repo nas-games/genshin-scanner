@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>In-Game Archive — Characters, Weapons, Artifacts &amp; Inventory</title>
   <link rel="icon" type="image/svg+xml" href="./assets/brand/logo.svg" />
-  <link rel="stylesheet" href="./ingame.css" />
+  <link rel="stylesheet" href="./ingame.css?v=3" />
 </head>
 <body data-element="Cryo" data-screen="characters">
   <!-- Dynamic Elemental Starry Backdrop -->
@@ -122,6 +122,7 @@
           <button class="bottom-btn" data-screen="recipes" type="button">Food</button>
           <button class="bottom-btn" data-screen="teams" type="button">Teams</button>
           <button class="bottom-btn" data-screen="wishes" type="button">Wishes</button>
+          <a class="bottom-btn" id="nav-bottom-auto-builder" href="./auto-teams.html" style="text-decoration:none;display:inline-flex;align-items:center;">Auto Builder</a>
         </div>
         <div class="hud-bottom-right">
           <button class="bottom-cta" id="btn-compare-current" type="button">Compare Character</button>
@@ -170,6 +171,7 @@
             <button class="inv-chip is-accent" id="btn-team-new" type="button">+ New Team</button>
             <button class="inv-chip" id="btn-team-stygian" type="button">+ Stygian Trio</button>
             <button class="inv-chip" id="btn-team-theater" type="button">Theater Check</button>
+            <a class="inv-chip is-gold" id="btn-team-auto-builder" href="./auto-teams.html" style="text-decoration:none;">Auto Builder ↗</a>
             <span class="ig-tool-pill" id="teams-draft-badge">Synced</span>
           </div>
           <div class="ig-tool-actions">
@@ -359,6 +361,6 @@
   </div>
 
   <script src="./ingame-tools.js"></script>
-  <script src="./ingame.js"></script>
+  <script src="./ingame.js?v=4"></script>
 </body>
 </html>

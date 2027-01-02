@@ -2023,14 +2023,26 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "shielder",
+      "roles": [
+        "shielder",
+        "driver"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "EM"
       ],
       "burst_cost": 60,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Swirl",
+        "Vaporize",
+        "Melt",
+        "Aggravate",
+        "Electro-Charged"
+      ],
+      "default_er_target": 145.0,
+      "notes": "ATK-scaling Anemo Catalyst shielder holding 4pc Viridescent Venerer + TTDS/EM."
     }
   },
   {
@@ -2069,14 +2081,24 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "off_field_dps",
+      "roles": [
+        "off_field_dps",
+        "buffer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "ER"
       ],
       "burst_cost": 40,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Melt",
+        "Vaporize",
+        "Mono Pyro"
+      ],
+      "default_er_target": 140.0,
+      "notes": "Pyro Bow fast Fiery Rain shield-breaker and Elegy/Noblesse support."
     }
   },
   {
@@ -2115,14 +2137,22 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "on_field_dps",
+      "roles": [
+        "on_field_dps"
+      ],
       "scaling_stats": [
         "ATK"
       ],
       "burst_cost": 60,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Overload",
+        "Electro-Charged",
+        "Aggravate"
+      ],
+      "default_er_target": 125.0,
+      "notes": "Electro Sword carry suited to Overload, Aggravate, and Taser teams."
     }
   },
   {
@@ -2161,14 +2191,25 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "off_field_dps",
+      "roles": [
+        "off_field_dps",
+        "shielder"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "ER"
       ],
       "burst_cost": 80,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Electro-Charged",
+        "Taser",
+        "Aggravate",
+        "Overload"
+      ],
+      "default_er_target": 185.0,
+      "notes": "Off-field Electro AoE chain-lightning Burst with DMG reduction and C1 shield."
     }
   },
   {
@@ -2207,14 +2248,24 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "shielder",
+      "roles": [
+        "shielder"
+      ],
       "scaling_stats": [
-        "ATK"
+        "HP",
+        "ER"
       ],
       "burst_cost": 60,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Aggravate",
+        "Spread",
+        "Bloom",
+        "Quickbloom"
+      ],
+      "default_er_target": 140.0,
+      "notes": "HP-scaling Dendro shielder with strong uptime and C4 off-field Dendro application."
     }
   },
   {
@@ -2253,14 +2304,22 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "buffer",
+      "roles": [
+        "buffer",
+        "healer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "HP",
+        "ER"
       ],
       "burst_cost": 60,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Overload"
+      ],
+      "default_er_target": 140.0,
+      "notes": "Premier Overload support: 40% Pyro/Electro RES shred, up to 40% ATK buff (40k HP), and C6 60% DMG% bonus in strictly Pyro+Electro teams."
     }
   },
   {
@@ -2299,14 +2358,21 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "on_field_dps",
+      "roles": [
+        "on_field_dps"
+      ],
       "scaling_stats": [
         "ATK"
       ],
       "burst_cost": 60,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Freeze",
+        "Stellar-Conduct"
+      ],
+      "default_er_target": 120.0,
+      "notes": "Cryo/Physical Claymore carry thriving in Freeze/Shatter and Conduct comps."
     }
   },
   {
@@ -2345,14 +2411,26 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "off_field_dps",
+      "roles": [
+        "off_field_dps",
+        "buffer"
+      ],
       "scaling_stats": [
+        "EM",
+        "ER",
         "ATK"
       ],
       "burst_cost": 80,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Aggravate",
+        "Hyperbloom",
+        "Overload",
+        "Electro-Charged"
+      ],
+      "default_er_target": 190.0,
+      "notes": "Off-field Electro Catalyst providing 15% DEF shred via A4 Burst and EM scaling."
     }
   },
   {
@@ -2391,14 +2469,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "driver",
+      "roles": [
+        "driver",
+        "on_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "EM",
+        "ER"
       ],
       "burst_cost": 80,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Bloom",
+        "Hyperbloom"
+      ],
+      "default_er_target": 170.0,
+      "notes": "EM-scaling Dendro Claymore driver that instantly detonates Dendro Cores and self-heals."
     }
   },
   {
@@ -2437,14 +2524,29 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "driver",
+      "roles": [
+        "driver",
+        "buffer",
+        "grouping"
+      ],
       "scaling_stats": [
-        "ATK"
+        "EM",
+        "ER"
       ],
       "burst_cost": 80,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Swirl",
+        "Vaporize",
+        "Melt",
+        "Aggravate",
+        "Electro-Charged",
+        "Taser",
+        "Hyperbloom"
+      ],
+      "default_er_target": 140.0,
+      "notes": "Teamwide EM sharer, grouper, and 4pc Viridescent Venerer driver."
     }
   },
   {
@@ -2483,14 +2585,22 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "on_field_dps",
+      "roles": [
+        "on_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "EM"
       ],
       "burst_cost": 40,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Aggravate",
+        "Quickbloom"
+      ],
+      "default_er_target": 110.0,
+      "notes": "Fast Electro Sword driver triggering rapid Aggravate hits with Fischl A4."
     }
   },
   {
@@ -2529,14 +2639,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "off_field_dps",
+      "roles": [
+        "off_field_dps",
+        "buffer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "DEF",
+        "ER"
       ],
       "burst_cost": 60,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Mono Geo",
+        "Lunar-Crystallize"
+      ],
+      "default_er_target": 150.0,
+      "notes": "Geo Polearm off-field sub-DPS and Lunar-Crystallize team support."
     }
   },
   {
@@ -2575,14 +2694,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "buffer",
+      "roles": [
+        "buffer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "DEF",
+        "ER"
       ],
       "burst_cost": 60,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Hypercarry",
+        "Mono Geo",
+        "Vaporize"
+      ],
+      "default_er_target": 190.0,
+      "notes": "DEF-scaling flat Normal Attack DMG buffer (great with Yoimiya and fast NA carries)."
     }
   },
   {
@@ -2621,14 +2749,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "buffer",
+      "roles": [
+        "buffer",
+        "healer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "DEF",
+        "ER"
       ],
       "burst_cost": 80,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Mono Geo",
+        "Lunar-Crystallize"
+      ],
+      "default_er_target": 195.0,
+      "notes": "Triple-Geo DEF/Geo DMG% buffer (C4 adds DEF-scaling healing, C6 adds Geo CRIT DMG)."
     }
   },
   {
@@ -2667,14 +2804,25 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "off_field_dps",
+      "roles": [
+        "off_field_dps",
+        "buffer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "ER"
       ],
       "burst_cost": 70,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Swirl",
+        "Freeze",
+        "Vaporize",
+        "Melt"
+      ],
+      "default_er_target": 175.0,
+      "notes": "Anemo Sword VV holder with taunting Burst and party ATK% buff."
     }
   },
   {
@@ -2713,14 +2861,24 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "buffer",
+      "roles": [
+        "buffer",
+        "grouping"
+      ],
       "scaling_stats": [
+        "ER",
         "ATK"
       ],
       "burst_cost": 80,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Hypercarry",
+        "Swirl",
+        "Stellar Swirl"
+      ],
+      "default_er_target": 220.0,
+      "notes": "Dedicated Anemo DMG%/RES-shred support (especially strong for Anemo carries like Vesna)."
     }
   },
   {
@@ -2759,14 +2917,24 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "driver",
+      "roles": [
+        "driver",
+        "on_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "EM"
       ],
       "burst_cost": 40,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Swirl",
+        "Electro-Charged",
+        "Taser"
+      ],
+      "default_er_target": 120.0,
+      "notes": "Punchy Anemo Catalyst driver triggering rapid Swirls and Heartstopper nukes."
     }
   },
   {
@@ -2805,14 +2973,26 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "healer",
+      "roles": [
+        "healer",
+        "driver"
+      ],
       "scaling_stats": [
-        "ATK"
+        "EM",
+        "ATK",
+        "ER"
       ],
       "burst_cost": 80,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Swirl",
+        "Electro-Charged",
+        "Aggravate",
+        "Freeze"
+      ],
+      "default_er_target": 175.0,
+      "notes": "Anemo Claymore healer compressing healing + 4pc Viridescent Venerer shred."
     }
   },
   {
@@ -2851,14 +3031,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "healer",
+      "roles": [
+        "healer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "ER"
       ],
       "burst_cost": 80,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Freeze",
+        "Melt",
+        "Stellar Swirl"
+      ],
+      "default_er_target": 195.0,
+      "notes": "ATK-scaling teamwide Cryo healer with camera-mark off-field Cryo application."
     }
   },
   {
@@ -2897,14 +3086,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "healer",
+      "roles": [
+        "healer",
+        "buffer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "HP",
+        "ER"
       ],
       "burst_cost": 70,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Freeze",
+        "Hypercarry"
+      ],
+      "default_er_target": 185.0,
+      "notes": "Teamwide burst healer granting ATK SPD and Physical DMG% buffs."
     }
   },
   {
@@ -2943,14 +3141,24 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "shielder",
+      "roles": [
+        "shielder",
+        "off_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "HP",
+        "ER"
       ],
       "burst_cost": 40,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Freeze",
+        "Melt",
+        "Hypercarry"
+      ],
+      "default_er_target": 130.0,
+      "notes": "Strong 100%-uptime HP-scaling Cryo shielder with steady off-field Cryo stars."
     }
   },
   {
@@ -2989,14 +3197,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "off_field_dps",
+      "roles": [
+        "off_field_dps",
+        "battery"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "ER"
       ],
       "burst_cost": 60,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Freeze",
+        "Melt"
+      ],
+      "default_er_target": 155.0,
+      "notes": "Off-field Reverse-Melt/Freeze Cryo sub-DPS sharing up to 15% CRIT Rate."
     }
   },
   {
@@ -3035,14 +3252,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "off_field_dps",
+      "roles": [
+        "off_field_dps",
+        "buffer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "ER"
       ],
       "burst_cost": 40,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Melt",
+        "Freeze"
+      ],
+      "default_er_target": 130.0,
+      "notes": "Cryo infusion field, ATK SPD buff, and quick-nuke 3-blade Melt Burst."
     }
   },
   {
@@ -3081,14 +3307,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "off_field_dps",
+      "roles": [
+        "off_field_dps",
+        "battery"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "ER"
       ],
       "burst_cost": 60,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Freeze",
+        "Melt"
+      ],
+      "default_er_target": 160.0,
+      "notes": "Mobile orbiting Cryo Burst sub-DPS with ER ascension and solid particle generation."
     }
   },
   {
@@ -3127,14 +3362,22 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "on_field_dps",
+      "roles": [
+        "on_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "EM",
+        "ER"
       ],
       "burst_cost": 60,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Aggravate",
+        "Overload"
+      ],
+      "default_er_target": 145.0,
+      "notes": "EM-scaling Electro Bow Aggravate carry using fast pierced shots."
     }
   },
   {
@@ -3173,14 +3416,25 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "healer",
+      "roles": [
+        "healer",
+        "battery"
+      ],
       "scaling_stats": [
-        "ATK"
+        "HP",
+        "ER"
       ],
       "burst_cost": 80,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Aggravate",
+        "Electro-Charged",
+        "Quickbloom",
+        "Hyperbloom"
+      ],
+      "default_er_target": 190.0,
+      "notes": "HP-scaling Electro tether healer and flat-Energy battery."
     }
   },
   {
@@ -3219,14 +3473,25 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "healer",
+      "roles": [
+        "healer",
+        "off_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "EM",
+        "HP"
       ],
       "burst_cost": 60,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Hyperbloom",
+        "Quickbloom",
+        "Aggravate",
+        "Overload"
+      ],
+      "default_er_target": 110.0,
+      "notes": "Best-in-slot full-EM Hyperbloom trigger with reliable 100%-uptime healing."
     }
   },
   {
@@ -3265,14 +3530,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "buffer",
+      "roles": [
+        "buffer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "ER"
       ],
       "burst_cost": 80,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Hypercarry",
+        "Overload",
+        "Aggravate"
+      ],
+      "default_er_target": 195.0,
+      "notes": "Base-ATK buffer for Electro carries (C6 adds +60% Electro CRIT DMG)."
     }
   },
   {
@@ -3311,14 +3585,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "on_field_dps",
+      "roles": [
+        "on_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "EM"
       ],
       "burst_cost": 80,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Overload",
+        "Hyperbloom",
+        "Stellar-Conduct"
+      ],
+      "default_er_target": 135.0,
+      "notes": "Self-infusing Electro/Physical Claymore carry (also runs Thundering Furry EM builds)."
     }
   },
   {
@@ -3357,14 +3640,26 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "healer",
+      "roles": [
+        "healer",
+        "off_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "HP",
+        "ER"
       ],
       "burst_cost": 80,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Aggravate",
+        "Spread",
+        "Bloom",
+        "Hyperbloom",
+        "Quickbloom"
+      ],
+      "default_er_target": 155.0,
+      "notes": "Comfy HP-scaling Dendro healer with steady Yuegui Dendro application."
     }
   },
   {
@@ -3403,14 +3698,26 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "off_field_dps",
+      "roles": [
+        "off_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "EM",
+        "ER"
       ],
       "burst_cost": 60,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Bloom",
+        "Hyperbloom",
+        "Aggravate",
+        "Spread",
+        "Quickbloom"
+      ],
+      "default_er_target": 175.0,
+      "notes": "Reliable frontloaded off-field Dendro enabler and 4pc Deepwood holder."
     }
   },
   {
@@ -3449,14 +3756,24 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "shielder",
+      "roles": [
+        "shielder",
+        "buffer"
+      ],
       "scaling_stats": [
-        "ATK"
+        "HP",
+        "ER"
       ],
       "burst_cost": 60,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Freeze",
+        "Vaporize",
+        "Electro-Charged"
+      ],
+      "default_er_target": 165.0,
+      "notes": "Hydro Sword shielder providing defensive utility and attack-speed support."
     }
   },
   {
@@ -3495,14 +3812,24 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "buffer",
+      "roles": [
+        "buffer",
+        "off_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "HP",
+        "ER"
       ],
       "burst_cost": 60,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Bloom",
+        "Hyperbloom",
+        "Vaporize"
+      ],
+      "default_er_target": 185.0,
+      "notes": "Hydro infusion and Normal Attack DMG% buffer; C6 adds off-field Hydro waves."
     }
   },
   {
@@ -3541,14 +3868,27 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "off_field_dps",
+      "roles": [
+        "off_field_dps",
+        "battery"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "ER"
       ],
       "burst_cost": 80,
-      "off_field_app": false,
-      "archetypes": []
+      "off_field_app": true,
+      "archetypes": [
+        "Vaporize",
+        "Hyperbloom",
+        "Bloom",
+        "Electro-Charged",
+        "Quickbloom",
+        "Freeze"
+      ],
+      "default_er_target": 195.0,
+      "notes": "Gold-standard off-field Hydro applicator with interruption resistance and DMG reduction."
     }
   },
   {
@@ -3587,14 +3927,23 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "on_field_dps",
+      "roles": [
+        "on_field_dps"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "EM"
       ],
       "burst_cost": 60,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Vaporize",
+        "Melt",
+        "Overload"
+      ],
+      "default_er_target": 125.0,
+      "notes": "High-ceiling Pyro Plunge DPS ideal for Forward-Melt and Vaporize setups."
     }
   },
   {
@@ -3633,14 +3982,25 @@
       }
     },
     "team_meta": {
-      "primary_role": "hybrid",
-      "roles": [],
+      "primary_role": "on_field_dps",
+      "roles": [
+        "on_field_dps",
+        "shielder"
+      ],
       "scaling_stats": [
-        "ATK"
+        "ATK",
+        "EM"
       ],
       "burst_cost": 80,
       "off_field_app": false,
-      "archetypes": []
+      "archetypes": [
+        "Vaporize",
+        "Melt",
+        "Overload",
+        "Mono Pyro"
+      ],
+      "default_er_target": 140.0,
+      "notes": "Ranged Pyro Catalyst carry with smooth Charged Attacks and C4 HP shield."
     }
   }
 ]

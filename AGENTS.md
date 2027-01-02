@@ -19,9 +19,12 @@
 - `data/ref/foods.ref.json` — Shared auto-generated food/recipe & specialty metadata (from `genshin-db`)
 - `data/ref/materials.ref.json` & `data/ref/element-emblems.json` — Shared material & element emblem metadata
 - `data/ref/maps.ref.json` — Slim HoYoLAB map metadata, origins, anchors, and `map_version` (CV tiles cached on demand in gitignored `.tmp/map_cv_cache/`)
-- `data/overrides/character-meta.json` — Shared roles, scaling stats, reaction archetypes, ER baselines
+- `data/ref/bosses.json` — Authoritative catalog of Weekly Bosses, World Bosses, and Local Legends (mirrored to `docs/data/bosses.json` by `scripts/generate_boss_pages.py`)
+- `data/overrides/character-meta.json` — Shared roles, scaling stats, reaction archetypes, ER baselines (78/78 characters curated across `main` and `alt`)
 - `schemas/*.schema.json` — Draft 2020-12 JSON Schemas (`accounts`, `manifest`, `characters`, `weapons`, `artifacts`, `teams`, `recipes`, `materials`, `pity`)
 - `scripts/sync_ref.mjs` — Pulls slim static metadata via `genshin-db` -> `data/ref/`
+- `scripts/generate_boss_pages.py` — Writes `data/ref/bosses.json`, `docs/data/bosses.json`, `docs/auto-bosses.html`, `docs/bosses-weekly.html`, `docs/bosses-world.html`, and `docs/bosses-local-legends.html`
+- `scripts/import_auto_team.py` — Validates & imports downloaded Auto Builder team JSON directly into `data/accounts/<slug>/overrides/teams.source.json` (optional `--sync-db`)
 - `scripts/sync_icons.py` — Caches referenced icon PNGs locally across accounts (including `teams.json` and `pity.json`) into `docs/assets/icons/` (supports `--account <slug>`, `--all-ref`, `--force`)
 - `scripts/live_map/` — Modular Live Map Sync package (`__init__.py`, `logging_setup.py`, `reference.py`, `aligner.py`, `window.py`, `minimap.py`, `controller.py`, `http_api.py`, `selftest.py`)
 - `scripts/map_overlay.py` — Windows Screen-Overlay Companion sharing `scripts/live_map/` CV primitives (Guided Queue + All-in-Viewport, corner card, global hotkeys F6–F12)
@@ -36,7 +39,7 @@
 - `tools/GenshinScanner/` — Compiled `GenshinScanner.exe`, OCR `tessdata/`, `inventorylists/`, and runtime `logging/`
 - `tools/GenshinScanner_src/` — C# `.NET Framework 4.7.2` WinForms + CLI source (`GenshinScanner.sln`)
 - `.agents/skills/genshin-scanner/SKILL.md` — Antigravity skill for operating & developing `GenshinScanner`
-- `docs/` — GitHub Pages root (`.nojekyll`, `index.html`, `styles.css`, `app.js`, `team-page.js`, `icons.js`, `assets/icons/*.png`, `docs/data/accounts.json`, `docs/data/constants.json`, `docs/data/<slug>/*.json`, and root default-account mirror `docs/data/*.json`)
+- `docs/` — GitHub Pages root (`.nojekyll`, `index.html`, `styles.css`, `ingame.css`, `ingame.js`, `auto-builder-engine.js`, `auto-boss-engine.js`, `auto-builder.css`, `auto-teams.html`, 20 `auto-<reaction>.html`, `auto-strongest-character.html`, `auto-dynamic-team.html`, `auto-multi-team.html`, `auto-compare.html`, `auto-upgrades.html`, `auto-specialties.html`, `auto-bosses.html`, `bosses-weekly.html`, `bosses-world.html`, `bosses-local-legends.html`, `icons.js`, `assets/icons/*.png`, `docs/data/accounts.json`, `docs/data/bosses.json`, `docs/data/constants.json`, `docs/data/<slug>/*.json`, and root default-account mirror `docs/data/*.json`)
 
 ## 3. Data Pipeline Rules
 1. **Do not edit `docs/data/**` directly.** All edits happen in `data/accounts/<slug>/raw/`, `data/accounts/<slug>/overrides/`, `data/accounts/accounts.json`, `data/ref/`, or `data/overrides/`, then compile via `.venv\Scripts\python.exe scripts/build_db.py`.

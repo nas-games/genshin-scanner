@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Upgrade Priority Advisor — highest-impact artifact, weapon, ER, and today's farmable talent domain upgrades for your account." />
+  <title>Upgrade Priority Advisor — In-Game Archive</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/logo.svg" />
+  <link rel="stylesheet" href="./ingame.css?v=4" />
+  <link rel="stylesheet" href="./auto-builder.css?v=5" />
+</head>
+<body class="auto-body" data-screen="teams">
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-glow"></div>
+    <div class="stars-layer stars-sm"></div>
+    <div class="stars-layer stars-lg"></div>
+    <div class="element-aura"></div>
+  </div>
+
+  <header class="hud-top">
+    <div class="hud-left">
+      <div class="hud-crest hud-crest-auto" aria-hidden="true">
+        <img src="./assets/brand/logo.svg" alt="" width="24" height="24" />
+      </div>
+      <div class="hud-title-wrap">
+        <span class="hud-breadcrumb">Auto Builder / Upgrade Priority Advisor</span>
+        <span class="hud-sub" id="hud-sub">Loading archive…</span>
+      </div>
+    </div>
+
+    <nav class="hud-center hud-inv-tabs" aria-label="Archive Navigation">
+      <a class="inv-tab-btn" data-screen-link="characters" href="./index.html?screen=characters">Characters</a>
+      <a class="inv-tab-btn" data-screen-link="weapons" href="./index.html?screen=weapons">Weapons</a>
+      <a class="inv-tab-btn" data-screen-link="artifacts" href="./index.html?screen=artifacts">Artifacts</a>
+      <a class="inv-tab-btn" data-screen-link="devitems" href="./index.html?screen=devitems">Dev Items</a>
+      <a class="inv-tab-btn" data-screen-link="materials" href="./index.html?screen=materials">Materials</a>
+      <a class="inv-tab-btn" data-screen-link="recipes" href="./index.html?screen=recipes">Food</a>
+      <a class="inv-tab-btn" data-screen-link="teams" href="./index.html?screen=teams">Teams</a>
+      <a class="inv-tab-btn" data-screen-link="wishes" href="./index.html?screen=wishes">Wishes</a>
+      <a class="inv-tab-btn" data-auto-hub="1" href="./auto-teams.html">Auto Builder</a>
+    </nav>
+
+    <div class="hud-right">
+      <select id="account-switcher" class="hud-select" aria-label="Switch account"></select>
+    </div>
+  </header>
+
+  <main id="upgrades-main" class="stage auto-stage">
+    <div class="auto-wrap"><div class="auto-empty-card">Analyzing account upgrades…</div></div>
+  </main>
+
+  <script type="module" src="./auto-upgrades.js"></script>
+</body>
+</html>

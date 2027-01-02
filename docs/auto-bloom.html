@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Automatically optimized #1 best Bloom team using your active account's characters, weapons, and artifacts." />
+  <title>Bloom Auto Team — In-Game Archive</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/logo.svg" />
+  <link rel="stylesheet" href="./ingame.css?v=4" />
+  <link rel="stylesheet" href="./auto-builder.css?v=5" />
+</head>
+<body class="auto-body" data-screen="teams">
+  <!-- Dynamic Elemental Starry Backdrop (Standard In-Game Archive Theme) -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-glow"></div>
+    <div class="stars-layer stars-sm"></div>
+    <div class="stars-layer stars-lg"></div>
+    <div class="element-aura"></div>
+  </div>
+
+  <!-- Top HUD Bar (matches index.html Inventory/Teams header) -->
+  <header class="hud-top">
+    <div class="hud-left">
+      <div class="hud-crest hud-crest-auto" aria-hidden="true">
+        <img src="./assets/brand/logo.svg" alt="" width="24" height="24" />
+      </div>
+      <div class="hud-title-wrap">
+        <span class="hud-breadcrumb">Auto Builder / Bloom</span>
+        <span class="hud-sub" id="hud-sub">Loading archive…</span>
+      </div>
+    </div>
+
+    <nav class="hud-center hud-inv-tabs" aria-label="Archive Navigation">
+      <a class="inv-tab-btn" data-screen-link="characters" href="./index.html?screen=characters">Characters</a>
+      <a class="inv-tab-btn" data-screen-link="weapons" href="./index.html?screen=weapons">Weapons</a>
+      <a class="inv-tab-btn" data-screen-link="artifacts" href="./index.html?screen=artifacts">Artifacts</a>
+      <a class="inv-tab-btn" data-screen-link="devitems" href="./index.html?screen=devitems">Dev Items</a>
+      <a class="inv-tab-btn" data-screen-link="materials" href="./index.html?screen=materials">Materials</a>
+      <a class="inv-tab-btn" data-screen-link="recipes" href="./index.html?screen=recipes">Food</a>
+      <a class="inv-tab-btn" data-screen-link="teams" href="./index.html?screen=teams">Teams</a>
+      <a class="inv-tab-btn" data-screen-link="wishes" href="./index.html?screen=wishes">Wishes</a>
+      <a class="inv-tab-btn is-active" data-auto-hub="1" href="./auto-teams.html">Auto Builder</a>
+    </nav>
+
+    <div class="hud-right">
+      <select id="reaction-switcher" class="hud-select" aria-label="Switch reaction page" title="Jump to another reaction page"></select>
+      <select id="account-switcher" class="hud-select" aria-label="Switch account"></select>
+    </div>
+  </header>
+
+  <main id="auto-builder-main" class="stage auto-stage" data-page-mode="reaction" data-reaction-id="bloom">
+    <div class="auto-wrap"><div class="auto-empty-card">Running auto team optimizer…</div></div>
+  </main>
+
+  <script type="module" src="./auto-team-page.js"></script>
+</body>
+</html>
